@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Garmin Health Widget</title>
+<meta name="description" data-i18n-attr="content: meta.description">
+<meta property="og:title" content="Garmin Health Widget">
+<meta property="og:description" data-i18n-attr="content: meta.ogDescription">
+<meta property="og:image" content="https://garmin-health-widget.vercel.app/preview.png">
+<link rel="alternate" hreflang="es" href="https://garmin-health-widget.vercel.app/es">
+<link rel="alternate" hreflang="en" href="https://garmin-health-widget.vercel.app/en">
+<link rel="alternate" hreflang="x-default" href="https://garmin-health-widget.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/app.js" defer></script>
+<noscript><style>html:not(.i18n-ready) body { visibility: visible; }</style></noscript>
+</head>
+<body>
+
+<header class="nav">
+  <nav class="wrap" data-i18n-attr="aria-label: nav.label">
+    <a class="brand" href="#top">⚡ Garmin Health Widget</a>
+    <a class="hide-sm" href="#install" data-i18n="nav.install"></a>
+    <a class="hide-sm" href="#data" data-i18n="nav.data"></a>
+    <a class="hide-sm" href="#faq">FAQ</a>
+    <a href="https://github.com/diegoberges/garmin-health-widget">GitHub</a>
+    <a class="lang-switch" href="/en">EN</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+      <h1 data-i18n="hero.title"></h1>
+      <p class="lead" data-i18n="hero.lead"></p>
+      <ul class="badges" data-i18n-attr="aria-label: hero.badgesLabel">
+        <li data-i18n="hero.badge1"></li>
+        <li data-i18n="hero.badge2"></li>
+        <li data-i18n="hero.badge3"></li>
+        <li data-i18n="hero.badge4"></li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="#install" data-i18n="hero.cta"></a>
+        <a class="btn" href="https://github.com/diegoberges/garmin-health-widget" data-i18n="hero.github"></a>
+      </div>
+    </div>
+
+    <div class="mockups" role="img" data-i18n-attr="aria-label: hero.mockLabel">
+      <div class="phone">
+        <div class="screen">
+          <div class="ls-date" data-i18n="mock.date"></div>
+          <div class="ls-inline" data-i18n="mock.inline"></div>
+          <div class="ls-time">9:41</div>
+          <div class="ls-row">
+            <div class="ls-circ">
+              <div class="rings mono" style="--size: 50px; --w: 5px; --gap: 1.5px">
+                <div class="ring" style="--v: 76; --w: 5px"></div>
+                <div class="ring" style="--v: 64; --w: 5px"></div>
+                <div class="ring" style="--v: 38; --w: 5px"></div>
+              </div>
+            </div>
+            <div class="ls-rect ls-bars">
+              <div><span>👟</span><span class="bar" style="--v: 76"></span><span data-i18n="mock.rectSteps"></span></div>
+              <div><span>🔥</span><span class="bar" style="--v: 64"></span><span>320/500</span></div>
+              <div><span>⏱</span><span class="bar" style="--v: 38"></span><span>190/500′</span></div>
+            </div>
+          </div>
+          <div class="ls-bottom" aria-hidden="true"><span>🔦</span><span>📷</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="widgets" style="padding-block-start: 0">
+    <div class="wrap">
+      <p class="eyebrow">Widgets</p>
+      <h2 data-i18n="widgets.title"></h2>
+      <p class="muted" data-i18n="widgets.lead"></p>
+      <div class="mockups" style="justify-content: start; margin-block: 28px" role="img" data-i18n-attr="aria-label: widgets.mockLabel">
+        <div class="widget-act">
+          <div class="row">
+            <div class="rings" style="--size: 112px; --w: 14px; --gap: 3px">
+              <div class="ring c-steps" style="--v: 76; --w: 14px"></div>
+              <div class="ring c-kcal" style="--v: 64; --w: 14px"></div>
+              <div class="ring c-int" style="--v: 38; --w: 14px"></div>
+            </div>
+            <div class="stat-list" style="display: grid; gap: 6px">
+              <div class="stat"><small data-i18n="mock.steps"></small><b class="c-steps" data-i18n-html="mock.stepsValue"></b></div>
+              <div class="stat"><small data-i18n="mock.active"></small><b class="c-kcal">320<span>/500 kcal</span></b></div>
+              <div class="stat"><small data-i18n="mock.intensity"></small><b class="c-int">190<span>/500 min</span></b></div>
+            </div>
+          </div>
+          <div class="foot"><span>⚡72 ☾84 HRV 58</span><span>Sync 18:32</span></div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card"><h3 data-i18n="widgets.circular.t"></h3><p data-i18n="widgets.circular.d"></p></div>
+        <div class="card"><h3 data-i18n="widgets.rect.t"></h3><p data-i18n="widgets.rect.d"></p></div>
+        <div class="card"><h3 data-i18n="widgets.inline.t"></h3><p data-i18n="widgets.inline.d"></p></div>
+        <div class="card"><h3 data-i18n="widgets.small.t"></h3><p data-i18n="widgets.small.d"></p></div>
+        <div class="card"><h3 data-i18n="widgets.medium.t"></h3><p data-i18n="widgets.medium.d"></p></div>
+        <div class="card"><h3 data-i18n="widgets.large.t"></h3><p data-i18n="widgets.large.d"></p></div>
+      </div>
+      <div class="card" style="margin-block-start: 16px">
+        <h3 data-i18n="widgets.params.t"></h3>
+        <p data-i18n-html="widgets.params.d"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="requirements" style="background: var(--surface-2)">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="req.eyebrow"></p>
+      <h2 data-i18n="req.title"></h2>
+      <div class="grid" style="margin-block-start: 24px">
+        <div class="card"><div class="icon" aria-hidden="true">⌚</div><h3 data-i18n="req.watch.t"></h3><p data-i18n="req.watch.d"></p></div>
+        <div class="card"><div class="icon" aria-hidden="true">📱</div><h3 data-i18n="req.iphone.t"></h3><p data-i18n="req.iphone.d"></p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🧩</div><h3>Scriptable</h3><p data-i18n="req.scriptable.d"></p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🔑</div><h3 data-i18n="req.key.t"></h3><p data-i18n="req.key.d"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="install.eyebrow"></p>
+      <h2 data-i18n="install.title"></h2>
+      <ol class="steps">
+        <li><div>
+          <h3 data-i18n="install.s1.t"></h3>
+          <p data-i18n-html="install.s1.d"></p>
+          <p data-i18n-html="install.s1.warn"></p>
+        </div></li>
+        <li><div>
+          <h3 data-i18n="install.s2.t"></h3>
+          <p data-i18n-html="install.s2.d"></p>
+        </div></li>
+        <li><div>
+          <h3 data-i18n="install.s3.t"></h3>
+          <p data-i18n-html="install.s3.d"></p>
+          <div class="code">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="installer" data-i18n="copy.label" data-i18n-attr="aria-label: copy.aria"></button>
+              <span class="tip" role="status"></span>
+            </span>
+<pre><code id="installer">const url = "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
+const code = await new Request(url).loadString();
+let fm = FileManager.local();
+try { fm = FileManager.iCloud(); fm.documentsDirectory(); } catch (e) { fm = FileManager.local(); }
+fm.writeString(fm.joinPath(fm.documentsDirectory(), "Garmin Health.js"), code);
+const a = new Alert();
+const es = String(Device.language()).toLowerCase().startsWith("es");
+a.title = es ? "Instalado ✅" : "Installed ✅";
+a.message = es
+  ? "Abre el script «Garmin Health» y pulsa ▶️ para poner tu clave."
+  : "Open the “Garmin Health” script and tap ▶️ to add your key.";
+a.addAction("OK");
+await a.present();</code></pre>
+          </div>
+          <p data-i18n-html="install.s3.manual"></p>
+        </div></li>
+        <li><div>
+          <h3 data-i18n="install.s4.t"></h3>
+          <p data-i18n-html="install.s4.d"></p>
+          <p data-i18n="install.s4.menu"></p>
+        </div></li>
+        <li><div>
+          <h3 data-i18n="install.s5.t"></h3>
+          <ul>
+            <li data-i18n-html="install.s5.home"></li>
+            <li data-i18n-html="install.s5.lock"></li>
+            <li data-i18n-html="install.s5.pick"></li>
+            <li data-i18n-html="install.s5.param"></li>
+          </ul>
+        </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="how" style="background: var(--surface-2)">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="how.eyebrow"></p>
+      <h2 data-i18n="how.title"></h2>
+      <p class="muted" data-i18n-html="how.lead"></p>
+      <div class="flow">
+        <div class="node"><h3 data-i18n="how.watch.t"></h3><p class="muted" data-i18n="how.watch.d"></p></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node"><h3>☁️ Garmin Connect</h3><p class="muted">Personal API: <code>personal.connectapi.garmin.com</code></p></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node"><h3>🧩 Scriptable</h3><p class="muted" data-i18n="how.scriptable.d"></p></div>
+      </div>
+      <div class="grid" style="margin-block-start: 16px">
+        <div class="card"><h3 data-i18n="how.refresh.t"></h3><p data-i18n-html="how.refresh.d"></p></div>
+        <div class="card"><h3 data-i18n="how.offline.t"></h3><p data-i18n="how.offline.d"></p></div>
+        <div class="card"><h3 data-i18n="how.privacy.t"></h3><p data-i18n="how.privacy.d"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="data.eyebrow"></p>
+      <h2 data-i18n="data.title"></h2>
+      <p class="muted" data-i18n="data.lead"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col" data-i18n="data.metric"></th><th scope="col" data-i18n="data.details"></th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="data.r1.m"></td><td data-i18n="data.r1.d"></td></tr>
+            <tr><td data-i18n="data.r2.m"></td><td data-i18n="data.r2.d"></td></tr>
+            <tr><td data-i18n="data.r3.m"></td><td data-i18n="data.r3.d"></td></tr>
+            <tr><td data-i18n="data.r4.m"></td><td data-i18n="data.r4.d"></td></tr>
+            <tr><td data-i18n="data.r5.m"></td><td data-i18n="data.r5.d"></td></tr>
+            <tr><td data-i18n="data.r6.m"></td><td data-i18n="data.r6.d"></td></tr>
+            <tr><td data-i18n="data.r7.m"></td><td data-i18n="data.r7.d"></td></tr>
+            <tr><td data-i18n="data.r8.m"></td><td data-i18n="data.r8.d"></td></tr>
+            <tr><td data-i18n="data.r9.m"></td><td data-i18n="data.r9.d"></td></tr>
+            <tr><td data-i18n="data.r10.m"></td><td data-i18n="data.r10.d"></td></tr>
+            <tr><td data-i18n="data.r11.m"></td><td data-i18n="data.r11.d"></td></tr>
+            <tr><td data-i18n="data.r12.m"></td><td data-i18n="data.r12.d"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" data-i18n-html="data.more"></p>
+    </div>
+  </section>
+
+  <section id="faq" style="background: var(--surface-2)">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-heading" data-i18n="faq.title"></h2>
+      <div class="accordion" role="group" aria-labelledby="faq-heading">
+        <details><summary data-i18n="faq.q1"></summary><p data-i18n-html="faq.a1"></p></details>
+        <details><summary data-i18n="faq.q2"></summary><p data-i18n-html="faq.a2"></p></details>
+        <details><summary data-i18n="faq.q3"></summary><p data-i18n-html="faq.a3"></p></details>
+        <details><summary data-i18n="faq.q4"></summary><p data-i18n-html="faq.a4"></p></details>
+        <details><summary data-i18n="faq.q5"></summary><p data-i18n-html="faq.a5"></p></details>
+        <details><summary data-i18n="faq.q6"></summary><p data-i18n-html="faq.a6"></p></details>
+        <details><summary data-i18n="faq.q7"></summary><p data-i18n-html="faq.a7"></p></details>
+        <details><summary data-i18n="faq.q8"></summary><p data-i18n-html="faq.a8"></p></details>
+        <details><summary data-i18n="faq.q9"></summary><p data-i18n-html="faq.a9"></p></details>
+      </div>
+
+      <h2 style="margin-block-start: 56px" data-i18n="trouble.title"></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col" data-i18n="trouble.symptom"></th><th scope="col" data-i18n="trouble.fix"></th></tr></thead>
+          <tbody>
+            <tr><td><code>Token HTTP 401</code></td><td data-i18n-html="trouble.r1"></td></tr>
+            <tr><td><code>HTTP 5xx</code> / <code>504</code></td><td data-i18n-html="trouble.r2"></td></tr>
+            <tr><td data-i18n-html="trouble.r3s"></td><td data-i18n-html="trouble.r3"></td></tr>
+            <tr><td data-i18n-html="trouble.r4s"></td><td data-i18n-html="trouble.r4"></td></tr>
+            <tr><td data-i18n-html="trouble.r5s"></td><td data-i18n-html="trouble.r5"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n-html="footer.disclaimer"></p>
+    <p><a href="https://github.com/diegoberges/garmin-health-widget">GitHub</a> · <a href="https://github.com/diegoberges/garmin-health-widget/issues" data-i18n="footer.issue"></a></p>
+  </div>
+</footer>
+
+</body>
+</html>

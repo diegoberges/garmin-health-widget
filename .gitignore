@@ -20,3 +20,8 @@ node_modules/
 # Local data dumps
 data/
 *.fit
+
+# Vercel
+.vercel/
+.vercel
+.env*

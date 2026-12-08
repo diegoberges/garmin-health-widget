@@ -7,6 +7,10 @@
 // One script for every size: Home Screen (small, medium, large) and Lock Screen
 // (circular, rectangular, inline). Reads the Garmin Connect Personal API directly;
 // the API key is stored in the iOS Keychain through Scriptable, never in this file.
+//
+// Widget parameter (long-press the widget → Edit Widget → Parameter), optional:
+//   kcal=600     daily active-calorie goal (Garmin has none; default 500)
+//   salud|health Body Battery-focused view instead of the activity rings
 
 const BASE = "https://personal.connectapi.garmin.com";
 const TOKEN_PATH = "/personalapitoken-service/personal-api/personal-api-key/token";
@@ -14,9 +18,15 @@ const KEY_ID = "garmin_health_api_key";
 const TOKEN_ID = "garmin_health_token";
 const CACHE_FILE = "garmin-health-cache.json";
 const REFRESH_MINUTES = 15;
-const VERSION = "1.2.0";
+const DEFAULT_KCAL_GOAL = 500;
+const VERSION = "2.0.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
+
+// Activity ring colors (outer → inner)
+const C_STEPS = new Color("#00D7FF");
+const C_KCAL = new Color("#FA114F");
+const C_INT = new Color("#A6FF00");
 
 // ---------- Language (Spanish or English, from the iPhone's language) ----------
 
@@ -26,8 +36,10 @@ const T = {
     keyTitle: "Clave de Garmin",
     keyMessage: "Pega tu Personal API Key (Garmin Connect web → Settings → Personal API Key).\nSe guarda en el Keychain del iPhone.",
     save: "Guardar", cancel: "Cancelar", close: "Cerrar",
-    sleep: "Sueño", rest: "Reposo", stress: "Estrés", steps: "Pasos", weeklyHrv: "HRV semanal", sleepQuality: "Calidad sueño",
-    bpm: "lpm", decimal: ",",
+    steps: "Pasos", active: "Calorías activas", intensity: "Intensidad", week: "semana", today: "hoy",
+    sleep: "Sueño", rest: "Reposo", stress: "Estrés", weeklyHrv: "HRV semanal", sleepQuality: "Calidad sueño",
+    floors: "Pisos", distance: "Distancia", totalKcal: "Calorías totales", spo2: "SpO2 · Resp.",
+    bpm: "lpm", rpm: "rpm", min: "min", decimal: ",", thousands: ".",
     hrvStatus: { BALANCED: "Equilibrada", UNBALANCED: "Desequil.", LOW: "Baja", POOR: "Deficiente" },
     sleepQual: { EXCELLENT: "Excelente", GOOD: "Bueno", FAIR: "Aceptable", POOR: "Malo" },
     retrying: "reintentando", usingCache: "Usando caché",
@@ -35,6 +47,7 @@ const T = {
     installed: (r, v) => `Instalada: ${r} (antes: ${v})`,
     pMedium: "Vista previa: mediano", pSmall: "Vista previa: pequeño", pLarge: "Vista previa: grande",
     pCircular: "Vista previa: bloqueo circular", pRect: "Vista previa: bloqueo rectangular", pInline: "Vista previa: bloqueo en línea",
+    pHealth: "Vista previa: modo salud (mediano)",
     viewData: "Ver datos (JSON)", cacheError: (e) => `Caché (error: ${e})`, currentData: "Datos actuales",
     changeKey: "Cambiar clave", checkUpdate: "Buscar actualización",
     openToSetKey: "Abre el script en Scriptable para poner tu clave.",
@@ -43,8 +56,10 @@ const T = {
     keyTitle: "Garmin key",
     keyMessage: "Paste your Personal API Key (Garmin Connect web → Settings → Personal API Key).\nIt is stored in the iPhone Keychain.",
     save: "Save", cancel: "Cancel", close: "Close",
-    sleep: "Sleep", rest: "Resting", stress: "Stress", steps: "Steps", weeklyHrv: "Weekly HRV", sleepQuality: "Sleep quality",
-    bpm: "bpm", decimal: ".",
+    steps: "Steps", active: "Active calories", intensity: "Intensity", week: "week", today: "today",
+    sleep: "Sleep", rest: "Resting", stress: "Stress", weeklyHrv: "Weekly HRV", sleepQuality: "Sleep quality",
+    floors: "Floors", distance: "Distance", totalKcal: "Total calories", spo2: "SpO2 · Resp.",
+    bpm: "bpm", rpm: "brpm", min: "min", decimal: ".", thousands: ",",
     hrvStatus: { BALANCED: "Balanced", UNBALANCED: "Unbalanced", LOW: "Low", POOR: "Poor" },
     sleepQual: { EXCELLENT: "Excellent", GOOD: "Good", FAIR: "Fair", POOR: "Poor" },
     retrying: "retrying", usingCache: "Using cache",
@@ -52,11 +67,25 @@ const T = {
     installed: (r, v) => `Installed: ${r} (was: ${v})`,
     pMedium: "Preview: medium", pSmall: "Preview: small", pLarge: "Preview: large",
     pCircular: "Preview: Lock Screen circular", pRect: "Preview: Lock Screen rectangular", pInline: "Preview: Lock Screen inline",
+    pHealth: "Preview: health mode (medium)",
     viewData: "View data (JSON)", cacheError: (e) => `Cache (error: ${e})`, currentData: "Current data",
     changeKey: "Change key", checkUpdate: "Check for update",
     openToSetKey: "Open the script in Scriptable to add your key.",
   },
 }[LANG];
+
+// ---------- Widget parameter ----------
+
+function parseParams(raw) {
+  const p = { kcalGoal: DEFAULT_KCAL_GOAL, health: false };
+  for (const token of String(raw || "").toLowerCase().split(/[\s,;]+/).filter(Boolean)) {
+    const m = token.match(/^kcal=(\d+)$/);
+    if (m) p.kcalGoal = Math.max(1, parseInt(m[1], 10));
+    if (token === "salud" || token === "health") p.health = true;
+  }
+  return p;
+}
+const PARAMS = parseParams(args.widgetParameter);
 
 // ---------- Credentials ----------
 
@@ -82,10 +111,22 @@ function jwtExp(token) {
 }
 
 async function getToken(force = false) {
-  if (!force && Keychain.contains(TOKEN_ID)) {
-    const t = JSON.parse(Keychain.get(TOKEN_ID));
-    if (t.exp * 1000 - Date.now() > 60 * 60 * 1000) return t.token;
+  const cached = Keychain.contains(TOKEN_ID) ? JSON.parse(Keychain.get(TOKEN_ID)) : null;
+  const left = cached ? cached.exp * 1000 - Date.now() : 0;
+  if (!force && left > 60 * 60 * 1000) return cached.token;
+  try {
+    return await newToken();
+  } catch (e) {
+    // Garmin's token endpoint is intermittently slow (504). Keep using a still-valid token.
+    if (!force && left > 60 * 1000) {
+      console.warn(`${e.message}; ${T.usingCache}`);
+      return cached.token;
+    }
+    throw e;
   }
+}
+
+async function newToken() {
   // Explicit empty form body: a body-less POST may go out chunked, which Garmin rejects.
   const { status, text } = await send(BASE + TOKEN_PATH, {
     method: "POST",
@@ -102,7 +143,7 @@ async function getToken(force = false) {
   return token;
 }
 
-// One request with a timeout, retrying once on 5xx (Garmin's gateway sometimes times out).
+// One request with a timeout, retrying up to 3 attempts on 5xx (Garmin's gateway sometimes times out).
 async function send(url, { method = "GET", headers = {}, body = null } = {}, attempt = 1) {
   const req = new Request(url);
   req.method = method;
@@ -111,7 +152,7 @@ async function send(url, { method = "GET", headers = {}, body = null } = {}, att
   if (body !== null) req.body = body;
   const text = await req.loadString();
   const status = req.response.statusCode;
-  if (status >= 500 && attempt < 2) {
+  if (status >= 500 && attempt < 3) {
     console.warn(`${method} ${url.split("?")[0]} → ${status}, ${T.retrying}`);
     return send(url, { method, headers, body }, attempt + 1);
   }
@@ -136,32 +177,64 @@ function ymd(date) {
   return f.string(date);
 }
 
+const optional = (promise) => promise.catch((e) => (console.warn(e.message), null));
+const intensityOf = (d) => {
+  const im = d.intensityMinutes || {};
+  return (im.moderate || 0) + 2 * (im.vigorous || 0); // Garmin counts vigorous minutes double
+};
+
 async function fetchData() {
-  const today = ymd(new Date());
-  const yesterday = ymd(new Date(Date.now() - 86400000));
+  const now = new Date();
+  const today = ymd(now);
+  const yesterday = ymd(new Date(now.getTime() - 86400000));
+  const monday = ymd(new Date(now.getTime() - ((now.getDay() + 6) % 7) * 86400000));
+  const start = monday < yesterday ? monday : yesterday;
 
   // Sequential on purpose: the first call obtains and caches the token, the rest reuse it.
-  const summaries = await api(`/usersummary-service/v2/dailysummaries?startDate=${yesterday}&endDate=${today}`);
-  const sleep = await api(`/sleep-service/sleep/dailySleep?date=${today}`).catch((e) => (console.warn(e.message), null));
-  const hrv = await api(`/hrv-service/hrv/${today}`).catch((e) => (console.warn(e.message), null));
+  const summaries = await api(`/usersummary-service/v2/dailysummaries?startDate=${start}&endDate=${today}`);
+  const sleep = await optional(api(`/sleep-service/sleep/dailySleep?date=${today}`));
+  const hrv = await optional(api(`/hrv-service/hrv/${today}`));
+  const bbReport = await optional(api(`/wellness-service/wellness/bodyBattery/reports/daily?startDate=${today}&endDate=${today}&chunks=96`));
 
-  // Most recent day that already has Body Battery data (early morning it may still be yesterday).
   const days = (summaries && summaries.data) || [];
-  const day = [...days].reverse().find((d) => d.bodyBattery && d.bodyBattery.latestValue != null) || days[days.length - 1] || {};
-  const bb = day.bodyBattery || {};
-  const steps = (day.movement && day.movement.steps) || {};
+  const day = days.find((d) => d.calendarDate === today) || {};
+  // Most recent day with Body Battery (early in the morning it may still be yesterday).
+  const bbDay = [...days].reverse().find((d) => d.bodyBattery && d.bodyBattery.latestValue != null) || day;
+  const bb = bbDay.bodyBattery || {};
+  const mv = day.movement || {};
+  const steps = mv.steps || {};
+  const floors = mv.floorsAscended || {};
+  const cal = day.calories || {};
   const hrvSum = (hrv && hrv.hrvSummary) || {};
   const sleepOverall = (sleep && sleep.sleepScores && sleep.sleepScores.overall) || {};
-  const syncedAt = day.wellnessChronology && day.wellnessChronology.endTimestampLocal;
+  const syncedAt = (day.wellnessChronology || bbDay.wellnessChronology || {}).endTimestampLocal;
+
+  // Body Battery series for today: [[timestamp, level], ...], downsampled to ≤ 96 points.
+  const raw = ((bbReport && bbReport[0] && bbReport[0].bodyBatteryValuesArray) || []).filter((v) => v && v[1] != null);
+  const stride = Math.max(1, Math.ceil(raw.length / 96));
+  const bbSeries = raw.filter((_, i) => i % stride === 0 || i === raw.length - 1);
 
   return {
+    steps: steps.value ?? null,
+    stepGoal: steps.goal ?? null,
+    distance: steps.distanceInMeters ?? null,
+    floors: floors.value ?? null,
+    floorGoal: floors.goal ?? null,
+    kcalActive: cal.burnedActive ?? null,
+    kcalTotal: cal.burnedTotal ?? null,
+    intensityToday: day.intensityMinutes ? intensityOf(day) : null,
+    intensityWeek: days.filter((d) => d.calendarDate >= monday).reduce((s, d) => s + intensityOf(d), 0),
+    intensityGoal: (day.intensityMinutes && day.intensityMinutes.goal) ?? null,
+    rhr: (day.heartRate && day.heartRate.restingValue) ?? null,
+    stress: (day.stress && day.stress.avgLevel) ?? null,
+    spo2: (day.pulseOx && day.pulseOx.avgValue) ?? null,
+    respiration: (day.respiration && day.respiration.avgValue) ?? null,
     bb: bb.latestValue ?? null,
     bbMin: bb.minValue ?? null,
     bbMax: bb.maxValue ?? null,
-    stress: (day.stress && day.stress.avgLevel) ?? null,
-    steps: steps.value ?? null,
-    stepGoal: steps.goal ?? null,
-    rhr: (day.heartRate && day.heartRate.restingValue) ?? null,
+    bbCharged: bb.chargedValue ?? null,
+    bbDrained: bb.drainedValue ?? null,
+    bbSeries,
     sleepScore: sleepOverall.value ?? null,
     sleepQualifier: sleepOverall.qualifierKey ?? null,
     sleepSeconds: (sleep && sleep.sleepTimeSeconds) ?? null,
@@ -196,10 +269,22 @@ async function loadData() {
 
 const dash = "—";
 const fmt = (v) => (v == null ? dash : String(v));
+const ratio = (v, goal) => (v == null || !goal ? 0 : v / goal);
 
-function fmtSteps(n) {
+function fmtInt(n) {
   if (n == null) return dash;
-  return n >= 1000 ? (n / 1000).toFixed(1).replace(".", T.decimal) + "k" : String(n);
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, T.thousands);
+}
+
+function fmtK(n) {
+  if (n == null) return dash;
+  if (n < 1000) return String(Math.round(n));
+  const k = (n / 1000).toFixed(1);
+  return (k.endsWith(".0") ? k.slice(0, -2) : k.replace(".", T.decimal)) + "k";
+}
+
+function fmtKm(m) {
+  return m == null ? dash : (m / 1000).toFixed(1).replace(".", T.decimal) + " km";
 }
 
 function fmtDuration(sec) {
@@ -208,9 +293,6 @@ function fmtDuration(sec) {
   const m = Math.round((sec % 3600) / 60);
   return `${h}h${String(m).padStart(2, "0")}`;
 }
-
-const HRV_STATUS = T.hrvStatus;
-const SLEEP_QUAL = T.sleepQual;
 
 function bbColor(v) {
   if (v == null) return Color.gray();
@@ -232,34 +314,141 @@ function scoreColor(v) {
   return new Color("#FF453A");
 }
 
+const withAlpha = (c, a) => new Color(c.hex, a);
+const GRAY = new Color("#FFFFFF", 0.55);
+
 // ---------- Drawing ----------
 
-function ringImage(value, { size, lineWidth, color, track, textColor, label }) {
+function newCtx(w, h) {
   const ctx = new DrawContext();
-  ctx.size = new Size(size, size);
+  ctx.size = new Size(w, h);
   ctx.opaque = false;
   ctx.respectScreenScale = true;
+  return ctx;
+}
+
+// Stroke an arc (degrees, 0 = top, clockwise) with round caps.
+function strokeArc(ctx, cx, cy, r, fromDeg, toDeg, color, width, caps = true) {
+  const pts = [];
+  for (let d = fromDeg; d <= toDeg + 0.01; d += 2) {
+    const rad = ((d - 90) * Math.PI) / 180;
+    pts.push(new Point(cx + r * Math.cos(rad), cy + r * Math.sin(rad)));
+  }
+  if (pts.length < 2) return;
+  const path = new Path();
+  path.addLines(pts);
+  ctx.addPath(path);
+  ctx.setStrokeColor(color);
+  ctx.setLineWidth(width);
+  ctx.strokePath();
+  if (caps) {
+    ctx.setFillColor(color);
+    for (const p of [pts[0], pts[pts.length - 1]]) {
+      ctx.fillEllipse(new Rect(p.x - width / 2, p.y - width / 2, width, width));
+    }
+  }
+}
+
+// Concentric progress rings, Apple Activity style. rings: [{ value: 0..n, color, track }]
+function ringsImage(rings, size, { width = size * 0.12, gap = size * 0.025, center = null } = {}) {
+  const ctx = newCtx(size, size);
+  const c = size / 2;
+  rings.forEach((ring, i) => {
+    const r = c - width / 2 - 1 - i * (width + gap);
+    if (r <= width / 2) return;
+    strokeArc(ctx, c, c, r, 0, 360, ring.track, width, false);
+    const v = Math.max(0, Math.min(ring.value, 1));
+    if (v > 0.005) strokeArc(ctx, c, c, r, 0, Math.max(3, 360 * v), ring.color, width);
+  });
+  if (center) {
+    const fs = center.size || size * 0.28;
+    ctx.setTextAlignedCenter();
+    ctx.setTextColor(center.color || Color.white());
+    ctx.setFont(Font.boldRoundedSystemFont(fs));
+    ctx.drawTextInRect(center.text, new Rect(0, c - fs * 0.62, size, fs * 1.3));
+  }
+  return ctx.getImage();
+}
+
+function activityRings(d, size, opts = {}, mono = false) {
+  const mk = (value, color) => ({
+    value,
+    color: mono ? Color.white() : color,
+    track: mono ? new Color("#FFFFFF", 0.22) : withAlpha(color, 0.22),
+  });
+  return ringsImage(
+    [mk(ratio(d.steps, d.stepGoal), C_STEPS), mk(ratio(d.kcalActive, PARAMS.kcalGoal), C_KCAL), mk(ratio(d.intensityWeek, d.intensityGoal), C_INT)],
+    size,
+    opts
+  );
+}
+
+function barImage(value, w, h, color, track) {
+  const ctx = newCtx(w, h);
+  const r = h / 2;
+  const bg = new Path();
+  bg.addRoundedRect(new Rect(0, 0, w, h), r, r);
+  ctx.addPath(bg);
+  ctx.setFillColor(track);
+  ctx.fillPath();
+  const fw = Math.max(h, w * Math.max(0, Math.min(value, 1)));
+  if (value > 0) {
+    const fg = new Path();
+    fg.addRoundedRect(new Rect(0, 0, fw, h), r, r);
+    ctx.addPath(fg);
+    ctx.setFillColor(color);
+    ctx.fillPath();
+  }
+  return ctx.getImage();
+}
+
+// Body Battery over the day (00:00 → 24:00), filled area + line.
+function bbChartImage(series, w, h, color) {
+  const ctx = newCtx(w, h);
+  const grid = new Path();
+  grid.move(new Point(0, h / 2));
+  grid.addLine(new Point(w, h / 2));
+  ctx.addPath(grid);
+  ctx.setStrokeColor(new Color("#FFFFFF", 0.08));
+  ctx.setLineWidth(1);
+  ctx.strokePath();
+  if (!series || series.length < 2) return ctx.getImage();
+
+  const midnight = new Date();
+  midnight.setHours(0, 0, 0, 0);
+  const x = (ts) => Math.max(0, Math.min(w, ((ts - midnight.getTime()) / 86400000) * w));
+  const y = (lvl) => h - 2 - (lvl / 100) * (h - 4);
+  const pts = series.map(([ts, lvl]) => new Point(x(ts), y(lvl)));
+
+  const area = new Path();
+  area.move(new Point(pts[0].x, h));
+  area.addLines(pts);
+  area.addLine(new Point(pts[pts.length - 1].x, h));
+  area.closeSubpath();
+  ctx.addPath(area);
+  ctx.setFillColor(withAlpha(color, 0.25));
+  ctx.fillPath();
+
+  const line = new Path();
+  line.addLines(pts);
+  ctx.addPath(line);
+  ctx.setStrokeColor(color);
+  ctx.setLineWidth(2);
+  ctx.strokePath();
+
+  const last = pts[pts.length - 1];
+  ctx.setFillColor(color);
+  ctx.fillEllipse(new Rect(last.x - 3, last.y - 3, 6, 6));
+  return ctx.getImage();
+}
+
+// Legacy single ring with a number inside (health mode).
+function ringImage(value, { size, lineWidth, color, track, textColor, label }) {
+  const ctx = newCtx(size, size);
   const c = size / 2;
   const r = c - lineWidth / 2 - 1;
-
-  const arc = (fromDeg, toDeg, col) => {
-    const path = new Path();
-    const pts = [];
-    for (let d = fromDeg; d <= toDeg; d += 2) {
-      const rad = ((d - 90) * Math.PI) / 180;
-      pts.push(new Point(c + r * Math.cos(rad), c + r * Math.sin(rad)));
-    }
-    if (pts.length < 2) return;
-    path.addLines(pts);
-    ctx.addPath(path);
-    ctx.setStrokeColor(col);
-    ctx.setLineWidth(lineWidth);
-    ctx.strokePath();
-  };
-
-  arc(0, 360, track);
-  if (value != null && value > 0) arc(0, Math.max(2, (360 * Math.min(value, 100)) / 100), color);
-
+  strokeArc(ctx, c, c, r, 0, 360, track, lineWidth, false);
+  if (value != null && value > 0) strokeArc(ctx, c, c, r, 0, Math.max(3, (360 * Math.min(value, 100)) / 100), color, lineWidth);
   const fontSize = size * (label ? 0.3 : 0.36);
   ctx.setTextAlignedCenter();
   ctx.setTextColor(textColor);
@@ -274,8 +463,12 @@ function ringImage(value, { size, lineWidth, color, track, textColor, label }) {
   return ctx.getImage();
 }
 
+// ---------- Widget building blocks ----------
+
 function addSymbol(stack, name, size, color) {
-  const img = stack.addImage(SFSymbol.named(name).image);
+  // Fallback in case a symbol does not exist on this iOS version
+  const sym = SFSymbol.named(name) || SFSymbol.named("circle.fill");
+  const img = stack.addImage(sym.image);
   img.imageSize = new Size(size, size);
   if (color) img.tintColor = color;
   return img;
@@ -286,17 +479,8 @@ function addText(stack, text, font, color) {
   t.font = font;
   if (color) t.textColor = color;
   t.lineLimit = 1;
+  t.minimumScaleFactor = 0.7;
   return t;
-}
-
-function metricRow(parent, symbol, label, value, color) {
-  const row = parent.addStack();
-  row.centerAlignContent();
-  addSymbol(row, symbol, 13, color);
-  row.addSpacer(6);
-  addText(row, label, Font.mediumSystemFont(12), new Color("#FFFFFF", 0.6));
-  row.addSpacer();
-  addText(row, value, Font.semiboldRoundedSystemFont(13), Color.white());
 }
 
 function homeBackground(w) {
@@ -306,89 +490,159 @@ function homeBackground(w) {
   w.backgroundGradient = g;
 }
 
-function footer(w, d, stale) {
+function footer(w, d, stale, extra = "") {
   const f = w.addStack();
+  f.centerAlignContent();
+  if (extra) addText(f, extra, Font.mediumSystemFont(10), GRAY);
   f.addSpacer();
-  const text = (stale ? "⚠︎ " : "") + `Sync ${d.syncedAt || dash}`;
-  addText(f, text, Font.mediumSystemFont(10), new Color("#FFFFFF", stale ? 0.7 : 0.4));
+  addText(f, (stale ? "⚠︎ " : "") + `Sync ${d.syncedAt || dash}`, Font.mediumSystemFont(10), new Color("#FFFFFF", stale ? 0.7 : 0.4));
 }
 
-// ---------- Widgets ----------
+// "Label" small gray, then "value / goal unit" in the ring color (Apple Activity style).
+function statBlock(parent, label, value, goal, unit, color, big = 20) {
+  const s = parent.addStack();
+  s.layoutVertically();
+  addText(s, label, Font.semiboldSystemFont(11), GRAY);
+  const row = s.addStack();
+  row.bottomAlignContent();
+  addText(row, value, Font.semiboldRoundedSystemFont(big), color);
+  addText(row, goal ? `/${goal}` : "", Font.semiboldRoundedSystemFont(big * 0.7), color);
+  row.addSpacer(3);
+  addText(row, unit, Font.semiboldSystemFont(big * 0.55), withAlpha(color, 0.8));
+  return s;
+}
 
-function buildMedium(d, stale, large = false) {
+function activityStats(parent, d, big) {
+  parent.spacing = big > 18 ? 6 : 3;
+  statBlock(parent, T.steps, fmtInt(d.steps), fmtInt(d.stepGoal), "", C_STEPS, big);
+  statBlock(parent, T.active, fmtInt(d.kcalActive), fmtInt(PARAMS.kcalGoal), "kcal", C_KCAL, big);
+  const intLabel = `${T.intensity} · ${T.week}` + (d.intensityToday ? ` (+${d.intensityToday} ${T.today})` : "");
+  statBlock(parent, intLabel, fmt(d.intensityWeek), fmt(d.intensityGoal), T.min, C_INT, big);
+}
+
+function tile(parent, symbol, color, label, value) {
+  const t = parent.addStack();
+  t.layoutVertically();
+  t.setPadding(6, 8, 6, 8);
+  t.cornerRadius = 10;
+  t.backgroundColor = new Color("#FFFFFF", 0.06);
+  const top = t.addStack();
+  top.centerAlignContent();
+  addSymbol(top, symbol, 10, color);
+  top.addSpacer(4);
+  addText(top, label, Font.semiboldSystemFont(10), GRAY);
+  top.addSpacer();
+  const v = t.addStack();
+  addText(v, value, Font.semiboldRoundedSystemFont(14), Color.white());
+  v.addSpacer();
+  return t;
+}
+
+const healthLine = (d) => `⚡${fmt(d.bb)}  ☾${fmt(d.sleepScore)}  HRV ${fmt(d.hrv)}`;
+
+// ---------- Activity widgets (default) ----------
+
+function buildSmall(d, stale) {
+  const w = new ListWidget();
+  homeBackground(w);
+  w.setPadding(12, 12, 10, 12);
+
+  const top = w.addStack();
+  top.topAlignContent();
+  top.addImage(activityRings(d, 66, { width: 8, gap: 2 }));
+  top.addSpacer();
+  const bb = top.addStack();
+  bb.layoutVertically();
+  addText(bb, "⚡", Font.systemFont(11), bbColor(d.bb));
+  addText(bb, fmt(d.bb), Font.boldRoundedSystemFont(15), bbColor(d.bb));
+
+  w.addSpacer(6);
+  const line = (value, goal, unit, color) => {
+    const r = w.addStack();
+    r.bottomAlignContent();
+    addText(r, value, Font.semiboldRoundedSystemFont(15), color);
+    addText(r, `/${goal}`, Font.semiboldRoundedSystemFont(11), color);
+    r.addSpacer(2);
+    addText(r, unit, Font.semiboldSystemFont(9), withAlpha(color, 0.8));
+  };
+  line(fmtK(d.steps), fmtK(d.stepGoal), T.steps.toUpperCase(), C_STEPS);
+  line(fmtInt(d.kcalActive), fmtInt(PARAMS.kcalGoal), "KCAL", C_KCAL);
+  line(fmt(d.intensityWeek), fmt(d.intensityGoal), "MIN", C_INT);
+  w.addSpacer();
+  footer(w, d, stale);
+  return w;
+}
+
+function buildMedium(d, stale) {
   const w = new ListWidget();
   homeBackground(w);
   w.setPadding(14, 14, 10, 14);
 
   const row = w.addStack();
   row.centerAlignContent();
-
-  const left = row.addStack();
-  left.layoutVertically();
-  left.centerAlignContent();
-  const ringSize = large ? 130 : 104;
-  left.addImage(
-    ringImage(d.bb, {
-      size: ringSize, lineWidth: ringSize * 0.1, color: bbColor(d.bb),
-      track: new Color("#FFFFFF", 0.12), textColor: Color.white(), label: "BODY BATTERY",
-    })
-  );
-  const range = left.addStack();
-  range.size = new Size(ringSize, 0);
-  range.addSpacer();
-  addText(range, `${fmt(d.bbMin)} – ${fmt(d.bbMax)}`, Font.mediumSystemFont(10), new Color("#FFFFFF", 0.5));
-  range.addSpacer();
-
+  row.addImage(activityRings(d, 112, { width: 14, gap: 3 }));
   row.addSpacer(16);
-
   const right = row.addStack();
   right.layoutVertically();
-  right.spacing = large ? 10 : 5;
-  const sleepText = d.sleepScore == null ? dash : `${d.sleepScore} · ${fmtDuration(d.sleepSeconds)}`;
-  metricRow(right, "moon.zzz.fill", T.sleep, sleepText, scoreColor(d.sleepScore));
-  const hrvText = d.hrv == null ? dash : `${d.hrv} ms · ${HRV_STATUS[d.hrvStatus] || dash}`;
-  metricRow(right, "waveform.path.ecg", "HRV", hrvText, hrvColor(d.hrvStatus));
-  metricRow(right, "heart.fill", T.rest, d.rhr == null ? dash : `${d.rhr} ${T.bpm}`, new Color("#FF375F"));
-  metricRow(right, "brain.head.profile", T.stress, fmt(d.stress), new Color("#FF9F0A"));
-  const stepsText = d.steps == null ? dash : `${fmtSteps(d.steps)} / ${fmtSteps(d.stepGoal)}`;
-  metricRow(right, "figure.walk", T.steps, stepsText, new Color("#64D2FF"));
-  if (large) {
-    metricRow(right, "chart.line.uptrend.xyaxis", T.weeklyHrv, d.hrvWeekly == null ? dash : `${d.hrvWeekly} ms`, hrvColor(d.hrvStatus));
-    metricRow(right, "bed.double.fill", T.sleepQuality, SLEEP_QUAL[d.sleepQualifier] || dash, scoreColor(d.sleepScore));
-  }
+  activityStats(right, d, 17);
+  row.addSpacer();
 
   w.addSpacer();
-  footer(w, d, stale);
+  footer(w, d, stale, healthLine(d));
   return w;
 }
 
-function buildSmall(d, stale) {
+function buildLarge(d, stale) {
   const w = new ListWidget();
   homeBackground(w);
-  w.setPadding(10, 10, 8, 10);
+  w.setPadding(14, 14, 10, 14);
 
-  const top = w.addStack();
-  top.addSpacer();
-  top.addImage(
-    ringImage(d.bb, {
-      size: 86, lineWidth: 9, color: bbColor(d.bb),
-      track: new Color("#FFFFFF", 0.12), textColor: Color.white(), label: "BATTERY",
-    })
-  );
-  top.addSpacer();
-  w.addSpacer(6);
+  // Activity
+  const row = w.addStack();
+  row.centerAlignContent();
+  row.addImage(activityRings(d, 104, { width: 13, gap: 3 }));
+  row.addSpacer(14);
+  const right = row.addStack();
+  right.layoutVertically();
+  activityStats(right, d, 16);
+  row.addSpacer();
 
-  const line = w.addStack();
-  line.centerAlignContent();
-  line.addSpacer();
-  addSymbol(line, "moon.zzz.fill", 11, scoreColor(d.sleepScore));
-  line.addSpacer(3);
-  addText(line, fmt(d.sleepScore), Font.semiboldRoundedSystemFont(13), Color.white());
-  line.addSpacer(10);
-  addSymbol(line, "waveform.path.ecg", 11, hrvColor(d.hrvStatus));
-  line.addSpacer(3);
-  addText(line, fmt(d.hrv), Font.semiboldRoundedSystemFont(13), Color.white());
-  line.addSpacer();
+  w.addSpacer(10);
+
+  // Body Battery over the day
+  const bbHead = w.addStack();
+  bbHead.bottomAlignContent();
+  addSymbol(bbHead, "bolt.fill", 11, bbColor(d.bb));
+  bbHead.addSpacer(4);
+  addText(bbHead, "Body Battery", Font.semiboldSystemFont(11), GRAY);
+  bbHead.addSpacer(6);
+  addText(bbHead, fmt(d.bb), Font.boldRoundedSystemFont(15), bbColor(d.bb));
+  bbHead.addSpacer();
+  addText(bbHead, `+${fmt(d.bbCharged)} / −${fmt(d.bbDrained)} · ${fmt(d.bbMin)}–${fmt(d.bbMax)}`, Font.mediumSystemFont(10), GRAY);
+  w.addSpacer(3);
+  w.addImage(bbChartImage(d.bbSeries, 300, 40, bbColor(d.bb)));
+
+  w.addSpacer(8);
+
+  // Everything else, 2 columns
+  const hrvText = d.hrv == null ? dash : `${d.hrv} ms · ${T.hrvStatus[d.hrvStatus] || dash}`;
+  const tiles = [
+    ["moon.zzz.fill", scoreColor(d.sleepScore), T.sleep, d.sleepScore == null ? dash : `${d.sleepScore} · ${fmtDuration(d.sleepSeconds)}`],
+    ["waveform.path.ecg", hrvColor(d.hrvStatus), "HRV", hrvText],
+    ["heart.fill", new Color("#FF375F"), T.rest, d.rhr == null ? dash : `${d.rhr} ${T.bpm}`],
+    ["brain.head.profile", new Color("#FF9F0A"), T.stress, fmt(d.stress)],
+    ["figure.stairs", new Color("#BF5AF2"), T.floors, d.floors == null ? dash : `${d.floors}/${fmt(d.floorGoal)}`],
+    ["map.fill", C_STEPS, T.distance, fmtKm(d.distance)],
+    ["flame.fill", C_KCAL, T.totalKcal, d.kcalTotal == null ? dash : `${fmtInt(d.kcalTotal)} kcal`],
+    ["lungs.fill", new Color("#64D2FF"), T.spo2, `${d.spo2 == null ? dash : d.spo2 + "%"} · ${fmt(d.respiration)} ${T.rpm}`],
+  ];
+  for (let i = 0; i < tiles.length; i += 2) {
+    const r = w.addStack();
+    r.spacing = 6;
+    tile(r, ...tiles[i]);
+    tile(r, ...tiles[i + 1]);
+    if (i + 2 < tiles.length) w.addSpacer(5);
+  }
 
   w.addSpacer();
   footer(w, d, stale);
@@ -400,58 +654,135 @@ function buildCircular(d) {
   w.addAccessoryWidgetBackground = true;
   const s = w.addStack();
   s.addSpacer();
-  s.addImage(
-    ringImage(d.bb, {
-      size: 60, lineWidth: 6, color: Color.white(),
-      track: new Color("#FFFFFF", 0.25), textColor: Color.white(), label: null,
-    })
-  );
+  s.addImage(activityRings(d, 62, { width: 7, gap: 2 }, true));
   s.addSpacer();
   return w;
 }
 
 function buildRectangular(d) {
   const w = new ListWidget();
-  const font = Font.semiboldRoundedSystemFont(14);
-
-  const l1 = w.addStack();
-  l1.centerAlignContent();
-  addSymbol(l1, "bolt.fill", 12);
-  l1.addSpacer(3);
-  addText(l1, fmt(d.bb), font);
-  l1.addSpacer(10);
-  addSymbol(l1, "moon.zzz.fill", 12);
-  l1.addSpacer(3);
-  addText(l1, fmt(d.sleepScore), font);
-  l1.addSpacer(10);
-  addSymbol(l1, "brain.head.profile", 12);
-  l1.addSpacer(3);
-  addText(l1, fmt(d.stress), font);
-  l1.addSpacer();
-
-  const l2 = w.addStack();
-  l2.centerAlignContent();
-  addSymbol(l2, "waveform.path.ecg", 12);
-  l2.addSpacer(3);
-  addText(l2, d.hrv == null ? `HRV ${dash}` : `HRV ${d.hrv} · ${HRV_STATUS[d.hrvStatus] || dash}`, font);
-  l2.addSpacer();
-
-  const l3 = w.addStack();
-  l3.centerAlignContent();
-  addSymbol(l3, "figure.walk", 12);
-  l3.addSpacer(3);
-  addText(l3, fmtSteps(d.steps), font);
-  l3.addSpacer(10);
-  addSymbol(l3, "heart.fill", 12);
-  l3.addSpacer(3);
-  addText(l3, fmt(d.rhr), font);
-  l3.addSpacer();
+  w.setPadding(2, 0, 2, 0);
+  const track = new Color("#FFFFFF", 0.3);
+  const row = (symbol, value, goal, text) => {
+    const r = w.addStack();
+    r.centerAlignContent();
+    addSymbol(r, symbol, 11);
+    r.addSpacer(4);
+    r.addImage(barImage(ratio(value, goal), 52, 6, Color.white(), track));
+    r.addSpacer(5);
+    addText(r, text, Font.semiboldRoundedSystemFont(12));
+    r.addSpacer();
+    w.addSpacer(2);
+  };
+  row("figure.walk", d.steps, d.stepGoal, `${fmtK(d.steps)}/${fmtK(d.stepGoal)}`);
+  row("flame.fill", d.kcalActive, PARAMS.kcalGoal, `${fmt(d.kcalActive)}/${PARAMS.kcalGoal}`);
+  row("bolt.heart.fill", d.intensityWeek, d.intensityGoal, `${fmt(d.intensityWeek)}/${fmt(d.intensityGoal)}′`);
   return w;
 }
 
 function buildInline(d) {
   const w = new ListWidget();
-  w.addText(`⚡${fmt(d.bb)}  ☾${fmt(d.sleepScore)}  HRV ${fmt(d.hrv)}`);
+  w.addText(`👟${fmtK(d.steps)} 🔥${fmt(d.kcalActive)} ⏱${fmt(d.intensityWeek)}′`);
+  return w;
+}
+
+// ---------- Health widgets (parameter "salud" / "health") ----------
+
+function hMetricRow(parent, symbol, label, value, color) {
+  const row = parent.addStack();
+  row.centerAlignContent();
+  addSymbol(row, symbol, 13, color);
+  row.addSpacer(6);
+  addText(row, label, Font.mediumSystemFont(12), new Color("#FFFFFF", 0.6));
+  row.addSpacer();
+  addText(row, value, Font.semiboldRoundedSystemFont(13), Color.white());
+}
+
+function buildHealthMedium(d, stale, large = false) {
+  const w = new ListWidget();
+  homeBackground(w);
+  w.setPadding(14, 14, 10, 14);
+  const row = w.addStack();
+  row.centerAlignContent();
+  const left = row.addStack();
+  left.layoutVertically();
+  const ringSize = large ? 130 : 104;
+  left.addImage(ringImage(d.bb, { size: ringSize, lineWidth: ringSize * 0.1, color: bbColor(d.bb), track: new Color("#FFFFFF", 0.12), textColor: Color.white(), label: "BODY BATTERY" }));
+  const range = left.addStack();
+  range.size = new Size(ringSize, 0);
+  range.addSpacer();
+  addText(range, `${fmt(d.bbMin)} – ${fmt(d.bbMax)}`, Font.mediumSystemFont(10), new Color("#FFFFFF", 0.5));
+  range.addSpacer();
+  row.addSpacer(16);
+  const right = row.addStack();
+  right.layoutVertically();
+  right.spacing = large ? 10 : 5;
+  hMetricRow(right, "moon.zzz.fill", T.sleep, d.sleepScore == null ? dash : `${d.sleepScore} · ${fmtDuration(d.sleepSeconds)}`, scoreColor(d.sleepScore));
+  hMetricRow(right, "waveform.path.ecg", "HRV", d.hrv == null ? dash : `${d.hrv} ms · ${T.hrvStatus[d.hrvStatus] || dash}`, hrvColor(d.hrvStatus));
+  hMetricRow(right, "heart.fill", T.rest, d.rhr == null ? dash : `${d.rhr} ${T.bpm}`, new Color("#FF375F"));
+  hMetricRow(right, "brain.head.profile", T.stress, fmt(d.stress), new Color("#FF9F0A"));
+  hMetricRow(right, "figure.walk", T.steps, d.steps == null ? dash : `${fmtK(d.steps)} / ${fmtK(d.stepGoal)}`, C_STEPS);
+  if (large) {
+    hMetricRow(right, "chart.line.uptrend.xyaxis", T.weeklyHrv, d.hrvWeekly == null ? dash : `${d.hrvWeekly} ms`, hrvColor(d.hrvStatus));
+    hMetricRow(right, "bed.double.fill", T.sleepQuality, T.sleepQual[d.sleepQualifier] || dash, scoreColor(d.sleepScore));
+  }
+  w.addSpacer();
+  footer(w, d, stale);
+  return w;
+}
+
+function buildHealthSmall(d, stale) {
+  const w = new ListWidget();
+  homeBackground(w);
+  w.setPadding(10, 10, 8, 10);
+  const top = w.addStack();
+  top.addSpacer();
+  top.addImage(ringImage(d.bb, { size: 86, lineWidth: 9, color: bbColor(d.bb), track: new Color("#FFFFFF", 0.12), textColor: Color.white(), label: "BATTERY" }));
+  top.addSpacer();
+  w.addSpacer(6);
+  const line = w.addStack();
+  line.centerAlignContent();
+  line.addSpacer();
+  addSymbol(line, "moon.zzz.fill", 11, scoreColor(d.sleepScore));
+  line.addSpacer(3);
+  addText(line, fmt(d.sleepScore), Font.semiboldRoundedSystemFont(13), Color.white());
+  line.addSpacer(10);
+  addSymbol(line, "waveform.path.ecg", 11, hrvColor(d.hrvStatus));
+  line.addSpacer(3);
+  addText(line, fmt(d.hrv), Font.semiboldRoundedSystemFont(13), Color.white());
+  line.addSpacer();
+  w.addSpacer();
+  footer(w, d, stale);
+  return w;
+}
+
+function buildHealthCircular(d) {
+  const w = new ListWidget();
+  w.addAccessoryWidgetBackground = true;
+  const s = w.addStack();
+  s.addSpacer();
+  s.addImage(ringImage(d.bb, { size: 60, lineWidth: 6, color: Color.white(), track: new Color("#FFFFFF", 0.25), textColor: Color.white(), label: null }));
+  s.addSpacer();
+  return w;
+}
+
+function buildHealthRectangular(d) {
+  const w = new ListWidget();
+  const font = Font.semiboldRoundedSystemFont(14);
+  const line = (items) => {
+    const l = w.addStack();
+    l.centerAlignContent();
+    items.forEach(([sym, text], i) => {
+      if (i) l.addSpacer(10);
+      addSymbol(l, sym, 12);
+      l.addSpacer(3);
+      addText(l, text, font);
+    });
+    l.addSpacer();
+  };
+  line([["bolt.fill", fmt(d.bb)], ["moon.zzz.fill", fmt(d.sleepScore)], ["brain.head.profile", fmt(d.stress)]]);
+  line([["waveform.path.ecg", d.hrv == null ? `HRV ${dash}` : `HRV ${d.hrv} · ${T.hrvStatus[d.hrvStatus] || dash}`]]);
+  line([["figure.walk", fmtK(d.steps)], ["heart.fill", fmt(d.rhr)]]);
   return w;
 }
 
@@ -466,34 +797,27 @@ function buildMessage(message) {
   return w;
 }
 
-function build(family, d, stale) {
+function build(family, d, stale, health = PARAMS.health) {
+  if (health) {
+    switch (family) {
+      case "small": return buildHealthSmall(d, stale);
+      case "large":
+      case "extraLarge": return buildHealthMedium(d, stale, true);
+      case "accessoryCircular": return buildHealthCircular(d);
+      case "accessoryRectangular": return buildHealthRectangular(d);
+      case "accessoryInline": { const w = new ListWidget(); w.addText(healthLine(d)); return w; }
+      default: return buildHealthMedium(d, stale);
+    }
+  }
   switch (family) {
     case "small": return buildSmall(d, stale);
     case "large":
-    case "extraLarge": return buildMedium(d, stale, true);
+    case "extraLarge": return buildLarge(d, stale);
     case "accessoryCircular": return buildCircular(d);
     case "accessoryRectangular": return buildRectangular(d);
     case "accessoryInline": return buildInline(d);
     default: return buildMedium(d, stale);
   }
-}
-
-// ---------- Main ----------
-
-async function preview(family) {
-  const { data, stale, error } = await loadData();
-  if (!data) return buildMessage(`Error: ${error}`).presentMedium();
-  if (error) console.warn(`${T.usingCache}: ${error}`);
-  const w = build(family, data, stale);
-  const present = {
-    small: () => w.presentSmall(),
-    medium: () => w.presentMedium(),
-    large: () => w.presentLarge(),
-    accessoryCircular: () => w.presentAccessoryCircular && w.presentAccessoryCircular(),
-    accessoryRectangular: () => w.presentAccessoryRectangular && w.presentAccessoryRectangular(),
-    accessoryInline: () => w.presentAccessoryInline && w.presentAccessoryInline(),
-  }[family];
-  await present();
 }
 
 // ---------- Self-update ----------
@@ -523,6 +847,24 @@ async function updateScript() {
   await a.present();
 }
 
+// ---------- Main ----------
+
+async function preview(family, health = false) {
+  const { data, stale, error } = await loadData();
+  if (!data) return buildMessage(`Error: ${error}`).presentMedium();
+  if (error) console.warn(`${T.usingCache}: ${error}`);
+  const w = build(family, data, stale, health);
+  const present = {
+    small: () => w.presentSmall(),
+    medium: () => w.presentMedium(),
+    large: () => w.presentLarge(),
+    accessoryCircular: () => w.presentAccessoryCircular && w.presentAccessoryCircular(),
+    accessoryRectangular: () => w.presentAccessoryRectangular && w.presentAccessoryRectangular(),
+    accessoryInline: () => w.presentAccessoryInline && w.presentAccessoryInline(),
+  }[family];
+  await present();
+}
+
 async function runInApp() {
   if (!Keychain.contains(KEY_ID) && !(await askForKey())) return;
   const options = [
@@ -532,11 +874,13 @@ async function runInApp() {
     [T.pCircular, () => preview("accessoryCircular")],
     [T.pRect, () => preview("accessoryRectangular")],
     [T.pInline, () => preview("accessoryInline")],
+    [T.pHealth, () => preview("medium", true)],
     [T.viewData, async () => {
       const { data, error } = await loadData();
+      const shown = data ? { ...data, bbSeries: `${(data.bbSeries || []).length} points` } : data;
       const a = new Alert();
       a.title = error ? T.cacheError(error) : T.currentData;
-      a.message = JSON.stringify(data, null, 1);
+      a.message = JSON.stringify(shown, null, 1);
       a.addAction("OK");
       await a.present();
     }],

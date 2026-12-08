@@ -133,3 +133,34 @@ td code { font-size: .82rem; }
 }
 
 footer { border-block-start: 1px solid var(--border); padding-block: 32px; font-size: .9rem; color: var(--muted); }
+
+/* i18n: hide until texts are applied, to avoid showing keys */
+html:not(.i18n-ready) body { visibility: hidden; }
+.lang-switch { font-weight: 700; }
+
+/* Activity rings mockup (concentric, Apple Activity style) */
+.rings { position: relative; inline-size: var(--size, 110px); aspect-ratio: 1; flex: none; }
+.rings .ring { position: absolute; inline-size: auto; aspect-ratio: auto; }
+.rings .ring:nth-child(1) { inset: 0; }
+.rings .ring:nth-child(2) { inset: calc(var(--w) + var(--gap)); }
+.rings .ring:nth-child(3) { inset: calc(2 * (var(--w) + var(--gap))); }
+.rings .ring::before { background: conic-gradient(var(--c) calc(var(--v) * 1%), color-mix(in srgb, var(--c) 22%, transparent) 0); }
+.rings.mono .ring::before { background: conic-gradient(#fff calc(var(--v) * 1%), rgb(255 255 255 / .22) 0); }
+.c-steps { --c: #00d7ff; color: #00d7ff; }
+.c-kcal { --c: #fa114f; color: #fa114f; }
+.c-int { --c: #a6ff00; color: #a6ff00; }
+
+/* Lock Screen rectangular: bars */
+.ls-bars { display: grid; gap: 3px; font-size: .74rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.ls-bars div { display: grid; grid-template-columns: 14px 52px auto; gap: 6px; align-items: center; }
+.bar { block-size: 6px; border-radius: 3px; background: rgb(255 255 255 / .3); position: relative; overflow: hidden; }
+.bar::after { content: ""; position: absolute; inset: 0 auto 0 0; inline-size: calc(var(--v) * 1%); background: #fff; border-radius: 3px; }
+
+/* Home Screen medium, Apple Activity style */
+.widget-act { inline-size: 340px; max-inline-size: 100%; border-radius: 24px; padding: 16px 16px 10px; color: #fff; background: linear-gradient(#1c1c1e, #0b0b0c); box-shadow: 0 20px 40px -18px rgb(0 0 0 / .5); display: grid; gap: 8px; }
+.widget-act .row { display: flex; gap: 16px; align-items: center; }
+.stat { display: grid; line-height: 1.15; }
+.stat small { color: rgb(255 255 255 / .55); font-size: .68rem; font-weight: 600; }
+.stat b { font: 600 1.05rem/1.2 "SF Pro Rounded", ui-rounded, -apple-system, sans-serif; font-variant-numeric: tabular-nums; }
+.stat b span { font-size: .72em; }
+.widget-act .foot { display: flex; justify-content: space-between; font-size: .62rem; color: rgb(255 255 255 / .45); }

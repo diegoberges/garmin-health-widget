@@ -1,0 +1,241 @@
+{
+  "meta": {
+    "title": "Garmin Health Widget: your Garmin data in iPhone widgets",
+    "description": "Free iPhone Home Screen and Lock Screen widgets with your Garmin activity rings (steps, calories, intensity minutes), Body Battery, sleep and HRV. No developer account, no server, set up in 5 minutes.",
+    "ogDescription": "Your Garmin data in iPhone widgets. Free, no server, set up in 5 minutes."
+  },
+  "nav": {
+    "label": "Main",
+    "install": "Install",
+    "data": "Data"
+  },
+  "hero": {
+    "eyebrow": "For iPhone · Free · Open source",
+    "title": "Your Garmin data in iPhone widgets",
+    "lead": "Apple-style activity rings (steps, calories and intensity minutes), plus Body Battery, sleep and HRV on your Lock Screen and Home Screen. Garmin Connect has no iOS widgets; this does.",
+    "badgesLabel": "Highlights",
+    "badge1": "No Apple developer account",
+    "badge2": "No server",
+    "badge3": "Official Garmin API",
+    "badge4": "5 minutes",
+    "cta": "Install now",
+    "github": "View code on GitHub",
+    "mockLabel": "Example Lock Screen with activity rings and progress bars for steps, active calories and intensity minutes"
+  },
+  "mock": {
+    "date": "Tuesday, December 8",
+    "inline": "👟7.6k 🔥320 ⏱190′",
+    "rectSteps": "7.6k/10k",
+    "steps": "Steps",
+    "stepsValue": "7,643<span>/10,000</span>",
+    "active": "Active calories",
+    "intensity": "Intensity · week"
+  },
+  "widgets": {
+    "title": "One script, six sizes",
+    "lead": "Inspired by Apple's Activity rings. Outer ring: steps; middle: active calories; inner: this week's intensity minutes. Text is shown in Spanish or English depending on your iPhone's language.",
+    "mockLabel": "Example medium widget: activity rings, 7,643 of 10,000 steps, 320 of 500 active calories and 190 of 500 intensity minutes this week",
+    "circular": {
+      "t": "🔒 Circular",
+      "d": "Lock Screen. The three activity rings."
+    },
+    "rect": {
+      "t": "🔒 Rectangular",
+      "d": "Lock Screen. Progress bars for steps, active calories and intensity minutes."
+    },
+    "inline": {
+      "t": "🔒 Inline",
+      "d": "Above the clock. Steps, active calories and intensity minutes."
+    },
+    "small": {
+      "t": "🏠 Small",
+      "d": "Rings, Body Battery and the three values against their goals."
+    },
+    "medium": {
+      "t": "🏠 Medium",
+      "d": "Like Apple's Activity widget: rings and values against goals, plus Body Battery, sleep and HRV."
+    },
+    "large": {
+      "t": "🏠 Large",
+      "d": "Everything: rings, today's Body Battery chart, sleep, HRV, resting heart rate, stress, floors, distance, total calories, SpO2 and respiration."
+    },
+    "params": {
+      "t": "⚙️ Widget parameter (optional)",
+      "d": "Touch and hold the widget → <em>Edit Widget</em> → <em>Parameter</em>. <code>kcal=600</code> sets your active-calorie goal (Garmin has none; default 500). <code>health</code> shows the Body Battery, sleep and HRV view. You can combine them: <code>health, kcal=600</code>."
+    }
+  },
+  "req": {
+    "eyebrow": "What you need",
+    "title": "Requirements",
+    "watch": {
+      "t": "A Garmin watch",
+      "d": "Any watch that syncs with Garmin Connect. Available metrics depend on the model."
+    },
+    "iphone": {
+      "t": "iPhone on iOS 16 or later",
+      "d": "Lock Screen widgets arrived with iOS 16."
+    },
+    "scriptable": {
+      "d": "A free App Store app that runs widgets written in JavaScript."
+    },
+    "key": {
+      "t": "A Personal API Key",
+      "d": "Free. You create it yourself on the Garmin Connect website, no approval needed."
+    }
+  },
+  "install": {
+    "eyebrow": "Install",
+    "title": "5 steps",
+    "s1": {
+      "t": "Create your Garmin Personal API Key",
+      "d": "In a browser, go to <a href=\"https://connect.garmin.com/app/settings/personalApiToken\">Garmin Connect → Settings → Personal API Key</a>, accept the terms, choose an expiration (<strong>1 year</strong> recommended) and tap <kbd>Create</kbd>.",
+      "warn": "<strong>Copy it now:</strong> it is shown only once. Save it in your password manager."
+    },
+    "s2": {
+      "t": "Install Scriptable",
+      "d": "Get it free from the <a href=\"https://apps.apple.com/app/scriptable/id1405459188\">App Store</a>."
+    },
+    "s3": {
+      "t": "Install the widget with this installer",
+      "d": "In Scriptable tap <kbd>+</kbd>, paste this code and tap <kbd>▶︎</kbd>. It downloads the widget from GitHub and saves it as <strong>Garmin Health</strong>. You can delete the installer afterwards.",
+      "manual": "Prefer doing it by hand? Copy <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\">the full script</a> into a new script, or save it to <code>iCloud Drive/Scriptable/</code>."
+    },
+    "s4": {
+      "t": "Add your key",
+      "d": "Open <strong>Garmin Health</strong> in Scriptable and tap <kbd>▶︎</kbd>. Paste your key: it is stored in the <strong>iPhone Keychain</strong>, not in the script.",
+      "menu": "The menu lets you preview each size, view the data as JSON, change the key or check for updates."
+    },
+    "s5": {
+      "t": "Add the widget",
+      "home": "<strong>Home Screen:</strong> touch and hold an empty area → <kbd>Edit</kbd> → <kbd>Add Widget</kbd> → Scriptable → pick a size.",
+      "lock": "<strong>Lock Screen:</strong> touch and hold the Lock Screen → <kbd>Customize</kbd> → <kbd>Lock Screen</kbd> → tap the widget area → Scriptable.",
+      "pick": "Then tap the widget (in edit mode) and under <strong>Script</strong> choose <strong>Garmin Health</strong>.",
+      "param": "Optional: under <strong>Parameter</strong> type <code>kcal=600</code> for your active-calorie goal, or <code>health</code> for the Body Battery view."
+    }
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "From your watch to your screen, no middleman",
+    "lead": "Since October 2026 Garmin offers an official, free <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\">Personal API</a> to read your own data. The widget calls it directly from your iPhone: there is no server in between.",
+    "watch": {
+      "t": "⌚ Watch",
+      "d": "Syncs with the Garmin Connect app."
+    },
+    "scriptable": {
+      "d": "Exchanges the key for a 24-hour token, fetches the data and draws the widget."
+    },
+    "refresh": {
+      "t": "🔄 Refresh",
+      "d": "Asks iOS to refresh every 15 minutes, though iOS decides when. The <em>Sync HH:MM</em> footer shows the time of the latest data Garmin has."
+    },
+    "offline": {
+      "t": "📦 Offline",
+      "d": "If the API fails, it shows the last saved data with ⚠︎. On Garmin 5xx errors it retries and reuses the previous token while it is still valid."
+    },
+    "privacy": {
+      "t": "🔐 Privacy",
+      "d": "The key and token are stored only in the iPhone Keychain. Your data goes from Garmin to your iPhone and nowhere else."
+    }
+  },
+  "data": {
+    "eyebrow": "Data",
+    "title": "What the Personal API offers",
+    "lead": "Checked in December 2026. Items marked ⭐ appear in the widget.",
+    "metric": "Metric",
+    "details": "Details",
+    "r1": {
+      "m": "⭐ 👟 Steps · Floors · Distance",
+      "d": "Steps and goal, floors climbed and goal, distance"
+    },
+    "r2": {
+      "m": "⭐ 🔥 Calories",
+      "d": "Active, resting and total"
+    },
+    "r3": {
+      "m": "⭐ ⏱ Intensity minutes",
+      "d": "Moderate and vigorous per day (vigorous counts double) and weekly goal"
+    },
+    "r4": {
+      "m": "⭐ 🔋 Body Battery",
+      "d": "Current value, min and max, charged and drained, and a daily series every few minutes"
+    },
+    "r5": {
+      "m": "⭐ 😴 Sleep",
+      "d": "Score, duration, stages and Garmin's feedback"
+    },
+    "r6": {
+      "m": "⭐ 💓 HRV",
+      "d": "Last night's average, weekly average, status (balanced / low…) and baseline range"
+    },
+    "r7": {
+      "m": "⭐ ❤️ Heart rate",
+      "d": "Resting, 7-day average, min and max, daily series"
+    },
+    "r8": {
+      "m": "⭐ 😰 Stress",
+      "d": "Average, max and time in each level"
+    },
+    "r9": {
+      "m": "⭐ 🫁 SpO2 · Respiration",
+      "d": "Average, min and latest value"
+    },
+    "r10": {
+      "m": "🏃 VO2 max · 🎂 Fitness age",
+      "d": "Running and cycling VO2 max, fitness age"
+    },
+    "r11": {
+      "m": "🏁 Activities · ⚖️ Weight · 💧 Hydration",
+      "d": "Activities with .FIT download; weight and hydration if you log them"
+    },
+    "r12": {
+      "m": "❌ Not available",
+      "d": "Training Readiness, Training Status, Endurance Score"
+    },
+    "more": "Full endpoint list in the <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/README.en.md#data-available-from-the-personal-api\">README</a>."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "q1": "Does it cost anything?",
+    "a1": "No. Scriptable is free, Garmin's Personal API is free for personal use and there is no server to pay for.",
+    "q2": "Do I need an Apple developer account?",
+    "a2": "No. Scriptable is installed from the App Store and the widget is a script inside it, so there is nothing to build or re-sign every 7 days.",
+    "q3": "Where is my key stored? Is it safe?",
+    "a3": "In the iPhone Keychain, through Scriptable. It is never in the code and never leaves your iPhone except to Garmin. If you think it leaked, delete it in Garmin Connect: the key and all its tokens stop working.",
+    "q4": "Why is the calorie goal 500?",
+    "a4": "Garmin has no active-calorie goal, so the widget defaults to 500. Change it with the widget parameter: <code>kcal=600</code>.",
+    "q5": "Why are intensity minutes weekly?",
+    "a5": "That's how Garmin counts them: a weekly goal (Monday to Sunday) where vigorous minutes count double. The widget shows the week's total and, if you added any today, how many.",
+    "q6": "How often does it update?",
+    "a6": "The widget asks to refresh every 15 minutes, but iOS decides the actual timing. Garmin also only has new data when your watch syncs with the Garmin Connect app, which is what <em>Sync HH:MM</em> shows.",
+    "q7": "Why is Training Readiness missing?",
+    "a7": "The Personal API does not yet offer Training Readiness, Training Status or Endurance Score; it returns 404. If Garmin adds them, they will be added to the widget.",
+    "q8": "What happens when the key expires?",
+    "a8": "Garmin emails you a week before. Create a new one and, in Scriptable, open Garmin Health → <em>Change key</em>.",
+    "q9": "How do I update the widget? Does it work on Android?",
+    "a9": "Open Garmin Health in Scriptable → <em>Check for update</em>. It does not work on Android: Scriptable is iOS and iPadOS only."
+  },
+  "trouble": {
+    "title": "Troubleshooting",
+    "symptom": "Symptom",
+    "fix": "Fix",
+    "r1": "The key expired or was deleted. Create a new one and use <em>Change key</em>.",
+    "r2": "A temporary Garmin error (its token server is sometimes slow). The widget retries and meanwhile shows the last saved data with ⚠︎.",
+    "r3s": "<em>Sync</em> shows an old time",
+    "r3": "Your watch hasn't synced. Open the Garmin Connect app to force a sync.",
+    "r4s": "Values show <code>—</code>",
+    "r4": "There is no data for today yet (for example, HRV and sleep need you to sleep with the watch).",
+    "r5s": "The widget says “Open the script…”",
+    "r5": "No key saved yet. Run Garmin Health in Scriptable and paste it."
+  },
+  "footer": {
+    "disclaimer": "Independent open-source project (<a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/LICENSE\">MIT</a>). <strong>Not affiliated with or endorsed by Garmin.</strong> Garmin, Garmin Connect and Body Battery are trademarks of Garmin Ltd. or its subsidiaries.",
+    "issue": "Report an issue"
+  },
+  "copy": {
+    "label": "Copy",
+    "aria": "Copy the installer code",
+    "ok": "Copied",
+    "fail": "Copy failed",
+    "done": "✓ Copied"
+  }
+}

@@ -6,13 +6,13 @@
 
 **Tus datos de Garmin en los widgets del iPhone: pantalla de inicio y de bloqueo.**
 
-Body Battery · Sueño · HRV · Estrés · Pasos · Pulso en reposo
+Pasos · Calorías · Minutos de intensidad · Body Battery · Sueño · HRV
 
 Gratis · Sin cuenta de desarrollador de Apple · Sin servidor · API oficial de Garmin
 
-[**🌐 Web e instrucciones**](https://diegoberges.github.io/garmin-health-widget/) · [Instalación](#instalación) · [Datos](#datos-disponibles-en-la-personal-api) · [FAQ](#preguntas-frecuentes)
+[**🌐 Web e instrucciones**](https://garmin-health-widget.vercel.app/es) · [Instalación](#instalación) · [Datos](#datos-disponibles-en-la-personal-api) · [FAQ](#preguntas-frecuentes)
 
-<img src="docs/preview.png" alt="Pantalla de bloqueo de iPhone con un anillo de Body Battery y un widget con sueño, HRV y pasos" width="720">
+<img src="web/preview.png" alt="Pantalla de bloqueo de iPhone con anillos de actividad y barras de pasos, calorías activas y minutos de intensidad" width="720">
 
 </div>
 
@@ -22,16 +22,32 @@ Gratis · Sin cuenta de desarrollador de Apple · Sin servidor · API oficial de
 
 Garmin Connect no tiene widgets en iOS. Este proyecto los añade con **un único script de [Scriptable](https://scriptable.app)** (app gratuita), que lee tus datos con la **[Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) oficial de Garmin**. Corre entero en tu iPhone: no hay servidor, ni cuenta de desarrollador, ni nada que firmar cada 7 días.
 
+Inspirado en los anillos de Actividad de Apple:
+- **Anillo exterior:** pasos frente a tu objetivo.
+- **Anillo medio:** calorías activas frente a un objetivo configurable.
+- **Anillo interior:** minutos de intensidad de la semana frente a tu objetivo semanal de Garmin.
+
 | Widget | Dónde | Contenido |
 |---|---|---|
-| Circular | 🔒 Pantalla de bloqueo | Anillo de Body Battery |
-| Rectangular | 🔒 Pantalla de bloqueo | Body Battery, sueño, estrés / HRV y estado / pasos y pulso en reposo |
-| En línea | 🔒 Encima de la hora | Body Battery, sueño y HRV |
-| Pequeño | 🏠 Inicio | Anillo de Body Battery, sueño y HRV |
-| Mediano | 🏠 Inicio | Anillo con mín.–máx., sueño, HRV, pulso en reposo, estrés y pasos |
-| Grande | 🏠 Inicio | Lo del mediano, más HRV semanal y calidad del sueño |
+| Circular | 🔒 Pantalla de bloqueo | Los tres anillos de actividad |
+| Rectangular | 🔒 Pantalla de bloqueo | Barras de progreso de pasos, calorías activas y minutos de intensidad |
+| En línea | 🔒 Encima de la hora | `👟7,6k 🔥320 ⏱190′` |
+| Pequeño | 🏠 Inicio | Anillos, Body Battery y los tres valores con su objetivo |
+| Mediano | 🏠 Inicio | Como el widget de Actividad de Apple, más Body Battery, sueño y HRV |
+| Grande | 🏠 Inicio | Todo: anillos, gráfica de Body Battery del día, sueño, HRV, pulso en reposo, estrés, pisos, distancia, calorías totales, SpO2 y respiración |
 
 Los textos del widget salen en español o en inglés según el idioma del iPhone.
+
+### Parámetro del widget (opcional)
+
+Mantén pulsado el widget → *Editar widget* → *Parameter*:
+
+| Parámetro | Efecto |
+|---|---|
+| `kcal=600` | Objetivo de calorías activas. Garmin no tiene uno; por defecto 500. |
+| `salud` (o `health`) | Vista centrada en Body Battery, sueño y HRV en lugar de los anillos |
+
+Se pueden combinar: `salud, kcal=600`.
 
 ## Requisitos
 
@@ -104,16 +120,18 @@ El menú del script ofrece:
 ```
 
 1. La **Personal API Key** se cambia por un **token de 24 h** (`POST /personalapitoken-service/.../token` con `Authorization: ApiKey …`). El token se guarda en el Keychain y se renueva solo.
-2. El widget hace tres peticiones (`Authorization: Bearer …`):
-   - **Resumen diario:** Body Battery, estrés, pasos y pulso en reposo.
+2. El widget hace cuatro peticiones (`Authorization: Bearer …`):
+   - **Resúmenes diarios desde el lunes:** pasos, calorías, minutos de intensidad de la semana, pisos, Body Battery, estrés, pulso, SpO2 y respiración.
    - **Sueño.**
    - **HRV.**
+   - **Serie de Body Battery del día**, para la gráfica del widget grande.
 3. **Refresco:**
    - Pide a iOS actualizar cada 15 min, aunque es iOS quien decide cuándo.
    - El pie **Sync HH:MM** es la hora del último dato que tiene Garmin, que depende de cuándo sincroniza el reloj.
 4. **Errores:**
    - Si la API falla, muestra los últimos datos guardados con **⚠︎**.
-   - Ante errores 5xx reintenta una vez.
+   - Ante errores 5xx reintenta hasta 3 veces.
+   - Si el servidor de tokens de Garmin falla (le pasa a veces), reutiliza el token anterior mientras siga siendo válido.
 
 **Privacidad:** la clave y el token solo se guardan en el Keychain de tu iPhone. Tus datos van de Garmin a tu iPhone y a ningún otro sitio.
 
@@ -179,10 +197,12 @@ Todo está en [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.js):
 | Qué | Dónde |
 |---|---|
 | Frecuencia de refresco | `REFRESH_MINUTES` |
+| Objetivo de calorías activas por defecto | `DEFAULT_KCAL_GOAL` (o el parámetro `kcal=`) |
+| Colores de los anillos | `C_STEPS`, `C_KCAL`, `C_INT` |
 | Métricas que se piden | `fetchData()`. Añade endpoints de la tabla de datos. |
 | Colores | `bbColor()`, `hrvColor()`, `scoreColor()` |
 | Textos e idiomas | Objeto `T` (`es` y `en`) |
-| Diseño de cada tamaño | `buildSmall()`, `buildMedium()`, `buildCircular()`, `buildRectangular()`, `buildInline()` |
+| Diseño de cada tamaño | `buildSmall()`, `buildMedium()`, `buildLarge()`, `buildCircular()`, `buildRectangular()`, `buildInline()` y sus versiones `buildHealth…()` |
 
 > Si modificas el script, *Buscar actualización* lo sobrescribirá con la versión de GitHub.
 
@@ -196,6 +216,16 @@ No. Scriptable es gratis, la Personal API es gratis para uso personal y no hay s
 <details><summary><b>¿Necesito una cuenta de desarrollador de Apple?</b></summary>
 
 No. El widget es un script dentro de Scriptable, que se instala desde la App Store.
+</details>
+
+<details><summary><b>¿Por qué el objetivo de calorías es 500?</b></summary>
+
+Garmin no tiene objetivo de calorías activas. Cámbialo con el parámetro del widget: `kcal=600`.
+</details>
+
+<details><summary><b>¿Por qué los minutos de intensidad son semanales?</b></summary>
+
+Así los cuenta Garmin: objetivo semanal (de lunes a domingo) y los minutos vigorosos valen doble.
 </details>
 
 <details><summary><b>¿Por qué no aparece Training Readiness?</b></summary>
@@ -234,8 +264,10 @@ No. Scriptable es solo para iOS y iPadOS.
 scriptable/Garmin Health.js   El widget (un script para todos los tamaños)
 scriptable/install.js         Instalador de una sola ejecución
 explore/explore.py            Explorador de la Personal API
-docs/                         Landing en español (GitHub Pages)
-docs/en/                      Landing en inglés
+web/index.html                Web (un único HTML para todos los idiomas)
+web/assets/app.js             Carga de traducciones y botón de copiar
+web/i18n/{es,en}.json         Textos de la web
+vercel.json                   Despliegue en Vercel (/es y /en → mismo HTML)
 README.en.md                  README en inglés
 ```
 

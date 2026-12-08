@@ -6,13 +6,13 @@
 
 **Your Garmin data in iPhone widgets: Home Screen and Lock Screen.**
 
-Body Battery · Sleep · HRV · Stress · Steps · Resting heart rate
+Steps · Calories · Intensity minutes · Body Battery · Sleep · HRV
 
 Free · No Apple developer account · No server · Official Garmin API
 
-[**🌐 Website & guide**](https://diegoberges.github.io/garmin-health-widget/en/) · [Install](#install) · [Data](#data-available-from-the-personal-api) · [FAQ](#faq)
+[**🌐 Website & guide**](https://garmin-health-widget.vercel.app/en) · [Install](#install) · [Data](#data-available-from-the-personal-api) · [FAQ](#faq)
 
-<img src="docs/en/preview.png" alt="iPhone Lock Screen with a Body Battery ring and a widget showing sleep, HRV and steps" width="720">
+<img src="web/preview-en.png" alt="iPhone Lock Screen with activity rings and progress bars for steps, active calories and intensity minutes" width="720">
 
 </div>
 
@@ -22,16 +22,32 @@ Free · No Apple developer account · No server · Official Garmin API
 
 Garmin Connect has no iOS widgets. This project adds them with **a single [Scriptable](https://scriptable.app) script** (a free app) that reads your data through **Garmin's official [Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api)**. It runs entirely on your iPhone: no server, no developer account, nothing to re-sign every 7 days.
 
+Inspired by Apple's Activity rings:
+- **Outer ring:** steps against your goal.
+- **Middle ring:** active calories against a configurable goal.
+- **Inner ring:** this week's intensity minutes against your Garmin weekly goal.
+
 | Widget | Where | Shows |
 |---|---|---|
-| Circular | 🔒 Lock Screen | Body Battery ring |
-| Rectangular | 🔒 Lock Screen | Body Battery, sleep, stress / HRV and status / steps and resting heart rate |
-| Inline | 🔒 Above the clock | Body Battery, sleep and HRV |
-| Small | 🏠 Home Screen | Body Battery ring, sleep and HRV |
-| Medium | 🏠 Home Screen | Ring with daily min–max, sleep, HRV, resting heart rate, stress and steps |
-| Large | 🏠 Home Screen | Everything in medium, plus weekly HRV and sleep quality |
+| Circular | 🔒 Lock Screen | The three activity rings |
+| Rectangular | 🔒 Lock Screen | Progress bars for steps, active calories and intensity minutes |
+| Inline | 🔒 Above the clock | `👟7.6k 🔥320 ⏱190′` |
+| Small | 🏠 Home Screen | Rings, Body Battery and the three values against their goals |
+| Medium | 🏠 Home Screen | Like Apple's Activity widget, plus Body Battery, sleep and HRV |
+| Large | 🏠 Home Screen | Everything: rings, today's Body Battery chart, sleep, HRV, resting heart rate, stress, floors, distance, total calories, SpO2 and respiration |
 
 The widget text is shown in Spanish or English depending on your iPhone's language.
+
+### Widget parameter (optional)
+
+Touch and hold the widget → *Edit Widget* → *Parameter*:
+
+| Parameter | Effect |
+|---|---|
+| `kcal=600` | Active-calorie goal. Garmin has none; default 500. |
+| `health` (or `salud`) | Body Battery, sleep and HRV view instead of the rings |
+
+You can combine them: `health, kcal=600`.
 
 ## Requirements
 
@@ -104,16 +120,18 @@ The script's menu offers:
 ```
 
 1. The **Personal API Key** is exchanged for a **24-hour token** (`POST /personalapitoken-service/.../token` with `Authorization: ApiKey …`). The token is cached in the Keychain and renewed automatically.
-2. The widget makes three requests (`Authorization: Bearer …`):
-   - **Daily summary:** Body Battery, stress, steps and resting heart rate.
+2. The widget makes four requests (`Authorization: Bearer …`):
+   - **Daily summaries since Monday:** steps, calories, the week's intensity minutes, floors, Body Battery, stress, heart rate, SpO2 and respiration.
    - **Sleep.**
    - **HRV.**
+   - **Today's Body Battery series**, for the large widget's chart.
 3. **Refresh:**
    - It asks iOS to refresh every 15 min, though iOS decides when.
    - The **Sync HH:MM** footer is the time of the latest data Garmin has, which depends on when your watch syncs.
 4. **Errors:**
    - If the API fails, it shows the last saved data with **⚠︎**.
-   - On 5xx errors it retries once.
+   - On 5xx errors it retries up to 3 times.
+   - If Garmin's token server fails (it sometimes does), it reuses the previous token while it is still valid.
 
 **Privacy:** the key and token are stored only in your iPhone's Keychain. Your data goes from Garmin to your iPhone and nowhere else.
 
@@ -179,10 +197,12 @@ Everything lives in [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.j
 | What | Where |
 |---|---|
 | Refresh interval | `REFRESH_MINUTES` |
+| Default active-calorie goal | `DEFAULT_KCAL_GOAL` (or the `kcal=` parameter) |
+| Ring colors | `C_STEPS`, `C_KCAL`, `C_INT` |
 | Metrics fetched | `fetchData()`. Add endpoints from the data table. |
 | Colors | `bbColor()`, `hrvColor()`, `scoreColor()` |
 | Text and languages | The `T` object (`es` and `en`) |
-| Layout of each size | `buildSmall()`, `buildMedium()`, `buildCircular()`, `buildRectangular()`, `buildInline()` |
+| Layout of each size | `buildSmall()`, `buildMedium()`, `buildLarge()`, `buildCircular()`, `buildRectangular()`, `buildInline()` and their `buildHealth…()` versions |
 
 > If you modify the script, *Check for update* will overwrite it with the GitHub version.
 
@@ -196,6 +216,16 @@ No. Scriptable is free, the Personal API is free for personal use and there is n
 <details><summary><b>Do I need an Apple developer account?</b></summary>
 
 No. The widget is a script inside Scriptable, which you install from the App Store.
+</details>
+
+<details><summary><b>Why is the calorie goal 500?</b></summary>
+
+Garmin has no active-calorie goal. Change it with the widget parameter: `kcal=600`.
+</details>
+
+<details><summary><b>Why are intensity minutes weekly?</b></summary>
+
+That's how Garmin counts them: a weekly goal (Monday to Sunday) where vigorous minutes count double.
 </details>
 
 <details><summary><b>Why is Training Readiness missing?</b></summary>
@@ -234,8 +264,10 @@ No. Scriptable is iOS and iPadOS only.
 scriptable/Garmin Health.js   The widget (one script for every size)
 scriptable/install.js         One-run installer
 explore/explore.py            Personal API explorer
-docs/                         Spanish landing page (GitHub Pages)
-docs/en/                      English landing page
+web/index.html                Website (one HTML for every language)
+web/assets/app.js             Translation loading and copy button
+web/i18n/{es,en}.json         Website texts
+vercel.json                   Vercel deployment (/es and /en → same HTML)
 README.en.md                  English README
 ```
 

@@ -16,12 +16,32 @@ Scriptable (widget en el iPhone)
 - **Datos:** [Garmin Connect Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api): oficial, gratuita, solo lectura y para uso personal.
 - **Widget:** [Scriptable](https://scriptable.app) (gratis en la App Store). Admite widgets de pantalla de bloqueo (`accessoryCircular`, `accessoryRectangular`, `accessoryInline`).
 
-## Puesta en marcha (WIP)
+## Instalación
 
-1. Crea tu clave en Garmin Connect → *Settings → Personal API Key* (caducidad: 1 año recomendado). Se muestra una sola vez.
-2. *(pendiente)* Copia el script de `scriptable/` a la app Scriptable.
-3. *(pendiente)* La primera vez que lo ejecutes, pega la clave; se guarda en el Keychain del iPhone.
-4. Añade un widget de Scriptable a la pantalla de inicio o de bloqueo y selecciona el script.
+1. Crea tu clave en la web de Garmin Connect → *Settings → Personal API Key* (caducidad: 1 año recomendado). Se muestra una sola vez.
+2. Instala [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) (gratis) en el iPhone.
+3. **Copia** (no muevas) [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.js) a `iCloud Drive/Scriptable/`, o crea un script nuevo en Scriptable y pega su contenido.
+4. Abre el script en Scriptable y pulsa ▶️. La primera vez pide la clave y la guarda en el Keychain del iPhone.
+5. Desde el menú puedes ver la vista previa de todos los tamaños, consultar los datos en JSON o cambiar la clave.
+6. Añade el widget: mantén pulsada la pantalla de inicio o de bloqueo → *Añadir widget* → Scriptable → elige el tamaño → *Editar widget* → Script: **Garmin Health**.
+
+### Widgets
+
+| Tamaño | Dónde | Contenido |
+|---|---|---|
+| Circular | Pantalla de bloqueo | Anillo de Body Battery |
+| Rectangular | Pantalla de bloqueo | Body Battery, sueño, estrés / HRV y estado / pasos y pulso en reposo |
+| En línea | Pantalla de bloqueo (encima de la hora) | Body Battery, sueño y HRV |
+| Pequeño | Inicio | Anillo de Body Battery, sueño y HRV |
+| Mediano | Inicio | Anillo de Body Battery (con mín.–máx.), sueño, HRV, pulso en reposo, estrés y pasos |
+| Grande | Inicio | Lo del mediano, más la HRV semanal y la calidad del sueño |
+
+**Comportamiento:**
+- Pide a iOS refrescar cada 15 min, aunque iOS decide cuándo lo hace.
+- El pie "Sync HH:MM" es la hora del último dato que tiene Garmin, que depende de cuándo sincroniza el reloj.
+- Si la API falla, muestra los últimos datos guardados con ⚠︎.
+- El token se renueva solo cada 24 h.
+- Ante errores 5xx de Garmin reintenta una vez.
 
 ## Datos disponibles en la Personal API
 
@@ -71,6 +91,6 @@ La clave **nunca** se guarda en este repo. Si se filtra, bórrala en Garmin Conn
 ## Estado
 
 - [x] Script de exploración de la API (qué métricas devuelve)
-- [ ] Widget de pantalla de bloqueo (Body Battery)
-- [ ] Widget rectangular (sueño, HRV, estrés)
-- [ ] Widget mediano de pantalla de inicio
+- [x] Widget de pantalla de bloqueo (Body Battery)
+- [x] Widget rectangular (sueño, HRV, estrés)
+- [x] Widget mediano de pantalla de inicio

@@ -14,6 +14,9 @@ const KEY_ID = "garmin_health_api_key";
 const TOKEN_ID = "garmin_health_token";
 const CACHE_FILE = "garmin-health-cache.json";
 const REFRESH_MINUTES = 15;
+const VERSION = "1.1.0";
+const SOURCE_URL =
+  "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
 // ---------- Credentials ----------
 
@@ -455,6 +458,33 @@ async function preview(family) {
   await present();
 }
 
+// ---------- Self-update ----------
+
+async function updateScript() {
+  const req = new Request(SOURCE_URL);
+  const code = await req.loadString();
+  const a = new Alert();
+  if (req.response.statusCode !== 200 || !code.includes("Garmin Health widget")) {
+    a.title = "No se pudo actualizar";
+    a.message = `HTTP ${req.response.statusCode}`;
+  } else {
+    const remote = (code.match(/const VERSION = "([^"]+)"/) || [])[1] || "?";
+    const fileName = `${Script.name()}.js`;
+    let fm = FileManager.local();
+    try {
+      const icloud = FileManager.iCloud();
+      if (icloud.fileExists(icloud.joinPath(icloud.documentsDirectory(), fileName))) fm = icloud;
+    } catch (e) {
+      // iCloud disabled for Scriptable: scripts live in local storage
+    }
+    fm.writeString(fm.joinPath(fm.documentsDirectory(), fileName), code);
+    a.title = remote === VERSION ? "Ya tienes la última versión" : "Actualizado";
+    a.message = `Instalada: ${remote} (antes: ${VERSION})`;
+  }
+  a.addAction("OK");
+  await a.present();
+}
+
 async function runInApp() {
   if (!Keychain.contains(KEY_ID) && !(await askForKey())) return;
   const options = [
@@ -473,9 +503,11 @@ async function runInApp() {
       await a.present();
     }],
     ["Cambiar clave", () => askForKey()],
+    ["Buscar actualización", () => updateScript()],
   ];
   const a = new Alert();
   a.title = "Garmin Health";
+  a.message = `v${VERSION}`;
   options.forEach(([label]) => a.addAction(label));
   a.addCancelAction("Cerrar");
   const i = await a.present();

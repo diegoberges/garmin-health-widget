@@ -1,47 +1,114 @@
-# garmin-health-widget
+<div align="center">
 
-Widgets de iOS (pantalla de inicio y de bloqueo) con tus datos de salud de Garmin: Body Battery, estrés, sueño, HRV, pulso en reposo, pasos…
+# ⚡ Garmin Health Widget
 
-Garmin Connect no ofrece widgets en iOS; este proyecto los crea **sin cuenta de Apple Developer de pago y sin servidor**.
+**Tus datos de Garmin en los widgets del iPhone: pantalla de inicio y de bloqueo.**
 
-## Arquitectura
+Body Battery · Sueño · HRV · Estrés · Pasos · Pulso en reposo
 
-```
-Scriptable (widget en el iPhone)
-  ├─ Personal API key de Garmin guardada en el Keychain de Scriptable
-  ├─ Si no hay token o tiene más de 24 h → POST /token → lo cachea
-  └─ GET resumen diario / sueño / HRV → dibuja el widget
-```
+Gratis · Sin cuenta de desarrollador de Apple · Sin servidor · API oficial de Garmin
 
-- **Datos:** [Garmin Connect Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api): oficial, gratuita, solo lectura y para uso personal.
-- **Widget:** [Scriptable](https://scriptable.app) (gratis en la App Store). Admite widgets de pantalla de bloqueo (`accessoryCircular`, `accessoryRectangular`, `accessoryInline`).
+[**🌐 Web e instrucciones**](https://diegoberges.github.io/garmin-health-widget/) · [Instalación](#instalación) · [Datos](#datos-disponibles-en-la-personal-api) · [FAQ](#preguntas-frecuentes)
+
+<img src="docs/preview.png" alt="Pantalla de bloqueo de iPhone con un anillo de Body Battery y un widget con sueño, HRV y pasos" width="720">
+
+</div>
+
+---
+
+## ¿Qué es?
+
+Garmin Connect no tiene widgets en iOS. Este proyecto los añade con **un único script de [Scriptable](https://scriptable.app)** (app gratuita), que lee tus datos con la **[Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) oficial de Garmin**. Corre entero en tu iPhone: no hay servidor, ni cuenta de desarrollador, ni nada que firmar cada 7 días.
+
+| Widget | Dónde | Contenido |
+|---|---|---|
+| Circular | 🔒 Pantalla de bloqueo | Anillo de Body Battery |
+| Rectangular | 🔒 Pantalla de bloqueo | Body Battery, sueño, estrés / HRV y estado / pasos y pulso en reposo |
+| En línea | 🔒 Encima de la hora | Body Battery, sueño y HRV |
+| Pequeño | 🏠 Inicio | Anillo de Body Battery, sueño y HRV |
+| Mediano | 🏠 Inicio | Anillo con mín.–máx., sueño, HRV, pulso en reposo, estrés y pasos |
+| Grande | 🏠 Inicio | Lo del mediano, más HRV semanal y calidad del sueño |
+
+## Requisitos
+
+- ⌚ Un reloj Garmin que sincronice con Garmin Connect. Las métricas dependen del modelo.
+- 📱 iPhone con **iOS 16** o superior (necesario para los widgets de la pantalla de bloqueo).
+- 🧩 [Scriptable](https://apps.apple.com/app/scriptable/id1405459188), gratis.
+- 🔑 Una **Personal API Key** de Garmin: gratis y sin aprobación.
 
 ## Instalación
 
-1. Crea tu clave en la web de Garmin Connect → *Settings → Personal API Key* (caducidad: 1 año recomendado). Se muestra una sola vez.
-2. Instala [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) (gratis) en el iPhone.
-3. **Copia** (no muevas) [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.js) a `iCloud Drive/Scriptable/`, o crea un script nuevo en Scriptable y pega su contenido.
-4. Abre el script en Scriptable y pulsa ▶️. La primera vez pide la clave y la guarda en el Keychain del iPhone.
-5. Desde el menú puedes ver la vista previa de todos los tamaños, consultar los datos en JSON o cambiar la clave.
-6. Añade el widget: mantén pulsada la pantalla de inicio o de bloqueo → *Añadir widget* → Scriptable → elige el tamaño → *Editar widget* → Script: **Garmin Health**.
+### 1. Crea tu Personal API Key
 
-### Widgets
+En un navegador, entra en [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken), acepta las condiciones, elige la caducidad (**1 año** recomendado) y pulsa *Create*.
 
-| Tamaño | Dónde | Contenido |
-|---|---|---|
-| Circular | Pantalla de bloqueo | Anillo de Body Battery |
-| Rectangular | Pantalla de bloqueo | Body Battery, sueño, estrés / HRV y estado / pasos y pulso en reposo |
-| En línea | Pantalla de bloqueo (encima de la hora) | Body Battery, sueño y HRV |
-| Pequeño | Inicio | Anillo de Body Battery, sueño y HRV |
-| Mediano | Inicio | Anillo de Body Battery (con mín.–máx.), sueño, HRV, pulso en reposo, estrés y pasos |
-| Grande | Inicio | Lo del mediano, más la HRV semanal y la calidad del sueño |
+> ⚠️ La clave **solo se muestra una vez**. Guárdala en tu gestor de contraseñas.
 
-**Comportamiento:**
-- Pide a iOS refrescar cada 15 min, aunque iOS decide cuándo lo hace.
-- El pie "Sync HH:MM" es la hora del último dato que tiene Garmin, que depende de cuándo sincroniza el reloj.
-- Si la API falla, muestra los últimos datos guardados con ⚠︎.
-- El token se renueva solo cada 24 h.
-- Ante errores 5xx de Garmin reintenta una vez.
+### 2. Instala Scriptable
+
+Desde la [App Store](https://apps.apple.com/app/scriptable/id1405459188).
+
+### 3. Instala el widget
+
+En Scriptable pulsa **+**, pega este instalador ([`scriptable/install.js`](scriptable/install.js)) y pulsa **▶︎**:
+
+```javascript
+const url = "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
+const code = await new Request(url).loadString();
+let fm = FileManager.local();
+try { fm = FileManager.iCloud(); fm.documentsDirectory(); } catch (e) { fm = FileManager.local(); }
+fm.writeString(fm.joinPath(fm.documentsDirectory(), "Garmin Health.js"), code);
+const a = new Alert();
+a.title = "Instalado ✅";
+a.message = "Abre el script «Garmin Health» y pulsa ▶️ para poner tu clave.";
+a.addAction("OK");
+await a.present();
+```
+
+Descarga el widget y lo guarda como **Garmin Health**. Después puedes borrar el instalador.
+
+<details>
+<summary>Instalación manual</summary>
+
+Copia el contenido de [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.js) en un script nuevo de Scriptable llamado *Garmin Health*, o **copia** (no muevas) el archivo en `iCloud Drive/Scriptable/`.
+
+</details>
+
+### 4. Pon tu clave
+
+Abre **Garmin Health** en Scriptable y pulsa **▶︎**. Pega la clave: se guarda en el **Keychain del iPhone**, no en el script.
+
+El menú del script ofrece:
+- Vista previa de cada tamaño
+- Ver datos (JSON)
+- Cambiar clave
+- Buscar actualización
+
+### 5. Añade el widget
+
+- **Pantalla de inicio:** mantén pulsado un hueco → *Editar* → *Añadir widget* → Scriptable → elige el tamaño.
+- **Pantalla de bloqueo:** mantén pulsada la pantalla de bloqueo → *Personalizar* → *Pantalla de bloqueo* → toca la zona de widgets → Scriptable.
+- Después toca el widget en modo edición y en **Script** elige **Garmin Health**.
+
+## Cómo funciona
+
+```
+⌚ Reloj ──sync──► ☁️ Garmin Connect ──Personal API──► 🧩 Scriptable (iPhone) ──► widget
+```
+
+1. La **Personal API Key** se cambia por un **token de 24 h** (`POST /personalapitoken-service/.../token` con `Authorization: ApiKey …`). El token se guarda en el Keychain y se renueva solo.
+2. El widget hace tres peticiones (`Authorization: Bearer …`):
+   - **Resumen diario:** Body Battery, estrés, pasos y pulso en reposo.
+   - **Sueño.**
+   - **HRV.**
+3. **Refresco:**
+   - Pide a iOS actualizar cada 15 min, aunque es iOS quien decide cuándo.
+   - El pie **Sync HH:MM** es la hora del último dato que tiene Garmin, que depende de cuándo sincroniza el reloj.
+4. **Errores:**
+   - Si la API falla, muestra los últimos datos guardados con **⚠︎**.
+   - Ante errores 5xx reintenta una vez.
+
+**Privacidad:** la clave y el token solo se guardan en el Keychain de tu iPhone. Tus datos van de Garmin a tu iPhone y a ningún otro sitio.
 
 ## Datos disponibles en la Personal API
 
@@ -71,9 +138,23 @@ También: actividades (lista, detalle y descarga .FIT), zonas de pulso, ciclo me
 
 **Actualización:** los datos llegan cuando el reloj sincroniza con la app Garmin Connect; no es tiempo real.
 
+### Ejemplo con curl
+
+```shell
+# 1. Cambia la clave por un token (válido 24 h)
+TOKEN=$(curl -s -X POST \
+  -H "Authorization: ApiKey $GARMIN_API_KEY" \
+  https://personal.connectapi.garmin.com/personalapitoken-service/personal-api/personal-api-key/token)
+
+# 2. Pide el resumen de hoy
+curl -s -H "Authorization: Bearer $TOKEN" \
+  "https://personal.connectapi.garmin.com/usersummary-service/v2/dailysummaries?startDate=$(date +%F)&endDate=$(date +%F)" \
+  | jq '.data[0].bodyBattery.latestValue'
+```
+
 ## Explorar la API
 
-`explore/explore.py` (solo librería estándar de Python) pide un token, prueba todos los endpoints anteriores y muestra cuáles devuelven datos. Úsalo para depurar o para comprobar si Garmin añade métricas nuevas.
+[`explore/explore.py`](explore/explore.py) usa solo la librería estándar de Python. Pide un token, prueba todos los endpoints anteriores y muestra cuáles devuelven datos. Sirve para depurar o para comprobar si Garmin añade métricas nuevas.
 
 ```shell
 echo "GARMIN_API_KEY=tu-clave" > .env    # excluido por .gitignore
@@ -84,13 +165,74 @@ python3 explore/explore.py 2026-12-01    # otra fecha
 - El token se guarda en `secrets/token.json` y las respuestas en `data/`. Las dos carpetas están excluidas por `.gitignore`.
 - Si ves `CERTIFICATE_VERIFY_FAILED` con el Python de python.org en macOS, ejecuta `Install Certificates.command` o usa `SSL_CERT_FILE=/etc/ssl/cert.pem python3 explore/explore.py`.
 
+## Personalizar
+
+Todo está en [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.js):
+
+| Qué | Dónde |
+|---|---|
+| Frecuencia de refresco | `REFRESH_MINUTES` |
+| Métricas que se piden | `fetchData()`. Añade endpoints de la tabla de datos. |
+| Colores | `bbColor()`, `hrvColor()`, `scoreColor()` |
+| Diseño de cada tamaño | `buildSmall()`, `buildMedium()`, `buildCircular()`, `buildRectangular()`, `buildInline()` |
+
+> Si modificas el script, *Buscar actualización* lo sobrescribirá con la versión de GitHub.
+
+## Preguntas frecuentes
+
+<details><summary><b>¿Cuesta algo?</b></summary>
+
+No. Scriptable es gratis, la Personal API es gratis para uso personal y no hay servidor.
+</details>
+
+<details><summary><b>¿Necesito una cuenta de desarrollador de Apple?</b></summary>
+
+No. El widget es un script dentro de Scriptable, que se instala desde la App Store.
+</details>
+
+<details><summary><b>¿Por qué no aparece Training Readiness?</b></summary>
+
+La Personal API no ofrece Training Readiness, Training Status ni Endurance Score (devuelve 404). Si Garmin los añade, `explore/explore.py` lo detectará.
+</details>
+
+<details><summary><b>¿Qué pasa cuando caduca la clave?</b></summary>
+
+Garmin avisa por email una semana antes. Crea una nueva y usa *Cambiar clave* en el menú del script.
+</details>
+
+<details><summary><b>¿Cómo actualizo el widget?</b></summary>
+
+Abre Garmin Health en Scriptable y pulsa *Buscar actualización*.
+</details>
+
+<details><summary><b>¿Funciona en Android?</b></summary>
+
+No. Scriptable es solo para iOS y iPadOS.
+</details>
+
+## Solución de problemas
+
+| Síntoma | Solución |
+|---|---|
+| `Token HTTP 401` | La clave ha caducado o se ha borrado. Crea una nueva y usa *Cambiar clave*. |
+| `HTTP 5xx` / `504` | Fallo temporal de Garmin. El widget reintenta y muestra los datos guardados con ⚠︎. |
+| *Sync* con una hora antigua | El reloj no ha sincronizado. Abre la app Garmin Connect. |
+| Valores con `—` | Todavía no hay datos de hoy. Por ejemplo, HRV y sueño necesitan que duermas con el reloj. |
+| «Abre el script…» | No hay clave guardada. Ejecuta Garmin Health en Scriptable. |
+
+## Estructura del repo
+
+```
+scriptable/Garmin Health.js   El widget (un script para todos los tamaños)
+scriptable/install.js         Instalador de una sola ejecución
+explore/explore.py            Explorador de la Personal API
+docs/                         Landing (GitHub Pages)
+```
+
 ## Seguridad
 
-La clave **nunca** se guarda en este repo. Si se filtra, bórrala en Garmin Connect: se invalidan la clave y todos sus tokens.
+La clave **nunca** se guarda en este repo ni en el script. Si se filtra, bórrala en Garmin Connect: se invalidan la clave y todos sus tokens.
 
-## Estado
+## Licencia y aviso
 
-- [x] Script de exploración de la API (qué métricas devuelve)
-- [x] Widget de pantalla de bloqueo (Body Battery)
-- [x] Widget rectangular (sueño, HRV, estrés)
-- [x] Widget mediano de pantalla de inicio
+[MIT](LICENSE). Proyecto independiente, **no afiliado ni respaldado por Garmin**. Garmin, Garmin Connect y Body Battery son marcas de Garmin Ltd. o sus filiales.

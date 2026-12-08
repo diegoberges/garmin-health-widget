@@ -14,21 +14,59 @@ const KEY_ID = "garmin_health_api_key";
 const TOKEN_ID = "garmin_health_token";
 const CACHE_FILE = "garmin-health-cache.json";
 const REFRESH_MINUTES = 15;
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
+
+// ---------- Language (Spanish or English, from the iPhone's language) ----------
+
+const LANG = String(Device.language() || "en").toLowerCase().startsWith("es") ? "es" : "en";
+const T = {
+  es: {
+    keyTitle: "Clave de Garmin",
+    keyMessage: "Pega tu Personal API Key (Garmin Connect web → Settings → Personal API Key).\nSe guarda en el Keychain del iPhone.",
+    save: "Guardar", cancel: "Cancelar", close: "Cerrar",
+    sleep: "Sueño", rest: "Reposo", stress: "Estrés", steps: "Pasos", weeklyHrv: "HRV semanal", sleepQuality: "Calidad sueño",
+    bpm: "lpm", decimal: ",",
+    hrvStatus: { BALANCED: "Equilibrada", UNBALANCED: "Desequil.", LOW: "Baja", POOR: "Deficiente" },
+    sleepQual: { EXCELLENT: "Excelente", GOOD: "Bueno", FAIR: "Aceptable", POOR: "Malo" },
+    retrying: "reintentando", usingCache: "Usando caché",
+    updateFailed: "No se pudo actualizar", upToDate: "Ya tienes la última versión", updated: "Actualizado",
+    installed: (r, v) => `Instalada: ${r} (antes: ${v})`,
+    pMedium: "Vista previa: mediano", pSmall: "Vista previa: pequeño", pLarge: "Vista previa: grande",
+    pCircular: "Vista previa: bloqueo circular", pRect: "Vista previa: bloqueo rectangular", pInline: "Vista previa: bloqueo en línea",
+    viewData: "Ver datos (JSON)", cacheError: (e) => `Caché (error: ${e})`, currentData: "Datos actuales",
+    changeKey: "Cambiar clave", checkUpdate: "Buscar actualización",
+    openToSetKey: "Abre el script en Scriptable para poner tu clave.",
+  },
+  en: {
+    keyTitle: "Garmin key",
+    keyMessage: "Paste your Personal API Key (Garmin Connect web → Settings → Personal API Key).\nIt is stored in the iPhone Keychain.",
+    save: "Save", cancel: "Cancel", close: "Close",
+    sleep: "Sleep", rest: "Resting", stress: "Stress", steps: "Steps", weeklyHrv: "Weekly HRV", sleepQuality: "Sleep quality",
+    bpm: "bpm", decimal: ".",
+    hrvStatus: { BALANCED: "Balanced", UNBALANCED: "Unbalanced", LOW: "Low", POOR: "Poor" },
+    sleepQual: { EXCELLENT: "Excellent", GOOD: "Good", FAIR: "Fair", POOR: "Poor" },
+    retrying: "retrying", usingCache: "Using cache",
+    updateFailed: "Update failed", upToDate: "You already have the latest version", updated: "Updated",
+    installed: (r, v) => `Installed: ${r} (was: ${v})`,
+    pMedium: "Preview: medium", pSmall: "Preview: small", pLarge: "Preview: large",
+    pCircular: "Preview: Lock Screen circular", pRect: "Preview: Lock Screen rectangular", pInline: "Preview: Lock Screen inline",
+    viewData: "View data (JSON)", cacheError: (e) => `Cache (error: ${e})`, currentData: "Current data",
+    changeKey: "Change key", checkUpdate: "Check for update",
+    openToSetKey: "Open the script in Scriptable to add your key.",
+  },
+}[LANG];
 
 // ---------- Credentials ----------
 
 async function askForKey() {
   const a = new Alert();
-  a.title = "Clave de Garmin";
-  a.message =
-    "Pega tu Personal API Key (Garmin Connect web → Settings → Personal API Key).\n" +
-    "Se guarda en el Keychain del iPhone.";
+  a.title = T.keyTitle;
+  a.message = T.keyMessage;
   a.addSecureTextField("API key", "");
-  a.addAction("Guardar");
-  a.addCancelAction("Cancelar");
+  a.addAction(T.save);
+  a.addCancelAction(T.cancel);
   if ((await a.present()) === -1) return null;
   const key = a.textFieldValue(0).trim();
   if (!key) return null;
@@ -74,7 +112,7 @@ async function send(url, { method = "GET", headers = {}, body = null } = {}, att
   const text = await req.loadString();
   const status = req.response.statusCode;
   if (status >= 500 && attempt < 2) {
-    console.warn(`${method} ${url.split("?")[0]} → ${status}, reintentando`);
+    console.warn(`${method} ${url.split("?")[0]} → ${status}, ${T.retrying}`);
     return send(url, { method, headers, body }, attempt + 1);
   }
   return { status, text };
@@ -161,7 +199,7 @@ const fmt = (v) => (v == null ? dash : String(v));
 
 function fmtSteps(n) {
   if (n == null) return dash;
-  return n >= 1000 ? (n / 1000).toFixed(1).replace(".", ",") + "k" : String(n);
+  return n >= 1000 ? (n / 1000).toFixed(1).replace(".", T.decimal) + "k" : String(n);
 }
 
 function fmtDuration(sec) {
@@ -171,8 +209,8 @@ function fmtDuration(sec) {
   return `${h}h${String(m).padStart(2, "0")}`;
 }
 
-const HRV_STATUS = { BALANCED: "Equilibrada", UNBALANCED: "Desequil.", LOW: "Baja", POOR: "Deficiente" };
-const SLEEP_QUAL = { EXCELLENT: "Excelente", GOOD: "Bueno", FAIR: "Aceptable", POOR: "Malo" };
+const HRV_STATUS = T.hrvStatus;
+const SLEEP_QUAL = T.sleepQual;
 
 function bbColor(v) {
   if (v == null) return Color.gray();
@@ -307,16 +345,16 @@ function buildMedium(d, stale, large = false) {
   right.layoutVertically();
   right.spacing = large ? 10 : 5;
   const sleepText = d.sleepScore == null ? dash : `${d.sleepScore} · ${fmtDuration(d.sleepSeconds)}`;
-  metricRow(right, "moon.zzz.fill", "Sueño", sleepText, scoreColor(d.sleepScore));
+  metricRow(right, "moon.zzz.fill", T.sleep, sleepText, scoreColor(d.sleepScore));
   const hrvText = d.hrv == null ? dash : `${d.hrv} ms · ${HRV_STATUS[d.hrvStatus] || dash}`;
   metricRow(right, "waveform.path.ecg", "HRV", hrvText, hrvColor(d.hrvStatus));
-  metricRow(right, "heart.fill", "Reposo", d.rhr == null ? dash : `${d.rhr} lpm`, new Color("#FF375F"));
-  metricRow(right, "brain.head.profile", "Estrés", fmt(d.stress), new Color("#FF9F0A"));
+  metricRow(right, "heart.fill", T.rest, d.rhr == null ? dash : `${d.rhr} ${T.bpm}`, new Color("#FF375F"));
+  metricRow(right, "brain.head.profile", T.stress, fmt(d.stress), new Color("#FF9F0A"));
   const stepsText = d.steps == null ? dash : `${fmtSteps(d.steps)} / ${fmtSteps(d.stepGoal)}`;
-  metricRow(right, "figure.walk", "Pasos", stepsText, new Color("#64D2FF"));
+  metricRow(right, "figure.walk", T.steps, stepsText, new Color("#64D2FF"));
   if (large) {
-    metricRow(right, "chart.line.uptrend.xyaxis", "HRV semanal", d.hrvWeekly == null ? dash : `${d.hrvWeekly} ms`, hrvColor(d.hrvStatus));
-    metricRow(right, "bed.double.fill", "Calidad sueño", SLEEP_QUAL[d.sleepQualifier] || dash, scoreColor(d.sleepScore));
+    metricRow(right, "chart.line.uptrend.xyaxis", T.weeklyHrv, d.hrvWeekly == null ? dash : `${d.hrvWeekly} ms`, hrvColor(d.hrvStatus));
+    metricRow(right, "bed.double.fill", T.sleepQuality, SLEEP_QUAL[d.sleepQualifier] || dash, scoreColor(d.sleepScore));
   }
 
   w.addSpacer();
@@ -445,7 +483,7 @@ function build(family, d, stale) {
 async function preview(family) {
   const { data, stale, error } = await loadData();
   if (!data) return buildMessage(`Error: ${error}`).presentMedium();
-  if (error) console.warn(`Usando caché: ${error}`);
+  if (error) console.warn(`${T.usingCache}: ${error}`);
   const w = build(family, data, stale);
   const present = {
     small: () => w.presentSmall(),
@@ -465,7 +503,7 @@ async function updateScript() {
   const code = await req.loadString();
   const a = new Alert();
   if (req.response.statusCode !== 200 || !code.includes("Garmin Health widget")) {
-    a.title = "No se pudo actualizar";
+    a.title = T.updateFailed;
     a.message = `HTTP ${req.response.statusCode}`;
   } else {
     const remote = (code.match(/const VERSION = "([^"]+)"/) || [])[1] || "?";
@@ -478,8 +516,8 @@ async function updateScript() {
       // iCloud disabled for Scriptable: scripts live in local storage
     }
     fm.writeString(fm.joinPath(fm.documentsDirectory(), fileName), code);
-    a.title = remote === VERSION ? "Ya tienes la última versión" : "Actualizado";
-    a.message = `Instalada: ${remote} (antes: ${VERSION})`;
+    a.title = remote === VERSION ? T.upToDate : T.updated;
+    a.message = T.installed(remote, VERSION);
   }
   a.addAction("OK");
   await a.present();
@@ -488,28 +526,28 @@ async function updateScript() {
 async function runInApp() {
   if (!Keychain.contains(KEY_ID) && !(await askForKey())) return;
   const options = [
-    ["Vista previa: mediano", () => preview("medium")],
-    ["Vista previa: pequeño", () => preview("small")],
-    ["Vista previa: grande", () => preview("large")],
-    ["Vista previa: bloqueo circular", () => preview("accessoryCircular")],
-    ["Vista previa: bloqueo rectangular", () => preview("accessoryRectangular")],
-    ["Vista previa: bloqueo en línea", () => preview("accessoryInline")],
-    ["Ver datos (JSON)", async () => {
+    [T.pMedium, () => preview("medium")],
+    [T.pSmall, () => preview("small")],
+    [T.pLarge, () => preview("large")],
+    [T.pCircular, () => preview("accessoryCircular")],
+    [T.pRect, () => preview("accessoryRectangular")],
+    [T.pInline, () => preview("accessoryInline")],
+    [T.viewData, async () => {
       const { data, error } = await loadData();
       const a = new Alert();
-      a.title = error ? `Caché (error: ${error})` : "Datos actuales";
+      a.title = error ? T.cacheError(error) : T.currentData;
       a.message = JSON.stringify(data, null, 1);
       a.addAction("OK");
       await a.present();
     }],
-    ["Cambiar clave", () => askForKey()],
-    ["Buscar actualización", () => updateScript()],
+    [T.changeKey, () => askForKey()],
+    [T.checkUpdate, () => updateScript()],
   ];
   const a = new Alert();
   a.title = "Garmin Health";
   a.message = `v${VERSION}`;
   options.forEach(([label]) => a.addAction(label));
-  a.addCancelAction("Cerrar");
+  a.addCancelAction(T.close);
   const i = await a.present();
   if (i >= 0) await options[i][1]();
 }
@@ -517,7 +555,7 @@ async function runInApp() {
 async function runInWidget() {
   let widget;
   if (!Keychain.contains(KEY_ID)) {
-    widget = buildMessage("Abre el script en Scriptable para poner tu clave.");
+    widget = buildMessage(T.openToSetKey);
   } else {
     const { data, stale, error } = await loadData();
     widget = data ? build(config.widgetFamily, data, stale) : buildMessage(error);

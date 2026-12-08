@@ -1,5 +1,7 @@
 <div align="center">
 
+**Español** · [English](README.en.md)
+
 # ⚡ Garmin Health Widget
 
 **Tus datos de Garmin en los widgets del iPhone: pantalla de inicio y de bloqueo.**
@@ -28,6 +30,8 @@ Garmin Connect no tiene widgets en iOS. Este proyecto los añade con **un único
 | Pequeño | 🏠 Inicio | Anillo de Body Battery, sueño y HRV |
 | Mediano | 🏠 Inicio | Anillo con mín.–máx., sueño, HRV, pulso en reposo, estrés y pasos |
 | Grande | 🏠 Inicio | Lo del mediano, más HRV semanal y calidad del sueño |
+
+Los textos del widget salen en español o en inglés según el idioma del iPhone.
 
 ## Requisitos
 
@@ -59,8 +63,11 @@ let fm = FileManager.local();
 try { fm = FileManager.iCloud(); fm.documentsDirectory(); } catch (e) { fm = FileManager.local(); }
 fm.writeString(fm.joinPath(fm.documentsDirectory(), "Garmin Health.js"), code);
 const a = new Alert();
-a.title = "Instalado ✅";
-a.message = "Abre el script «Garmin Health» y pulsa ▶️ para poner tu clave.";
+const es = String(Device.language()).toLowerCase().startsWith("es");
+a.title = es ? "Instalado ✅" : "Installed ✅";
+a.message = es
+  ? "Abre el script «Garmin Health» y pulsa ▶️ para poner tu clave."
+  : "Open the “Garmin Health” script and tap ▶️ to add your key.";
 a.addAction("OK");
 await a.present();
 ```
@@ -174,6 +181,7 @@ Todo está en [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.js):
 | Frecuencia de refresco | `REFRESH_MINUTES` |
 | Métricas que se piden | `fetchData()`. Añade endpoints de la tabla de datos. |
 | Colores | `bbColor()`, `hrvColor()`, `scoreColor()` |
+| Textos e idiomas | Objeto `T` (`es` y `en`) |
 | Diseño de cada tamaño | `buildSmall()`, `buildMedium()`, `buildCircular()`, `buildRectangular()`, `buildInline()` |
 
 > Si modificas el script, *Buscar actualización* lo sobrescribirá con la versión de GitHub.
@@ -226,7 +234,9 @@ No. Scriptable es solo para iOS y iPadOS.
 scriptable/Garmin Health.js   El widget (un script para todos los tamaños)
 scriptable/install.js         Instalador de una sola ejecución
 explore/explore.py            Explorador de la Personal API
-docs/                         Landing (GitHub Pages)
+docs/                         Landing en español (GitHub Pages)
+docs/en/                      Landing en inglés
+README.en.md                  README en inglés
 ```
 
 ## Seguridad

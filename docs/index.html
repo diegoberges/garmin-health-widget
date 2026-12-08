@@ -9,144 +9,11 @@
 <meta property="og:title" content="Garmin Health Widget">
 <meta property="og:description" content="Tus datos de Garmin en los widgets del iPhone. Gratis, sin servidor y en 5 minutos.">
 <meta property="og:image" content="https://diegoberges.github.io/garmin-health-widget/preview.png">
+<link rel="alternate" hreflang="es" href="https://diegoberges.github.io/garmin-health-widget/">
+<link rel="alternate" hreflang="en" href="https://diegoberges.github.io/garmin-health-widget/en/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-<style>
-:root {
-  color-scheme: light dark;
-  --bg: light-dark(#f6f7f9, #0b0c0e);
-  --surface: light-dark(#ffffff, #16181c);
-  --surface-2: light-dark(#eef0f3, #1e2126);
-  --text: light-dark(#14161a, #eceef1);
-  --muted: light-dark(#5b616b, #9aa1ab);
-  --border: light-dark(#dde1e6, #2a2e35);
-  --accent: light-dark(#1a8f3c, #34c759);
-  --accent-text: light-dark(#ffffff, #04210d);
-  --code-bg: #0f1115;
-  --radius: 18px;
-  --max: 1080px;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.55;
-  accent-color: var(--accent);
-}
-* { box-sizing: border-box; }
-body { margin: 0; }
-a { color: var(--accent); }
-img, svg { max-inline-size: 100%; }
-.wrap { max-inline-size: var(--max); margin-inline: auto; padding-inline: 20px; }
-section { padding-block: 64px; }
-h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
-h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 16px; }
-h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 12px; }
-h3 { font-size: 1.1rem; margin: 0 0 6px; }
-p { text-wrap: pretty; }
-.lead { font-size: 1.2rem; color: var(--muted); max-inline-size: 38ch; }
-.eyebrow { color: var(--accent); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
-.muted { color: var(--muted); }
-
-/* Nav */
-header.nav { position: sticky; inset-block-start: 0; z-index: 10; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-block-end: 1px solid var(--border); }
-header.nav .wrap { display: flex; align-items: center; gap: 20px; min-block-size: 56px; }
-header.nav .brand { font-weight: 800; color: var(--text); text-decoration: none; margin-inline-end: auto; }
-header.nav a:not(.brand) { color: var(--muted); text-decoration: none; font-size: .95rem; }
-header.nav a:not(.brand):hover { color: var(--text); }
-@media (max-width: 640px) { header.nav a.hide-sm { display: none; } }
-
-/* Buttons */
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 650; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: var(--surface); min-block-size: 44px; }
-.btn.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 28px; }
-.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 20px; padding: 0; list-style: none; }
-.badges li { font-size: .85rem; padding: 4px 12px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
-
-/* Hero */
-.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding-block: 72px 56px; }
-@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
-
-/* Phone + widget mockups (decorative; sample values) */
-.mockups { display: flex; gap: 24px; justify-content: center; align-items: center; flex-wrap: wrap; }
-.phone { inline-size: 280px; aspect-ratio: 9 / 19; border-radius: 44px; padding: 12px; background: #000; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .5), inset 0 0 0 2px #2b2b2b; }
-.screen { block-size: 100%; border-radius: 34px; overflow: hidden; color: #fff; display: flex; flex-direction: column; align-items: center; padding-block-start: 44px;
-  background: radial-gradient(120% 80% at 20% 0%, #2c6b4f 0%, transparent 60%), radial-gradient(100% 80% at 100% 100%, #3a2f6b 0%, transparent 60%), #10131a; }
-.ls-date { font-size: .9rem; font-weight: 600; opacity: .9; }
-.ls-inline { font-size: .8rem; opacity: .85; margin-block-start: 2px; }
-.ls-time { font-size: 4.6rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; margin-block: 4px 14px; font-family: "SF Pro Rounded", ui-rounded, -apple-system, sans-serif; }
-.ls-row { display: flex; gap: 10px; align-items: center; }
-.ls-bottom { margin-block-start: auto; inline-size: 100%; display: flex; justify-content: space-between; padding: 0 28px 26px; }
-.ls-bottom span { inline-size: 44px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .14); backdrop-filter: blur(6px); font-size: 1.1rem; }
-.ls-circ { inline-size: 62px; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .14); display: grid; place-items: center; backdrop-filter: blur(6px); }
-.ls-rect { inline-size: 176px; padding: 6px 10px; border-radius: 14px; font-size: .78rem; font-weight: 650; line-height: 1.45; font-variant-numeric: tabular-nums; }
-.ring { --v: 72; --c: #34c759; --track: rgb(255 255 255 / .15); --w: 6px; inline-size: 52px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; position: relative; font-weight: 800; font-family: "SF Pro Rounded", ui-rounded, sans-serif; }
-.ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--c) calc(var(--v) * 1%), var(--track) 0);
-  mask: radial-gradient(farthest-side, transparent calc(100% - var(--w)), #000 calc(100% - var(--w) + 1px)); }
-.widget-md { inline-size: 340px; max-inline-size: 100%; aspect-ratio: 2.1 / 1; border-radius: 24px; padding: 16px; color: #fff; background: linear-gradient(#1c1c1e, #0b0b0c); display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; box-shadow: 0 20px 40px -18px rgb(0 0 0 / .5); position: relative; }
-.widget-md .ring { inline-size: 104px; --w: 10px; font-size: 1.9rem; line-height: 1; }
-.widget-md .ring small { display: block; font-size: .5rem; letter-spacing: .04em; opacity: .7; text-align: center; font-weight: 700; margin-block-start: 2px; }
-.metrics { display: grid; gap: 4px; font-size: .78rem; }
-.metrics div { display: flex; gap: 6px; align-items: center; }
-.metrics span:nth-child(2) { color: rgb(255 255 255 / .6); }
-.metrics b { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
-.dot { inline-size: 8px; aspect-ratio: 1; border-radius: 50%; background: var(--d); flex: none; }
-.widget-md .sync { position: absolute; inset-block-end: 8px; inset-inline-end: 14px; font-size: .62rem; opacity: .4; }
-
-/* Cards & grids */
-.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
-.card .icon { font-size: 1.6rem; }
-.card p { margin: 0; color: var(--muted); }
-
-/* Steps */
-ol.steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 16px; counter-reset: step; }
-ol.steps > li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
-ol.steps > li::before { content: counter(step); inline-size: 44px; block-size: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--accent); color: var(--accent-text); }
-ol.steps h3 { margin-block-start: 8px; }
-ol.steps p, ol.steps ul { margin: 6px 0 0; color: var(--muted); }
-ol.steps ul { padding-inline-start: 18px; }
-ol.steps > li > div { min-inline-size: 0; }
-kbd { font-family: inherit; font-size: .9em; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
-
-/* Code */
-.code { position: relative; margin-block-start: 14px; color-scheme: dark; }
-.code pre { margin: 0; background: var(--code-bg); color: #e6e9ee; border-radius: 14px; padding: 16px 16px 16px; overflow-x: auto; font-size: .8rem; line-height: 1.6; border: 1px solid #262a31; }
-.code code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-.code .copy { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; }
-.copy-button { min-inline-size: 24px; min-block-size: 32px; padding: 4px 12px; border-radius: 8px; border: 1px solid #3a3f48; background: #1d2128ee; color: #e6e9ee; font: 600 .8rem/1 inherit; cursor: pointer; }
-.copy-button[data-copied] { border-color: #34c759; color: #34c759; }
-.copy-button[data-failed] { border-color: #ff453a; color: #ff453a; }
-.tip { position: absolute; inset-block-start: calc(100% + 6px); inset-inline-end: 0; font-size: .75rem; padding: 3px 8px; border-radius: 6px; background: #000; color: #fff; opacity: 0; pointer-events: none; white-space: nowrap; transition: opacity .15s; }
-.tip:not(:empty) { opacity: 1; }
-
-/* Tables */
-.table-wrap { overflow-x: auto; margin-block-start: 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-table { border-collapse: collapse; inline-size: 100%; font-size: .95rem; }
-th, td { text-align: start; padding: 12px 16px; border-block-end: 1px solid var(--border); vertical-align: top; }
-tr:last-child td { border-block-end: 0; }
-th { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-td code { font-size: .82rem; }
-
-/* Flow diagram */
-.flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; margin-block-start: 28px; }
-.flow .node { flex: 1 1 180px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
-.flow .arrow { align-self: center; color: var(--muted); font-size: 1.4rem; }
-@media (max-width: 700px) { .flow { flex-direction: column; } .flow .arrow { rotate: 90deg; } }
-
-/* FAQ (details accordion) */
-.accordion { margin-block-start: 24px; display: grid; gap: 10px; }
-.accordion details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0 20px; }
-.accordion summary { list-style: none; display: flex; align-items: center; gap: .6ch; padding-block: 16px; font-weight: 650; cursor: pointer; }
-.accordion summary::-webkit-details-marker { display: none; }
-.accordion summary::before { content: "›"; display: inline-block; inline-size: 1em; text-align: center; font-size: 1.3em; line-height: 1; color: var(--accent); }
-.accordion details[open] > summary::before { rotate: 90deg; }
-.accordion details > :not(summary) { margin-block: 0 16px; color: var(--muted); }
-@media (prefers-reduced-motion: no-preference) {
-  .accordion summary::before { transition: rotate .2s; }
-  .accordion details::details-content { transition: block-size .3s ease-in-out, content-visibility .3s allow-discrete; interpolate-size: allow-keywords; overflow: clip; contain: layout; }
-  .accordion details:not([open])::details-content { block-size: 0; }
-}
-
-footer { border-block-start: 1px solid var(--border); padding-block: 32px; font-size: .9rem; color: var(--muted); }
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/copy.js" defer></script>
 </head>
 <body>
 
@@ -157,6 +24,7 @@ footer { border-block-start: 1px solid var(--border); padding-block: 32px; font-
     <a class="hide-sm" href="#datos">Datos</a>
     <a class="hide-sm" href="#faq">FAQ</a>
     <a href="https://github.com/diegoberges/garmin-health-widget">GitHub</a>
+    <a href="en/" hreflang="en" lang="en">EN</a>
   </nav>
 </header>
 
@@ -178,7 +46,7 @@ footer { border-block-start: 1px solid var(--border); padding-block: 32px; font-
       </div>
     </div>
 
-    <div class="mockups" role="img" aria-label="Ejemplo de pantalla de bloqueo con un anillo de Body Battery a 72 y un widget con sueño, HRV y pasos, y de un widget mediano de la pantalla de inicio">
+    <div class="mockups" role="img" aria-label="Ejemplo de pantalla de bloqueo con un anillo de Body Battery a 72 y un widget con sueño, HRV y pasos">
       <div class="phone">
         <div class="screen">
           <div class="ls-date">martes, 8 de diciembre</div>
@@ -198,7 +66,7 @@ footer { border-block-start: 1px solid var(--border); padding-block: 32px; font-
     <div class="wrap">
       <p class="eyebrow">Widgets</p>
       <h2>Un script, seis tamaños</h2>
-      <p class="muted">El mismo script se adapta al tamaño que elijas al añadir el widget.</p>
+      <p class="muted">El mismo script se adapta al tamaño que elijas al añadir el widget. Muestra los textos en español o en inglés según el idioma del iPhone.</p>
       <div class="mockups" style="justify-content: start; margin-block: 28px" role="img" aria-label="Ejemplo de widget mediano: Body Battery 72 de 100, sueño 84, HRV 58 milisegundos equilibrada, pulso en reposo 48, estrés 24 y 8.400 pasos de 10.000">
         <div class="widget-md">
           <div class="ring" style="--v:72">
@@ -266,8 +134,11 @@ let fm = FileManager.local();
 try { fm = FileManager.iCloud(); fm.documentsDirectory(); } catch (e) { fm = FileManager.local(); }
 fm.writeString(fm.joinPath(fm.documentsDirectory(), "Garmin Health.js"), code);
 const a = new Alert();
-a.title = "Instalado ✅";
-a.message = "Abre el script «Garmin Health» y pulsa ▶️ para poner tu clave.";
+const es = String(Device.language()).toLowerCase().startsWith("es");
+a.title = es ? "Instalado ✅" : "Installed ✅";
+a.message = es
+  ? "Abre el script «Garmin Health» y pulsa ▶️ para poner tu clave."
+  : "Open the “Garmin Health” script and tap ▶️ to add your key.";
 a.addAction("OK");
 await a.present();</code></pre>
           </div>
@@ -377,56 +248,5 @@ await a.present();</code></pre>
   </div>
 </footer>
 
-<script>
-  // Copy button: Invoker Commands (command/commandfor) with a click fallback for older browsers.
-  const timers = new WeakMap();
-  let lastMessage = "";
-
-  function report(button, ok) {
-    const tip = button.nextElementSibling; // role="status" bubble
-    clearTimeout(timers.get(button));
-    button.removeAttribute("data-copied");
-    button.removeAttribute("data-failed");
-    let message = ok ? "Copiado" : "No se pudo copiar";
-    if (message === lastMessage) message += " "; // VoiceOver skips identical repeats
-    lastMessage = message;
-    tip.textContent = "";
-    void button.offsetWidth;
-    button.setAttribute(ok ? "data-copied" : "data-failed", "");
-    button.textContent = ok ? "✓ Copiado" : "Copiar";
-    requestAnimationFrame(() => (tip.textContent = message));
-    timers.set(button, setTimeout(() => {
-      button.removeAttribute("data-copied");
-      button.removeAttribute("data-failed");
-      button.textContent = "Copiar";
-      tip.textContent = "";
-    }, 2000));
-  }
-
-  async function copy(button, target) {
-    const text = target.innerText.trim();
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      report(button, true);
-    } catch {
-      report(button, false);
-    }
-  }
-
-  if ("CommandEvent" in window) {
-    document.addEventListener("command", (event) => {
-      if (event.command === "--copy") copy(event.source, event.target);
-    }, true);
-  } else {
-    document.addEventListener("click", (event) => {
-      if (event.defaultPrevented) return;
-      const button = event.target.closest('button[command="--copy"]');
-      if (!button) return;
-      const target = document.getElementById(button.getAttribute("commandfor"));
-      if (target) copy(button, target);
-    });
-  }
-</script>
 </body>
 </html>

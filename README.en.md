@@ -1,0 +1,248 @@
+<div align="center">
+
+[Español](README.md) · **English**
+
+# ⚡ Garmin Health Widget
+
+**Your Garmin data in iPhone widgets: Home Screen and Lock Screen.**
+
+Body Battery · Sleep · HRV · Stress · Steps · Resting heart rate
+
+Free · No Apple developer account · No server · Official Garmin API
+
+[**🌐 Website & guide**](https://diegoberges.github.io/garmin-health-widget/en/) · [Install](#install) · [Data](#data-available-from-the-personal-api) · [FAQ](#faq)
+
+<img src="docs/en/preview.png" alt="iPhone Lock Screen with a Body Battery ring and a widget showing sleep, HRV and steps" width="720">
+
+</div>
+
+---
+
+## What is it?
+
+Garmin Connect has no iOS widgets. This project adds them with **a single [Scriptable](https://scriptable.app) script** (a free app) that reads your data through **Garmin's official [Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api)**. It runs entirely on your iPhone: no server, no developer account, nothing to re-sign every 7 days.
+
+| Widget | Where | Shows |
+|---|---|---|
+| Circular | 🔒 Lock Screen | Body Battery ring |
+| Rectangular | 🔒 Lock Screen | Body Battery, sleep, stress / HRV and status / steps and resting heart rate |
+| Inline | 🔒 Above the clock | Body Battery, sleep and HRV |
+| Small | 🏠 Home Screen | Body Battery ring, sleep and HRV |
+| Medium | 🏠 Home Screen | Ring with daily min–max, sleep, HRV, resting heart rate, stress and steps |
+| Large | 🏠 Home Screen | Everything in medium, plus weekly HRV and sleep quality |
+
+The widget text is shown in Spanish or English depending on your iPhone's language.
+
+## Requirements
+
+- ⌚ A Garmin watch that syncs with Garmin Connect. Available metrics depend on the model.
+- 📱 iPhone on **iOS 16** or later (needed for Lock Screen widgets).
+- 🧩 [Scriptable](https://apps.apple.com/app/scriptable/id1405459188), free.
+- 🔑 A Garmin **Personal API Key**: free, no approval needed.
+
+## Install
+
+### 1. Create your Personal API Key
+
+In a browser, go to [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken), accept the terms, choose an expiration (**1 year** recommended) and tap *Create*.
+
+> ⚠️ The key is **shown only once**. Save it in your password manager.
+
+### 2. Install Scriptable
+
+From the [App Store](https://apps.apple.com/app/scriptable/id1405459188).
+
+### 3. Install the widget
+
+In Scriptable tap **+**, paste this installer ([`scriptable/install.js`](scriptable/install.js)) and tap **▶︎**:
+
+```javascript
+const url = "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
+const code = await new Request(url).loadString();
+let fm = FileManager.local();
+try { fm = FileManager.iCloud(); fm.documentsDirectory(); } catch (e) { fm = FileManager.local(); }
+fm.writeString(fm.joinPath(fm.documentsDirectory(), "Garmin Health.js"), code);
+const a = new Alert();
+const es = String(Device.language()).toLowerCase().startsWith("es");
+a.title = es ? "Instalado ✅" : "Installed ✅";
+a.message = es
+  ? "Abre el script «Garmin Health» y pulsa ▶️ para poner tu clave."
+  : "Open the “Garmin Health” script and tap ▶️ to add your key.";
+a.addAction("OK");
+await a.present();
+```
+
+It downloads the widget and saves it as **Garmin Health**. You can delete the installer afterwards.
+
+<details>
+<summary>Manual install</summary>
+
+Copy the contents of [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.js) into a new Scriptable script named *Garmin Health*, or **copy** (don't move) the file into `iCloud Drive/Scriptable/`.
+
+</details>
+
+### 4. Add your key
+
+Open **Garmin Health** in Scriptable and tap **▶︎**. Paste your key: it is stored in the **iPhone Keychain**, not in the script.
+
+The script's menu offers:
+- A preview of each size
+- View data (JSON)
+- Change key
+- Check for update
+
+### 5. Add the widget
+
+- **Home Screen:** touch and hold an empty area → *Edit* → *Add Widget* → Scriptable → pick a size.
+- **Lock Screen:** touch and hold the Lock Screen → *Customize* → *Lock Screen* → tap the widget area → Scriptable.
+- Then tap the widget in edit mode and under **Script** choose **Garmin Health**.
+
+## How it works
+
+```
+⌚ Watch ──sync──► ☁️ Garmin Connect ──Personal API──► 🧩 Scriptable (iPhone) ──► widget
+```
+
+1. The **Personal API Key** is exchanged for a **24-hour token** (`POST /personalapitoken-service/.../token` with `Authorization: ApiKey …`). The token is cached in the Keychain and renewed automatically.
+2. The widget makes three requests (`Authorization: Bearer …`):
+   - **Daily summary:** Body Battery, stress, steps and resting heart rate.
+   - **Sleep.**
+   - **HRV.**
+3. **Refresh:**
+   - It asks iOS to refresh every 15 min, though iOS decides when.
+   - The **Sync HH:MM** footer is the time of the latest data Garmin has, which depends on when your watch syncs.
+4. **Errors:**
+   - If the API fails, it shows the last saved data with **⚠︎**.
+   - On 5xx errors it retries once.
+
+**Privacy:** the key and token are stored only in your iPhone's Keychain. Your data goes from Garmin to your iPhone and nowhere else.
+
+## Data available from the Personal API
+
+Checked on 2026-12-08 with `explore/explore.py`. Base URL: `https://personal.connectapi.garmin.com`.
+
+| Metric | Endpoint | Useful fields |
+|---|---|---|
+| 🔋 Body Battery (current, min/max, charged/drained) | `GET /usersummary-service/v2/dailysummaries?startDate=&endDate=` | `bodyBattery.latestValue`, `minValue`, `maxValue`, `chargedValue`, `drainedValue`, `dynamicFeedbackEvent` |
+| 🔋 Body Battery (daily series) | `GET /wellness-service/wellness/bodyBattery/reports/daily?startDate=&endDate=` | `bodyBatteryValuesArray` → `[timestamp, level]` |
+| 😴 Sleep (score, duration, stages) | `GET /sleep-service/sleep/dailySleep?date=` | `sleepScores.overall.value`, `sleepTimeSeconds`, `sleepScoreFeedback`, `sleepNeed` |
+| 😴 Sleep (history) | `GET /sleep-service/sleep/dailySleepSummariesByDate?startDate=&endDate=` | same, per day |
+| 💓 HRV (last night, weekly average, status) | `GET /hrv-service/hrv/{date}` | `hrvSummary.lastNightAvg`, `weeklyAvg`, `status`, `baseline` |
+| 💓 HRV (history) | `GET /hrv-service/hrv/daily/{start}/{end}` | `hrvSummaries[]` |
+| ❤️ Heart rate (resting, min/max, series) | `GET /wellness-service/wellness/dailyHeartRate?date=` | `restingHeartRate`, `lastSevenDaysAvgRestingHeartRate`, `heartRateValues` |
+| 😰 Stress | `GET /usersummary-service/stats/stress/daily/{start}/{end}` | `values.overallStressLevel` and time per level |
+| 👟 Steps and distance | `GET /usersummary-service/stats/steps/daily/{start}/{end}` | `totalSteps`, `stepGoal`, `totalDistance` |
+| 🏃 VO2 max | `GET /metrics-service/metrics/maxmet/daily/{start}/{end}` | `generic.vo2MaxPreciseValue`, `cycling` |
+| 🫁 SpO2 | `GET /wellness-service/wellness/daily/spo2acclimation/{date}` | `averageSpO2` |
+| 🎂 Fitness age | `GET /fitnessage-service/fitnessage/v2/{date}` | `fitnessAge`, `chronologicalAge` |
+| ⚖️ Weight | `GET /weight-service/weight/range/{start}/{end}?includeAll=true` | `dailyWeightSummaries` |
+| 💧 Hydration | `GET /usersummary-service/stats/hydration/daily/{start}/{end}` | only if you log it in Garmin Connect |
+| 📋 Full daily summary | `GET /usersummary-service/v2/dailysummaries?startDate=&endDate=` | `movement`, `calories`, `heartRate`, `intensityMinutes`, `stress`, `bodyBattery`, `respiration`, `pulseOx` |
+
+Also available: activities (list, details and .FIT download), heart rate zones, menstrual cycle and nutrition. Full list in the [official client](https://github.com/garmin/connect-personal-api-python#endpoint-wrappers) and the [Swagger docs](https://developer.garmin.com/gc-developer-program/personal/swagger-docs/).
+
+**Not available** (404): Training Readiness, Training Status, Endurance Score.
+
+**Freshness:** data arrives when your watch syncs with the Garmin Connect app; it is not real time.
+
+### curl example
+
+```shell
+# 1. Exchange the key for a token (valid 24 h)
+TOKEN=$(curl -s -X POST \
+  -H "Authorization: ApiKey $GARMIN_API_KEY" \
+  https://personal.connectapi.garmin.com/personalapitoken-service/personal-api/personal-api-key/token)
+
+# 2. Get today's summary
+curl -s -H "Authorization: Bearer $TOKEN" \
+  "https://personal.connectapi.garmin.com/usersummary-service/v2/dailysummaries?startDate=$(date +%F)&endDate=$(date +%F)" \
+  | jq '.data[0].bodyBattery.latestValue'
+```
+
+## Explore the API
+
+[`explore/explore.py`](explore/explore.py) uses only the Python standard library. It gets a token, tries every endpoint above and shows which ones return data. Use it to debug or to check whether Garmin has added new metrics.
+
+```shell
+echo "GARMIN_API_KEY=your-key" > .env    # ignored by .gitignore
+python3 explore/explore.py               # today
+python3 explore/explore.py 2026-12-01    # another date
+```
+
+- The token is cached in `secrets/token.json` and responses are saved to `data/`. Both folders are ignored by `.gitignore`.
+- If you get `CERTIFICATE_VERIFY_FAILED` with the python.org Python on macOS, run `Install Certificates.command` or use `SSL_CERT_FILE=/etc/ssl/cert.pem python3 explore/explore.py`.
+
+## Customize
+
+Everything lives in [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.js):
+
+| What | Where |
+|---|---|
+| Refresh interval | `REFRESH_MINUTES` |
+| Metrics fetched | `fetchData()`. Add endpoints from the data table. |
+| Colors | `bbColor()`, `hrvColor()`, `scoreColor()` |
+| Text and languages | The `T` object (`es` and `en`) |
+| Layout of each size | `buildSmall()`, `buildMedium()`, `buildCircular()`, `buildRectangular()`, `buildInline()` |
+
+> If you modify the script, *Check for update* will overwrite it with the GitHub version.
+
+## FAQ
+
+<details><summary><b>Does it cost anything?</b></summary>
+
+No. Scriptable is free, the Personal API is free for personal use and there is no server.
+</details>
+
+<details><summary><b>Do I need an Apple developer account?</b></summary>
+
+No. The widget is a script inside Scriptable, which you install from the App Store.
+</details>
+
+<details><summary><b>Why is Training Readiness missing?</b></summary>
+
+The Personal API does not offer Training Readiness, Training Status or Endurance Score (it returns 404). If Garmin adds them, `explore/explore.py` will detect it.
+</details>
+
+<details><summary><b>What happens when the key expires?</b></summary>
+
+Garmin emails you a week before. Create a new one and use *Change key* in the script's menu.
+</details>
+
+<details><summary><b>How do I update the widget?</b></summary>
+
+Open Garmin Health in Scriptable and tap *Check for update*.
+</details>
+
+<details><summary><b>Does it work on Android?</b></summary>
+
+No. Scriptable is iOS and iPadOS only.
+</details>
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `Token HTTP 401` | The key expired or was deleted. Create a new one and use *Change key*. |
+| `HTTP 5xx` / `504` | A temporary Garmin error. The widget retries and shows the saved data with ⚠︎. |
+| *Sync* shows an old time | Your watch hasn't synced. Open the Garmin Connect app. |
+| Values show `—` | No data for today yet. For example, HRV and sleep need you to sleep with the watch. |
+| “Open the script…” | No key saved. Run Garmin Health in Scriptable. |
+
+## Repo layout
+
+```
+scriptable/Garmin Health.js   The widget (one script for every size)
+scriptable/install.js         One-run installer
+explore/explore.py            Personal API explorer
+docs/                         Spanish landing page (GitHub Pages)
+docs/en/                      English landing page
+README.en.md                  English README
+```
+
+## Security
+
+The key is **never** stored in this repo or in the script. If it leaks, delete it in Garmin Connect: the key and all its tokens stop working.
+
+## License and disclaimer
+
+[MIT](LICENSE). Independent project, **not affiliated with or endorsed by Garmin**. Garmin, Garmin Connect and Body Battery are trademarks of Garmin Ltd. or its subsidiaries.

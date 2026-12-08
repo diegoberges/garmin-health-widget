@@ -1,0 +1,22 @@
+# Secrets — never commit the Garmin Personal API key or tokens
+.env
+.env.*
+*.key
+*token*.json
+secrets/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# macOS
+.DS_Store
+
+# Local data dumps
+data/
+*.fit

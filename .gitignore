@@ -28,3 +28,7 @@ data/
 
 # Tests
 coverage/
+
+# Local agent settings (Impeccable hooks, consent)
+.claude/settings.local.json
+.impeccable/config.local.json

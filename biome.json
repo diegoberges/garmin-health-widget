@@ -6,7 +6,15 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!!**/coverage", "!!**/.vercel", "!pnpm-lock.yaml", "!**/*.md"]
+    "includes": [
+      "**",
+      "!!**/coverage",
+      "!!**/.vercel",
+      "!pnpm-lock.yaml",
+      "!**/*.md",
+      "!!**/.claude",
+      "!!**/.impeccable"
+    ]
   },
   "formatter": {
     "enabled": true,

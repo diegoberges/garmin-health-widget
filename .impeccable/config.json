@@ -18,6 +18,11 @@
         ],
         "createdAt": "2026-12-09T08:05:29.230Z",
         "reason": "Claude, critique 2026-12-09: rendered detector scans at 390x844 and 1440x900 report no cramped-padding; padding lives on child rules (summary padding-block 16px, section padding-block 64px, .screen padding-block-start 44px, table cells)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sf pro display",
+        "createdAt": "2026-12-09T08:37:26.956Z"
       }
     ]
   }

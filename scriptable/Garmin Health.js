@@ -11,6 +11,8 @@
 // Widget parameter (long-press the widget → Edit Widget → Parameter), optional:
 //   kcal=600     daily active-calorie goal (Garmin has none; default 500)
 //   salud|health Body Battery-focused view instead of the activity rings
+//   tema=blanco|negro|color (or theme=white|black|color) fixed theme; without it the widget
+//                follows the iPhone's light or dark mode
 
 const BASE = "https://personal.connectapi.garmin.com";
 const TOKEN_PATH = "/personalapitoken-service/personal-api/personal-api-key/token";
@@ -19,14 +21,52 @@ const TOKEN_ID = "garmin_health_token";
 const CACHE_FILE = "garmin-health-cache.json";
 const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
-const VERSION = "2.0.0";
+const VERSION = "2.1.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
 // Activity ring colors (outer → inner)
-const C_STEPS = new Color("#00D7FF");
-const C_KCAL = new Color("#FA114F");
-const C_INT = new Color("#A6FF00");
+// Themes: white, black and color. Ring colours are the widget's own: steps blue, calories orange, intensity green.
+const THEMES = {
+  white: {
+    bg: ["#FFFFFF", "#EEF2F7"],
+    track: "#DDE3EA",
+    ink: "#13294B",
+    steps: "#1D5FD0",
+    kcal: "#C25400",
+    int: "#17804A",
+  },
+  black: {
+    bg: ["#1B2029", "#0D1016"],
+    track: "#2A313C",
+    ink: "#FFFFFF",
+    steps: "#4A93FE",
+    kcal: "#F9762C",
+    int: "#27D271",
+  },
+  color: {
+    bg: ["#B4DDF6", "#8CC5EA"],
+    track: "#EAF6FD",
+    ink: "#13294B",
+    steps: "#1A4FB0",
+    kcal: "#B84A00",
+    int: "#146E3F",
+  },
+};
+// Drawn images cannot follow light/dark on their own, so the automatic theme draws them in tones that read on both.
+const AUTO_DRAWN = { ink: "#8A94A6", steps: "#317DE9", kcal: "#E76612", int: "#00B057" };
+const THEME_NAMES = {
+  blanco: "white",
+  white: "white",
+  claro: "white",
+  light: "white",
+  negro: "black",
+  black: "black",
+  oscuro: "black",
+  dark: "black",
+  color: "color",
+  colour: "color",
+};
 
 // ---------- Language (Spanish or English, from the iPhone's language) ----------
 
@@ -137,7 +177,7 @@ const T = {
 // ---------- Widget parameter ----------
 
 function parseParams(raw) {
-  const p = { kcalGoal: DEFAULT_KCAL_GOAL, health: false };
+  const p = { kcalGoal: DEFAULT_KCAL_GOAL, health: false, theme: "auto" };
   for (const token of String(raw || "")
     .toLowerCase()
     .split(/[\s,;]+/)
@@ -145,10 +185,29 @@ function parseParams(raw) {
     const m = token.match(/^kcal=(\d+)$/);
     if (m) p.kcalGoal = Math.max(1, parseInt(m[1], 10));
     if (token === "salud" || token === "health") p.health = true;
+    const th = token.match(/^(?:tema|theme)=(\w+)$/);
+    if (th && THEME_NAMES[th[1]]) p.theme = THEME_NAMES[th[1]];
   }
   return p;
 }
 const PARAMS = parseParams(args.widgetParameter);
+
+// ---------- Theme colours ----------
+
+const THEME = THEMES[PARAMS.theme] || null; // null: follow the iPhone's light or dark mode
+
+/** A theme colour for text and backgrounds; in the automatic theme it switches with light and dark mode. */
+function themed(key, alpha = 1, index = null) {
+  const pick = (t) => (index == null ? t[key] : t[key][index]);
+  if (THEME) return new Color(pick(THEME), alpha);
+  return Color.dynamic(new Color(pick(THEMES.white), alpha), new Color(pick(THEMES.black), alpha));
+}
+const ink = (alpha = 1) => themed("ink", alpha);
+/** A fixed colour for drawn images (rings, charts). */
+const drawn = (key) => new Color(THEME ? THEME[key] : AUTO_DRAWN[key]);
+const darkGround = () => PARAMS.theme === "black";
+/** The empty part of every ring: one neutral per theme, never a dim copy of the ring's colour. */
+const trackColor = () => (THEME ? new Color(THEME.track) : new Color(AUTO_DRAWN.ink, 0.3));
 
 // ---------- Credentials ----------
 
@@ -364,35 +423,46 @@ function fmtDuration(sec) {
   return `${h}h${String(m).padStart(2, "0")}`;
 }
 
-function bbColor(v) {
-  if (v == null) return Color.gray();
-  if (v >= 75) return new Color("#34C759");
-  if (v >= 50) return new Color("#A4D65E");
-  if (v >= 25) return new Color("#FF9F0A");
-  return new Color("#FF453A");
+// Status colours, each as [on a light ground, on a dark ground].
+const STATUS = {
+  good: ["#1E8E3E", "#34C759"],
+  fair: ["#4C8A1C", "#94D53C"],
+  info: ["#0A6FA8", "#64D2FF"],
+  warn: ["#B35F00", "#FF9F0A"],
+  bad: ["#C8261B", "#FF453A"],
+  heart: ["#C21F4A", "#FF375F"],
+  purple: ["#7B35B8", "#BF5AF2"],
+};
+
+/** A status colour for text and symbols; `image` gives a fixed one for drawn images. */
+function statusColor(name, image = false) {
+  if (!name) return Color.gray();
+  const [light, dark] = STATUS[name];
+  if (THEME) return new Color(darkGround() ? dark : light);
+  return image ? new Color(dark) : Color.dynamic(new Color(light), new Color(dark));
 }
 
+function bbLevel(v) {
+  if (v == null) return null;
+  if (v >= 75) return "good";
+  if (v >= 50) return "fair";
+  return v >= 25 ? "warn" : "bad";
+}
+const bbColor = (v, image = false) => statusColor(bbLevel(v), image);
+
 function hrvColor(s) {
-  return (
-    {
-      BALANCED: new Color("#34C759"),
-      UNBALANCED: new Color("#FF9F0A"),
-      LOW: new Color("#FF9F0A"),
-      POOR: new Color("#FF453A"),
-    }[s] || Color.gray()
-  );
+  return statusColor({ BALANCED: "good", UNBALANCED: "warn", LOW: "warn", POOR: "bad" }[s]);
 }
 
 function scoreColor(v) {
   if (v == null) return Color.gray();
-  if (v >= 80) return new Color("#34C759");
-  if (v >= 60) return new Color("#64D2FF");
-  if (v >= 40) return new Color("#FF9F0A");
-  return new Color("#FF453A");
+  if (v >= 80) return statusColor("good");
+  if (v >= 60) return statusColor("info");
+  return statusColor(v >= 40 ? "warn" : "bad");
 }
 
 const withAlpha = (c, a) => new Color(c.hex, a);
-const GRAY = new Color("#FFFFFF", 0.55);
+const GRAY = ink(0.55);
 
 // ---------- Drawing ----------
 
@@ -404,8 +474,8 @@ function newCtx(w, h) {
   return ctx;
 }
 
-// Stroke an arc (degrees, 0 = top, clockwise) with round caps.
-function strokeArc(ctx, cx, cy, r, fromDeg, toDeg, color, width, caps = true) {
+// Stroke an arc (degrees, 0 = top, clockwise). Square ends, like the rest of the widget's drawing.
+function strokeArc(ctx, cx, cy, r, fromDeg, toDeg, color, width) {
   const pts = [];
   for (let d = fromDeg; d <= toDeg + 0.01; d += 2) {
     const rad = ((d - 90) * Math.PI) / 180;
@@ -418,22 +488,16 @@ function strokeArc(ctx, cx, cy, r, fromDeg, toDeg, color, width, caps = true) {
   ctx.setStrokeColor(color);
   ctx.setLineWidth(width);
   ctx.strokePath();
-  if (caps) {
-    ctx.setFillColor(color);
-    for (const p of [pts[0], pts[pts.length - 1]]) {
-      ctx.fillEllipse(new Rect(p.x - width / 2, p.y - width / 2, width, width));
-    }
-  }
 }
 
-// Concentric progress rings, Apple Activity style. rings: [{ value: 0..n, color, track }]
+// Concentric progress rings. rings: [{ value: 0..n, color, track }]
 function ringsImage(rings, size, { width = size * 0.12, gap = size * 0.025, center = null } = {}) {
   const ctx = newCtx(size, size);
   const c = size / 2;
   rings.forEach((ring, i) => {
     const r = c - width / 2 - 1 - i * (width + gap);
     if (r <= width / 2) return;
-    strokeArc(ctx, c, c, r, 0, 360, ring.track, width, false);
+    strokeArc(ctx, c, c, r, 0, 360, ring.track, width);
     const v = Math.max(0, Math.min(ring.value, 1));
     if (v > 0.005) strokeArc(ctx, c, c, r, 0, Math.max(3, 360 * v), ring.color, width);
   });
@@ -451,13 +515,13 @@ function activityRings(d, size, opts = {}, mono = false) {
   const mk = (value, color) => ({
     value,
     color: mono ? Color.white() : color,
-    track: mono ? new Color("#FFFFFF", 0.22) : withAlpha(color, 0.22),
+    track: mono ? new Color("#FFFFFF", 0.22) : trackColor(),
   });
   return ringsImage(
     [
-      mk(ratio(d.steps, d.stepGoal), C_STEPS),
-      mk(ratio(d.kcalActive, PARAMS.kcalGoal), C_KCAL),
-      mk(ratio(d.intensityWeek, d.intensityGoal), C_INT),
+      mk(ratio(d.steps, d.stepGoal), drawn("steps")),
+      mk(ratio(d.kcalActive, PARAMS.kcalGoal), drawn("kcal")),
+      mk(ratio(d.intensityWeek, d.intensityGoal), drawn("int")),
     ],
     size,
     opts,
@@ -490,7 +554,7 @@ function bbChartImage(series, w, h, color) {
   grid.move(new Point(0, h / 2));
   grid.addLine(new Point(w, h / 2));
   ctx.addPath(grid);
-  ctx.setStrokeColor(new Color("#FFFFFF", 0.08));
+  ctx.setStrokeColor(withAlpha(drawn("ink"), 0.15));
   ctx.setLineWidth(1);
   ctx.strokePath();
   if (!series || series.length < 2) return ctx.getImage();
@@ -528,7 +592,7 @@ function ringImage(value, { size, lineWidth, color, track, textColor, label }) {
   const ctx = newCtx(size, size);
   const c = size / 2;
   const r = c - lineWidth / 2 - 1;
-  strokeArc(ctx, c, c, r, 0, 360, track, lineWidth, false);
+  strokeArc(ctx, c, c, r, 0, 360, track, lineWidth);
   if (value != null && value > 0)
     strokeArc(ctx, c, c, r, 0, Math.max(3, (360 * Math.min(value, 100)) / 100), color, lineWidth);
   const fontSize = size * (label ? 0.3 : 0.36);
@@ -567,7 +631,7 @@ function addText(stack, text, font, color) {
 
 function homeBackground(w) {
   const g = new LinearGradient();
-  g.colors = [new Color("#1C1C1E"), new Color("#0B0B0C")];
+  g.colors = [themed("bg", 1, 0), themed("bg", 1, 1)];
   g.locations = [0, 1];
   w.backgroundGradient = g;
 }
@@ -577,16 +641,12 @@ function footer(w, d, stale, extra = "") {
   f.centerAlignContent();
   if (extra) addText(f, extra, Font.mediumSystemFont(10), GRAY);
   f.addSpacer();
-  addText(
-    f,
-    `${stale ? "⚠︎ " : ""}Sync ${d.syncedAt || dash}`,
-    Font.mediumSystemFont(10),
-    new Color("#FFFFFF", stale ? 0.7 : 0.4),
-  );
+  addText(f, `${stale ? "⚠︎ " : ""}Sync ${d.syncedAt || dash}`, Font.mediumSystemFont(10), ink(stale ? 0.7 : 0.4));
 }
 
-// "Label" small gray, then "value / goal unit" in the ring color (Apple Activity style).
-function statBlock(parent, label, value, goal, unit, color, big = 20) {
+// "Label" small gray, then "value / goal unit" in the ring's colour.
+function statBlock(parent, label, value, goal, unit, ring, big = 20) {
+  const color = themed(ring);
   const s = parent.addStack();
   s.layoutVertically();
   addText(s, label, Font.semiboldSystemFont(11), GRAY);
@@ -595,17 +655,17 @@ function statBlock(parent, label, value, goal, unit, color, big = 20) {
   addText(row, value, Font.semiboldRoundedSystemFont(big), color);
   addText(row, goal ? `/${goal}` : "", Font.semiboldRoundedSystemFont(big * 0.7), color);
   row.addSpacer(3);
-  addText(row, unit, Font.semiboldSystemFont(big * 0.55), withAlpha(color, 0.8));
+  addText(row, unit, Font.semiboldSystemFont(big * 0.55), themed(ring, 0.8));
   return s;
 }
 
 function activityStats(parent, d, big) {
   parent.spacing = big > 18 ? 6 : 3;
-  statBlock(parent, T.steps, fmtInt(d.steps), fmtInt(d.stepGoal), "", C_STEPS, big);
-  statBlock(parent, T.active, fmtInt(d.kcalActive), fmtInt(PARAMS.kcalGoal), "kcal", C_KCAL, big);
+  statBlock(parent, T.steps, fmtInt(d.steps), fmtInt(d.stepGoal), "", "steps", big);
+  statBlock(parent, T.active, fmtInt(d.kcalActive), fmtInt(PARAMS.kcalGoal), "kcal", "kcal", big);
   const today = d.intensityToday ? ` (+${d.intensityToday} ${T.today})` : "";
   const intLabel = `${T.intensity} · ${T.week}${today}`;
-  statBlock(parent, intLabel, fmt(d.intensityWeek), fmt(d.intensityGoal), T.min, C_INT, big);
+  statBlock(parent, intLabel, fmt(d.intensityWeek), fmt(d.intensityGoal), T.min, "int", big);
 }
 
 function tile(parent, symbol, color, label, value) {
@@ -613,7 +673,7 @@ function tile(parent, symbol, color, label, value) {
   t.layoutVertically();
   t.setPadding(6, 8, 6, 8);
   t.cornerRadius = 10;
-  t.backgroundColor = new Color("#FFFFFF", 0.06);
+  t.backgroundColor = ink(0.06);
   const top = t.addStack();
   top.centerAlignContent();
   addSymbol(top, symbol, 10, color);
@@ -621,7 +681,7 @@ function tile(parent, symbol, color, label, value) {
   addText(top, label, Font.semiboldSystemFont(10), GRAY);
   top.addSpacer();
   const v = t.addStack();
-  addText(v, value, Font.semiboldRoundedSystemFont(14), Color.white());
+  addText(v, value, Font.semiboldRoundedSystemFont(14), ink());
   v.addSpacer();
   return t;
 }
@@ -645,17 +705,17 @@ function buildSmall(d, stale) {
   addText(bb, fmt(d.bb), Font.boldRoundedSystemFont(15), bbColor(d.bb));
 
   w.addSpacer(6);
-  const line = (value, goal, unit, color) => {
+  const line = (value, goal, unit, ring) => {
     const r = w.addStack();
     r.bottomAlignContent();
-    addText(r, value, Font.semiboldRoundedSystemFont(15), color);
-    addText(r, `/${goal}`, Font.semiboldRoundedSystemFont(11), color);
+    addText(r, value, Font.semiboldRoundedSystemFont(15), themed(ring));
+    addText(r, `/${goal}`, Font.semiboldRoundedSystemFont(11), themed(ring));
     r.addSpacer(2);
-    addText(r, unit, Font.semiboldSystemFont(9), withAlpha(color, 0.8));
+    addText(r, unit, Font.semiboldSystemFont(9), themed(ring, 0.8));
   };
-  line(fmtK(d.steps), fmtK(d.stepGoal), T.steps.toUpperCase(), C_STEPS);
-  line(fmtInt(d.kcalActive), fmtInt(PARAMS.kcalGoal), "KCAL", C_KCAL);
-  line(fmt(d.intensityWeek), fmt(d.intensityGoal), "MIN", C_INT);
+  line(fmtK(d.steps), fmtK(d.stepGoal), T.steps.toUpperCase(), "steps");
+  line(fmtInt(d.kcalActive), fmtInt(PARAMS.kcalGoal), "KCAL", "kcal");
+  line(fmt(d.intensityWeek), fmt(d.intensityGoal), "MIN", "int");
   w.addSpacer();
   footer(w, d, stale);
   return w;
@@ -713,7 +773,7 @@ function buildLarge(d, stale) {
     GRAY,
   );
   w.addSpacer(3);
-  w.addImage(bbChartImage(d.bbSeries, 300, 40, bbColor(d.bb)));
+  w.addImage(bbChartImage(d.bbSeries, 300, 40, bbColor(d.bb, true)));
 
   w.addSpacer(8);
 
@@ -728,12 +788,12 @@ function buildLarge(d, stale) {
       d.sleepScore == null ? dash : `${d.sleepScore} · ${fmtDuration(d.sleepSeconds)}`,
     ],
     ["waveform.path.ecg", hrvColor(d.hrvStatus), "HRV", hrvText],
-    ["heart.fill", new Color("#FF375F"), T.rest, d.rhr == null ? dash : `${d.rhr} ${T.bpm}`],
-    ["brain.head.profile", new Color("#FF9F0A"), T.stress, fmt(d.stress)],
-    ["figure.stairs", new Color("#BF5AF2"), T.floors, d.floors == null ? dash : `${d.floors}/${fmt(d.floorGoal)}`],
-    ["map.fill", C_STEPS, T.distance, fmtKm(d.distance)],
-    ["flame.fill", C_KCAL, T.totalKcal, d.kcalTotal == null ? dash : `${fmtInt(d.kcalTotal)} kcal`],
-    ["lungs.fill", new Color("#64D2FF"), T.spo2, `${spo2Text} · ${fmt(d.respiration)} ${T.rpm}`],
+    ["heart.fill", statusColor("heart"), T.rest, d.rhr == null ? dash : `${d.rhr} ${T.bpm}`],
+    ["brain.head.profile", statusColor("warn"), T.stress, fmt(d.stress)],
+    ["figure.stairs", statusColor("purple"), T.floors, d.floors == null ? dash : `${d.floors}/${fmt(d.floorGoal)}`],
+    ["map.fill", themed("steps"), T.distance, fmtKm(d.distance)],
+    ["flame.fill", themed("kcal"), T.totalKcal, d.kcalTotal == null ? dash : `${fmtInt(d.kcalTotal)} kcal`],
+    ["lungs.fill", statusColor("info"), T.spo2, `${spo2Text} · ${fmt(d.respiration)} ${T.rpm}`],
   ];
   for (let i = 0; i < tiles.length; i += 2) {
     const r = w.addStack();
@@ -792,9 +852,9 @@ function hMetricRow(parent, symbol, label, value, color) {
   row.centerAlignContent();
   addSymbol(row, symbol, 13, color);
   row.addSpacer(6);
-  addText(row, label, Font.mediumSystemFont(12), new Color("#FFFFFF", 0.6));
+  addText(row, label, Font.mediumSystemFont(12), ink(0.6));
   row.addSpacer();
-  addText(row, value, Font.semiboldRoundedSystemFont(13), Color.white());
+  addText(row, value, Font.semiboldRoundedSystemFont(13), ink());
 }
 
 function buildHealthMedium(d, stale, large = false) {
@@ -810,16 +870,16 @@ function buildHealthMedium(d, stale, large = false) {
     ringImage(d.bb, {
       size: ringSize,
       lineWidth: ringSize * 0.1,
-      color: bbColor(d.bb),
-      track: new Color("#FFFFFF", 0.12),
-      textColor: Color.white(),
+      color: bbColor(d.bb, true),
+      track: trackColor(),
+      textColor: THEME ? drawn("ink") : bbColor(d.bb, true),
       label: "BODY BATTERY",
     }),
   );
   const range = left.addStack();
   range.size = new Size(ringSize, 0);
   range.addSpacer();
-  addText(range, `${fmt(d.bbMin)} – ${fmt(d.bbMax)}`, Font.mediumSystemFont(10), new Color("#FFFFFF", 0.5));
+  addText(range, `${fmt(d.bbMin)} – ${fmt(d.bbMax)}`, Font.mediumSystemFont(10), ink(0.5));
   range.addSpacer();
   row.addSpacer(16);
   const right = row.addStack();
@@ -839,9 +899,10 @@ function buildHealthMedium(d, stale, large = false) {
     d.hrv == null ? dash : `${d.hrv} ms · ${T.hrvStatus[d.hrvStatus] || dash}`,
     hrvColor(d.hrvStatus),
   );
-  hMetricRow(right, "heart.fill", T.rest, d.rhr == null ? dash : `${d.rhr} ${T.bpm}`, new Color("#FF375F"));
-  hMetricRow(right, "brain.head.profile", T.stress, fmt(d.stress), new Color("#FF9F0A"));
-  hMetricRow(right, "figure.walk", T.steps, d.steps == null ? dash : `${fmtK(d.steps)} / ${fmtK(d.stepGoal)}`, C_STEPS);
+  hMetricRow(right, "heart.fill", T.rest, d.rhr == null ? dash : `${d.rhr} ${T.bpm}`, statusColor("heart"));
+  hMetricRow(right, "brain.head.profile", T.stress, fmt(d.stress), statusColor("warn"));
+  const steps = d.steps == null ? dash : `${fmtK(d.steps)} / ${fmtK(d.stepGoal)}`;
+  hMetricRow(right, "figure.walk", T.steps, steps, themed("steps"));
   if (large) {
     hMetricRow(
       right,
@@ -873,9 +934,9 @@ function buildHealthSmall(d, stale) {
     ringImage(d.bb, {
       size: 86,
       lineWidth: 9,
-      color: bbColor(d.bb),
-      track: new Color("#FFFFFF", 0.12),
-      textColor: Color.white(),
+      color: bbColor(d.bb, true),
+      track: trackColor(),
+      textColor: THEME ? drawn("ink") : bbColor(d.bb, true),
       label: "BATTERY",
     }),
   );
@@ -886,11 +947,11 @@ function buildHealthSmall(d, stale) {
   line.addSpacer();
   addSymbol(line, "moon.zzz.fill", 11, scoreColor(d.sleepScore));
   line.addSpacer(3);
-  addText(line, fmt(d.sleepScore), Font.semiboldRoundedSystemFont(13), Color.white());
+  addText(line, fmt(d.sleepScore), Font.semiboldRoundedSystemFont(13), ink());
   line.addSpacer(10);
   addSymbol(line, "waveform.path.ecg", 11, hrvColor(d.hrvStatus));
   line.addSpacer(3);
-  addText(line, fmt(d.hrv), Font.semiboldRoundedSystemFont(13), Color.white());
+  addText(line, fmt(d.hrv), Font.semiboldRoundedSystemFont(13), ink());
   line.addSpacer();
   w.addSpacer();
   footer(w, d, stale);
@@ -947,10 +1008,10 @@ function buildMessage(message) {
   const w = new ListWidget();
   const accessory = (config.widgetFamily || "").startsWith("accessory");
   if (!accessory) homeBackground(w);
-  addText(w, accessory ? "Garmin ⚠︎" : "Garmin Health", Font.boldSystemFont(13), Color.white());
+  addText(w, accessory ? "Garmin ⚠︎" : "Garmin Health", Font.boldSystemFont(13), accessory ? Color.white() : ink());
   const t = w.addText(message);
   t.font = Font.systemFont(11);
-  t.textColor = new Color("#FFFFFF", 0.7);
+  t.textColor = accessory ? new Color("#FFFFFF", 0.7) : ink(0.7);
   return w;
 }
 

@@ -1,140 +1,178 @@
 ---
 name: Garmin Health Widget
-description: Garmin data on the iPhone's Home and Lock Screen widgets; one dark page where the activity rings are the only ornament.
+description: Garmin data on the iPhone's Home and Lock Screen widgets; the website is a sports-event programme on one dark ground, and the widget draws in three themes (white, black, color).
 colors:
-  oled-black: "#000000"
-  near-white: "#f5f5f7"
-  apple-grey: "#a1a1a8"
-  hairline: "rgb(255 255 255 / 0.12)"
-  steps-cyan: "#00d7ff"
-  kcal-red: "#fa114f"
-  kcal-red-soft: "#ff7397"
-  intensity-lime: "#a6ff00"
-  lime-hover: "#b8ff33"
-  on-lime: "#0b1400"
-  code-black: "#0e0e10"
-  code-text: "#d1d1d6"
-  tile-top: "#1c1c1e"
-  tile-bottom: "#0b0b0c"
-  body-battery-green: "#a4d65e"
-  status-good: "#34c759"
-  status-fair: "#ff9f0a"
-  status-poor: "#ff453a"
-  status-cool: "#64d2ff"
-  metric-heart: "#ff375f"
-  metric-floors: "#bf5af2"
+  # Website (one dark world; :root in web/assets/site.css)
+  ground: "#0b0e13"
+  ink: "#eef2f7"
+  muted: "#9ba8ba"
+  panel: "#151a22"
+  track: "#2a313c"
+  steps-blue: "#4a93fe"
+  kcal-orange: "#f9762c"
+  intensity-green: "#27d271"
+  lemon: "#f2d43a"
+  lemon-light: "#f7e27a"
+  navy: "#13294b"
+  code-ink: "#d6dde8"
+  warn-ink: "#ffb27a"
+  warn-wash: "rgb(255 148 64 / 0.12)"
+  selection: "rgb(242 212 58 / 0.35)"
+  body-battery: "#94d53c"
+  line: "rgb(255 255 255 / 0.14)"
+  grid: "rgb(255 255 255 / 0.045)"
+  # Widget palettes (THEMES in scriptable/Garmin Health.js); the web mockups use the black one
+  widget-white-tile-top: "#ffffff"
+  widget-white-tile-bottom: "#eef2f7"
+  widget-white-track: "#dde3ea"
+  widget-white-ink: "#13294b"
+  widget-white-steps: "#1d5fd0"
+  widget-white-kcal: "#c25400"
+  widget-white-int: "#17804a"
+  widget-black-tile-top: "#1b2029"
+  widget-black-tile-bottom: "#0d1016"
+  widget-black-track: "#2a313c"
+  widget-black-ink: "#ffffff"
+  widget-black-steps: "#4a93fe"
+  widget-black-kcal: "#f9762c"
+  widget-black-int: "#27d271"
+  widget-color-tile-top: "#b4ddf6"
+  widget-color-tile-bottom: "#8cc5ea"
+  widget-color-track: "#eaf6fd"
+  widget-color-ink: "#13294b"
+  widget-color-steps: "#1a4fb0"
+  widget-color-kcal: "#b84a00"
+  widget-color-int: "#146e3f"
+  widget-auto-ink: "#8a94a6"
+  widget-auto-steps: "#317de9"
+  widget-auto-kcal: "#e76612"
+  widget-auto-int: "#00b057"
 typography:
   display:
-    fontFamily: "Archivo, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif"
-    fontSize: "clamp(2.6rem, 6.4vw + 0.6rem, 5.25rem)"
+    fontFamily: "Archivo, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.4rem, 5.4vw + 0.6rem, 4.75rem)"
     fontWeight: 800
     lineHeight: 0.98
-    letterSpacing: "-0.035em"
+    letterSpacing: "-0.025em"
+    fontVariation: "'wdth' 115"
   headline:
-    fontFamily: "Archivo, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif"
-    fontSize: "clamp(2.1rem, 3.6vw + 1rem, 3.5rem)"
+    fontFamily: "Archivo, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2rem, 3.2vw + 1rem, 3.25rem)"
     fontWeight: 800
     lineHeight: 1.02
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 112"
   title:
-    fontFamily: "Archivo, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif"
+    fontFamily: "Archivo, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.3rem"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.01em"
+    fontVariation: "'wdth' 106"
+  figure:
+    fontFamily: "Archivo, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(1.6rem, 1.6vw + 1.1rem, 2.15rem)"
+    fontWeight: 750
+    lineHeight: 1.1
+    fontFeature: "'tnum'"
+    fontVariation: "'wdth' 75"
+  action:
+    fontFamily: "Archivo, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.1rem"
+    fontWeight: 700
+    letterSpacing: "-0.01em"
+    fontVariation: "'wdth' 110"
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Archivo, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
   lead:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Archivo, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.1rem, 0.6vw + 1rem, 1.3rem)"
     fontWeight: 400
     lineHeight: 1.5
-  numeral:
-    fontFamily: "ui-rounded, SF Pro Rounded, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-    fontSize: "clamp(1.3rem, 1.4vw + 1rem, 1.75rem)"
-    fontWeight: 650
-    lineHeight: 1.1
-    fontFeature: "tnum"
   label:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Archivo, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.78rem"
     fontWeight: 600
-  mono:
+  code:
     fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
     fontSize: "0.8rem"
     lineHeight: 1.65
+  widget:
+    fontFamily: "ui-rounded, SF Pro Rounded, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 650
+    lineHeight: 1.2
+    fontFeature: "'tnum'"
 rounded:
-  inline: "6px"
-  tile-inner: "10px"
-  callout: "16px"
-  code: "18px"
+  control: "2px"
+  code: "3px"
+  widget-tile: "10px"
   widget: "22px"
-  device: "50px"
-  pill: "999px"
-  circle: "50%"
 spacing:
-  hair: "4px"
-  tight: "12px"
-  text: "20px"
-  group: "28px"
-  block: "48px"
-  showcase: "64px"
+  half-module: "24px"
+  module: "48px"
+  section: "96px"
+  section-wide: "144px"
   gutter: "clamp(20px, 4vw, 40px)"
-  section: "clamp(72px, 9vw, 120px)"
-  container: "1120px"
+  container: "1152px"
 components:
   button-primary:
-    backgroundColor: "{colors.intensity-lime}"
-    textColor: "{colors.on-lime}"
-    typography: "{typography.title}"
-    rounded: "{rounded.pill}"
+    backgroundColor: "{colors.lemon}"
+    textColor: "{colors.navy}"
+    typography: "{typography.action}"
+    rounded: "{rounded.control}"
     padding: "0 28px"
     height: "56px"
   button-primary-hover:
-    backgroundColor: "{colors.lime-hover}"
-  button-copy:
-    backgroundColor: "{colors.intensity-lime}"
-    textColor: "{colors.on-lime}"
-    rounded: "{rounded.pill}"
+    backgroundColor: "{colors.lemon-light}"
+  copy-button:
+    backgroundColor: "{colors.lemon}"
+    textColor: "{colors.navy}"
+    rounded: "{rounded.control}"
     padding: "0 22px"
     height: "44px"
-  button-copy-copied:
-    backgroundColor: "#ffffff"
-    textColor: "{colors.oled-black}"
-  button-copy-failed:
-    backgroundColor: "{colors.kcal-red}"
-    textColor: "#ffffff"
+  copy-button-hover:
+    backgroundColor: "{colors.lemon-light}"
+  copy-button-copied:
+    backgroundColor: "{colors.widget-black-ink}"
+    textColor: "{colors.navy}"
+  copy-button-failed:
+    backgroundColor: "{colors.kcal-orange}"
+    textColor: "{colors.widget-black-ink}"
+  code-block:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.code-ink}"
+    typography: "{typography.code}"
+    padding: "18px"
+  figures-panel:
+    backgroundColor: "{colors.panel}"
+    typography: "{typography.figure}"
+    padding: "16px clamp(16px, 3vw, 28px)"
+  note:
+    backgroundColor: "{colors.warn-wash}"
+    textColor: "{colors.warn-ink}"
+    padding: "14px 18px"
   nav-link:
-    textColor: "{colors.apple-grey}"
-    rounded: "{rounded.pill}"
+    textColor: "{colors.muted}"
+    rounded: "{rounded.control}"
     padding: "0 12px"
     height: "44px"
-  nav-lang-switch:
-    textColor: "{colors.near-white}"
-    rounded: "{rounded.pill}"
+  lang-switch:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
     padding: "0 14px"
     height: "44px"
   step-marker:
-    backgroundColor: "{colors.oled-black}"
-    textColor: "{colors.intensity-lime}"
-    rounded: "{rounded.circle}"
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.lemon}"
     size: "44px"
-  code-block:
-    backgroundColor: "{colors.code-black}"
-    textColor: "{colors.code-text}"
-    typography: "{typography.mono}"
-    rounded: "{rounded.code}"
-    padding: "18px"
-  callout-warning:
-    backgroundColor: "rgb(250 17 79 / 0.12)"
-    rounded: "{rounded.callout}"
-    padding: "14px 18px"
   widget-tile:
-    backgroundColor: "{colors.tile-top}"
-    textColor: "#ffffff"
+    backgroundColor: "{colors.widget-black-tile-top}"
+    textColor: "{colors.widget-black-ink}"
+    typography: "{typography.widget}"
     rounded: "{rounded.widget}"
     padding: "14px 14px 10px"
 ---
@@ -143,154 +181,160 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Closing Rings"**
+**Creative North Star: "The Sports Programme"**
 
-The site is an OLED-black page that behaves like the Apple Activity app the widget imitates. Three concentric rings (steps outside, active calories in the middle, intensity inside) are the only ornament, and they double as the progress system: the hero rings close when the page arrives, the install guide carries one more ring that fills as the reader scrolls through five steps, and a fully closed set of rings marks "Listo" at the end. Nothing else decorates; hierarchy comes from scale, brightness and ring colour.
+The website is the printed programme of a sports event, set on a near-black ground: a visible 48px grid ruled across the page, parallel colour bands, big figures and headings in one grotesque. It is deliberately not an Apple product page (no pure OLED black, no neon rings, no SF display type) and not a generic app landing. The rings are the subject, drawn in the project's own colours: steps blue, active-calorie orange, intensity green, with lemon as the band and action colour that never fills a ring.
 
-Density is low and the reading is mobile first: large Archivo display type set tight, system-stack body copy in near-white and Apple grey, numbers in a rounded tabular face coloured by the ring they belong to. The widget mockups are the one place where a second visual language lives: they reproduce the real Scriptable widget (its dark tile gradient, its point sizes, its health status colours) so the visitor sees exactly what will land on their iPhone.
+The website has one world, dark. The widget has three themes (white, black, color) chosen by a widget parameter, following iOS light/dark by default. The website shows its widget mockups in the widget's black theme, which shares its ring colours and track with the page, and tells the reader the other two exist.
 
-The page refuses the developer-tool landing: no eyebrow kickers above headings, no emoji card grids, no alternating grey bands. It is an independent project and never borrows Garmin's logo, blue or brand marks.
+Density is generous and rhythmic: every section is a whole number of grid modules, and the only ornament is the band. Flat, square, unshadowed.
 
 **Key Characteristics:**
-- Pure black (#000) ground, one dark theme, no light mode.
-- Colour appears only as ring colour: cyan steps, red active calories, lime intensity.
-- Lime is the single action colour (pill buttons, step markers, focus ring, progress ring).
-- Archivo 800 for display, iOS system stack for body, SF Pro Rounded for numbers.
-- No cards, no elevation; containers exist only where the content is literally a device, a widget, a code block or a warning.
-- Motion is ring drawing: once on load, then tied to scroll; reduced motion shows the final state.
+- One family, Archivo variable, used across its width axis: expanded heavy headings, condensed tabular figures, normal-width body.
+- A visible 48px grid as the layout module; sections are 2 (phone) or 3 (desktop) modules of padding.
+- Six-stripe full-bleed colour band (two modules tall) in the hero; a thin four-stripe band crowns the footer.
+- Own ring palette with one neutral solid track; square arc ends.
+- Square controls (2px), rectangular lemon action with navy text, no shadows, no gradients outside the widget tile and the lock-screen device.
+- The widget's three palettes are a contract with the script, recorded below.
 
 ## Colors
 
-A black field with three saturated ring hues; everything that is not a ring, a number or an action stays white or grey.
+The page is near-black with light ink; colour comes only from the three ring colours and lemon.
 
 ### Primary
-- **Intensity Lime** (intensity-lime): the innermost ring and the only action colour. Pill buttons with dark On-Lime text, step-number markers, the install progress ring, the focus outline and `accent-color`. Hover brightens to Lime Hover; text selection uses lime at 32% alpha.
+- **Steps Blue** (steps-blue): outer ring, step figures, links, the first and last stripes of the band.
+- **Band Lemon** (lemon): the primary action, the copy button, step markers and progress ring, focus outline, the band's middle stripe and the selection wash. Lemon Light on hover. Text on lemon is always **Programme Navy** (navy).
 
 ### Secondary
-- **Steps Cyan** (steps-cyan): outer ring, steps values, and every inline link (underline at 40% alpha, solid on hover).
-
-### Tertiary
-- **Active-Calorie Red** (kcal-red): middle ring and calorie values; also the failed state of the copy button. The warning callout uses it at 12% alpha as a tint, with Soft Red (kcal-red-soft) for its bold lead-in and for the visible copy-failure message, where full red would be too dark to read on black.
+- **Active-Calorie Orange** (kcal-orange): middle ring, calorie figures, the copy-failed state; tints the warning note (warn-wash, warn-ink).
+- **Intensity Green** (intensity-green): inner ring, intensity figures, band stripes two and five.
 
 ### Neutral
-- **OLED Black** (oled-black): page ground, nav, and the fill behind step markers and the sticky progress ring so the rail line passes under them.
-- **Near White** (near-white): body text, headings, hovered nav links.
-- **Apple Grey** (apple-grey): secondary copy: leads, captions, ring labels, FAQ answers, table second column, footer, list markers.
-- **Hairline** (hairline): the single line colour: FAQ and table rules, footer top rule, code-bar divider, lang-switch and code-block outlines, the vertical step rail.
-- **Code Black / Code Text** (code-black, code-text): the installer block only.
+- **Night Ground** (ground): the page, with the grid ruled over it in grid lines.
+- **Ink** (ink) and **Muted Ink** (muted): text; muted for leads, labels, captions and nav links at rest.
+- **Panel** (panel): the figures panel and the code block.
+- **Track** (track): the empty part of every ring on the page.
+- **Line** (line): rules, the steps line, accordion dividers and 1px inset hairlines.
+- **Body Battery** (body-battery): the Body Battery value and chart in widget mockups.
 
-### Widget mockup palette (reproduces the Scriptable widget, not the page)
-- **Tile gradient** (tile-top to tile-bottom, top to bottom): every Home Screen widget mockup, exactly as the script paints it.
-- **Body Battery Green** (body-battery-green): Body Battery value, chart line and ring in the mockups.
-- **Status colours** (status-good, status-cool, status-fair, status-poor): the script's thresholds for Body Battery, sleep and HRV (good / sleep 60-79 / fair / poor), shown as 7px dots in the mockups.
-- **Metric dots** (metric-heart, metric-floors, plus status-fair for stress and status-cool for SpO2): the large widget's tile and list markers.
-- Secondary widget text uses white at fixed alphas (0.55 labels, 0.45 footer, 0.6 metric names), track rings at 0.12 to 0.3, chips at 0.06.
+### Widget palettes (contract with `scriptable/Garmin Health.js`)
+`THEMES` in the script defines three palettes, each with `bg` (two tile-gradient stops), `track`, `ink`, `steps`, `kcal`, `int`; they are the `widget-white-*`, `widget-black-*` and `widget-color-*` tokens above.
+
+| Theme | Tile | Track | Ink | Steps | Kcal | Int |
+|---|---|---|---|---|---|---|
+| white | widget-white-tile-top to -bottom | widget-white-track | widget-white-ink | widget-white-steps | widget-white-kcal | widget-white-int |
+| black | widget-black-tile-top to -bottom | widget-black-track | widget-black-ink | widget-black-steps | widget-black-kcal | widget-black-int |
+| color | widget-color-tile-top to -bottom | widget-color-track | widget-color-ink | widget-color-steps | widget-color-kcal | widget-color-int |
+
+- **Choice:** the parameter `tema=blanco|negro|color` (or `theme=white|black|color`) fixes a theme. Without it the widget follows iOS light/dark, using white and black text and tile colours through `Color.dynamic`.
+- **Drawn images in the automatic theme:** rings and charts are images and cannot switch with the system, so they use the `AUTO_DRAWN` mid-tones (widget-auto-\*), with a track of widget-auto-ink at 30%.
+- **Status colours** (`STATUS`, widget-only, each [on light ground, on dark ground]): good #1e8e3e / #34c759, fair #4c8a1c / #94d53c, info #0a6fa8 / #64d2ff, warn #b35f00 / #ff9f0a, bad #c8261b / #ff453a, heart #c21f4a / #ff375f, purple #7b35b8 / #bf5af2. Fixed themes use the dark-ground value only on black.
+- **Web link:** the page's ring colours and track equal the widget's black palette; its mockups use `--w-*` tokens set to that palette, and Body Battery uses the `fair` dark value.
 
 ### Named Rules
-**The Ring-Colour-Only Rule.** Cyan, red and lime appear only as a ring stroke, as the value colour of the number that ring measures, or (lime) as the action. No coloured backgrounds, headings, icons or section bands.
+**The Neutral Track Rule.** The empty part of a ring is one solid neutral (page `--track`, widget `track`), never a dimmed copy of the ring's colour. This holds on the page and in every widget theme.
 
-**The One Action Rule.** Lime is the only colour a reader can press. Links are cyan text; everything else is grey or white.
+**The Lemon-Is-Not-A-Ring Rule.** Lemon is the action, the band and the selection. It never fills a ring or colours a figure.
 
-**The Mockup Fidelity Rule.** Mockup colours come from `scriptable/Garmin Health.js`. If the script changes a colour or threshold, the mockup changes with it; mockup colours never leak into the page chrome.
+**The Palette Contract Rule.** A change to a widget palette changes `THEMES` in the script and the matching widget tokens here; a change to the page's ring colours or track changes the widget's black palette and the `--w-*` mockup tokens with it.
 
 ## Typography
 
-**Display Font:** Archivo, self-hosted variable 600-800 (latin and latin-ext subsets, `font-display: swap`), falling back to the Apple system stack.
-**Body Font:** the iOS system stack (-apple-system, SF Pro Text, Segoe UI, Roboto).
-**Numeral Font:** ui-rounded / SF Pro Rounded, tabular figures.
-**Mono Font:** ui-monospace / SF Mono, for the installer and inline `code`.
+**Display Font:** Archivo variable (wght 100-900, wdth 62-125), self-hosted woff2 in latin and latin-ext, with -apple-system, Helvetica Neue, Arial fallback.
+**Body Font:** Archivo at normal width.
+**Label/Mono Font:** system monospace (ui-monospace, SF Mono, Menlo) only for code and the installer.
 
-**Character:** a heavy, tightly tracked grotesque for statements against the quiet native iOS text the audience reads every day; numbers borrow the rounded face of Apple's own Activity rings.
+**Character:** One grotesque stretched to do every job, like a race programme set from one type case: wide and heavy for headings, narrow and tabular for figures, plain in between.
 
 ### Hierarchy
-- **Display** (800, clamp 2.6-5.25rem, 0.98): the hero headline only. The closing "Listo" uses the same voice at clamp(2.6rem, 5vw + 1rem, 4.5rem).
-- **Headline** (800, clamp 2.1-3.5rem, 1.02): one per section.
-- **Title** (700, 1.3rem, 1.2): widget-size names; install step titles grow to clamp(1.3rem, 1vw + 1rem, 1.6rem); "how it works" node titles at 1.25rem.
-- **Lead** (400, clamp 1.1-1.3rem, 1.5, max 40ch): the hero lead. Section leads are 1.1rem grey, max 60ch.
-- **Body** (400, 1rem, 1.6): running copy, 62-64ch in steps and FAQ answers; step copy at 1.05rem in near-white, not grey.
-- **Numeral** (650, clamp 1.3-1.75rem, tabular): ring values, unit suffix at 0.62em.
-- **Label** (600, 0.78rem, grey): ring-value names and the "sample data" caption; table heads at 0.85rem.
-- **Button** (Archivo 700, 1.1rem, -0.01em): pill buttons; the copy button at 1rem.
+- **Display** (800, wdth 115, clamp 2.4-4.75rem, 0.98): the hero headline; also "Listo" at the end of the install (clamp 2.6-4.5rem).
+- **Headline** (800, wdth 112, clamp 2-3.25rem, 1.02): section titles.
+- **Title** (700, wdth 106, 1.3rem, 1.2): sub-heads; install step titles grow to clamp(1.3rem, 1vw + 1rem, 1.6rem).
+- **Figure** (750, wdth 75, tabular, clamp 1.6-2.15rem, 1.1): the hero's ring values, goals at 0.62em; step numbers use the same condensed cut (800, wdth 75, 1.35rem).
+- **Action** (700, wdth 110, 1.1rem): the primary button; the language switch uses wdth 112.
+- **Body** (400, 1rem, 1.6), leads at clamp 1.1-1.3rem, line length capped at 40-64ch.
+- **Label** (600, 0.78rem): figure labels and table heads (0.85rem), muted, never uppercase.
 
 ### Named Rules
-**The Two Voices Rule.** Archivo carries headings, brand name, buttons, step numbers and nothing else; reading text is always the system stack.
+**The One-Family Rule.** Archivo is the only typeface on the page. Width, not a second family, separates headings from figures from text. The system rounded face appears only inside widget mockups (because the widget draws with it), and mono only for code.
 
-**The Fixed Digits Rule.** Every number that represents data uses tabular figures, so values sit in fixed positions while they animate in.
+**The Tabular Figures Rule.** Every number that can change (ring values, widget stats, lock-screen bars) is tabular.
 
 ## Layout
 
-A single centred column (max 1120px) with fluid gutters (clamp 20-40px) and generous vertical rhythm: every section pads clamp(72px, 9vw, 120px) top and bottom; the hero top padding is shorter (clamp 24-96px) so the rings reach the first viewport on a phone.
+The ground carries a visible 48px grid (1px grid lines), centred at the top, so the module is literal. Sections are whole modules: 2 modules (96px) of vertical padding on phones, 3 modules (144px) from 880px. The hero starts one module below the nav. The container is 1152px with gutters of clamp(20px, 4vw, 40px); hero columns are 1.1fr / 1fr with a one-module gap; the lock-screen phone is 9 modules tall; home-screen widgets sit on a 3-column grid with a one-module row gap from 1100px.
 
-- **Hero:** one column on phones with the rings first (min(58vw, 250px)); from 880px two columns (1.1fr / 1fr, 56px gap) with copy left and rings (up to 440px) right.
-- **Widgets showcase:** the lock-screen phone beside its caption from 760px (300px column); from 1000px the Home Screen mockups sit in a two-column 364px grid like a real Home Screen (medium and health view stacked left, large right, small widget closing the grid with its caption beside it). Below that they wrap freely.
-- **Install:** one column on phones with a 44px sticky progress ring above the step rail; from 960px a 5fr / 7fr split with the heading, requirements and a 168px progress ring sticky on the left, steps on the right, and the "Listo" rings spanning both.
-- **How it works:** three nodes on a connecting line, vertical on phones, horizontal from 880px.
-- Below 640px the nav drops FAQ and GitHub, keeping brand, Instalar and the language switch.
-- Spacing steps in use: 4, 12, 20, 24, 28, 40, 48, 56, 64, 80px. Step lists and step-to-step gaps are 48px; captions sit 8-12px from their objects.
+The colour band breaks the container: six equal stripes in two modules of height, bled to the full viewport width (steps, int, lemon, kcal, int, steps). On desktop it crosses the page under the headline and rings; on phones the order is rings, figures, band, headline, lead, action. The footer repeats the band as four 4px stripes (steps, int, lemon, kcal) across its top edge.
+
+Breakpoints observed: 480, 640, 760, 880, 960, 1000, 1100px. Install becomes two columns (5fr / 7fr, sticky head with a 168px progress ring) at 960px; below that a 44px progress ring sticks above the steps.
+
+### Named Rules
+**The Whole-Module Rule.** Vertical rhythm is counted in 48px modules (24px halves inside groups). Section padding that is not a multiple of the module breaks the programme.
 
 ## Elevation & Depth
 
-Flat. There are no drop shadows anywhere; depth comes from brightness (black page, near-black widget tiles and code block) and from the rings themselves. The only `box-shadow` declarations are inset 1px strokes that act as hairline outlines (lang switch, code block, phone frame at 10% white, widget tiles at 6% white) and the inset 3px ring that draws each step marker. Sticky elements (the progress rings, step markers) sit on an opaque black fill instead of a shadow.
+None. The system is flat: no drop shadows, no glow, no blur, no gradients on the page. Depth is planes of colour: the panel under the figures, the code block, the band. Where an edge is needed it is a 1px inset hairline in line (language switch) or the widget edge (mockups). The hero rings and the small progress ring sit on a disc of the ground so the grid does not run through them.
 
 ### Named Rules
-**The No-Lift Rule.** Nothing floats. If a surface needs separation, use a darker or lighter fill or a 1px inset hairline, never a blur shadow.
+**The Flat Programme Rule.** Nothing floats. Hover lifts the action 2px in position, never with a shadow.
 
 ## Shapes
 
-Round is the default geometry because the ring is the motif: circles for rings, step markers, "how it works" nodes and status dots; full pills (999px) for buttons and nav hit areas. Rectangles appear only where they model a real object, and then they take that object's radius: widget tiles 22px with 10px inner chips, the phone 50px (screen 41px), the code block 18px, the warning callout 16px, inline code and the focus outline 6px, keys 7px. All ring strokes are thick and round-capped, drawn as SVG circles with `pathLength="100"` so a value maps straight to the dash offset.
+Square by default. Controls take 2px corners (buttons, nav links, focus ring); inline code and keys 3px. Step markers (44px) and "how it works" markers (20px) are squares drawn with a 3px inset stroke, joined by a 2px line. Rounded forms belong only to the objects being depicted: widget mockups (22px tiles, 10px inner tiles, round legend dots) and the lock-screen phone (50px frame).
 
-Lines are 2px rails (step rail, flow line) or 1px hairlines; no borders box ordinary content.
+Rings are SVG circles with `pathLength="100"`, so a value is a dash offset. Arc ends are square (`stroke-linecap: butt` on the web; polyline strokes in the widget). Stroke width is proportional, about a tenth of the ring's diameter (10-12.5 units in a 100 viewBox; 16 for the small progress ring). The brand mark is three vertical bars in the ring colours; the favicon puts them on navy.
 
 ## Components
 
 ### Buttons
-- **Shape:** full pill (999px).
-- **Primary:** Intensity Lime fill, On-Lime text, Archivo 700 at 1.1rem, 56px tall, 28px side padding. One per view, used for the install call to action.
-- **Hover / Active:** fill brightens to Lime Hover and lifts 2px (0.25s, ease-out); press returns to rest at 98% scale.
-- **Focus:** global 3px lime outline, 3px offset, 6px radius, on every focusable element.
-- **Copy button:** the same pill at 44px and 1rem inside the code bar. Success turns it white with black text; failure turns it red with white text and reveals a Soft Red message beside it. The status text is visually hidden otherwise, for screen readers.
+- **Shape:** rectangular, nearly square corners (2px).
+- **Primary:** lemon with navy text, 56px tall, 28px side padding, Archivo 700 at wdth 110.
+- **Hover / Focus:** Lemon Light and a 2px lift over 0.25s ease-out; press scales to 0.98. Focus is a 3px lemon outline offset 3px.
+- **Copy button:** lemon on the code bar, 44px tall; white with navy when copied, orange with white when copying failed (the failure text becomes visible beside it).
 
 ### Navigation
-- Slim 68px bar, no background or border. Brand: 24px three-ring glyph plus the name in Archivo 700. Links in Apple Grey, 0.95rem/500, 44px pill hit areas, turning near-white on hover. The language switch is the one outlined item (1px inset hairline, near-white, 700).
+- **Style:** a 68px row on the grid: brand (mark + name, 700), Instalar, Preguntas, GitHub, language switch. Links muted, 500, 44px targets, ink on hover. The language switch is a 1px inset box in ink at wdth 112.
+- **Mobile:** below 640px Preguntas and GitHub hide; below 480px the brand name is visually hidden and the mark carries the brand.
 
-### Activity Rings (signature)
-- Three concentric SVG circles per set: track at 24% opacity of the ring colour, arc round-capped from 12 o'clock with `--v` as the percentage. Outer cyan, middle red, inner lime, always in that order. Sizes: 24px brand, up to 440px hero, 320px "Listo", 66px and 29-31% widths in widget mockups. The lock-screen variant is all white on a 14% white disc, like iOS's monochrome lock screen.
-- Hero ring values: a three-column definition list under the rings, grey label above, coloured rounded numeral below, goal suffix smaller.
+### Figures panel
+- **Style:** the hero's three ring values in a flat panel block, labels muted at 0.78rem over condensed tabular figures in each ring's colour; "Datos de ejemplo" caption below.
 
-### Install Steps (signature)
-- Numbered list on a 2px vertical rail at 12% white. Each marker is a 44px black disc with a 3px lime inset ring and an Archivo 800 lime numeral; with scroll-driven animation it starts as a dim grey ring and lights up as the step reaches mid-screen.
-- Progress ring: lime, filled by a named view timeline spanning the whole list; large and sticky on desktop, 44px and sticky above the rail on phones. Without scroll-timeline support it shows full.
-- Inside steps: Scriptable's + and run buttons are drawn as masked SVG keys (`kbd.k`), not typed glyphs; other UI names use plain `kbd` chips at 10% white.
+### Install steps
+- **Style:** an ordered list of five; numbered square markers joined by a 2px line. With JavaScript the step crossing the middle of the screen is current (`aria-current="step"`, a lemon marker with a double frame), earlier steps are done (filled lemon, navy number) and later ones pending (line-colour frame, muted title). Without JavaScript every marker shows the lemon frame.
+- **Where you are:** on desktop the sticky ring holds the step number at display size, "de 5" and the step's title; on phones a sticky bar reads "Paso N de 5 · title" beside a small ring.
+- **Installer syntax:** keywords lemon, strings intensity green, built-ins steps blue, calls kcal orange: the ring colours, read as syntax. A warning note is a flat orange wash with its strong text in warn-ink.
+- **Code block:** panel ground, mono 0.8rem/1.65, with a mono bar holding the copy button.
+- **Close:** the three rings closing and "Listo" at display size.
 
-### Code Block
-- Code Black panel, 18px radius, 1px inset hairline, a mono header bar (file name in grey, copy button right) divided by a hairline, then the installer at 0.8rem / 1.65 in Code Text with horizontal scroll.
+### Accordion (FAQ)
+- **Style:** rows between 1px lines, 64px minimum, 600 weight question; a drawn plus rotates 135deg into a cross; content height animates over 0.35s.
 
-### Callout
-- The one warning style: Active-Calorie Red at 12% as a fill, 16px radius, 14px 18px padding, Soft Red bold lead-in. Reserved for an irreversible-step warning.
+### Widget mockups (signature)
+- Three iPhones (430 × 932 pt display, 12 pt bezel, Dynamic Island, status bar, home bar), scaled as a whole with `zoom` (0.775 on desktop in three columns, 0.72 in a horizontal snap scroller on smaller screens): the Lock Screen; a Home Screen with the medium and small widgets, ghost app icons and the dock; a Home Screen with the large widget and the health view. Widgets sit at their iOS point sizes (170, 364 × 170, 364 × 382) and copy what the script draws, element for element: SF-Symbol-like icons, rounded system face, tabular figures, the inline line `👟7,6k 🔥320 ⏱190′`, and the black palette. App icons and labels are blank shapes, never real apps. Captions sit under each phone as a name/description list.
 
-### FAQ Disclosures
-- Native `details` between hairline rules, max 820px. Summary 1.1rem/600, 64px min height; a drawn plus on the right that rotates 135deg into a cross. The panel animates its height (0.35s ease-out) via `::details-content` and `interpolate-size`. Answers in grey, max 64ch. A troubleshooting table uses the same hairline rules, grey heads, bold first column.
-
-### Widget Mockups
-- HTML/CSS reproductions of the real widget at real point sizes: small 170x170, medium 364x170, large 364x382, 22px radius, tile gradient, 6% white inset hairline, rounded face. Values coloured by ring, labels at 55% white, "Sync HH:MM" footer at 45% white, Body Battery in its green with the ⚡ the script itself draws. The lock-screen phone is a 9:13 frame fading out at the bottom over a blue wallpaper gradient, with a white 84px clock.
+### Motion
+- Ease-out `cubic-bezier(0.16, 1, 0.3, 1)` throughout; nothing re-animates.
+- On load (after texts are applied): hero rings draw over 1.05s, staggered 140ms from 120ms; figures rise 8px over 0.7s, staggered 120ms from 380ms; band stripes run in from the left over 0.9s, staggered 90ms from 700ms.
+- Scroll-driven, where `animation-timeline` is supported: the install progress ring fills with the steps, and the "Listo" rings close as they enter. Without support everything shows its final state.
+- `prefers-reduced-motion: reduce`: every element shows its final state.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the page on #000 with near-white and Apple Grey text; let ring colour be the only colour.
-- **Do** colour a number with the ring it measures, in the rounded face with tabular figures.
-- **Do** use lime for the one thing to press, with dark On-Lime text.
-- **Do** draw rings as round-capped SVG circles with `pathLength="100"`, outer cyan, middle red, inner lime.
-- **Do** keep the motion grammar: rings draw once on load (1.05s ease-out, 140ms stagger, values rise 8px after), scroll-driven fills elsewhere, nothing re-animates, and `prefers-reduced-motion` or no scroll-timeline support shows the final state.
-- **Do** copy widget mockup colours, sizes and thresholds from `scriptable/Garmin Health.js`.
-- **Do** write every visible string in both languages: the Spanish text in `web/index.html` must equal `web/i18n/es.json` (whitespace collapsed), with the same key in `en.json`, including `aria-label`s and meta content.
-- **Do** keep the "not affiliated with Garmin" notice visible in the footer.
+- **Do** put every page colour on a `:root` custom property; literal colours stay inside the lock-screen device object and the code block's copy controls.
+- **Do** keep ring order outer steps, middle active calories, inner intensity, with square arc ends and a neutral solid track.
+- **Do** mirror any change to the widget's `THEMES` in the widget tokens here, and keep the page's ring colours equal to the widget's black palette.
+- **Do** count vertical space in 48px modules and keep the grid visible.
+- **Do** separate type roles by Archivo's width axis: expanded headings (wdth 106-115), condensed tabular figures (wdth 75), normal body.
+- **Do** write any visible text in both languages: the Spanish in the HTML equals `es.json`, with the same key in `en.json`.
+- **Do** give every animation a final static state for reduced motion and for browsers without scroll timelines.
 
 ### Don't:
-- **Don't** add eyebrow kickers above headings, emoji card grids, or alternating grey section bands.
-- **Don't** box ordinary content in cards or bordered panels; reserve containers for the device, widget, code block and warning callout.
-- **Don't** use drop shadows or glows for depth.
-- **Don't** use Garmin's logo, brand blue or marks.
-- **Don't** use emoji or icon fonts in page chrome; draw controls as SVG (the ⚡ belongs only to the widget mockups, because the real widget draws it).
-- **Don't** use cyan, red or lime as section backgrounds or heading colours.
-- **Don't** add a light theme.
+- **Don't** add shadows, glows or blur; depth is planes of colour and 1px inset hairlines.
+- **Don't** draw a ring's empty part as a dim copy of its colour, on the page or in any widget theme.
+- **Don't** use lemon in a ring or as a figure colour.
+- **Don't** add a second typeface; system rounded stays inside widget mockups and mono inside code.
+- **Don't** add gradients outside the widget tile and the lock-screen device.
+- **Don't** round controls beyond 2-3px; rounded corners belong to the depicted widgets and phone.
+- **Don't** add a light theme or theme switch to the website; the three themes belong to the widget.
+- **Don't** use Garmin's logo, colours or brand marks.

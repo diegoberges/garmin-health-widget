@@ -100,7 +100,9 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   1 min. Si todo falla, pinta la caché (`garmin-health-cache.json`) marcada con ⚠︎.
 - `fetchData()` es el modelo de datos del widget: aquí se decide qué se muestra. Intensidad = moderados + 2 ×
   vigorosos (como Garmin); la semana empieza el lunes; la serie de Body Battery se reduce a ≤ 96 puntos.
-- Parámetro del widget: `kcal=N` (objetivo de calorías activas, por defecto 500) y `salud`/`health` (vista de salud).
+- Parámetro del widget: `kcal=N` (objetivo de calorías activas, por defecto 500), `salud`/`health` (vista de salud) y
+  `tema=`/`theme=` (`blanco|white`, `negro|black`, `color`). Sin tema, el texto y el fondo usan `Color.dynamic` para
+  seguir el modo claro u oscuro; los anillos y gráficas son imágenes y usan tonos medios (`AUTO_DRAWN`).
 - Textos en el objeto `T` (`es`/`en`, según `Device.language()`), incluidos separadores decimales y de miles.
 
 ### Cómo se testea
@@ -137,7 +139,7 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - Si cambias el instalador, cámbialo en los cuatro sitios: `scriptable/install.js`, el `<pre>` de `web/index.html`,
   `README.md` y `README.en.md`.
 - Las capturas `web/preview.png` y `web/preview-en.png` las usan los README y la imagen OG.
-- El sistema visual (solo oscuro, los colores de los anillos como único color, Archivo en titulares, animaciones) está en
+- El sistema visual (fondo oscuro, retícula de 48 px, bandas de color, Archivo como única familia, animaciones) está en
   `DESIGN.md`: léelo antes de tocar `site.css`.
 
 ## SonarCloud

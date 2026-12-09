@@ -9,19 +9,19 @@ related_targets: []
 
 Mode: Persuade (with a strong Read component: the 5-step install guide).
 Audience: non-technical Garmin + iPhone owners, mostly on the phone. Job: see what the widget shows, trust it, install it.
-User answers (2026-12-09): redesign look AND structure (simpler: no emoji, fewer sections, technical detail to README or disclosures); dark only (no light mode); nothing pinned beyond PRODUCT.md. Wants "simple, small animations and transitions, some care", explicitly not the "AI look".
-Chosen direction: "Anillos" (decision round, kind pick). Build path: code-led (no image generation).
+User answers (2026-12-09, second redesign): the rings page read as a copy of Apple (black OLED, Apple Fitness ring colours, SF type); wants its own default colours and three themes, white, black and color, that users can pick, on the web AND the widget. Web first visit follows the system (white/black); color is chosen by hand; choice stored. Keep structure, texts and animations.
+Chosen direction: "Programa deportivo" (decision round, kind assigned, roll). Build path: code-led (no image generation).
 
 ## Direction contract
 
-THESIS: The three activity rings are the page's only ornament and its progress system: they fill when you arrive, and the install guide is one more ring that closes step by step. It refuses the developer-tool landing (eyebrow + h2 + emoji card grid on alternating grey bands).
+THESIS: The page is the official programme of a sports event: a visible 48px grid, parallel colour bands and big figures set in one grotesque. It refuses the Apple-product page (black OLED, neon rings, SF type) it replaces, and the generic white app landing.
 
-OWN-WORLD: OLED black #000 ground, white text, Apple grey #8e8e93 for secondary copy. Colour exists only as ring colour: cyan #00d7ff steps, red #fa114f active calories, lime #a6ff00 intensity, used as thick round-capped strokes and as the value colour of numbers. Lime is the action colour (pill button, dark text). Display type Archivo 800, tight; body the iOS system stack. No cards, no borders boxing content, no emoji, no shadows: hierarchy is scale, brightness and ring colour. Widget mockups keep the widget's real #1c1c1e→#0b0b0c tiles.
+OWN-WORLD: Own ring palette: steps blue, active-calorie orange, intensity green, plus a lemon band colour; navy ink. Three token sets: white (white ground, navy ink), black (near-black ground, light ink, lemon action), color (sky-blue ground, navy ink). One family, Archivo, using its width axis: expanded heavy headings, condensed tabular figures, normal-width body. Square corners on controls, rectangular action, one stroke weight for everything drawn, no shadows, no gradients except the widget's own tile.
 
-STORY: Visitor sees the rings and real numbers, understands it puts Garmin data on the iPhone lock and home screens, sees every widget size as it really looks, learns it needs nothing but a free app and a key, follows 5 steps with the ring closing, and ends on a finished state, then FAQ.
+STORY: Visitor sees the rings and real figures in the programme's colours, understands it puts Garmin data on the iPhone lock and home screens, sees every widget size, can switch the page (and learns the widget can switch) between white, black and color, follows 5 steps with the progress ring closing, ends on "Listo", then FAQ.
 
-FIRST VIEWPORT: Phone 390: slim nav (ring glyph + name, Instalar, EN). Large animated rings (~240px) centred, three ring values beside/below in ring colours, headline in Archivo, one-line lead, lime pill "Instalar en 5 pasos", plain trust line. Desktop: rings large on the right, copy left, the lock-screen phone appearing below the fold.
+FIRST VIEWPORT: Desktop: nav (three-bar brand mark + name, Instalar, Preguntas, GitHub, theme swatches, EN) on the grid; expanded headline left over the grid; rings right; a six-stripe band crossing the full width under the headline; lead and navy (lemon on black) rectangular "Instalar en 5 pasos" below; figures in a white panel under the rings. Phone 390: rings first, figures, band, headline, lead, action.
 
-FORM: chosen form "Anillos", position 1 on my ordered list (IMPECCABLE'S PICK), seed:733bb6a350236ebf. Signature interaction: install ring tied to scroll (scroll-driven, static fallback); rings draw in once on load; numbers in fixed tabular positions. Motion grammar: ease-out, 600-1200ms draws, nothing re-animates, prefers-reduced-motion shows final state.
+FORM: chosen form "Programa deportivo", position 5 on my ordered list (assigned by the roll), seed:80dabe20576924cb. Signature interaction: rings draw on load and the stripes of the band slide in one after another; the install progress ring fills with scroll; theme swatches recolour the whole page in one cross-fade. Motion grammar: ease-out, 600-1200ms, nothing re-animates, reduced motion shows the final state. Raises: one family (terminal), one 48px module (BBS), sequential reveal (Versailles), controls on their own plane (cel), themes as token sets only (neubrutalist), one stroke weight (ligne claire).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

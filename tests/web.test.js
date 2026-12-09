@@ -19,6 +19,8 @@ const listeners = [];
 
 /** Loads the page into the test document and runs the site script against it. */
 async function loadSite({ path = "/", saved = null, languages = ["es-ES"], i18nOk = true } = {}) {
+  // A test may load the page twice: wrap the real addEventListener, not the previous spy.
+  if (vi.isMockFunction(document.addEventListener)) document.addEventListener.mockRestore();
   window.happyDOM.setURL(`https://garmin-health-widget.vercel.app${path}`);
   // Without the stylesheet and script tags: the test runs the script itself and loads nothing over the network.
   const page = new DOMParser().parseFromString(
@@ -136,6 +138,49 @@ describe("language", () => {
   it("still shows the page, in the Spanish of the HTML, when the translations fail to load", async () => {
     await loadSite({ path: "/en", i18nOk: false });
     expect(document.querySelector("h1").textContent).toBe(dicts.es.hero.title);
+  });
+});
+
+describe("install steps", () => {
+  let observed;
+  beforeEach(() => {
+    observed = null;
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback) {
+          observed = { callback, targets: [] };
+        }
+        observe(el) {
+          observed.targets.push(el);
+        }
+      },
+    );
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("starts at step 1 and marks it as the current one", async () => {
+    await loadSite();
+    const steps = [...document.querySelectorAll(".steps > li")];
+    expect(observed.targets).toEqual(steps);
+    expect(document.querySelector(".steps").hasAttribute("data-tracking")).toBe(true);
+    expect(steps[0].getAttribute("aria-current")).toBe("step");
+    for (const el of document.querySelectorAll("[data-step-num]")) expect(el.textContent).toBe("1");
+    expect(document.querySelector(".step-now [data-step-title]").textContent).toBe(dicts.es.install.s1.t);
+  });
+
+  it("follows the step crossing the middle of the screen", async () => {
+    await loadSite({ path: "/en" });
+    const steps = [...document.querySelectorAll(".steps > li")];
+    observed.callback([
+      { target: steps[1], isIntersecting: false },
+      { target: steps[2], isIntersecting: true },
+    ]);
+    expect(steps.map((li) => li.className)).toEqual(["is-done", "is-done", "is-current", "", ""]);
+    expect(steps[2].getAttribute("aria-current")).toBe("step");
+    expect(steps[0].hasAttribute("aria-current")).toBe(false);
+    for (const el of document.querySelectorAll("[data-step-num]")) expect(el.textContent).toBe("3");
+    expect(document.querySelector(".step-bar [data-step-title]").textContent).toBe(dicts.en.install.s3.t);
   });
 });
 

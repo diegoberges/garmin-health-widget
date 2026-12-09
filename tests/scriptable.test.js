@@ -77,24 +77,35 @@ afterEach(() => {
 describe("widget parameter", () => {
   it("defaults to the activity view with a 500 kcal goal", async () => {
     const { get } = await run();
-    expect(get("parseParams")(null)).toEqual({ kcalGoal: 500, health: false });
+    expect(get("parseParams")(null)).toEqual({ kcalGoal: 500, health: false, theme: "auto" });
   });
 
   it("reads the calorie goal and the health view in either language, combined", async () => {
     const { get } = await run();
     const parse = get("parseParams");
-    expect(parse("salud, kcal=600")).toEqual({ kcalGoal: 600, health: true });
-    expect(parse("HEALTH;kcal=750")).toEqual({ kcalGoal: 750, health: true });
+    expect(parse("salud, kcal=600")).toEqual({ kcalGoal: 600, health: true, theme: "auto" });
+    expect(parse("HEALTH;kcal=750")).toEqual({ kcalGoal: 750, health: true, theme: "auto" });
   });
 
   it("keeps the goal positive and ignores unknown tokens", async () => {
     const { get } = await run();
-    expect(get("parseParams")("kcal=0 foo kcal=abc")).toEqual({ kcalGoal: 1, health: false });
+    expect(get("parseParams")("kcal=0 foo kcal=abc tema=rosa")).toEqual({ kcalGoal: 1, health: false, theme: "auto" });
+  });
+
+  it.each([
+    ["tema=color", "color"],
+    ["theme=white", "white"],
+    ["tema=blanco", "white"],
+    ["Theme=Dark, kcal=600", "black"],
+    ["tema=negro", "black"],
+  ])("reads the theme from %s", async (raw, theme) => {
+    const { get } = await run();
+    expect(get("parseParams")(raw).theme).toBe(theme);
   });
 
   it("applies the parameter the widget was configured with", async () => {
     const { get } = await run({ widgetParameter: "kcal=900" });
-    expect(get("PARAMS")).toEqual({ kcalGoal: 900, health: false });
+    expect(get("PARAMS")).toEqual({ kcalGoal: 900, health: false, theme: "auto" });
   });
 });
 
@@ -132,14 +143,15 @@ describe("number formatting", () => {
 
 describe("status colors", () => {
   it.each([
-    [90, "#34C759"],
-    [60, "#A4D65E"],
-    [30, "#FF9F0A"],
-    [10, "#FF453A"],
-    [null, "#8E8E93"],
-  ])("Body Battery %s → %s", async (value, hex) => {
+    [90, "#1E8E3E", "#34C759"],
+    [60, "#4C8A1C", "#94D53C"],
+    [30, "#B35F00", "#FF9F0A"],
+    [10, "#C8261B", "#FF453A"],
+  ])("Body Battery %s → %s on light, %s on dark", async (value, light, dark) => {
     const { get } = await run();
-    expect(get("bbColor")(value).hex).toBe(hex);
+    const color = get("bbColor")(value);
+    expect([color.hex, color.dark.hex]).toEqual([light, dark]);
+    expect(get("bbColor")(value, true).hex).toBe(dark);
   });
 
   it.each([
@@ -147,17 +159,49 @@ describe("status colors", () => {
     [65, "#64D2FF"],
     [45, "#FF9F0A"],
     [20, "#FF453A"],
-    [null, "#8E8E93"],
-  ])("sleep score %s → %s", async (value, hex) => {
+  ])("sleep score %s → %s on a dark ground", async (value, hex) => {
     const { get } = await run();
-    expect(get("scoreColor")(value).hex).toBe(hex);
+    expect(get("scoreColor")(value).dark.hex).toBe(hex);
   });
 
-  it("maps HRV status, gray when unknown", async () => {
+  it("is gray when there is no value", async () => {
     const { get } = await run();
-    expect(get("hrvColor")("BALANCED").hex).toBe("#34C759");
-    expect(get("hrvColor")("POOR").hex).toBe("#FF453A");
+    expect(get("bbColor")(null).hex).toBe("#8E8E93");
+    expect(get("scoreColor")(null).hex).toBe("#8E8E93");
     expect(get("hrvColor")(undefined).hex).toBe("#8E8E93");
+  });
+
+  it("maps HRV status", async () => {
+    const { get } = await run();
+    expect(get("hrvColor")("BALANCED").dark.hex).toBe("#34C759");
+    expect(get("hrvColor")("POOR").dark.hex).toBe("#FF453A");
+  });
+
+  it("uses one fixed colour when the theme is chosen", async () => {
+    const { get: black } = await run({ widgetParameter: "tema=negro" });
+    expect(black("bbColor")(90)).toEqual({ hex: "#34C759", alpha: 1 });
+    const { get: white } = await run({ widgetParameter: "theme=white" });
+    expect(white("bbColor")(90)).toEqual({ hex: "#1E8E3E", alpha: 1 });
+  });
+});
+
+describe("themes", () => {
+  it("follows light and dark mode by default", async () => {
+    const { get } = await run();
+    const ink = get("ink")(0.5);
+    expect([ink.hex, ink.alpha, ink.dark.hex]).toEqual(["#13294B", 0.5, "#FFFFFF"]);
+    expect(get("themed")("bg", 1, 1).dark.hex).toBe("#0D1016");
+    expect(get("drawn")("steps").hex).toBe("#317DE9");
+  });
+
+  it.each([
+    ["tema=color", "#B4DDF6", "#1A4FB0"],
+    ["theme=black", "#1B2029", "#4A93FE"],
+    ["tema=blanco", "#FFFFFF", "#1D5FD0"],
+  ])("draws %s in its own colours", async (widgetParameter, bg, steps) => {
+    const { get } = await run({ widgetParameter });
+    expect(get("themed")("bg", 1, 0)).toEqual({ hex: bg, alpha: 1 });
+    expect(get("drawn")("steps").hex).toBe(steps);
   });
 });
 
@@ -388,6 +432,16 @@ describe("widgets", () => {
     expect(script.setWidget).toHaveBeenCalledOnce();
   });
 
+  it.each([
+    ["tema=color", "medium"],
+    ["salud, tema=color", "large"],
+    ["health, theme=black", "small"],
+    ["theme=white", "large"],
+  ])("builds a widget with %s (%s)", async (widgetParameter, widgetFamily) => {
+    const { script } = await run({ keychain: withKey, widgetFamily, widgetParameter, route: garmin() });
+    expect(script.setWidget).toHaveBeenCalledOnce();
+  });
+
   it("writes Body Battery, sleep and HRV on the inline health widget", async () => {
     const { texts } = await run({
       keychain: withKey,
@@ -496,7 +550,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 2.0.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 2.1.0)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -504,7 +558,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("2.0.0") }),
+        route: () => ({ status: 200, body: source("2.1.0") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

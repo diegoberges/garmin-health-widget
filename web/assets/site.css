@@ -446,7 +446,10 @@ kbd {
   border: 1px solid #3a3f48;
   background: #1d2128ee;
   color: #e6e9ee;
-  font: 600 0.8rem / 1 inherit;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
   cursor: pointer;
 }
 .copy-button[data-copied] {

@@ -76,8 +76,6 @@
       "linter": {
         "rules": {
           "a11y": {
-            "useHeadingContent": "off",
-            "useAnchorContent": "off",
             "useSemanticElements": "off"
           }
         }

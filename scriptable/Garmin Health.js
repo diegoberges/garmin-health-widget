@@ -280,7 +280,7 @@ async function fetchData() {
   const syncedAt = (day.wellnessChronology || bbDay.wellnessChronology)?.endTimestampLocal;
 
   // Body Battery series for today: [[timestamp, level], ...], downsampled to ≤ 96 points.
-  const raw = (bbReport?.[0]?.bodyBatteryValuesArray || []).filter((v) => v && v[1] != null);
+  const raw = (bbReport?.[0]?.bodyBatteryValuesArray || []).filter((v) => v?.[1] != null);
   const stride = Math.max(1, Math.ceil(raw.length / 96));
   const bbSeries = raw.filter((_, i) => i % stride === 0 || i === raw.length - 1);
 
@@ -603,7 +603,8 @@ function activityStats(parent, d, big) {
   parent.spacing = big > 18 ? 6 : 3;
   statBlock(parent, T.steps, fmtInt(d.steps), fmtInt(d.stepGoal), "", C_STEPS, big);
   statBlock(parent, T.active, fmtInt(d.kcalActive), fmtInt(PARAMS.kcalGoal), "kcal", C_KCAL, big);
-  const intLabel = `${T.intensity} · ${T.week}${d.intensityToday ? ` (+${d.intensityToday} ${T.today})` : ""}`;
+  const today = d.intensityToday ? ` (+${d.intensityToday} ${T.today})` : "";
+  const intLabel = `${T.intensity} · ${T.week}${today}`;
   statBlock(parent, intLabel, fmt(d.intensityWeek), fmt(d.intensityGoal), T.min, C_INT, big);
 }
 
@@ -718,6 +719,7 @@ function buildLarge(d, stale) {
 
   // Everything else, 2 columns
   const hrvText = d.hrv == null ? dash : `${d.hrv} ms · ${T.hrvStatus[d.hrvStatus] || dash}`;
+  const spo2Text = d.spo2 == null ? dash : `${d.spo2}%`;
   const tiles = [
     [
       "moon.zzz.fill",
@@ -731,12 +733,7 @@ function buildLarge(d, stale) {
     ["figure.stairs", new Color("#BF5AF2"), T.floors, d.floors == null ? dash : `${d.floors}/${fmt(d.floorGoal)}`],
     ["map.fill", C_STEPS, T.distance, fmtKm(d.distance)],
     ["flame.fill", C_KCAL, T.totalKcal, d.kcalTotal == null ? dash : `${fmtInt(d.kcalTotal)} kcal`],
-    [
-      "lungs.fill",
-      new Color("#64D2FF"),
-      T.spo2,
-      `${d.spo2 == null ? dash : `${d.spo2}%`} · ${fmt(d.respiration)} ${T.rpm}`,
-    ],
+    ["lungs.fill", new Color("#64D2FF"), T.spo2, `${spo2Text} · ${fmt(d.respiration)} ${T.rpm}`],
   ];
   for (let i = 0; i < tiles.length; i += 2) {
     const r = w.addStack();

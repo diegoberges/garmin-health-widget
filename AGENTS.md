@@ -27,7 +27,7 @@ widget, instalación, datos disponibles en la API, FAQ. Esta guía es lo que nec
 ```
 scriptable/Garmin Health.js   El widget: un único script para todos los tamaños (≈1100 líneas)
 scriptable/install.js         Instalador que el usuario pega en Scriptable (descarga el script de main)
-web/index.html                Web: un único HTML para todos los idiomas, textos vacíos rellenados por JS
+web/index.html                Web: un único HTML con los textos en español; app.js los traduce
 web/assets/app.js             Carga de traducciones + botón de copiar el instalador
 web/assets/site.css           Estilos de la web
 web/i18n/{es,en}.json         Textos de la web
@@ -68,10 +68,8 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
 - `noUndeclaredVariables` activado. Los globales de Scriptable están declarados en el override de `scriptable/**`;
   si el script usa una API nueva de Scriptable (p. ej. `Notification`, `Location`), añádela ahí y a
   `tests/scriptable-env.js`.
-- Reglas desactivadas, pendientes del trabajo de diseño/contenido:
-  - `web/index.html`: `useHeadingContent`, `useAnchorContent`, `useSemanticElements`. Títulos y enlaces están vacíos
-    en el HTML y los rellena `app.js`: sin JS (y para algunos crawlers) la página no tiene texto. Mejor solución:
-    poner el texto en español en el HTML y reactivar las reglas.
+- Reglas desactivadas:
+  - `web/index.html`: `useSemanticElements` (el acordeón de la FAQ es un `div role="group"`).
   - CSS: `noDescendingSpecificity` (4 reglas; reordenarlas puede cambiar la cascada).
 - **Cuidado con `biome lint --write --unsafe`:** `useMathMinMax` convierte comparaciones de strings en
   `Math.min(...)` y devuelve `NaN` (pasó con las fechas `yyyy-MM-dd` de `fetchData`, ahora con `biome-ignore`).
@@ -125,8 +123,12 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
   confianza de nuestros JSON: enlaces, `<strong>`, `<kbd>`) o `data-i18n-attr="attr: clave; attr2: clave2"`.
 - Idioma: primer segmento de la ruta (`/es`, `/en`) → elección guardada en `localStorage.lang` → idiomas del navegador
   → inglés. El `body` está oculto (`visibility: hidden`) hasta que se aplica la traducción (`html.i18n-ready`).
-- **Al añadir un texto:** clave en `es.json` y en `en.json`. Los tests fallan si las claves de los dos idiomas no
-  coinciden, si alguna está vacía o si el HTML usa una clave que no existe.
+- El HTML lleva **el texto en español escrito dentro** (también `<title>`, `content` de las meta y `aria-label`), para
+  que la página tenga contenido sin JS, para buscadores y para que Sonar/Biome no vean títulos vacíos. `app.js` lo
+  sobrescribe con el idioma elegido.
+- **Al añadir o cambiar un texto:** clave en `es.json` y en `en.json`, **y el mismo texto en español en el HTML**. Los
+  tests fallan si las claves de los dos idiomas no coinciden, si alguna está vacía, si el HTML usa una clave que no
+  existe o si el texto del HTML no coincide con `es.json` (se comparan con los espacios colapsados).
 - Botón de copiar: Invoker Commands (`command="--copy"`, `commandfor="installer"`) con alternativa por `click`. Al
   repetirse el mismo resultado añade un espacio duro (U+00A0) para que VoiceOver lo vuelva a anunciar.
 - Si cambias el instalador, cámbialo en los cuatro sitios: `scriptable/install.js`, el `<pre>` de `web/index.html`,
@@ -139,5 +141,10 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
   `install.js`, `explore/**` ni HTML/CSS/JSON.
 - El análisis es desde la CI (`SONAR_TOKEN` en los secretos del repo). El *Automatic Analysis* de SonarCloud tiene
   que estar desactivado o el scanner falla.
-- El quality gate mide el **código nuevo** del PR: lo que toques necesita tests (≥ 80 % de cobertura) y sin issues
-  nuevos.
+- El quality gate mide el **código nuevo** del PR: cobertura ≥ 80 %, duplicación ≤ 3 % y rating A en fiabilidad,
+  seguridad y mantenibilidad. Un solo bug nuevo (aunque sea en CSS o HTML) deja el gate en rojo.
+- Ver los issues de un PR sin token (el proyecto es público):
+  `curl -s "https://sonarcloud.io/api/issues/search?componentKeys=diegoberges_garmin-health-widget&pullRequest=N&resolved=false"`
+  y el estado del gate en `api/qualitygates/project_status?projectKey=diegoberges_garmin-health-widget&pullRequest=N`.
+- Sonar también señala cosas que Biome no ve: plantillas anidadas (`S4624`, extrae a una variable), valores CSS
+  inválidos (p. ej. `inherit` dentro de un shorthand como `font`) y accesibilidad del HTML.

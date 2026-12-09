@@ -77,6 +77,25 @@ describe("translation files", () => {
       for (const key of used) expect(typeof lookup(dicts[lang], key), `${lang}: ${key}`).toBe("string");
     }
   });
+  it("match the Spanish texts written in the HTML, so the page has content without JavaScript", () => {
+    const page = new DOMParser().parseFromString(html, "text/html");
+    const squash = (text) => text.replace(/\s+/g, " ").trim();
+    for (const el of page.querySelectorAll("[data-i18n]")) {
+      expect(squash(el.textContent), el.dataset.i18n).toBe(squash(lookup(dicts.es, el.dataset.i18n)));
+    }
+    const wrapper = page.createElement("div");
+    for (const el of page.querySelectorAll("[data-i18n-html]")) {
+      wrapper.innerHTML = lookup(dicts.es, el.dataset.i18nHtml);
+      expect(squash(el.innerHTML), el.dataset.i18nHtml).toBe(squash(wrapper.innerHTML));
+    }
+    for (const el of page.querySelectorAll("[data-i18n-attr]")) {
+      for (const pair of el.dataset.i18nAttr.split(";")) {
+        const [attr, key] = pair.split(":").map((part) => part.trim());
+        expect(el.getAttribute(attr), key).toBe(lookup(dicts.es, key));
+      }
+    }
+    expect(page.title).toBe(dicts.es.meta.title);
+  });
 });
 
 describe("language", () => {
@@ -114,9 +133,9 @@ describe("language", () => {
     expect(localStorage.getItem("lang")).toBe("en");
   });
 
-  it("still shows the page when the translations fail to load", async () => {
-    await loadSite({ i18nOk: false });
-    expect(document.querySelector("h1").textContent).toBe("");
+  it("still shows the page, in the Spanish of the HTML, when the translations fail to load", async () => {
+    await loadSite({ path: "/en", i18nOk: false });
+    expect(document.querySelector("h1").textContent).toBe(dicts.es.hero.title);
   });
 });
 

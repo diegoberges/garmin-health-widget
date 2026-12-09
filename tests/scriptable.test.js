@@ -143,10 +143,10 @@ describe("number formatting", () => {
 
 describe("status colors", () => {
   it.each([
-    [90, "#1E8E3E", "#34C759"],
-    [60, "#4C8A1C", "#94D53C"],
-    [30, "#B35F00", "#FF9F0A"],
-    [10, "#C8261B", "#FF453A"],
+    [90, "#05773B", "#27D271"],
+    [60, "#4D7800", "#94D53C"],
+    [30, "#875900", "#E6A400"],
+    [10, "#B02B27", "#FF655A"],
   ])("Body Battery %s → %s on light, %s on dark", async (value, light, dark) => {
     const { get } = await run();
     const color = get("bbColor")(value);
@@ -155,10 +155,10 @@ describe("status colors", () => {
   });
 
   it.each([
-    [85, "#34C759"],
-    [65, "#64D2FF"],
-    [45, "#FF9F0A"],
-    [20, "#FF453A"],
+    [85, "#27D271"],
+    [65, "#00C6E8"],
+    [45, "#E6A400"],
+    [20, "#FF655A"],
   ])("sleep score %s → %s on a dark ground", async (value, hex) => {
     const { get } = await run();
     expect(get("scoreColor")(value).dark.hex).toBe(hex);
@@ -173,15 +173,15 @@ describe("status colors", () => {
 
   it("maps HRV status", async () => {
     const { get } = await run();
-    expect(get("hrvColor")("BALANCED").dark.hex).toBe("#34C759");
-    expect(get("hrvColor")("POOR").dark.hex).toBe("#FF453A");
+    expect(get("hrvColor")("BALANCED").dark.hex).toBe("#27D271");
+    expect(get("hrvColor")("POOR").dark.hex).toBe("#FF655A");
   });
 
   it("uses one fixed colour when the theme is chosen", async () => {
     const { get: black } = await run({ widgetParameter: "tema=negro" });
-    expect(black("bbColor")(90)).toEqual({ hex: "#34C759", alpha: 1 });
+    expect(black("bbColor")(90)).toEqual({ hex: "#27D271", alpha: 1 });
     const { get: white } = await run({ widgetParameter: "theme=white" });
-    expect(white("bbColor")(90)).toEqual({ hex: "#1E8E3E", alpha: 1 });
+    expect(white("bbColor")(90)).toEqual({ hex: "#05773B", alpha: 1 });
   });
 });
 
@@ -550,7 +550,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 2.1.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 2.2.0)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -558,7 +558,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("2.1.0") }),
+        route: () => ({ status: 200, body: source("2.2.0") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

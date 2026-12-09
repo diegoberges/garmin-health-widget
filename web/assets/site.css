@@ -55,6 +55,12 @@
   --w-tile: rgb(255 255 255 / 0.07);
   --w-line: rgb(255 255 255 / 0.08);
   --bb: #94d53c;
+  /* Status colours: our own, the same as the widget's STATUS on a dark ground */
+  --good: #27d271;
+  --info: #00c6e8;
+  --warn: #e6a400;
+  --heart: #f56696;
+  --purple: #b682ed;
   --font: "Archivo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -259,12 +265,16 @@ rect[data-c] {
 circle.track {
   stroke: var(--track);
 }
-.rings .arc {
+/* Our rings are open gauges: 300° from bottom-left, clockwise, the gap at the bottom (pathLength 100 → 83.333) */
+.rings circle,
+.progress circle {
   stroke-linecap: butt;
-  stroke-dasharray: 100 100;
-  stroke-dashoffset: calc(100 - var(--v));
-  transform: rotate(-90deg);
+  stroke-dasharray: 83.333 100;
+  transform: rotate(120deg);
   transform-origin: 50% 50%;
+}
+.rings .arc {
+  stroke-dashoffset: calc((100 - var(--v)) * 0.83333);
 }
 
 /* ---------- Nav ---------- */
@@ -1068,11 +1078,7 @@ header.nav a.lang-switch {
   fill: none;
 }
 .progress .arc {
-  stroke-linecap: butt;
-  stroke-dasharray: 100 100;
   stroke-dashoffset: 0;
-  transform: rotate(-90deg);
-  transform-origin: 50% 50%;
 }
 .steps {
   counter-reset: step;
@@ -1583,12 +1589,12 @@ html:not(.i18n-ready) body {
 }
 @keyframes draw {
   from {
-    stroke-dashoffset: 100;
+    stroke-dashoffset: 83.333;
   }
 }
 @keyframes fill {
   from {
-    stroke-dashoffset: 100;
+    stroke-dashoffset: 83.333;
     opacity: 0;
   }
   1% {
@@ -1600,7 +1606,7 @@ html:not(.i18n-ready) body {
 }
 @keyframes close {
   from {
-    stroke-dashoffset: 100;
+    stroke-dashoffset: 83.333;
     opacity: 0;
   }
   1% {

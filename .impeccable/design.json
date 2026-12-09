@@ -779,32 +779,32 @@
       "parameter": "tema=blanco|negro|color or theme=white|black|color; default follows iOS light/dark",
       "status": {
         "good": [
-          "#1e8e3e",
-          "#34c759"
+          "#05773b",
+          "#27d271"
         ],
         "fair": [
-          "#4c8a1c",
+          "#4d7800",
           "#94d53c"
         ],
         "info": [
-          "#0a6fa8",
-          "#64d2ff"
+          "#00738d",
+          "#00c6e8"
         ],
         "warn": [
-          "#b35f00",
-          "#ff9f0a"
+          "#875900",
+          "#e6a400"
         ],
         "bad": [
-          "#c8261b",
-          "#ff453a"
+          "#b02b27",
+          "#ff655a"
         ],
         "heart": [
-          "#c21f4a",
-          "#ff375f"
+          "#ab285c",
+          "#f56696"
         ],
         "purple": [
-          "#7b35b8",
-          "#bf5af2"
+          "#7a41af",
+          "#b682ed"
         ]
       }
     }

@@ -13,7 +13,9 @@
       "!pnpm-lock.yaml",
       "!**/*.md",
       "!!**/.claude",
-      "!!**/.impeccable"
+      "!!**/.impeccable",
+      "!!**/.agents",
+      "!skills-lock.json"
     ]
   },
   "formatter": {

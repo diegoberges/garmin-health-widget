@@ -76,7 +76,7 @@ In Scriptable tap **+**, paste this installer ([`scriptable/install.js`](scripta
 const url = "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 const code = await new Request(url).loadString();
 let fm = FileManager.local();
-try { fm = FileManager.iCloud(); fm.documentsDirectory(); } catch (e) { fm = FileManager.local(); }
+try { fm = FileManager.iCloud(); fm.documentsDirectory(); } catch { fm = FileManager.local(); }
 fm.writeString(fm.joinPath(fm.documentsDirectory(), "Garmin Health.js"), code);
 const a = new Alert();
 const es = String(Device.language()).toLowerCase().startsWith("es");
@@ -268,8 +268,22 @@ web/index.html                Website (one HTML for every language)
 web/assets/app.js             Translation loading and copy button
 web/i18n/{es,en}.json         Website texts
 vercel.json                   Vercel deployment (/es and /en → same HTML)
+tests/                        Tests (Vitest) for the website and the widget
 README.en.md                  English README
 ```
+
+## Development
+
+Needs Node 24 and pnpm. Every change goes through a pull request: CI runs four required checks and `main` refuses the merge until they are green.
+
+```bash
+pnpm install
+pnpm lint            # Biome: lint for JS, CSS, HTML and JSON
+pnpm format          # Biome: format (CI only checks: pnpm format:check)
+pnpm test            # Vitest; pnpm test:coverage adds coverage (80 % minimum)
+```
+
+The widget is tested as is, as a single file: the tests mock the Scriptable APIs (`tests/scriptable-env.js`). The fourth check is the [SonarCloud](https://sonarcloud.io/project/overview?id=diegoberges_garmin-health-widget) quality gate.
 
 ## Security
 

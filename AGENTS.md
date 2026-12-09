@@ -1,0 +1,143 @@
+# Garmin Health Widget: guía para agentes
+
+Widgets de iPhone (pantalla de inicio y de bloqueo) con los datos de Garmin Connect, hechos con **un único script de
+[Scriptable](https://scriptable.app)** que lee la **Personal API oficial de Garmin**. Corre entero en el iPhone: sin
+servidor ni cuenta de desarrollador. Además hay una **web estática** con las instrucciones (es/en), desplegada en
+Vercel: <https://garmin-health-widget.vercel.app>.
+
+Los README (`README.md` en español, `README.en.md` en inglés) son la documentación para usuarios: qué muestra cada
+widget, instalación, datos disponibles en la API, FAQ. Esta guía es lo que necesita quien trabaja en el código.
+
+## Reglas de trabajo
+
+- **Todo cambio va por pull request.** Nunca push directo a `main`: está protegida (PR obligatorio, también para
+  admins, sin aprobaciones necesarias). Crea una rama, abre el PR y no lo mergees tú.
+- **`main` bloquea el merge hasta que los 4 checks estén en verde:** `Lint`, `Format`, `Tests`, `SonarCloud`
+  (`.github/workflows/ci.yml`). Si añades o renombras un job requerido, actualiza también la protección de rama
+  (`gh api -X PUT repos/diegoberges/garmin-health-widget/branches/main/protection`).
+- Los jobs de la CI son **independientes a propósito**: no uses `needs` entre checks requeridos, porque GitHub da por
+  superado un job requerido que se salta.
+- Antes de subir: `pnpm lint && pnpm format:check && pnpm test:coverage`.
+- Idiomas: código, comentarios, commits y nombres en **inglés**. Los textos visibles van **siempre en los dos idiomas**
+  (es y en), tanto en la web como en el widget. Los README existen en los dos idiomas: si cambias uno, cambia el otro.
+- Mensajes de commit al estilo Conventional Commits (`feat:`, `fix:`, `chore:`, `test:`, `docs:`).
+
+## Estructura
+
+```
+scriptable/Garmin Health.js   El widget: un único script para todos los tamaños (≈1100 líneas)
+scriptable/install.js         Instalador que el usuario pega en Scriptable (descarga el script de main)
+web/index.html                Web: un único HTML para todos los idiomas, textos vacíos rellenados por JS
+web/assets/app.js             Carga de traducciones + botón de copiar el instalador
+web/assets/site.css           Estilos de la web
+web/i18n/{es,en}.json         Textos de la web
+tests/                        Vitest: scriptable-env.js (mocks de Scriptable), scriptable.test.js, web.test.js
+explore/explore.py            Explorador local de la Personal API (Python, solo stdlib; no se despliega)
+vercel.json                   Despliegue: sirve web/, /es y /en reescriben a /, sin install ni build
+```
+
+Ignorado por git y con datos personales: `.env` (`GARMIN_API_KEY`), `secrets/` (token), `data/` (volcados de la API).
+No los leas salvo que haga falta, y nunca los subas ni los copies en tests o fixtures.
+
+## Stack y comandos
+
+Node 24 + **pnpm** (versión fijada en `packageManager`). No uses npm ni yarn.
+
+| Pieza | Uso |
+|---|---|
+| **Biome 2** (`biome.json`) | Lint y formato de JS, CSS, HTML y JSON. Los `.md` quedan fuera |
+| **Vitest 5** + `@vitest/coverage-v8` | Tests y cobertura (umbral 80 % en `vitest.config.js`) |
+| **happy-dom** | DOM para los tests de la web (`// @vitest-environment happy-dom`) |
+| **SonarCloud** | Proyecto `diegoberges_garmin-health-widget`, org `diegoberges`, quality gate esperado en la CI |
+
+```bash
+pnpm install
+pnpm lint            # biome lint (la CI añade --error-on-warnings: un aviso también falla)
+pnpm format          # biome format --write
+pnpm format:check    # lo que comprueba la CI
+pnpm test            # vitest run
+pnpm test:coverage   # + coverage/lcov.info para SonarCloud
+```
+
+La web no tiene build: Vercel sirve `web/` tal cual (`installCommand: ""`, `buildCommand: ""`). Para verla en local
+basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `/es` y `/en` solo existen en Vercel.
+
+### Configuración de Biome a tener en cuenta
+
+- Estilo: comillas dobles, punto y coma, 2 espacios, 120 columnas (el estilo que ya tenía el código).
+- `noUndeclaredVariables` activado. Los globales de Scriptable están declarados en el override de `scriptable/**`;
+  si el script usa una API nueva de Scriptable (p. ej. `Notification`, `Location`), añádela ahí y a
+  `tests/scriptable-env.js`.
+- Reglas desactivadas, pendientes del trabajo de diseño/contenido:
+  - `web/index.html`: `useHeadingContent`, `useAnchorContent`, `useSemanticElements`. Títulos y enlaces están vacíos
+    en el HTML y los rellena `app.js`: sin JS (y para algunos crawlers) la página no tiene texto. Mejor solución:
+    poner el texto en español en el HTML y reactivar las reglas.
+  - CSS: `noDescendingSpecificity` (4 reglas; reordenarlas puede cambiar la cascada).
+- **Cuidado con `biome lint --write --unsafe`:** `useMathMinMax` convierte comparaciones de strings en
+  `Math.min(...)` y devuelve `NaN` (pasó con las fechas `yyyy-MM-dd` de `fetchData`, ahora con `biome-ignore`).
+  Revisa el diff de cualquier autofix inseguro.
+- El formateador de HTML respeta el contenido de `<pre>` (el instalador de la web), pero escribe `<pre\n><code>`:
+  es intencionado, no lo "arregles".
+
+## El widget (`scriptable/Garmin Health.js`)
+
+- **Se distribuye desde `main`.** El instalador y la opción *Buscar actualización* descargan
+  `raw.githubusercontent.com/.../main/scriptable/Garmin%20Health.js`. **Mergear en `main` es publicar** a todos los
+  usuarios que actualicen. La actualización solo se acepta si el archivo contiene `Garmin Health widget` (comentario de
+  la cabecera): no lo quites.
+- **`VERSION`** (`const VERSION = "x.y.z"`): súbela en cada cambio del script que llegue a los usuarios. La
+  autoactualización la lee con una regex, así que mantén ese formato exacto.
+- Tiene que seguir siendo **un solo archivo sin `import`/`export`**: Scriptable lo ejecuta como el cuerpo de una
+  función async (por eso hay `await` de primer nivel). Las tres primeras líneas son metadatos de Scriptable: no las
+  muevas.
+- Corre en JavaScriptCore de iOS 16+: ES2020+ está bien (`?.`, `??`, `catch {}`), sin APIs de Node ni del navegador.
+- Flujo: `config.runsInWidget` → `runInWidget()` (pinta el widget según `config.widgetFamily`); si no, `runInApp()`
+  (menú con vistas previas, ver datos, cambiar clave y buscar actualización). El orden del menú lo usan los tests por
+  índice.
+- API: la Personal API Key (Keychain `garmin_health_api_key`) se cambia por un token JWT de 24 h (Keychain
+  `garmin_health_token`). Peticiones secuenciales a propósito (la primera obtiene el token). Reintenta 5xx hasta 3
+  veces, renueva el token una vez ante 401 y, si el endpoint de tokens falla, reutiliza el anterior si le queda más de
+  1 min. Si todo falla, pinta la caché (`garmin-health-cache.json`) marcada con ⚠︎.
+- `fetchData()` es el modelo de datos del widget: aquí se decide qué se muestra. Intensidad = moderados + 2 ×
+  vigorosos (como Garmin); la semana empieza el lunes; la serie de Body Battery se reduce a ≤ 96 puntos.
+- Parámetro del widget: `kcal=N` (objetivo de calorías activas, por defecto 500) y `salud`/`health` (vista de salud).
+- Textos en el objeto `T` (`es`/`en`, según `Device.language()`), incluidos separadores decimales y de miles.
+
+### Cómo se testea
+
+Un plugin de `vitest.config.js` envuelve el archivo en `export default async function runScript() { … }` sin
+cambiar los números de línea (la cobertura apunta al archivo real) y devuelve `get(name)` para leer cualquier función
+interna. Cada `run()` del test ejecuta el script completo contra los mocks de `tests/scriptable-env.js`:
+
+- `installScriptable({ language, runsInWidget, widgetFamily, widgetParameter, keychain, files, route, alerts, alertText })`.
+- `route(url, req)` responde a cada `Request` con `{ status, body }`; `garmin(overrides)` en el test simula una API sana.
+- Los objetos de dibujo (`ListWidget`, `DrawContext`, `Font`…) son stubs permisivos que registran cada `addText` en
+  `texts`: compara textos, no píxeles.
+- La fecha está fijada al miércoles 9 de dic. de 2026 (fake timers solo de `Date`).
+- Para probar funciones sueltas sin que la carga del script haga peticiones, ejecuta en modo app con el menú
+  cancelado: `run({ runsInWidget: false, ... })`.
+
+Los datos de prueba son sintéticos: no uses los volcados de `data/`.
+
+## La web (`web/`)
+
+- Un único `index.html` para los dos idiomas. Los elementos llevan `data-i18n` (texto), `data-i18n-html` (HTML de
+  confianza de nuestros JSON: enlaces, `<strong>`, `<kbd>`) o `data-i18n-attr="attr: clave; attr2: clave2"`.
+- Idioma: primer segmento de la ruta (`/es`, `/en`) → elección guardada en `localStorage.lang` → idiomas del navegador
+  → inglés. El `body` está oculto (`visibility: hidden`) hasta que se aplica la traducción (`html.i18n-ready`).
+- **Al añadir un texto:** clave en `es.json` y en `en.json`. Los tests fallan si las claves de los dos idiomas no
+  coinciden, si alguna está vacía o si el HTML usa una clave que no existe.
+- Botón de copiar: Invoker Commands (`command="--copy"`, `commandfor="installer"`) con alternativa por `click`. Al
+  repetirse el mismo resultado añade un espacio duro (U+00A0) para que VoiceOver lo vuelva a anunciar.
+- Si cambias el instalador, cámbialo en los cuatro sitios: `scriptable/install.js`, el `<pre>` de `web/index.html`,
+  `README.md` y `README.en.md`.
+- Las capturas `web/preview.png` y `web/preview-en.png` las usan los README y la imagen OG.
+
+## SonarCloud
+
+- `sonar-project.properties`: fuentes `web`, `scriptable`, `explore`; tests en `tests`. Sin cobertura exigida para
+  `install.js`, `explore/**` ni HTML/CSS/JSON.
+- El análisis es desde la CI (`SONAR_TOKEN` en los secretos del repo). El *Automatic Analysis* de SonarCloud tiene
+  que estar desactivado o el scanner falla.
+- El quality gate mide el **código nuevo** del PR: lo que toques necesita tests (≥ 80 % de cobertura) y sin issues
+  nuevos.

@@ -191,6 +191,12 @@ section {
 }
 
 /* ---------- Rings (SVG, pathLength 100) ---------- */
+.sprite {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+}
 .rings {
   display: block;
   overflow: visible;

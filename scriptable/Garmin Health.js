@@ -21,7 +21,7 @@ const TOKEN_ID = "garmin_health_token";
 const CACHE_FILE = "garmin-health-cache.json";
 const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
-const VERSION = "2.2.0";
+const VERSION = "2.2.1";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
@@ -53,8 +53,9 @@ const THEMES = {
     int: "#146E3F",
   },
 };
-// Drawn images cannot follow light/dark on their own, so the automatic theme draws them in tones that read on both.
-const AUTO_DRAWN = { ink: "#8A94A6", steps: "#317DE9", kcal: "#E76612", int: "#00B057" };
+// Drawn images cannot follow light/dark on their own. The automatic theme draws the rings in the black theme's
+// colours, the same as the website, which also stay vivid on a light ground; the track is a grey that reads on both.
+const AUTO_DRAWN = { ink: "#8A94A6", steps: THEMES.black.steps, kcal: THEMES.black.kcal, int: THEMES.black.int };
 const THEME_NAMES = {
   blanco: "white",
   white: "white",

@@ -30,46 +30,106 @@ const C_INT = new Color("#A6FF00");
 
 // ---------- Language (Spanish or English, from the iPhone's language) ----------
 
-const LANG = String(Device.language() || "en").toLowerCase().startsWith("es") ? "es" : "en";
+const LANG = String(Device.language() || "en")
+  .toLowerCase()
+  .startsWith("es")
+  ? "es"
+  : "en";
 const T = {
   es: {
     keyTitle: "Clave de Garmin",
-    keyMessage: "Pega tu Personal API Key (Garmin Connect web → Settings → Personal API Key).\nSe guarda en el Keychain del iPhone.",
-    save: "Guardar", cancel: "Cancelar", close: "Cerrar",
-    steps: "Pasos", active: "Calorías activas", intensity: "Intensidad", week: "semana", today: "hoy",
-    sleep: "Sueño", rest: "Reposo", stress: "Estrés", weeklyHrv: "HRV semanal", sleepQuality: "Calidad sueño",
-    floors: "Pisos", distance: "Distancia", totalKcal: "Calorías totales", spo2: "SpO2 · Resp.",
-    bpm: "lpm", rpm: "rpm", min: "min", decimal: ",", thousands: ".",
+    keyMessage:
+      "Pega tu Personal API Key (Garmin Connect web → Settings → Personal API Key).\nSe guarda en el Keychain del iPhone.",
+    save: "Guardar",
+    cancel: "Cancelar",
+    close: "Cerrar",
+    steps: "Pasos",
+    active: "Calorías activas",
+    intensity: "Intensidad",
+    week: "semana",
+    today: "hoy",
+    sleep: "Sueño",
+    rest: "Reposo",
+    stress: "Estrés",
+    weeklyHrv: "HRV semanal",
+    sleepQuality: "Calidad sueño",
+    floors: "Pisos",
+    distance: "Distancia",
+    totalKcal: "Calorías totales",
+    spo2: "SpO2 · Resp.",
+    bpm: "lpm",
+    rpm: "rpm",
+    min: "min",
+    decimal: ",",
+    thousands: ".",
     hrvStatus: { BALANCED: "Equilibrada", UNBALANCED: "Desequil.", LOW: "Baja", POOR: "Deficiente" },
     sleepQual: { EXCELLENT: "Excelente", GOOD: "Bueno", FAIR: "Aceptable", POOR: "Malo" },
-    retrying: "reintentando", usingCache: "Usando caché",
-    updateFailed: "No se pudo actualizar", upToDate: "Ya tienes la última versión", updated: "Actualizado",
+    retrying: "reintentando",
+    usingCache: "Usando caché",
+    updateFailed: "No se pudo actualizar",
+    upToDate: "Ya tienes la última versión",
+    updated: "Actualizado",
     installed: (r, v) => `Instalada: ${r} (antes: ${v})`,
-    pMedium: "Vista previa: mediano", pSmall: "Vista previa: pequeño", pLarge: "Vista previa: grande",
-    pCircular: "Vista previa: bloqueo circular", pRect: "Vista previa: bloqueo rectangular", pInline: "Vista previa: bloqueo en línea",
+    pMedium: "Vista previa: mediano",
+    pSmall: "Vista previa: pequeño",
+    pLarge: "Vista previa: grande",
+    pCircular: "Vista previa: bloqueo circular",
+    pRect: "Vista previa: bloqueo rectangular",
+    pInline: "Vista previa: bloqueo en línea",
     pHealth: "Vista previa: modo salud (mediano)",
-    viewData: "Ver datos (JSON)", cacheError: (e) => `Caché (error: ${e})`, currentData: "Datos actuales",
-    changeKey: "Cambiar clave", checkUpdate: "Buscar actualización",
+    viewData: "Ver datos (JSON)",
+    cacheError: (e) => `Caché (error: ${e})`,
+    currentData: "Datos actuales",
+    changeKey: "Cambiar clave",
+    checkUpdate: "Buscar actualización",
     openToSetKey: "Abre el script en Scriptable para poner tu clave.",
   },
   en: {
     keyTitle: "Garmin key",
-    keyMessage: "Paste your Personal API Key (Garmin Connect web → Settings → Personal API Key).\nIt is stored in the iPhone Keychain.",
-    save: "Save", cancel: "Cancel", close: "Close",
-    steps: "Steps", active: "Active calories", intensity: "Intensity", week: "week", today: "today",
-    sleep: "Sleep", rest: "Resting", stress: "Stress", weeklyHrv: "Weekly HRV", sleepQuality: "Sleep quality",
-    floors: "Floors", distance: "Distance", totalKcal: "Total calories", spo2: "SpO2 · Resp.",
-    bpm: "bpm", rpm: "brpm", min: "min", decimal: ".", thousands: ",",
+    keyMessage:
+      "Paste your Personal API Key (Garmin Connect web → Settings → Personal API Key).\nIt is stored in the iPhone Keychain.",
+    save: "Save",
+    cancel: "Cancel",
+    close: "Close",
+    steps: "Steps",
+    active: "Active calories",
+    intensity: "Intensity",
+    week: "week",
+    today: "today",
+    sleep: "Sleep",
+    rest: "Resting",
+    stress: "Stress",
+    weeklyHrv: "Weekly HRV",
+    sleepQuality: "Sleep quality",
+    floors: "Floors",
+    distance: "Distance",
+    totalKcal: "Total calories",
+    spo2: "SpO2 · Resp.",
+    bpm: "bpm",
+    rpm: "brpm",
+    min: "min",
+    decimal: ".",
+    thousands: ",",
     hrvStatus: { BALANCED: "Balanced", UNBALANCED: "Unbalanced", LOW: "Low", POOR: "Poor" },
     sleepQual: { EXCELLENT: "Excellent", GOOD: "Good", FAIR: "Fair", POOR: "Poor" },
-    retrying: "retrying", usingCache: "Using cache",
-    updateFailed: "Update failed", upToDate: "You already have the latest version", updated: "Updated",
+    retrying: "retrying",
+    usingCache: "Using cache",
+    updateFailed: "Update failed",
+    upToDate: "You already have the latest version",
+    updated: "Updated",
     installed: (r, v) => `Installed: ${r} (was: ${v})`,
-    pMedium: "Preview: medium", pSmall: "Preview: small", pLarge: "Preview: large",
-    pCircular: "Preview: Lock Screen circular", pRect: "Preview: Lock Screen rectangular", pInline: "Preview: Lock Screen inline",
+    pMedium: "Preview: medium",
+    pSmall: "Preview: small",
+    pLarge: "Preview: large",
+    pCircular: "Preview: Lock Screen circular",
+    pRect: "Preview: Lock Screen rectangular",
+    pInline: "Preview: Lock Screen inline",
     pHealth: "Preview: health mode (medium)",
-    viewData: "View data (JSON)", cacheError: (e) => `Cache (error: ${e})`, currentData: "Current data",
-    changeKey: "Change key", checkUpdate: "Check for update",
+    viewData: "View data (JSON)",
+    cacheError: (e) => `Cache (error: ${e})`,
+    currentData: "Current data",
+    changeKey: "Change key",
+    checkUpdate: "Check for update",
     openToSetKey: "Open the script in Scriptable to add your key.",
   },
 }[LANG];
@@ -78,7 +138,10 @@ const T = {
 
 function parseParams(raw) {
   const p = { kcalGoal: DEFAULT_KCAL_GOAL, health: false };
-  for (const token of String(raw || "").toLowerCase().split(/[\s,;]+/).filter(Boolean)) {
+  for (const token of String(raw || "")
+    .toLowerCase()
+    .split(/[\s,;]+/)
+    .filter(Boolean)) {
     const m = token.match(/^kcal=(\d+)$/);
     if (m) p.kcalGoal = Math.max(1, parseInt(m[1], 10));
     if (token === "salud" || token === "health") p.health = true;
@@ -177,7 +240,11 @@ function ymd(date) {
   return f.string(date);
 }
 
-const optional = (promise) => promise.catch((e) => (console.warn(e.message), null));
+const optional = (promise) =>
+  promise.catch((e) => {
+    console.warn(e.message);
+    return null;
+  });
 const intensityOf = (d) => {
   const im = d.intensityMinutes || {};
   return (im.moderate || 0) + 2 * (im.vigorous || 0); // Garmin counts vigorous minutes double
@@ -188,15 +255,18 @@ async function fetchData() {
   const today = ymd(now);
   const yesterday = ymd(new Date(now.getTime() - 86400000));
   const monday = ymd(new Date(now.getTime() - ((now.getDay() + 6) % 7) * 86400000));
+  // biome-ignore lint/complexity/useMathMinMax: these are "yyyy-MM-dd" strings, Math.min would return NaN
   const start = monday < yesterday ? monday : yesterday;
 
   // Sequential on purpose: the first call obtains and caches the token, the rest reuse it.
   const summaries = await api(`/usersummary-service/v2/dailysummaries?startDate=${start}&endDate=${today}`);
   const sleep = await optional(api(`/sleep-service/sleep/dailySleep?date=${today}`));
   const hrv = await optional(api(`/hrv-service/hrv/${today}`));
-  const bbReport = await optional(api(`/wellness-service/wellness/bodyBattery/reports/daily?startDate=${today}&endDate=${today}&chunks=96`));
+  const bbReport = await optional(
+    api(`/wellness-service/wellness/bodyBattery/reports/daily?startDate=${today}&endDate=${today}&chunks=96`),
+  );
 
-  const days = (summaries && summaries.data) || [];
+  const days = summaries?.data || [];
   const day = days.find((d) => d.calendarDate === today) || {};
   // Most recent day with Body Battery (early in the morning it may still be yesterday).
   const bbDay = [...days].reverse().find((d) => d.bodyBattery && d.bodyBattery.latestValue != null) || day;
@@ -205,12 +275,12 @@ async function fetchData() {
   const steps = mv.steps || {};
   const floors = mv.floorsAscended || {};
   const cal = day.calories || {};
-  const hrvSum = (hrv && hrv.hrvSummary) || {};
-  const sleepOverall = (sleep && sleep.sleepScores && sleep.sleepScores.overall) || {};
-  const syncedAt = (day.wellnessChronology || bbDay.wellnessChronology || {}).endTimestampLocal;
+  const hrvSum = hrv?.hrvSummary || {};
+  const sleepOverall = sleep?.sleepScores?.overall || {};
+  const syncedAt = (day.wellnessChronology || bbDay.wellnessChronology)?.endTimestampLocal;
 
   // Body Battery series for today: [[timestamp, level], ...], downsampled to ≤ 96 points.
-  const raw = ((bbReport && bbReport[0] && bbReport[0].bodyBatteryValuesArray) || []).filter((v) => v && v[1] != null);
+  const raw = (bbReport?.[0]?.bodyBatteryValuesArray || []).filter((v) => v?.[1] != null);
   const stride = Math.max(1, Math.ceil(raw.length / 96));
   const bbSeries = raw.filter((_, i) => i % stride === 0 || i === raw.length - 1);
 
@@ -224,11 +294,11 @@ async function fetchData() {
     kcalTotal: cal.burnedTotal ?? null,
     intensityToday: day.intensityMinutes ? intensityOf(day) : null,
     intensityWeek: days.filter((d) => d.calendarDate >= monday).reduce((s, d) => s + intensityOf(d), 0),
-    intensityGoal: (day.intensityMinutes && day.intensityMinutes.goal) ?? null,
-    rhr: (day.heartRate && day.heartRate.restingValue) ?? null,
-    stress: (day.stress && day.stress.avgLevel) ?? null,
-    spo2: (day.pulseOx && day.pulseOx.avgValue) ?? null,
-    respiration: (day.respiration && day.respiration.avgValue) ?? null,
+    intensityGoal: day.intensityMinutes?.goal ?? null,
+    rhr: day.heartRate?.restingValue ?? null,
+    stress: day.stress?.avgLevel ?? null,
+    spo2: day.pulseOx?.avgValue ?? null,
+    respiration: day.respiration?.avgValue ?? null,
     bb: bb.latestValue ?? null,
     bbMin: bb.minValue ?? null,
     bbMax: bb.maxValue ?? null,
@@ -237,7 +307,7 @@ async function fetchData() {
     bbSeries,
     sleepScore: sleepOverall.value ?? null,
     sleepQualifier: sleepOverall.qualifierKey ?? null,
-    sleepSeconds: (sleep && sleep.sleepTimeSeconds) ?? null,
+    sleepSeconds: sleep?.sleepTimeSeconds ?? null,
     hrv: hrvSum.lastNightAvg ?? null,
     hrvWeekly: hrvSum.weeklyAvg ?? null,
     hrvStatus: hrvSum.status ?? null,
@@ -280,11 +350,11 @@ function fmtK(n) {
   if (n == null) return dash;
   if (n < 1000) return String(Math.round(n));
   const k = (n / 1000).toFixed(1);
-  return (k.endsWith(".0") ? k.slice(0, -2) : k.replace(".", T.decimal)) + "k";
+  return `${k.endsWith(".0") ? k.slice(0, -2) : k.replace(".", T.decimal)}k`;
 }
 
 function fmtKm(m) {
-  return m == null ? dash : (m / 1000).toFixed(1).replace(".", T.decimal) + " km";
+  return m == null ? dash : `${(m / 1000).toFixed(1).replace(".", T.decimal)} km`;
 }
 
 function fmtDuration(sec) {
@@ -303,7 +373,14 @@ function bbColor(v) {
 }
 
 function hrvColor(s) {
-  return { BALANCED: new Color("#34C759"), UNBALANCED: new Color("#FF9F0A"), LOW: new Color("#FF9F0A"), POOR: new Color("#FF453A") }[s] || Color.gray();
+  return (
+    {
+      BALANCED: new Color("#34C759"),
+      UNBALANCED: new Color("#FF9F0A"),
+      LOW: new Color("#FF9F0A"),
+      POOR: new Color("#FF453A"),
+    }[s] || Color.gray()
+  );
 }
 
 function scoreColor(v) {
@@ -377,9 +454,13 @@ function activityRings(d, size, opts = {}, mono = false) {
     track: mono ? new Color("#FFFFFF", 0.22) : withAlpha(color, 0.22),
   });
   return ringsImage(
-    [mk(ratio(d.steps, d.stepGoal), C_STEPS), mk(ratio(d.kcalActive, PARAMS.kcalGoal), C_KCAL), mk(ratio(d.intensityWeek, d.intensityGoal), C_INT)],
+    [
+      mk(ratio(d.steps, d.stepGoal), C_STEPS),
+      mk(ratio(d.kcalActive, PARAMS.kcalGoal), C_KCAL),
+      mk(ratio(d.intensityWeek, d.intensityGoal), C_INT),
+    ],
     size,
-    opts
+    opts,
   );
 }
 
@@ -448,7 +529,8 @@ function ringImage(value, { size, lineWidth, color, track, textColor, label }) {
   const c = size / 2;
   const r = c - lineWidth / 2 - 1;
   strokeArc(ctx, c, c, r, 0, 360, track, lineWidth, false);
-  if (value != null && value > 0) strokeArc(ctx, c, c, r, 0, Math.max(3, (360 * Math.min(value, 100)) / 100), color, lineWidth);
+  if (value != null && value > 0)
+    strokeArc(ctx, c, c, r, 0, Math.max(3, (360 * Math.min(value, 100)) / 100), color, lineWidth);
   const fontSize = size * (label ? 0.3 : 0.36);
   ctx.setTextAlignedCenter();
   ctx.setTextColor(textColor);
@@ -495,7 +577,12 @@ function footer(w, d, stale, extra = "") {
   f.centerAlignContent();
   if (extra) addText(f, extra, Font.mediumSystemFont(10), GRAY);
   f.addSpacer();
-  addText(f, (stale ? "⚠︎ " : "") + `Sync ${d.syncedAt || dash}`, Font.mediumSystemFont(10), new Color("#FFFFFF", stale ? 0.7 : 0.4));
+  addText(
+    f,
+    `${stale ? "⚠︎ " : ""}Sync ${d.syncedAt || dash}`,
+    Font.mediumSystemFont(10),
+    new Color("#FFFFFF", stale ? 0.7 : 0.4),
+  );
 }
 
 // "Label" small gray, then "value / goal unit" in the ring color (Apple Activity style).
@@ -516,7 +603,8 @@ function activityStats(parent, d, big) {
   parent.spacing = big > 18 ? 6 : 3;
   statBlock(parent, T.steps, fmtInt(d.steps), fmtInt(d.stepGoal), "", C_STEPS, big);
   statBlock(parent, T.active, fmtInt(d.kcalActive), fmtInt(PARAMS.kcalGoal), "kcal", C_KCAL, big);
-  const intLabel = `${T.intensity} · ${T.week}` + (d.intensityToday ? ` (+${d.intensityToday} ${T.today})` : "");
+  const today = d.intensityToday ? ` (+${d.intensityToday} ${T.today})` : "";
+  const intLabel = `${T.intensity} · ${T.week}${today}`;
   statBlock(parent, intLabel, fmt(d.intensityWeek), fmt(d.intensityGoal), T.min, C_INT, big);
 }
 
@@ -618,7 +706,12 @@ function buildLarge(d, stale) {
   bbHead.addSpacer(6);
   addText(bbHead, fmt(d.bb), Font.boldRoundedSystemFont(15), bbColor(d.bb));
   bbHead.addSpacer();
-  addText(bbHead, `+${fmt(d.bbCharged)} / −${fmt(d.bbDrained)} · ${fmt(d.bbMin)}–${fmt(d.bbMax)}`, Font.mediumSystemFont(10), GRAY);
+  addText(
+    bbHead,
+    `+${fmt(d.bbCharged)} / −${fmt(d.bbDrained)} · ${fmt(d.bbMin)}–${fmt(d.bbMax)}`,
+    Font.mediumSystemFont(10),
+    GRAY,
+  );
   w.addSpacer(3);
   w.addImage(bbChartImage(d.bbSeries, 300, 40, bbColor(d.bb)));
 
@@ -626,15 +719,21 @@ function buildLarge(d, stale) {
 
   // Everything else, 2 columns
   const hrvText = d.hrv == null ? dash : `${d.hrv} ms · ${T.hrvStatus[d.hrvStatus] || dash}`;
+  const spo2Text = d.spo2 == null ? dash : `${d.spo2}%`;
   const tiles = [
-    ["moon.zzz.fill", scoreColor(d.sleepScore), T.sleep, d.sleepScore == null ? dash : `${d.sleepScore} · ${fmtDuration(d.sleepSeconds)}`],
+    [
+      "moon.zzz.fill",
+      scoreColor(d.sleepScore),
+      T.sleep,
+      d.sleepScore == null ? dash : `${d.sleepScore} · ${fmtDuration(d.sleepSeconds)}`,
+    ],
     ["waveform.path.ecg", hrvColor(d.hrvStatus), "HRV", hrvText],
     ["heart.fill", new Color("#FF375F"), T.rest, d.rhr == null ? dash : `${d.rhr} ${T.bpm}`],
     ["brain.head.profile", new Color("#FF9F0A"), T.stress, fmt(d.stress)],
     ["figure.stairs", new Color("#BF5AF2"), T.floors, d.floors == null ? dash : `${d.floors}/${fmt(d.floorGoal)}`],
     ["map.fill", C_STEPS, T.distance, fmtKm(d.distance)],
     ["flame.fill", C_KCAL, T.totalKcal, d.kcalTotal == null ? dash : `${fmtInt(d.kcalTotal)} kcal`],
-    ["lungs.fill", new Color("#64D2FF"), T.spo2, `${d.spo2 == null ? dash : d.spo2 + "%"} · ${fmt(d.respiration)} ${T.rpm}`],
+    ["lungs.fill", new Color("#64D2FF"), T.spo2, `${spo2Text} · ${fmt(d.respiration)} ${T.rpm}`],
   ];
   for (let i = 0; i < tiles.length; i += 2) {
     const r = w.addStack();
@@ -707,7 +806,16 @@ function buildHealthMedium(d, stale, large = false) {
   const left = row.addStack();
   left.layoutVertically();
   const ringSize = large ? 130 : 104;
-  left.addImage(ringImage(d.bb, { size: ringSize, lineWidth: ringSize * 0.1, color: bbColor(d.bb), track: new Color("#FFFFFF", 0.12), textColor: Color.white(), label: "BODY BATTERY" }));
+  left.addImage(
+    ringImage(d.bb, {
+      size: ringSize,
+      lineWidth: ringSize * 0.1,
+      color: bbColor(d.bb),
+      track: new Color("#FFFFFF", 0.12),
+      textColor: Color.white(),
+      label: "BODY BATTERY",
+    }),
+  );
   const range = left.addStack();
   range.size = new Size(ringSize, 0);
   range.addSpacer();
@@ -717,14 +825,38 @@ function buildHealthMedium(d, stale, large = false) {
   const right = row.addStack();
   right.layoutVertically();
   right.spacing = large ? 10 : 5;
-  hMetricRow(right, "moon.zzz.fill", T.sleep, d.sleepScore == null ? dash : `${d.sleepScore} · ${fmtDuration(d.sleepSeconds)}`, scoreColor(d.sleepScore));
-  hMetricRow(right, "waveform.path.ecg", "HRV", d.hrv == null ? dash : `${d.hrv} ms · ${T.hrvStatus[d.hrvStatus] || dash}`, hrvColor(d.hrvStatus));
+  hMetricRow(
+    right,
+    "moon.zzz.fill",
+    T.sleep,
+    d.sleepScore == null ? dash : `${d.sleepScore} · ${fmtDuration(d.sleepSeconds)}`,
+    scoreColor(d.sleepScore),
+  );
+  hMetricRow(
+    right,
+    "waveform.path.ecg",
+    "HRV",
+    d.hrv == null ? dash : `${d.hrv} ms · ${T.hrvStatus[d.hrvStatus] || dash}`,
+    hrvColor(d.hrvStatus),
+  );
   hMetricRow(right, "heart.fill", T.rest, d.rhr == null ? dash : `${d.rhr} ${T.bpm}`, new Color("#FF375F"));
   hMetricRow(right, "brain.head.profile", T.stress, fmt(d.stress), new Color("#FF9F0A"));
   hMetricRow(right, "figure.walk", T.steps, d.steps == null ? dash : `${fmtK(d.steps)} / ${fmtK(d.stepGoal)}`, C_STEPS);
   if (large) {
-    hMetricRow(right, "chart.line.uptrend.xyaxis", T.weeklyHrv, d.hrvWeekly == null ? dash : `${d.hrvWeekly} ms`, hrvColor(d.hrvStatus));
-    hMetricRow(right, "bed.double.fill", T.sleepQuality, T.sleepQual[d.sleepQualifier] || dash, scoreColor(d.sleepScore));
+    hMetricRow(
+      right,
+      "chart.line.uptrend.xyaxis",
+      T.weeklyHrv,
+      d.hrvWeekly == null ? dash : `${d.hrvWeekly} ms`,
+      hrvColor(d.hrvStatus),
+    );
+    hMetricRow(
+      right,
+      "bed.double.fill",
+      T.sleepQuality,
+      T.sleepQual[d.sleepQualifier] || dash,
+      scoreColor(d.sleepScore),
+    );
   }
   w.addSpacer();
   footer(w, d, stale);
@@ -737,7 +869,16 @@ function buildHealthSmall(d, stale) {
   w.setPadding(10, 10, 8, 10);
   const top = w.addStack();
   top.addSpacer();
-  top.addImage(ringImage(d.bb, { size: 86, lineWidth: 9, color: bbColor(d.bb), track: new Color("#FFFFFF", 0.12), textColor: Color.white(), label: "BATTERY" }));
+  top.addImage(
+    ringImage(d.bb, {
+      size: 86,
+      lineWidth: 9,
+      color: bbColor(d.bb),
+      track: new Color("#FFFFFF", 0.12),
+      textColor: Color.white(),
+      label: "BATTERY",
+    }),
+  );
   top.addSpacer();
   w.addSpacer(6);
   const line = w.addStack();
@@ -761,7 +902,16 @@ function buildHealthCircular(d) {
   w.addAccessoryWidgetBackground = true;
   const s = w.addStack();
   s.addSpacer();
-  s.addImage(ringImage(d.bb, { size: 60, lineWidth: 6, color: Color.white(), track: new Color("#FFFFFF", 0.25), textColor: Color.white(), label: null }));
+  s.addImage(
+    ringImage(d.bb, {
+      size: 60,
+      lineWidth: 6,
+      color: Color.white(),
+      track: new Color("#FFFFFF", 0.25),
+      textColor: Color.white(),
+      label: null,
+    }),
+  );
   s.addSpacer();
   return w;
 }
@@ -780,9 +930,16 @@ function buildHealthRectangular(d) {
     });
     l.addSpacer();
   };
-  line([["bolt.fill", fmt(d.bb)], ["moon.zzz.fill", fmt(d.sleepScore)], ["brain.head.profile", fmt(d.stress)]]);
+  line([
+    ["bolt.fill", fmt(d.bb)],
+    ["moon.zzz.fill", fmt(d.sleepScore)],
+    ["brain.head.profile", fmt(d.stress)],
+  ]);
   line([["waveform.path.ecg", d.hrv == null ? `HRV ${dash}` : `HRV ${d.hrv} · ${T.hrvStatus[d.hrvStatus] || dash}`]]);
-  line([["figure.walk", fmtK(d.steps)], ["heart.fill", fmt(d.rhr)]]);
+  line([
+    ["figure.walk", fmtK(d.steps)],
+    ["heart.fill", fmt(d.rhr)],
+  ]);
   return w;
 }
 
@@ -800,23 +957,38 @@ function buildMessage(message) {
 function build(family, d, stale, health = PARAMS.health) {
   if (health) {
     switch (family) {
-      case "small": return buildHealthSmall(d, stale);
+      case "small":
+        return buildHealthSmall(d, stale);
       case "large":
-      case "extraLarge": return buildHealthMedium(d, stale, true);
-      case "accessoryCircular": return buildHealthCircular(d);
-      case "accessoryRectangular": return buildHealthRectangular(d);
-      case "accessoryInline": { const w = new ListWidget(); w.addText(healthLine(d)); return w; }
-      default: return buildHealthMedium(d, stale);
+      case "extraLarge":
+        return buildHealthMedium(d, stale, true);
+      case "accessoryCircular":
+        return buildHealthCircular(d);
+      case "accessoryRectangular":
+        return buildHealthRectangular(d);
+      case "accessoryInline": {
+        const w = new ListWidget();
+        w.addText(healthLine(d));
+        return w;
+      }
+      default:
+        return buildHealthMedium(d, stale);
     }
   }
   switch (family) {
-    case "small": return buildSmall(d, stale);
+    case "small":
+      return buildSmall(d, stale);
     case "large":
-    case "extraLarge": return buildLarge(d, stale);
-    case "accessoryCircular": return buildCircular(d);
-    case "accessoryRectangular": return buildRectangular(d);
-    case "accessoryInline": return buildInline(d);
-    default: return buildMedium(d, stale);
+    case "extraLarge":
+      return buildLarge(d, stale);
+    case "accessoryCircular":
+      return buildCircular(d);
+    case "accessoryRectangular":
+      return buildRectangular(d);
+    case "accessoryInline":
+      return buildInline(d);
+    default:
+      return buildMedium(d, stale);
   }
 }
 
@@ -836,7 +1008,7 @@ async function updateScript() {
     try {
       const icloud = FileManager.iCloud();
       if (icloud.fileExists(icloud.joinPath(icloud.documentsDirectory(), fileName))) fm = icloud;
-    } catch (e) {
+    } catch {
       // iCloud disabled for Scriptable: scripts live in local storage
     }
     fm.writeString(fm.joinPath(fm.documentsDirectory(), fileName), code);
@@ -858,9 +1030,9 @@ async function preview(family, health = false) {
     small: () => w.presentSmall(),
     medium: () => w.presentMedium(),
     large: () => w.presentLarge(),
-    accessoryCircular: () => w.presentAccessoryCircular && w.presentAccessoryCircular(),
-    accessoryRectangular: () => w.presentAccessoryRectangular && w.presentAccessoryRectangular(),
-    accessoryInline: () => w.presentAccessoryInline && w.presentAccessoryInline(),
+    accessoryCircular: () => w.presentAccessoryCircular?.(),
+    accessoryRectangular: () => w.presentAccessoryRectangular?.(),
+    accessoryInline: () => w.presentAccessoryInline?.(),
   }[family];
   await present();
 }
@@ -875,22 +1047,25 @@ async function runInApp() {
     [T.pRect, () => preview("accessoryRectangular")],
     [T.pInline, () => preview("accessoryInline")],
     [T.pHealth, () => preview("medium", true)],
-    [T.viewData, async () => {
-      const { data, error } = await loadData();
-      const shown = data ? { ...data, bbSeries: `${(data.bbSeries || []).length} points` } : data;
-      const a = new Alert();
-      a.title = error ? T.cacheError(error) : T.currentData;
-      a.message = JSON.stringify(shown, null, 1);
-      a.addAction("OK");
-      await a.present();
-    }],
+    [
+      T.viewData,
+      async () => {
+        const { data, error } = await loadData();
+        const shown = data ? { ...data, bbSeries: `${(data.bbSeries || []).length} points` } : data;
+        const a = new Alert();
+        a.title = error ? T.cacheError(error) : T.currentData;
+        a.message = JSON.stringify(shown, null, 1);
+        a.addAction("OK");
+        await a.present();
+      },
+    ],
     [T.changeKey, () => askForKey()],
     [T.checkUpdate, () => updateScript()],
   ];
   const a = new Alert();
   a.title = "Garmin Health";
   a.message = `v${VERSION}`;
-  options.forEach(([label]) => a.addAction(label));
+  for (const [label] of options) a.addAction(label);
   a.addCancelAction(T.close);
   const i = await a.present();
   if (i >= 0) await options[i][1]();

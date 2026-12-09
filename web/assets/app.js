@@ -67,16 +67,19 @@ function report(button, ok) {
   button.setAttribute(ok ? "data-copied" : "data-failed", "");
   button.textContent = ok ? t("copy.done") : t("copy.label");
   requestAnimationFrame(() => (tip.textContent = message));
-  timers.set(button, setTimeout(() => {
-    button.removeAttribute("data-copied");
-    button.removeAttribute("data-failed");
-    button.textContent = t("copy.label");
-    tip.textContent = "";
-  }, 2000));
+  timers.set(
+    button,
+    setTimeout(() => {
+      button.removeAttribute("data-copied");
+      button.removeAttribute("data-failed");
+      button.textContent = t("copy.label");
+      tip.textContent = "";
+    }, 2000),
+  );
 }
 
 async function copy(button, target) {
-  const text = target.innerText.trim();
+  const text = target.textContent.trim();
   if (!text) return;
   try {
     await navigator.clipboard.writeText(text);
@@ -87,9 +90,13 @@ async function copy(button, target) {
 }
 
 if ("CommandEvent" in window) {
-  document.addEventListener("command", (event) => {
-    if (event.command === "--copy") copy(event.source, event.target);
-  }, true);
+  document.addEventListener(
+    "command",
+    (event) => {
+      if (event.command === "--copy") copy(event.source, event.target);
+    },
+    true,
+  );
 } else {
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented) return;

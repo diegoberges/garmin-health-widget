@@ -25,3 +25,6 @@ data/
 .vercel/
 .vercel
 .env*
+
+# Tests
+coverage/

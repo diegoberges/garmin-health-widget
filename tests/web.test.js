@@ -1,0 +1,218 @@
+// @vitest-environment happy-dom
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const read = (path) => readFileSync(resolve(import.meta.dirname, "../web", path), "utf8");
+const html = read("index.html");
+const dicts = { es: JSON.parse(read("i18n/es.json")), en: JSON.parse(read("i18n/en.json")) };
+
+/** Every key path that holds a string, e.g. "hero.title". */
+function keys(obj, prefix = "") {
+  return Object.entries(obj).flatMap(([k, v]) =>
+    typeof v === "object" && v !== null ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`],
+  );
+}
+const lookup = (dict, key) => key.split(".").reduce((o, k) => o?.[k], dict);
+
+const listeners = [];
+
+/** Loads the page into the test document and runs the site script against it. */
+async function loadSite({ path = "/", saved = null, languages = ["es-ES"], i18nOk = true } = {}) {
+  window.happyDOM.setURL(`https://garmin-health-widget.vercel.app${path}`);
+  // Without the stylesheet and script tags: the test runs the script itself and loads nothing over the network.
+  const page = new DOMParser().parseFromString(
+    html.replace(/<link rel="stylesheet"[^>]*>|<script[^>]*><\/script>/g, ""),
+    "text/html",
+  );
+  document.documentElement.className = "";
+  document.documentElement.lang = page.documentElement.lang;
+  document.head.innerHTML = page.head.innerHTML;
+  document.body.innerHTML = page.body.innerHTML;
+  localStorage.clear();
+  if (saved) localStorage.setItem("lang", saved);
+  vi.spyOn(navigator, "languages", "get").mockReturnValue(languages);
+
+  const fetchMock = vi.fn(async (url) => {
+    const lang = url.match(/\/i18n\/(\w+)\.json$/)[1];
+    return i18nOk ? new Response(JSON.stringify(dicts[lang])) : new Response("", { status: 500 });
+  });
+  vi.stubGlobal("fetch", fetchMock);
+
+  const add = document.addEventListener.bind(document);
+  vi.spyOn(document, "addEventListener").mockImplementation((type, fn, opts) => {
+    listeners.push([type, fn, opts]);
+    add(type, fn, opts);
+  });
+
+  vi.resetModules();
+  await import("../web/assets/app.js");
+  await vi.waitFor(() => expect(document.documentElement.classList.contains("i18n-ready")).toBe(true));
+  return { fetchMock };
+}
+
+afterEach(() => {
+  for (const [type, fn, opts] of listeners.splice(0)) document.removeEventListener(type, fn, opts);
+  vi.useRealTimers();
+});
+
+describe("translation files", () => {
+  it("have the same keys in Spanish and English", () => {
+    expect(keys(dicts.en).sort()).toEqual(keys(dicts.es).sort());
+  });
+
+  it("have no empty texts", () => {
+    for (const dict of Object.values(dicts)) {
+      for (const key of keys(dict)) expect(lookup(dict, key), key).not.toBe("");
+    }
+  });
+
+  it("cover every key the page uses", () => {
+    const used = [
+      ...html.matchAll(/data-i18n(?:-html)?="([^"]+)"/g).map((m) => m[1]),
+      ...html.matchAll(/data-i18n-attr="([^"]+)"/g).flatMap((m) => m[1].split(";").map((p) => p.split(":")[1].trim())),
+    ];
+    expect(used.length).toBeGreaterThan(50);
+    for (const lang of ["es", "en"]) {
+      for (const key of used) expect(typeof lookup(dicts[lang], key), `${lang}: ${key}`).toBe("string");
+    }
+  });
+  it("match the Spanish texts written in the HTML, so the page has content without JavaScript", () => {
+    const page = new DOMParser().parseFromString(html, "text/html");
+    const squash = (text) => text.replace(/\s+/g, " ").trim();
+    for (const el of page.querySelectorAll("[data-i18n]")) {
+      expect(squash(el.textContent), el.dataset.i18n).toBe(squash(lookup(dicts.es, el.dataset.i18n)));
+    }
+    const wrapper = page.createElement("div");
+    for (const el of page.querySelectorAll("[data-i18n-html]")) {
+      wrapper.innerHTML = lookup(dicts.es, el.dataset.i18nHtml);
+      expect(squash(el.innerHTML), el.dataset.i18nHtml).toBe(squash(wrapper.innerHTML));
+    }
+    for (const el of page.querySelectorAll("[data-i18n-attr]")) {
+      for (const pair of el.dataset.i18nAttr.split(";")) {
+        const [attr, key] = pair.split(":").map((part) => part.trim());
+        expect(el.getAttribute(attr), key).toBe(lookup(dicts.es, key));
+      }
+    }
+    expect(page.title).toBe(dicts.es.meta.title);
+  });
+});
+
+describe("language", () => {
+  it.each([
+    ["the path", { path: "/en", saved: "es" }, "en"],
+    ["the saved choice", { path: "/", saved: "en", languages: ["es-ES"] }, "en"],
+    ["the browser languages", { path: "/", languages: ["fr-FR", "es-MX"] }, "es"],
+    ["English as fallback", { path: "/", languages: ["fr-FR"] }, "en"],
+  ])("comes from %s", async (_, options, lang) => {
+    const { fetchMock } = await loadSite(options);
+    expect(fetchMock).toHaveBeenCalledWith(`/i18n/${lang}.json`);
+    expect(document.documentElement.lang).toBe(lang);
+  });
+
+  it("fills texts, HTML snippets, attributes and the title", async () => {
+    await loadSite({ path: "/en" });
+    expect(document.querySelector("h1").textContent).toBe(dicts.en.hero.title);
+    expect(document.querySelector('[data-i18n-html="faq.a1"]').innerHTML).toBe(dicts.en.faq.a1);
+    expect(document.querySelector("nav").getAttribute("aria-label")).toBe(dicts.en.nav.label);
+    expect(document.querySelector('meta[name="description"]').getAttribute("content")).toBe(dicts.en.meta.description);
+    expect(document.title).toBe(dicts.en.meta.title);
+  });
+
+  it("points the switch to the other language", async () => {
+    await loadSite({ path: "/es" });
+    const sw = document.querySelector(".lang-switch");
+    expect(sw.getAttribute("href")).toBe("/en");
+    expect(sw.textContent).toBe("EN");
+    expect(sw.lang).toBe("en");
+  });
+
+  it("remembers the language chosen with the switch", async () => {
+    await loadSite({ path: "/es" });
+    document.querySelector(".lang-switch").click();
+    expect(localStorage.getItem("lang")).toBe("en");
+  });
+
+  it("still shows the page, in the Spanish of the HTML, when the translations fail to load", async () => {
+    await loadSite({ path: "/en", i18nOk: false });
+    expect(document.querySelector("h1").textContent).toBe(dicts.es.hero.title);
+  });
+});
+
+describe("copy button", () => {
+  let writeText;
+  const button = () => document.querySelector('button[command="--copy"]');
+  const tip = () => button().nextElementSibling;
+
+  beforeEach(() => {
+    writeText = vi.fn().mockResolvedValue(undefined);
+    vi.spyOn(navigator, "clipboard", "get").mockReturnValue({ writeText });
+  });
+
+  it("copies the installer and confirms it, then resets", async () => {
+    await loadSite({ path: "/es" });
+    vi.useFakeTimers();
+    button().click();
+    await vi.waitFor(() => expect(button().hasAttribute("data-copied")).toBe(true));
+
+    expect(writeText).toHaveBeenCalledWith(document.getElementById("installer").textContent.trim());
+    expect(writeText.mock.calls[0][0]).toMatch(/^const url = "https:\/\/raw\.githubusercontent\.com/);
+    expect(button().textContent).toBe(dicts.es.copy.done);
+    await vi.advanceTimersByTimeAsync(16);
+    expect(tip().textContent).toBe(dicts.es.copy.ok);
+
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(button().hasAttribute("data-copied")).toBe(false);
+    expect(button().textContent).toBe(dicts.es.copy.label);
+    expect(tip().textContent).toBe("");
+  });
+
+  it("says so when the clipboard is not available", async () => {
+    writeText.mockRejectedValue(new Error("denied"));
+    await loadSite({ path: "/en" });
+    button().click();
+    await vi.waitFor(() => expect(button().hasAttribute("data-failed")).toBe(true));
+    expect(button().textContent).toBe(dicts.en.copy.label);
+  });
+
+  it("changes the announcement when the same result repeats, so screen readers read it again", async () => {
+    await loadSite({ path: "/en" });
+    button().click();
+    await vi.waitFor(() => expect(tip().textContent).toBe(dicts.en.copy.ok));
+    button().click();
+    await vi.waitFor(() => expect(tip().textContent).toBe(`${dicts.en.copy.ok}\u00A0`));
+  });
+
+  it("ignores clicks elsewhere, prevented clicks and empty targets", async () => {
+    await loadSite();
+    document.querySelector("h1").click();
+    const prevented = new MouseEvent("click", { bubbles: true, cancelable: true });
+    button().addEventListener("click", (e) => e.preventDefault(), { once: true });
+    button().dispatchEvent(prevented);
+    document.getElementById("installer").textContent = "  ";
+    button().click();
+    await Promise.resolve();
+    expect(writeText).not.toHaveBeenCalled();
+  });
+
+  it("ignores a button whose target is missing", async () => {
+    await loadSite();
+    button().setAttribute("commandfor", "nope");
+    button().click();
+    await Promise.resolve();
+    expect(writeText).not.toHaveBeenCalled();
+  });
+
+  it("uses Invoker Commands where the browser supports them", async () => {
+    vi.stubGlobal("CommandEvent", class {});
+    await loadSite({ path: "/en" });
+    const fire = (command) => {
+      const event = new Event("command");
+      Object.assign(event, { command, source: button() });
+      document.getElementById("installer").dispatchEvent(event);
+    };
+    fire("--other");
+    fire("--copy");
+    await vi.waitFor(() => expect(writeText).toHaveBeenCalledOnce());
+  });
+});

@@ -193,7 +193,7 @@ Density is generous and rhythmic: every section is a whole number of grid module
 - One family, Archivo variable, used across its width axis: expanded heavy headings, condensed tabular figures, normal-width body.
 - A visible 48px grid as the layout module; sections are 2 (phone) or 3 (desktop) modules of padding.
 - Six-stripe full-bleed colour band (two modules tall) in the hero; a thin four-stripe band crowns the footer.
-- Own ring palette with one neutral solid track; square arc ends.
+- Own ring palette with one neutral solid track; square arc ends; every ring is an open 300° gauge with the gap at the bottom.
 - Square controls (2px), rectangular lemon action with navy text, no shadows, no gradients outside the widget tile and the lock-screen device.
 - The widget's three palettes are a contract with the script, recorded below.
 
@@ -228,11 +228,13 @@ The page is near-black with light ink; colour comes only from the three ring col
 
 - **Choice:** the parameter `tema=blanco|negro|color` (or `theme=white|black|color`) fixes a theme. Without it the widget follows iOS light/dark, using white and black text and tile colours through `Color.dynamic`.
 - **Drawn images in the automatic theme:** rings and charts are images and cannot switch with the system, so they use the `AUTO_DRAWN` mid-tones (widget-auto-\*), with a track of widget-auto-ink at 30%.
-- **Status colours** (`STATUS`, widget-only, each [on light ground, on dark ground]): good #1e8e3e / #34c759, fair #4c8a1c / #94d53c, info #0a6fa8 / #64d2ff, warn #b35f00 / #ff9f0a, bad #c8261b / #ff453a, heart #c21f4a / #ff375f, purple #7b35b8 / #bf5af2. Fixed themes use the dark-ground value only on black.
+- **Status colours** (`STATUS`, widget-only, each [on light ground, on dark ground]): good #05773b / #27d271, fair #4d7800 / #94d53c, info #00738d / #00c6e8, warn #875900 / #e6a400, bad #b02b27 / #ff655a, heart #ab285c / #f56696, purple #7a41af / #b682ed. Fixed themes use the dark-ground value only on black.
 - **Web link:** the page's ring colours and track equal the widget's black palette; its mockups use `--w-*` tokens set to that palette, and Body Battery uses the `fair` dark value.
 
 ### Named Rules
 **The Neutral Track Rule.** The empty part of a ring is one solid neutral (page `--track`, widget `track`), never a dimmed copy of the ring's colour. This holds on the page and in every widget theme.
+
+**The Open Gauge Rule.** Rings are never closed circles: each is a 300° gauge starting at the bottom-left and running clockwise, leaving a 60° gap centred at the bottom (web: `pathLength` 100, dash 83.333, `rotate(120deg)`; script: `GAUGE_START` 210°, `GAUGE_SWEEP` 300°). Concentric gauges share the gap, which reads as one notch. Status colours are our own (`STATUS`, page `--good`, `--info`, `--warn`, `--heart`, `--purple`), never the iOS system palette, and mockups show 18:47, not 9:41.
 
 **The Lemon-Is-Not-A-Ring Rule.** Lemon is the action, the band and the selection. It never fills a ring or colours a figure.
 

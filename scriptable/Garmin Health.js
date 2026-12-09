@@ -21,7 +21,7 @@ const TOKEN_ID = "garmin_health_token";
 const CACHE_FILE = "garmin-health-cache.json";
 const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
-const VERSION = "2.1.0";
+const VERSION = "2.2.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
@@ -425,13 +425,13 @@ function fmtDuration(sec) {
 
 // Status colours, each as [on a light ground, on a dark ground].
 const STATUS = {
-  good: ["#1E8E3E", "#34C759"],
-  fair: ["#4C8A1C", "#94D53C"],
-  info: ["#0A6FA8", "#64D2FF"],
-  warn: ["#B35F00", "#FF9F0A"],
-  bad: ["#C8261B", "#FF453A"],
-  heart: ["#C21F4A", "#FF375F"],
-  purple: ["#7B35B8", "#BF5AF2"],
+  good: ["#05773B", "#27D271"],
+  fair: ["#4D7800", "#94D53C"],
+  info: ["#00738D", "#00C6E8"],
+  warn: ["#875900", "#E6A400"],
+  bad: ["#B02B27", "#FF655A"],
+  heart: ["#AB285C", "#F56696"],
+  purple: ["#7A41AF", "#B682ED"],
 };
 
 /** A status colour for text and symbols; `image` gives a fixed one for drawn images. */
@@ -490,16 +490,21 @@ function strokeArc(ctx, cx, cy, r, fromDeg, toDeg, color, width) {
   ctx.strokePath();
 }
 
-// Concentric progress rings. rings: [{ value: 0..n, color, track }]
+// Our rings are open gauges: 300° from bottom-left, clockwise, with the gap at the bottom (same as the website).
+const GAUGE_START = 210;
+const GAUGE_SWEEP = 300;
+const gaugeEnd = (v) => GAUGE_START + Math.max(3, GAUGE_SWEEP * v);
+
+// Concentric progress gauges. rings: [{ value: 0..n, color, track }]
 function ringsImage(rings, size, { width = size * 0.12, gap = size * 0.025, center = null } = {}) {
   const ctx = newCtx(size, size);
   const c = size / 2;
   rings.forEach((ring, i) => {
     const r = c - width / 2 - 1 - i * (width + gap);
     if (r <= width / 2) return;
-    strokeArc(ctx, c, c, r, 0, 360, ring.track, width);
+    strokeArc(ctx, c, c, r, GAUGE_START, GAUGE_START + GAUGE_SWEEP, ring.track, width);
     const v = Math.max(0, Math.min(ring.value, 1));
-    if (v > 0.005) strokeArc(ctx, c, c, r, 0, Math.max(3, 360 * v), ring.color, width);
+    if (v > 0.005) strokeArc(ctx, c, c, r, GAUGE_START, gaugeEnd(v), ring.color, width);
   });
   if (center) {
     const fs = center.size || size * 0.28;
@@ -587,14 +592,14 @@ function bbChartImage(series, w, h, color) {
   return ctx.getImage();
 }
 
-// Legacy single ring with a number inside (health mode).
+// A single gauge with a number inside (health mode).
 function ringImage(value, { size, lineWidth, color, track, textColor, label }) {
   const ctx = newCtx(size, size);
   const c = size / 2;
   const r = c - lineWidth / 2 - 1;
-  strokeArc(ctx, c, c, r, 0, 360, track, lineWidth);
+  strokeArc(ctx, c, c, r, GAUGE_START, GAUGE_START + GAUGE_SWEEP, track, lineWidth);
   if (value != null && value > 0)
-    strokeArc(ctx, c, c, r, 0, Math.max(3, (360 * Math.min(value, 100)) / 100), color, lineWidth);
+    strokeArc(ctx, c, c, r, GAUGE_START, gaugeEnd(Math.min(value, 100) / 100), color, lineWidth);
   const fontSize = size * (label ? 0.3 : 0.36);
   ctx.setTextAlignedCenter();
   ctx.setTextColor(textColor);

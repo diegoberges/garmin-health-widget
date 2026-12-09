@@ -58,17 +58,11 @@ Se pueden combinar: `salud, kcal=600`.
 
 ## Instalación
 
-### 1. Crea tu Personal API Key
-
-En un navegador, entra en [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken), acepta las condiciones, elige la caducidad (**1 año** recomendado) y pulsa *Create*.
-
-> ⚠️ La clave **solo se muestra una vez**. Guárdala en tu gestor de contraseñas.
-
-### 2. Instala Scriptable
+### 1. Instala Scriptable
 
 Desde la [App Store](https://apps.apple.com/app/scriptable/id1405459188).
 
-### 3. Instala el widget
+### 2. Instala el widget
 
 En Scriptable pulsa **+**, pega este instalador ([`scriptable/install.js`](scriptable/install.js)) y pulsa **▶︎**:
 
@@ -90,12 +84,20 @@ await a.present();
 
 Descarga el widget y lo guarda como **Garmin Health**. Después puedes borrar el instalador.
 
+Cuando veas **Instalado ✅**, crea tu clave (paso 3) antes de abrir el script.
+
 <details>
 <summary>Instalación manual</summary>
 
 Copia el contenido de [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.js) en un script nuevo de Scriptable llamado *Garmin Health*, o **copia** (no muevas) el archivo en `iCloud Drive/Scriptable/`.
 
 </details>
+
+### 3. Crea tu Personal API Key
+
+Abre [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken) en Safari en el iPhone o en el navegador del ordenador. Acepta las condiciones, elige la caducidad (**1 año** recomendado) y pulsa *Create*.
+
+> ⚠️ La clave **solo se muestra una vez**: cópiala y pégala en el paso 4 antes de copiar nada más. Si la creas en el ordenador, pásala al iPhone (AirDrop, Notas o la app Contraseñas). Si la pierdes, crea otra.
 
 ### 4. Pon tu clave
 

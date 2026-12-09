@@ -87,18 +87,19 @@
     "eyebrow": "Install",
     "title": "5 steps",
     "s1": {
-      "t": "Create your Garmin Personal API Key",
-      "d": "In a browser, go to <a href=\"https://connect.garmin.com/app/settings/personalApiToken\">Garmin Connect → Settings → Personal API Key</a>, accept the terms, choose an expiration (<strong>1 year</strong> recommended) and tap <kbd>Create</kbd>.",
-      "warn": "<strong>Copy it now:</strong> it is shown only once. Save it in your password manager."
-    },
-    "s2": {
       "t": "Install Scriptable",
       "d": "Get it free from the <a href=\"https://apps.apple.com/app/scriptable/id1405459188\">App Store</a>."
     },
-    "s3": {
+    "s2": {
       "t": "Install the widget with this installer",
       "d": "In Scriptable tap <kbd>+</kbd>, paste this code and tap <kbd>▶︎</kbd>. It downloads the widget from GitHub and saves it as <strong>Garmin Health</strong>. You can delete the installer afterwards.",
+      "next": "When you see <strong>Installed ✅</strong>, create your key (step 3) before opening the script.",
       "manual": "Prefer doing it by hand? Copy <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\">the full script</a> into a new script, or save it to <code>iCloud Drive/Scriptable/</code>."
+    },
+    "s3": {
+      "t": "Create your Garmin Personal API Key",
+      "d": "Open <a href=\"https://connect.garmin.com/app/settings/personalApiToken\">Garmin Connect → Settings → Personal API Key</a> in Safari on your iPhone or in a browser on your computer. Accept the terms, choose an expiration (<strong>1 year</strong> recommended) and tap <kbd>Create</kbd>.",
+      "warn": "<strong>It is shown only once:</strong> copy it and paste it in step 4 before you copy anything else. If you create it on your computer, send it to your iPhone (AirDrop, Notes or the Passwords app). If you lose it, create another one."
     },
     "s4": {
       "t": "Add your key",

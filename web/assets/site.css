@@ -489,16 +489,16 @@ header.nav a.lang-switch {
   }
 }
 @media (max-width: 879px) {
-  /* Phones: rings, figures, band, headline, lead, action */
-  .hero-figure {
-    order: -2;
-  }
+  /* Phones: say what it is first. Headline, lead, action, then the band and the rings as proof */
   .hero-copy > .bands {
-    order: -1;
-    margin-block: 8px 16px;
+    order: 1;
+    margin-block: 24px 8px;
+  }
+  .hero-figure {
+    order: 2;
   }
   .hero-rings {
-    inline-size: min(58vw, 250px);
+    inline-size: min(52vw, 220px);
   }
 }
 

@@ -71,6 +71,8 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
 - Reglas desactivadas:
   - `web/index.html`: `useSemanticElements` (el acordeón de la FAQ es un `div role="group"`).
   - CSS: `noDescendingSpecificity` (4 reglas; reordenarlas puede cambiar la cascada).
+  - CSS: las líneas con línea de tiempo de scroll con nombre (`--steps`) llevan `biome-ignore noMissingVarFunction`:
+    Biome las confunde con propiedades personalizadas sin `var()`.
 - **Cuidado con `biome lint --write --unsafe`:** `useMathMinMax` convierte comparaciones de strings en
   `Math.min(...)` y devuelve `NaN` (pasó con las fechas `yyyy-MM-dd` de `fetchData`, ahora con `biome-ignore`).
   Revisa el diff de cualquier autofix inseguro.
@@ -122,7 +124,8 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - Un único `index.html` para los dos idiomas. Los elementos llevan `data-i18n` (texto), `data-i18n-html` (HTML de
   confianza de nuestros JSON: enlaces, `<strong>`, `<kbd>`) o `data-i18n-attr="attr: clave; attr2: clave2"`.
 - Idioma: primer segmento de la ruta (`/es`, `/en`) → elección guardada en `localStorage.lang` → idiomas del navegador
-  → inglés. El `body` está oculto (`visibility: hidden`) hasta que se aplica la traducción (`html.i18n-ready`).
+  → inglés. El `body` está oculto (`visibility: hidden`) hasta que se aplica la traducción (`html.i18n-ready`)
+  o, como red de seguridad, durante 2 s como máximo.
 - El HTML lleva **el texto en español escrito dentro** (también `<title>`, `content` de las meta y `aria-label`), para
   que la página tenga contenido sin JS, para buscadores y para que Sonar/Biome no vean títulos vacíos. `app.js` lo
   sobrescribe con el idioma elegido.
@@ -134,6 +137,8 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - Si cambias el instalador, cámbialo en los cuatro sitios: `scriptable/install.js`, el `<pre>` de `web/index.html`,
   `README.md` y `README.en.md`.
 - Las capturas `web/preview.png` y `web/preview-en.png` las usan los README y la imagen OG.
+- El sistema visual (solo oscuro, los colores de los anillos como único color, Archivo en titulares, animaciones) está en
+  `DESIGN.md`: léelo antes de tocar `site.css`.
 
 ## SonarCloud
 

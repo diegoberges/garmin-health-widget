@@ -58,7 +58,7 @@ You can combine them: `health, kcal=600, theme=color`.
 | `white` | `#FFFFFF` → `#EEF2F7` | `#1D5FD0` | `#C25400` | `#17804A` |
 | `color` | `#B4DDF6` → `#8CC5EA` | `#1A4FB0` | `#B84A00` | `#146E3F` |
 
-Without a fixed theme, the background and text follow the iPhone's mode (white or black), and the rings, which are images, use mid tones that read on both: `#317DE9`, `#E76612` and `#00B057`. The empty part of each ring is a neutral grey, never a dimmed copy of its colour.
+Without a fixed theme, the background and text follow the iPhone's mode (white or black), and the rings, which are images, always use the black theme's colours, the same as the website: `#4A93FE`, `#F9762C` and `#27D271`. The empty part of each ring is a neutral grey, never a dimmed copy of its colour.
 
 ## Requirements
 

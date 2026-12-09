@@ -44,9 +44,9 @@ colors:
   widget-color-kcal: "#b84a00"
   widget-color-int: "#146e3f"
   widget-auto-ink: "#8a94a6"
-  widget-auto-steps: "#317de9"
-  widget-auto-kcal: "#e76612"
-  widget-auto-int: "#00b057"
+  widget-auto-steps: "#4a93fe"
+  widget-auto-kcal: "#f9762c"
+  widget-auto-int: "#27d271"
 typography:
   display:
     fontFamily: "Archivo, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
@@ -227,7 +227,7 @@ The page is near-black with light ink; colour comes only from the three ring col
 | color | widget-color-tile-top to -bottom | widget-color-track | widget-color-ink | widget-color-steps | widget-color-kcal | widget-color-int |
 
 - **Choice:** the parameter `tema=blanco|negro|color` (or `theme=white|black|color`) fixes a theme. Without it the widget follows iOS light/dark, using white and black text and tile colours through `Color.dynamic`.
-- **Drawn images in the automatic theme:** rings and charts are images and cannot switch with the system, so they use the `AUTO_DRAWN` mid-tones (widget-auto-\*), with a track of widget-auto-ink at 30%.
+- **Drawn images in the automatic theme:** rings and charts are images and cannot switch with the system, so `AUTO_DRAWN` takes the black theme's ring colours (the website's), with a track of #8a94a6 at 30%. A default install therefore shows the page's ring colours in both light and dark mode.
 - **Status colours** (`STATUS`, widget-only, each [on light ground, on dark ground]): good #05773b / #27d271, fair #4d7800 / #94d53c, info #00738d / #00c6e8, warn #875900 / #e6a400, bad #b02b27 / #ff655a, heart #ab285c / #f56696, purple #7a41af / #b682ed. Fixed themes use the dark-ground value only on black.
 - **Web link:** the page's ring colours and track equal the widget's black palette; its mockups use `--w-*` tokens set to that palette, and Body Battery uses the `fair` dark value.
 

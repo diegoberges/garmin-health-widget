@@ -58,7 +58,7 @@ Se pueden combinar: `salud, kcal=600, tema=color`.
 | `blanco` | `#FFFFFF` → `#EEF2F7` | `#1D5FD0` | `#C25400` | `#17804A` |
 | `color` | `#B4DDF6` → `#8CC5EA` | `#1A4FB0` | `#B84A00` | `#146E3F` |
 
-Sin tema fijo, el fondo y el texto siguen el modo del iPhone (blanco o negro) y los anillos, que son imágenes, usan tonos intermedios que se leen en los dos: `#317DE9`, `#E76612` y `#00B057`. La parte vacía de cada anillo es un gris neutro, nunca una versión apagada de su color.
+Sin tema fijo, el fondo y el texto siguen el modo del iPhone (blanco o negro) y los anillos, que son imágenes, usan siempre los colores del tema negro, los mismos de la web: `#4A93FE`, `#F9762C` y `#27D271`. La parte vacía de cada anillo es un gris neutro, nunca una versión apagada de su color.
 
 ## Requisitos
 

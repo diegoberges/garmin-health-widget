@@ -191,7 +191,7 @@ describe("themes", () => {
     const ink = get("ink")(0.5);
     expect([ink.hex, ink.alpha, ink.dark.hex]).toEqual(["#13294B", 0.5, "#FFFFFF"]);
     expect(get("themed")("bg", 1, 1).dark.hex).toBe("#0D1016");
-    expect(get("drawn")("steps").hex).toBe("#317DE9");
+    expect(get("drawn")("steps").hex).toBe("#4A93FE");
   });
 
   it.each([
@@ -550,7 +550,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 2.2.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 2.2.1)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -558,7 +558,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("2.2.0") }),
+        route: () => ({ status: 200, body: source("2.2.1") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

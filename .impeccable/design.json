@@ -603,7 +603,7 @@
       "widget-auto-steps": {
         "role": "primary",
         "displayName": "Widget automatic steps",
-        "canonical": "#317de9",
+        "canonical": "#4a93fe",
         "oklch": "oklch(60.9% 0.175 260)",
         "tonalRamp": [
           "#000925",
@@ -619,7 +619,7 @@
       "widget-auto-kcal": {
         "role": "secondary",
         "displayName": "Widget automatic kcal",
-        "canonical": "#e76612",
+        "canonical": "#f9762c",
         "oklch": "oklch(69.5% 0.167 53)",
         "tonalRamp": [
           "#170600",
@@ -635,7 +635,7 @@
       "widget-auto-int": {
         "role": "secondary",
         "displayName": "Widget automatic int",
-        "canonical": "#00b057",
+        "canonical": "#27d271",
         "oklch": "oklch(63.0% 0.148 153)",
         "tonalRamp": [
           "#001103",

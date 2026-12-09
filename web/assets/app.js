@@ -1,4 +1,4 @@
-// Garmin Health Widget website: i18n + copy button. One HTML, one script, texts in /i18n/<lang>.json.
+// Garmin Health Widget website: i18n, install step tracker and copy button. One HTML, one script, texts in /i18n/<lang>.json.
 const LANGS = ["es", "en"];
 let dict = {};
 
@@ -32,6 +32,7 @@ function apply(lang) {
   sw.lang = other;
   sw.textContent = other.toUpperCase();
   document.documentElement.classList.add("i18n-ready");
+  markStep(currentStep);
 }
 
 async function load(lang) {
@@ -48,6 +49,36 @@ document.addEventListener("click", (event) => {
 });
 
 load(pickLang()).catch(() => document.documentElement.classList.add("i18n-ready"));
+
+// ---------- Install: which step you are on ----------
+
+const steps = [...document.querySelectorAll(".steps > li")];
+let currentStep = 0;
+
+function markStep(index) {
+  currentStep = index;
+  steps.forEach((li, i) => {
+    li.classList.toggle("is-done", i < index);
+    li.classList.toggle("is-current", i === index);
+    if (i === index) li.setAttribute("aria-current", "step");
+    else li.removeAttribute("aria-current");
+  });
+  const title = steps[index]?.querySelector("h3")?.textContent ?? "";
+  for (const el of document.querySelectorAll("[data-step-num]")) el.textContent = String(index + 1);
+  for (const el of document.querySelectorAll("[data-step-title]")) el.textContent = title;
+}
+
+if (steps.length && "IntersectionObserver" in window) {
+  document.querySelector(".steps").dataset.tracking = "";
+  // The step crossing the middle band of the screen is the one you are reading.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) if (entry.isIntersecting) markStep(steps.indexOf(entry.target));
+    },
+    { rootMargin: "-45% 0px -50% 0px" },
+  );
+  for (const li of steps) observer.observe(li);
+}
 
 // ---------- Copy button (Invoker Commands with a click fallback) ----------
 

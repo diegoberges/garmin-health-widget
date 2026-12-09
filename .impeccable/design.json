@@ -1,0 +1,954 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T14:02:41+00:00",
+  "title": "Design System: Garmin Health Widget",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#0b0e13",
+        "oklch": "oklch(16.3% 0.012 261)",
+        "tonalRamp": [
+          "#080b10",
+          "#22252a",
+          "#3f4246",
+          "#5f6165",
+          "#818285",
+          "#a4a5a7",
+          "#c8c9ca",
+          "#eeeef0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#eef2f7",
+        "oklch": "oklch(96.0% 0.008 254)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#414243",
+          "#606163",
+          "#818285",
+          "#a3a5a8",
+          "#c6c9cd",
+          "#ebeff4"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#9ba8ba",
+        "oklch": "oklch(72.7% 0.030 257)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#22252a",
+          "#3d424a",
+          "#5a626d",
+          "#798392",
+          "#99a6b8",
+          "#bfcada",
+          "#e6effd"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#151a22",
+        "oklch": "oklch(21.6% 0.018 260)",
+        "tonalRamp": [
+          "#070b12",
+          "#20252d",
+          "#3e4249",
+          "#5e6167",
+          "#7f8287",
+          "#a3a5a8",
+          "#c8c9cb",
+          "#edeef0"
+        ]
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Ring Track",
+        "canonical": "#2a313c",
+        "oklch": "oklch(31.1% 0.022 259)",
+        "tonalRamp": [
+          "#070b12",
+          "#1f252f",
+          "#3c424d",
+          "#5c626b",
+          "#7e838a",
+          "#a2a5ab",
+          "#c7c9cd",
+          "#edeef1"
+        ]
+      },
+      "steps-blue": {
+        "role": "primary",
+        "displayName": "Steps Blue",
+        "canonical": "#4a93fe",
+        "oklch": "oklch(69.6% 0.160 259)",
+        "tonalRamp": [
+          "#030b1b",
+          "#112543",
+          "#234171",
+          "#3660a1",
+          "#4b81d5",
+          "#67a5ff",
+          "#95cbff",
+          "#c5f1ff"
+        ]
+      },
+      "kcal-orange": {
+        "role": "secondary",
+        "displayName": "Active-Calorie Orange",
+        "canonical": "#f9762c",
+        "oklch": "oklch(76.6% 0.160 55)",
+        "tonalRamp": [
+          "#130803",
+          "#371e0d",
+          "#5f3618",
+          "#8b5023",
+          "#ba6c2f",
+          "#eb883b",
+          "#ffae67",
+          "#ffd9a0"
+        ]
+      },
+      "intensity-green": {
+        "role": "secondary",
+        "displayName": "Intensity Green",
+        "canonical": "#27d271",
+        "oklch": "oklch(75.8% 0.170 154)",
+        "tonalRamp": [
+          "#030e07",
+          "#0c2c19",
+          "#174e2e",
+          "#227244",
+          "#2d995c",
+          "#38c275",
+          "#6ee69b",
+          "#a9ffc8"
+        ]
+      },
+      "lemon": {
+        "role": "primary",
+        "displayName": "Band Lemon",
+        "canonical": "#f2d43a",
+        "oklch": "oklch(87.0% 0.164 98)",
+        "tonalRamp": [
+          "#0e0b02",
+          "#282517",
+          "#494221",
+          "#6d6129",
+          "#938230",
+          "#bba535",
+          "#e5c939",
+          "#ffef73"
+        ]
+      },
+      "lemon-light": {
+        "role": "primary",
+        "displayName": "Lemon Light",
+        "canonical": "#f7e27a",
+        "oklch": "oklch(90.9% 0.127 98)",
+        "tonalRamp": [
+          "#0d0b04",
+          "#27251b",
+          "#46422e",
+          "#69623e",
+          "#8e834e",
+          "#b4a65f",
+          "#ddca6f",
+          "#fff08f"
+        ]
+      },
+      "navy": {
+        "role": "primary",
+        "displayName": "Programme Navy",
+        "canonical": "#13294b",
+        "oklch": "oklch(28.3% 0.069 259)",
+        "tonalRamp": [
+          "#000922",
+          "#0f2445",
+          "#2e4262",
+          "#51627d",
+          "#758399",
+          "#9ba6b6",
+          "#c3cad4",
+          "#eaeff6"
+        ]
+      },
+      "code-ink": {
+        "role": "neutral",
+        "displayName": "Code Ink",
+        "canonical": "#d6dde8",
+        "oklch": "oklch(89.5% 0.017 259)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242526",
+          "#404244",
+          "#5f6165",
+          "#7f8388",
+          "#a0a5ad",
+          "#c3cad3",
+          "#e8eff9"
+        ]
+      },
+      "warn-ink": {
+        "role": "secondary",
+        "displayName": "Warning Ink",
+        "canonical": "#ffb27a",
+        "oklch": "oklch(82.5% 0.115 56)",
+        "tonalRamp": [
+          "#110905",
+          "#2f2219",
+          "#543c2b",
+          "#7c583e",
+          "#a77652",
+          "#d49567",
+          "#ffb67f",
+          "#ffdfb0"
+        ]
+      },
+      "warn-wash": {
+        "role": "secondary",
+        "displayName": "Warning Wash",
+        "canonical": "rgb(255 148 64 / 0.12)"
+      },
+      "selection": {
+        "role": "primary",
+        "displayName": "Lemon Selection",
+        "canonical": "rgb(242 212 58 / 0.35)"
+      },
+      "body-battery": {
+        "role": "secondary",
+        "displayName": "Body Battery Green",
+        "canonical": "#94d53c",
+        "oklch": "oklch(81.6% 0.159 128)",
+        "tonalRamp": [
+          "#080d04",
+          "#202815",
+          "#384823",
+          "#526b32",
+          "#6e8f41",
+          "#8bb551",
+          "#abdc68",
+          "#d5ffa0"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "rgb(255 255 255 / 0.14)"
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Grid Line",
+        "canonical": "rgb(255 255 255 / 0.045)"
+      },
+      "widget-white-tile-top": {
+        "role": "neutral",
+        "displayName": "Widget white tile top",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "widget-white-tile-bottom": {
+        "role": "neutral",
+        "displayName": "Widget white tile bottom",
+        "canonical": "#eef2f7",
+        "oklch": "oklch(96.0% 0.008 254)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#414243",
+          "#606163",
+          "#818285",
+          "#a3a5a8",
+          "#c6c9cd",
+          "#ebeff4"
+        ]
+      },
+      "widget-white-track": {
+        "role": "neutral",
+        "displayName": "Widget white track",
+        "canonical": "#dde3ea",
+        "oklch": "oklch(91.3% 0.012 252)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414243",
+          "#5f6164",
+          "#7f8386",
+          "#a1a5aa",
+          "#c4cad0",
+          "#e9eff6"
+        ]
+      },
+      "widget-white-ink": {
+        "role": "neutral",
+        "displayName": "Widget white ink",
+        "canonical": "#13294b",
+        "oklch": "oklch(28.3% 0.069 259)",
+        "tonalRamp": [
+          "#000922",
+          "#0f2445",
+          "#2e4262",
+          "#51627d",
+          "#758399",
+          "#9ba6b6",
+          "#c3cad4",
+          "#eaeff6"
+        ]
+      },
+      "widget-white-steps": {
+        "role": "primary",
+        "displayName": "Widget white steps",
+        "canonical": "#1d5fd0",
+        "oklch": "oklch(51.4% 0.187 261)",
+        "tonalRamp": [
+          "#000431",
+          "#001e5e",
+          "#063a90",
+          "#1959c6",
+          "#467fe2",
+          "#74a5f8",
+          "#a3caff",
+          "#d3f0ff"
+        ]
+      },
+      "widget-white-kcal": {
+        "role": "secondary",
+        "displayName": "Widget white kcal",
+        "canonical": "#c25400",
+        "oklch": "oklch(57.8% 0.160 47)",
+        "tonalRamp": [
+          "#1f0100",
+          "#451100",
+          "#702800",
+          "#9e4100",
+          "#c95f1f",
+          "#e68a5c",
+          "#ffb58f",
+          "#ffe0c3"
+        ]
+      },
+      "widget-white-int": {
+        "role": "secondary",
+        "displayName": "Widget white int",
+        "canonical": "#17804a",
+        "oklch": "oklch(53.0% 0.124 155)",
+        "tonalRamp": [
+          "#001102",
+          "#002f12",
+          "#005029",
+          "#0f7442",
+          "#449664",
+          "#76b68c",
+          "#a5d7b5",
+          "#d5f9e0"
+        ]
+      },
+      "widget-black-tile-top": {
+        "role": "neutral",
+        "displayName": "Widget black tile top",
+        "canonical": "#1b2029",
+        "oklch": "oklch(24.3% 0.019 262)",
+        "tonalRamp": [
+          "#080b12",
+          "#20252e",
+          "#3e424a",
+          "#5d6168",
+          "#7f8288",
+          "#a3a5a9",
+          "#c8c9cb",
+          "#edeef0"
+        ]
+      },
+      "widget-black-tile-bottom": {
+        "role": "neutral",
+        "displayName": "Widget black tile bottom",
+        "canonical": "#0d1016",
+        "oklch": "oklch(17.3% 0.013 264)",
+        "tonalRamp": [
+          "#080b11",
+          "#22252b",
+          "#3f4247",
+          "#5f6166",
+          "#818286",
+          "#a4a5a7",
+          "#c8c9ca",
+          "#eeeef0"
+        ]
+      },
+      "widget-black-track": {
+        "role": "neutral",
+        "displayName": "Widget black track",
+        "canonical": "#2a313c",
+        "oklch": "oklch(31.1% 0.022 259)",
+        "tonalRamp": [
+          "#070b12",
+          "#1f252f",
+          "#3c424d",
+          "#5c626b",
+          "#7e838a",
+          "#a2a5ab",
+          "#c7c9cd",
+          "#edeef1"
+        ]
+      },
+      "widget-black-ink": {
+        "role": "neutral",
+        "displayName": "Widget black ink",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "widget-black-steps": {
+        "role": "primary",
+        "displayName": "Widget black steps",
+        "canonical": "#4a93fe",
+        "oklch": "oklch(69.6% 0.160 259)",
+        "tonalRamp": [
+          "#030b1b",
+          "#112543",
+          "#234171",
+          "#3660a1",
+          "#4b81d5",
+          "#67a5ff",
+          "#95cbff",
+          "#c5f1ff"
+        ]
+      },
+      "widget-black-kcal": {
+        "role": "secondary",
+        "displayName": "Widget black kcal",
+        "canonical": "#f9762c",
+        "oklch": "oklch(76.6% 0.160 55)",
+        "tonalRamp": [
+          "#130803",
+          "#371e0d",
+          "#5f3618",
+          "#8b5023",
+          "#ba6c2f",
+          "#eb883b",
+          "#ffae67",
+          "#ffd9a0"
+        ]
+      },
+      "widget-black-int": {
+        "role": "secondary",
+        "displayName": "Widget black int",
+        "canonical": "#27d271",
+        "oklch": "oklch(75.8% 0.170 154)",
+        "tonalRamp": [
+          "#030e07",
+          "#0c2c19",
+          "#174e2e",
+          "#227244",
+          "#2d995c",
+          "#38c275",
+          "#6ee69b",
+          "#a9ffc8"
+        ]
+      },
+      "widget-color-tile-top": {
+        "role": "neutral",
+        "displayName": "Widget color tile top",
+        "canonical": "#b4ddf6",
+        "oklch": "oklch(87.7% 0.055 235)",
+        "tonalRamp": [
+          "#080c0e",
+          "#212629",
+          "#3a444a",
+          "#54646e",
+          "#6f8694",
+          "#8baabd",
+          "#a9cfe7",
+          "#d0f5ff"
+        ]
+      },
+      "widget-color-tile-bottom": {
+        "role": "neutral",
+        "displayName": "Widget color tile bottom",
+        "canonical": "#8cc5ea",
+        "oklch": "oklch(79.7% 0.079 238)",
+        "tonalRamp": [
+          "#070c10",
+          "#1c272e",
+          "#314551",
+          "#496578",
+          "#6188a1",
+          "#7aaccc",
+          "#9bd1f4",
+          "#c8f6ff"
+        ]
+      },
+      "widget-color-track": {
+        "role": "neutral",
+        "displayName": "Widget color track",
+        "canonical": "#eaf6fd",
+        "oklch": "oklch(96.6% 0.016 233)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242526",
+          "#414243",
+          "#5e6264",
+          "#7e8386",
+          "#9fa6ab",
+          "#c1cbd0",
+          "#e5f1f7"
+        ]
+      },
+      "widget-color-ink": {
+        "role": "neutral",
+        "displayName": "Widget color ink",
+        "canonical": "#13294b",
+        "oklch": "oklch(28.3% 0.069 259)",
+        "tonalRamp": [
+          "#000922",
+          "#0f2445",
+          "#2e4262",
+          "#51627d",
+          "#758399",
+          "#9ba6b6",
+          "#c3cad4",
+          "#eaeff6"
+        ]
+      },
+      "widget-color-steps": {
+        "role": "primary",
+        "displayName": "Widget color steps",
+        "canonical": "#1a4fb0",
+        "oklch": "oklch(45.4% 0.165 261)",
+        "tonalRamp": [
+          "#000332",
+          "#001d5e",
+          "#0c3b8e",
+          "#2a5cb8",
+          "#5581cf",
+          "#81a5e6",
+          "#adcafc",
+          "#dcf0ff"
+        ]
+      },
+      "widget-color-kcal": {
+        "role": "secondary",
+        "displayName": "Widget color kcal",
+        "canonical": "#b84a00",
+        "oklch": "oklch(54.8% 0.158 45)",
+        "tonalRamp": [
+          "#200000",
+          "#480e00",
+          "#732500",
+          "#a13e00",
+          "#c7612f",
+          "#e38c64",
+          "#feb696",
+          "#ffe1c9"
+        ]
+      },
+      "widget-color-int": {
+        "role": "secondary",
+        "displayName": "Widget color int",
+        "canonical": "#146e3f",
+        "oklch": "oklch(47.6% 0.111 155)",
+        "tonalRamp": [
+          "#001202",
+          "#002f12",
+          "#00502a",
+          "#1f7344",
+          "#53926a",
+          "#81b391",
+          "#aed4b9",
+          "#dcf6e4"
+        ]
+      },
+      "widget-auto-ink": {
+        "role": "neutral",
+        "displayName": "Widget automatic ink",
+        "canonical": "#8a94a6",
+        "oklch": "oklch(66.4% 0.029 262)",
+        "tonalRamp": [
+          "#090b0f",
+          "#22252b",
+          "#3d424c",
+          "#5a626e",
+          "#7a8393",
+          "#9ca5b6",
+          "#c1cad8",
+          "#e8effb"
+        ]
+      },
+      "widget-auto-steps": {
+        "role": "primary",
+        "displayName": "Widget automatic steps",
+        "canonical": "#317de9",
+        "oklch": "oklch(60.9% 0.175 260)",
+        "tonalRamp": [
+          "#000925",
+          "#062250",
+          "#173f80",
+          "#295eb3",
+          "#3d7ee9",
+          "#6ca4ff",
+          "#9bcaff",
+          "#caf0ff"
+        ]
+      },
+      "widget-auto-kcal": {
+        "role": "secondary",
+        "displayName": "Widget automatic kcal",
+        "canonical": "#e76612",
+        "oklch": "oklch(69.5% 0.167 53)",
+        "tonalRamp": [
+          "#170600",
+          "#3d1a01",
+          "#673104",
+          "#944a0c",
+          "#c46516",
+          "#f18433",
+          "#ffb073",
+          "#ffdbab"
+        ]
+      },
+      "widget-auto-int": {
+        "role": "secondary",
+        "displayName": "Widget automatic int",
+        "canonical": "#00b057",
+        "oklch": "oklch(63.0% 0.148 153)",
+        "tonalRamp": [
+          "#001103",
+          "#002f13",
+          "#025028",
+          "#12743f",
+          "#239a57",
+          "#5dbc7e",
+          "#92dea9",
+          "#c5ffd5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline and the closing 'Listo'."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-heads and install step titles."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Condensed tabular ring values and step numbers."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Primary button label."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero lead and section leads, 40-60ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Figure labels and table heads, muted, never uppercase."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Installer code block and inline code only."
+      },
+      "widget": {
+        "displayName": "Widget",
+        "purpose": "Inside widget mockups only, matching the widget's system rounded face."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing; every transition and entrance."
+      },
+      {
+        "name": "rings-draw",
+        "value": "1.05s ease-out, stagger 140ms from 120ms",
+        "purpose": "Hero rings draw on load (stroke-dashoffset 100 to value)."
+      },
+      {
+        "name": "figures-rise",
+        "value": "0.7s ease-out, 8px, stagger 120ms from 380ms",
+        "purpose": "Hero figures rise in after the rings start."
+      },
+      {
+        "name": "band-run",
+        "value": "0.9s ease-out scaleX from 0, stagger 90ms from 700ms",
+        "purpose": "The six band stripes run in one after another."
+      },
+      {
+        "name": "install-progress",
+        "value": "scroll-driven, view-timeline --steps",
+        "purpose": "Install progress ring fills as the steps are read; static where unsupported."
+      },
+      {
+        "name": "step-lit",
+        "value": "scroll-driven, view(block 50% 40%), cover 0-12%",
+        "purpose": "Each step marker lights from line colour to lemon."
+      },
+      {
+        "name": "done-close",
+        "value": "scroll-driven, entry 40% to cover 55%",
+        "purpose": "The 'Listo' rings close as they enter."
+      },
+      {
+        "name": "accordion",
+        "value": "0.35s ease-out",
+        "purpose": "FAQ content height and the plus-to-cross rotation."
+      },
+      {
+        "name": "hover",
+        "value": "0.2-0.25s",
+        "purpose": "Link underline, action colour and 2px lift."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "final state",
+        "purpose": "prefers-reduced-motion shows every element in its final state."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "showcase",
+        "value": "760px"
+      },
+      {
+        "name": "hero",
+        "value": "880px"
+      },
+      {
+        "name": "install",
+        "value": "960px"
+      },
+      {
+        "name": "showcase-wide",
+        "value": "1000px"
+      },
+      {
+        "name": "home-grid",
+        "value": "1100px"
+      }
+    ],
+    "widgetThemes": {
+      "source": "scriptable/Garmin Health.js (THEMES, AUTO_DRAWN, STATUS, trackColor)",
+      "parameter": "tema=blanco|negro|color or theme=white|black|color; default follows iOS light/dark",
+      "status": {
+        "good": [
+          "#1e8e3e",
+          "#34c759"
+        ],
+        "fair": [
+          "#4c8a1c",
+          "#94d53c"
+        ],
+        "info": [
+          "#0a6fa8",
+          "#64d2ff"
+        ],
+        "warn": [
+          "#b35f00",
+          "#ff9f0a"
+        ],
+        "bad": [
+          "#c8261b",
+          "#ff453a"
+        ],
+        "heart": [
+          "#c21f4a",
+          "#ff375f"
+        ],
+        "purple": [
+          "#7b35b8",
+          "#bf5af2"
+        ]
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The rectangular lemon action with navy text; 'Instalar en 5 pasos'.",
+      "html": "<a class=\"ds-btn\" href=\"#install\">Instalar en 5 pasos</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-block-size: 56px; padding-inline: 28px; border-radius: 2px; background: var(--action, #f2d43a); color: var(--on-action, #13294b); font-family: Archivo, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-stretch: 110%; font-size: 1.1rem; letter-spacing: -0.01em; text-decoration: none; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s; } .ds-btn:hover { background: var(--action-hover, #f7e27a); transform: translateY(-2px); } .ds-btn:active { transform: translateY(0) scale(0.98); } .ds-btn:focus-visible { outline: 3px solid var(--action, #f2d43a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Copy Button",
+      "kind": "button",
+      "refersTo": "copy-button",
+      "description": "Lemon button on the code bar; white when copied, orange when it fails.",
+      "html": "<div class=\"ds-codebar\"><span>Scriptable</span><button class=\"ds-copy\" type=\"button\">Copiar</button></div>",
+      "css": ".ds-codebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 18px; background: #151a22; color: rgb(255 255 255 / 0.62); font: 0.82rem ui-monospace, 'SF Mono', Menlo, monospace; } .ds-copy { min-block-size: 44px; padding-inline: 22px; border: 0; border-radius: 2px; background: #f2d43a; color: #13294b; font: 700 1rem Archivo, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; cursor: pointer; transition: background-color 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-copy:hover { background: #f7e27a; } .ds-copy:active { transform: scale(0.96); } .ds-copy:focus-visible { outline: 3px solid #f2d43a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Brand mark and name, three muted links and the boxed language switch, on the grid.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"4\" height=\"18\" fill=\"#4a93fe\"/><rect x=\"10\" y=\"3\" width=\"4\" height=\"18\" fill=\"#f9762c\"/><rect x=\"17\" y=\"3\" width=\"4\" height=\"18\" fill=\"#27d271\"/></svg>Garmin Health Widget</a><a href=\"#\">Instalar</a><a href=\"#\">Preguntas</a><a href=\"#\">GitHub</a><a class=\"ds-lang\" href=\"#\">EN</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 4px; min-block-size: 68px; padding-inline: 20px; background: #0b0e13; font-family: Archivo, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; } .ds-nav a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 12px; color: #9ba8ba; text-decoration: none; font-size: 0.95rem; font-weight: 500; border-radius: 2px; transition: color 0.2s; } .ds-nav a:hover { color: #eef2f7; } .ds-nav a:focus-visible { outline: 3px solid #f2d43a; outline-offset: 3px; } .ds-nav .ds-brand { gap: 10px; margin-inline-end: auto; padding-inline-start: 0; color: #eef2f7; font-weight: 700; font-size: 1rem; } .ds-nav .ds-lang { margin-inline-start: 4px; padding-inline: 14px; color: #eef2f7; font-weight: 700; font-stretch: 112%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }"
+    },
+    {
+      "name": "Colour Band",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Six full-bleed stripes, two modules tall: steps, int, lemon, kcal, int, steps.",
+      "html": "<div class=\"ds-band\"><i></i><i></i><i></i><i></i><i></i><i></i></div>",
+      "css": ".ds-band { display: grid; grid-template-rows: repeat(6, 1fr); block-size: 96px; } .ds-band i:nth-child(1), .ds-band i:nth-child(6) { background: #4a93fe; } .ds-band i:nth-child(2), .ds-band i:nth-child(5) { background: #27d271; } .ds-band i:nth-child(3) { background: #f2d43a; } .ds-band i:nth-child(4) { background: #f9762c; }"
+    },
+    {
+      "name": "Activity Rings",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Three concentric rings, square arc ends, one neutral solid track.",
+      "html": "<svg class=\"ds-rings\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle class=\"t\" cx=\"50\" cy=\"50\" r=\"44.5\"/><circle class=\"a\" cx=\"50\" cy=\"50\" r=\"44.5\" pathLength=\"100\" style=\"stroke:#4a93fe;stroke-dashoffset:24\"/><circle class=\"t\" cx=\"50\" cy=\"50\" r=\"31.3\"/><circle class=\"a\" cx=\"50\" cy=\"50\" r=\"31.3\" pathLength=\"100\" style=\"stroke:#f9762c;stroke-dashoffset:36\"/><circle class=\"t\" cx=\"50\" cy=\"50\" r=\"18.1\"/><circle class=\"a\" cx=\"50\" cy=\"50\" r=\"18.1\" pathLength=\"100\" style=\"stroke:#27d271;stroke-dashoffset:62\"/></svg>",
+      "css": ".ds-rings { inline-size: 220px; block-size: 220px; padding: 12px; border-radius: 50%; background: #0b0e13; } .ds-rings circle { fill: none; stroke-width: 11; } .ds-rings .t { stroke: #2a313c; } .ds-rings .a { stroke-linecap: butt; stroke-dasharray: 100 100; transform: rotate(-90deg); transform-origin: 50% 50%; }"
+    },
+    {
+      "name": "Figures Panel",
+      "kind": "card",
+      "refersTo": "figures-panel",
+      "description": "Flat panel of condensed tabular ring values in ring colours.",
+      "html": "<dl class=\"ds-figs\"><div style=\"color:#4a93fe\"><dt>Pasos</dt><dd>7.643<span>/10.000</span></dd></div><div style=\"color:#f9762c\"><dt>Calorías activas</dt><dd>320<span>/500 kcal</span></dd></div><div style=\"color:#27d271\"><dt>Intensidad · semana</dt><dd>190<span>/500 min</span></dd></div></dl>",
+      "css": ".ds-figs { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; gap: 2px 32px; margin: 0; padding: 16px 28px; background: #151a22; font-family: Archivo, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; } .ds-figs > div { display: contents; } .ds-figs dt { align-self: end; color: #9ba8ba; font-size: 0.78rem; font-weight: 600; } .ds-figs dd { margin: 0; font-weight: 750; font-stretch: 75%; font-size: 2rem; font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; } .ds-figs dd span { font-size: 0.62em; }"
+    },
+    {
+      "name": "Install Steps",
+      "kind": "custom",
+      "refersTo": "step-marker",
+      "description": "Numbered square markers with a 3px lemon inset stroke, joined by a 2px line.",
+      "html": "<ol class=\"ds-steps\"><li><h3>Instala Scriptable</h3><p>Descárgala gratis de la App Store.</p></li><li><h3>Instala el widget</h3><p>Pega el instalador y pulsa ejecutar.</p></li></ol>",
+      "css": ".ds-steps { counter-reset: s; list-style: none; margin: 0; padding: 0; display: grid; gap: 48px; position: relative; color: #eef2f7; font-family: Archivo, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; } .ds-steps::before { content: ''; position: absolute; inset-block: 22px; inset-inline-start: 21px; inline-size: 2px; background: rgb(255 255 255 / 0.14); } .ds-steps li { counter-increment: s; position: relative; display: grid; gap: 14px; padding-inline-start: 68px; } .ds-steps li::before { content: counter(s); position: absolute; inset-inline-start: 0; inset-block-start: -8px; inline-size: 44px; block-size: 44px; display: grid; place-items: center; background: #0b0e13; box-shadow: inset 0 0 0 3px #f2d43a; color: #f2d43a; font-weight: 800; font-stretch: 75%; font-size: 1.35rem; } .ds-steps h3 { margin: 0; font-size: 1.3rem; font-weight: 700; font-stretch: 106%; } .ds-steps p { margin: 0; color: #9ba8ba; }"
+    },
+    {
+      "name": "FAQ Accordion",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Rows between hairlines; a drawn plus turns into a cross.",
+      "html": "<div class=\"ds-acc\"><details><summary>¿Es de Garmin?</summary><p>No. Es un proyecto independiente.</p></details></div>",
+      "css": ".ds-acc { border-block-start: 1px solid rgb(255 255 255 / 0.14); color: #eef2f7; font-family: Archivo, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; } .ds-acc details { border-block-end: 1px solid rgb(255 255 255 / 0.14); } .ds-acc summary { position: relative; display: flex; align-items: center; min-block-size: 64px; padding-block: 16px; padding-inline-end: 48px; font-size: 1.1rem; font-weight: 600; cursor: pointer; list-style: none; } .ds-acc summary::-webkit-details-marker { display: none; } .ds-acc summary::after { content: ''; position: absolute; inset-inline-end: 8px; inline-size: 16px; block-size: 16px; background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 100% no-repeat; color: #9ba8ba; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-acc details[open] summary::after { transform: rotate(135deg); } .ds-acc summary:hover::after { color: #eef2f7; } .ds-acc summary:focus-visible { outline: 3px solid #f2d43a; outline-offset: 3px; } .ds-acc p { margin: 0; padding-block-end: 22px; color: #9ba8ba; }"
+    },
+    {
+      "name": "Widget Tile (palette contract)",
+      "kind": "card",
+      "refersTo": "widget-tile",
+      "description": "Medium widget mockup in the three widget palettes from THEMES; the page shows the black one.",
+      "html": "<div class=\"ds-wrow\"><div class=\"ds-w\" style=\"--a:#ffffff;--b:#eef2f7;--k:#dde3ea;--i:#13294b;--s:#1d5fd0;--c:#c25400;--n:#17804a\"><svg viewBox=\"0 0 100 100\"><circle r=\"43.75\" cx=\"50\" cy=\"50\" class=\"t\"/><circle r=\"43.75\" cx=\"50\" cy=\"50\" pathLength=\"100\" style=\"stroke:var(--s);stroke-dashoffset:24\"/><circle r=\"28.55\" cx=\"50\" cy=\"50\" class=\"t\"/><circle r=\"28.55\" cx=\"50\" cy=\"50\" pathLength=\"100\" style=\"stroke:var(--c);stroke-dashoffset:36\"/><circle r=\"13.35\" cx=\"50\" cy=\"50\" class=\"t\"/><circle r=\"13.35\" cx=\"50\" cy=\"50\" pathLength=\"100\" style=\"stroke:var(--n);stroke-dashoffset:62\"/></svg><b>7.643<br>320 kcal<br>190 min</b></div><div class=\"ds-w\" style=\"--a:#1b2029;--b:#0d1016;--k:#2a313c;--i:#ffffff;--s:#4a93fe;--c:#f9762c;--n:#27d271\"><svg viewBox=\"0 0 100 100\"><circle r=\"43.75\" cx=\"50\" cy=\"50\" class=\"t\"/><circle r=\"43.75\" cx=\"50\" cy=\"50\" pathLength=\"100\" style=\"stroke:var(--s);stroke-dashoffset:24\"/><circle r=\"28.55\" cx=\"50\" cy=\"50\" class=\"t\"/><circle r=\"28.55\" cx=\"50\" cy=\"50\" pathLength=\"100\" style=\"stroke:var(--c);stroke-dashoffset:36\"/><circle r=\"13.35\" cx=\"50\" cy=\"50\" class=\"t\"/><circle r=\"13.35\" cx=\"50\" cy=\"50\" pathLength=\"100\" style=\"stroke:var(--n);stroke-dashoffset:62\"/></svg><b>7.643<br>320 kcal<br>190 min</b></div><div class=\"ds-w\" style=\"--a:#b4ddf6;--b:#8cc5ea;--k:#eaf6fd;--i:#13294b;--s:#1a4fb0;--c:#b84a00;--n:#146e3f\"><svg viewBox=\"0 0 100 100\"><circle r=\"43.75\" cx=\"50\" cy=\"50\" class=\"t\"/><circle r=\"43.75\" cx=\"50\" cy=\"50\" pathLength=\"100\" style=\"stroke:var(--s);stroke-dashoffset:24\"/><circle r=\"28.55\" cx=\"50\" cy=\"50\" class=\"t\"/><circle r=\"28.55\" cx=\"50\" cy=\"50\" pathLength=\"100\" style=\"stroke:var(--c);stroke-dashoffset:36\"/><circle r=\"13.35\" cx=\"50\" cy=\"50\" class=\"t\"/><circle r=\"13.35\" cx=\"50\" cy=\"50\" pathLength=\"100\" style=\"stroke:var(--n);stroke-dashoffset:62\"/></svg><b>7.643<br>320 kcal<br>190 min</b></div></div>",
+      "css": ".ds-wrow { display: flex; flex-wrap: wrap; gap: 16px; } .ds-w { display: flex; align-items: center; gap: 14px; inline-size: 240px; padding: 14px; border-radius: 22px; background: linear-gradient(var(--a), var(--b)); color: var(--i); font: 650 15px/1.3 ui-rounded, 'SF Pro Rounded', -apple-system, system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-w svg { inline-size: 80px; block-size: 80px; flex: none; } .ds-w circle { fill: none; stroke-width: 12.5; stroke-linecap: butt; stroke-dasharray: 100 100; transform: rotate(-90deg); transform-origin: 50% 50%; } .ds-w circle.t { stroke: var(--k); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sports Programme",
+    "overview": "The website is the printed programme of a sports event, set on a near-black ground: a visible 48px grid ruled across the page, parallel colour bands, big figures and headings in one grotesque. It is deliberately not an Apple product page (no pure OLED black, no neon rings, no SF display type) and not a generic app landing. The rings are the subject, drawn in the project's own colours: steps blue, active-calorie orange, intensity green, with lemon as the band and action colour that never fills a ring.\n\nThe website has one world, dark. The widget has three themes (white, black, color) chosen by a widget parameter, following iOS light/dark by default. The website shows its widget mockups in the widget's black theme, which shares its ring colours and track with the page, and tells the reader the other two exist.\n\nDensity is generous and rhythmic: every section is a whole number of grid modules, and the only ornament is the band. Flat, square, unshadowed.",
+    "keyCharacteristics": [
+      "One family, Archivo variable, used across its width axis: expanded heavy headings, condensed tabular figures, normal-width body.",
+      "A visible 48px grid as the layout module; sections are 2 (phone) or 3 (desktop) modules of padding.",
+      "Six-stripe full-bleed colour band (two modules tall) in the hero; a thin four-stripe band crowns the footer.",
+      "Own ring palette with one neutral solid track; square arc ends.",
+      "Square controls (2px), rectangular lemon action with navy text, no shadows, no gradients outside the widget tile and the lock-screen device.",
+      "The widget's three palettes are a contract with the script, recorded below."
+    ],
+    "rules": [
+      {
+        "name": "The Neutral Track Rule",
+        "body": "The empty part of a ring is one solid neutral (page `--track`, widget `track`), never a dimmed copy of the ring's colour. This holds on the page and in every widget theme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lemon-Is-Not-A-Ring Rule",
+        "body": "Lemon is the action, the band and the selection. It never fills a ring or colours a figure.",
+        "section": "colors"
+      },
+      {
+        "name": "The Palette Contract Rule",
+        "body": "A change to a widget palette changes `THEMES` in the script and the matching widget tokens here; a change to the page's ring colours or track changes the widget's black palette and the `--w-*` mockup tokens with it.",
+        "section": "colors"
+      },
+      {
+        "name": "The One-Family Rule",
+        "body": "Archivo is the only typeface on the page. Width, not a second family, separates headings from figures from text. The system rounded face appears only inside widget mockups (because the widget draws with it), and mono only for code.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number that can change (ring values, widget stats, lock-screen bars) is tabular.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whole-Module Rule",
+        "body": "Vertical rhythm is counted in 48px modules (24px halves inside groups). Section padding that is not a multiple of the module breaks the programme.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Programme Rule",
+        "body": "Nothing floats. Hover lifts the action 2px in position, never with a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every page colour on a `:root` custom property; literal colours stay inside the lock-screen device object and the code block's copy controls.",
+      "**Do** keep ring order outer steps, middle active calories, inner intensity, with square arc ends and a neutral solid track.",
+      "**Do** mirror any change to the widget's `THEMES` in the widget tokens here, and keep the page's ring colours equal to the widget's black palette.",
+      "**Do** count vertical space in 48px modules and keep the grid visible.",
+      "**Do** separate type roles by Archivo's width axis: expanded headings (wdth 106-115), condensed tabular figures (wdth 75), normal body.",
+      "**Do** write any visible text in both languages: the Spanish in the HTML equals `es.json`, with the same key in `en.json`.",
+      "**Do** give every animation a final static state for reduced motion and for browsers without scroll timelines."
+    ],
+    "donts": [
+      "**Don't** add shadows, glows or blur; depth is planes of colour and 1px inset hairlines.",
+      "**Don't** draw a ring's empty part as a dim copy of its colour, on the page or in any widget theme.",
+      "**Don't** use lemon in a ring or as a figure colour.",
+      "**Don't** add a second typeface; system rounded stays inside widget mockups and mono inside code.",
+      "**Don't** add gradients outside the widget tile and the lock-screen device.",
+      "**Don't** round controls beyond 2-3px; rounded corners belong to the depicted widgets and phone.",
+      "**Don't** add a light theme or theme switch to the website; the three themes belong to the widget.",
+      "**Don't** use Garmin's logo, colours or brand marks."
+    ]
+  }
+}

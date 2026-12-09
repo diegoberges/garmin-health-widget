@@ -22,10 +22,10 @@ Free · No Apple developer account · No server · Official Garmin API
 
 Garmin Connect has no iOS widgets. This project adds them with **a single [Scriptable](https://scriptable.app) script** (a free app) that reads your data through **Garmin's official [Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api)**. It runs entirely on your iPhone: no server, no developer account, nothing to re-sign every 7 days.
 
-Inspired by Apple's Activity rings:
-- **Outer ring:** steps against your goal.
-- **Middle ring:** active calories against a configurable goal.
-- **Inner ring:** this week's intensity minutes against your Garmin weekly goal.
+Three rings, each with its own colour:
+- **Outer ring (blue):** steps against your goal.
+- **Middle ring (orange):** active calories against a configurable goal.
+- **Inner ring (green):** this week's intensity minutes against your Garmin weekly goal.
 
 | Widget | Where | Shows |
 |---|---|---|
@@ -33,7 +33,7 @@ Inspired by Apple's Activity rings:
 | Rectangular | 🔒 Lock Screen | Progress bars for steps, active calories and intensity minutes |
 | Inline | 🔒 Above the clock | `👟7.6k 🔥320 ⏱190′` |
 | Small | 🏠 Home Screen | Rings, Body Battery and the three values against their goals |
-| Medium | 🏠 Home Screen | Like Apple's Activity widget, plus Body Battery, sleep and HRV |
+| Medium | 🏠 Home Screen | Rings and values against goal, plus Body Battery, sleep and HRV |
 | Large | 🏠 Home Screen | Everything: rings, today's Body Battery chart, sleep, HRV, resting heart rate, stress, floors, distance, total calories, SpO2 and respiration |
 
 The widget text is shown in Spanish or English depending on your iPhone's language.
@@ -46,8 +46,19 @@ Touch and hold the widget → *Edit Widget* → *Parameter*:
 |---|---|
 | `kcal=600` | Active-calorie goal. Garmin has none; default 500. |
 | `health` (or `salud`) | Body Battery, sleep and HRV view instead of the rings |
+| `theme=white`, `theme=black` or `theme=color` (or `tema=blanco\|negro\|color`) | Fixed theme. Without it, the widget follows the iPhone's light or dark mode |
 
-You can combine them: `health, kcal=600`.
+You can combine them: `health, kcal=600, theme=color`.
+
+### Themes
+
+| Theme | Background | Steps | Calories | Intensity |
+|---|---|---|---|---|
+| `black` (the website's) | `#1B2029` → `#0D1016` | `#4A93FE` | `#F9762C` | `#27D271` |
+| `white` | `#FFFFFF` → `#EEF2F7` | `#1D5FD0` | `#C25400` | `#17804A` |
+| `color` | `#B4DDF6` → `#8CC5EA` | `#1A4FB0` | `#B84A00` | `#146E3F` |
+
+Without a fixed theme, the background and text follow the iPhone's mode (white or black), and the rings, which are images, use mid tones that read on both: `#317DE9`, `#E76612` and `#00B057`. The empty part of each ring is a neutral grey, never a dimmed copy of its colour.
 
 ## Requirements
 
@@ -200,9 +211,9 @@ Everything lives in [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.j
 |---|---|
 | Refresh interval | `REFRESH_MINUTES` |
 | Default active-calorie goal | `DEFAULT_KCAL_GOAL` (or the `kcal=` parameter) |
-| Ring colors | `C_STEPS`, `C_KCAL`, `C_INT` |
+| Theme and ring colours | `THEMES` (fixed themes) and `AUTO_DRAWN` (rings in the automatic theme) |
 | Metrics fetched | `fetchData()`. Add endpoints from the data table. |
-| Colors | `bbColor()`, `hrvColor()`, `scoreColor()` |
+| Status colours | `STATUS`, `bbColor()`, `hrvColor()`, `scoreColor()` |
 | Text and languages | The `T` object (`es` and `en`) |
 | Layout of each size | `buildSmall()`, `buildMedium()`, `buildLarge()`, `buildCircular()`, `buildRectangular()`, `buildInline()` and their `buildHealth…()` versions |
 

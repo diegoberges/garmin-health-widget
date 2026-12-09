@@ -63,8 +63,9 @@ servidor intermedio, sin cuenta de desarrollador de Apple, sin firmar nada cada 
 - **Proyecto independiente: no debe parecer de Garmin.** Ni logo, ni colores, ni marca de Garmin. Siempre visible el
   aviso de que no está afiliado ni respaldado por Garmin (Garmin, Garmin Connect y Body Battery son marcas de Garmin).
 - **Siempre bilingüe**: español e inglés con la misma calidad, en la web y en el widget.
-- **Inspiración Apple**: los anillos de actividad y el lenguaje visual de los widgets siguen el estilo de la app
-  Actividad de Apple (anillo exterior pasos, medio calorías activas, interior minutos de intensidad).
+- **Lenguaje propio**: tres anillos (exterior pasos en azul, medio calorías activas en naranja, interior minutos de
+  intensidad en verde) con colores propios y pista neutra, nunca una copia de la app Actividad de Apple. La web es
+  oscura; el widget tiene tres temas (blanco, negro y color) y por defecto sigue el modo del iPhone.
 - Nombre: Garmin Health Widget.
 
 ## Evidence on Hand

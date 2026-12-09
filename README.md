@@ -22,10 +22,10 @@ Gratis · Sin cuenta de desarrollador de Apple · Sin servidor · API oficial de
 
 Garmin Connect no tiene widgets en iOS. Este proyecto los añade con **un único script de [Scriptable](https://scriptable.app)** (app gratuita), que lee tus datos con la **[Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) oficial de Garmin**. Corre entero en tu iPhone: no hay servidor, ni cuenta de desarrollador, ni nada que firmar cada 7 días.
 
-Inspirado en los anillos de Actividad de Apple:
-- **Anillo exterior:** pasos frente a tu objetivo.
-- **Anillo medio:** calorías activas frente a un objetivo configurable.
-- **Anillo interior:** minutos de intensidad de la semana frente a tu objetivo semanal de Garmin.
+Tres anillos, cada uno con su color:
+- **Anillo exterior (azul):** pasos frente a tu objetivo.
+- **Anillo medio (naranja):** calorías activas frente a un objetivo configurable.
+- **Anillo interior (verde):** minutos de intensidad de la semana frente a tu objetivo semanal de Garmin.
 
 | Widget | Dónde | Contenido |
 |---|---|---|
@@ -33,7 +33,7 @@ Inspirado en los anillos de Actividad de Apple:
 | Rectangular | 🔒 Pantalla de bloqueo | Barras de progreso de pasos, calorías activas y minutos de intensidad |
 | En línea | 🔒 Encima de la hora | `👟7,6k 🔥320 ⏱190′` |
 | Pequeño | 🏠 Inicio | Anillos, Body Battery y los tres valores con su objetivo |
-| Mediano | 🏠 Inicio | Como el widget de Actividad de Apple, más Body Battery, sueño y HRV |
+| Mediano | 🏠 Inicio | Anillos y valores frente a objetivo, más Body Battery, sueño y HRV |
 | Grande | 🏠 Inicio | Todo: anillos, gráfica de Body Battery del día, sueño, HRV, pulso en reposo, estrés, pisos, distancia, calorías totales, SpO2 y respiración |
 
 Los textos del widget salen en español o en inglés según el idioma del iPhone.
@@ -46,8 +46,19 @@ Mantén pulsado el widget → *Editar widget* → *Parameter*:
 |---|---|
 | `kcal=600` | Objetivo de calorías activas. Garmin no tiene uno; por defecto 500. |
 | `salud` (o `health`) | Vista centrada en Body Battery, sueño y HRV en lugar de los anillos |
+| `tema=blanco`, `tema=negro` o `tema=color` (o `theme=white\|black\|color`) | Tema fijo. Sin parámetro, el widget sigue el modo claro u oscuro del iPhone |
 
-Se pueden combinar: `salud, kcal=600`.
+Se pueden combinar: `salud, kcal=600, tema=color`.
+
+### Temas
+
+| Tema | Fondo | Pasos | Calorías | Intensidad |
+|---|---|---|---|---|
+| `negro` (el de la web) | `#1B2029` → `#0D1016` | `#4A93FE` | `#F9762C` | `#27D271` |
+| `blanco` | `#FFFFFF` → `#EEF2F7` | `#1D5FD0` | `#C25400` | `#17804A` |
+| `color` | `#B4DDF6` → `#8CC5EA` | `#1A4FB0` | `#B84A00` | `#146E3F` |
+
+Sin tema fijo, el fondo y el texto siguen el modo del iPhone (blanco o negro) y los anillos, que son imágenes, usan tonos intermedios que se leen en los dos: `#317DE9`, `#E76612` y `#00B057`. La parte vacía de cada anillo es un gris neutro, nunca una versión apagada de su color.
 
 ## Requisitos
 
@@ -200,9 +211,9 @@ Todo está en [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.js):
 |---|---|
 | Frecuencia de refresco | `REFRESH_MINUTES` |
 | Objetivo de calorías activas por defecto | `DEFAULT_KCAL_GOAL` (o el parámetro `kcal=`) |
-| Colores de los anillos | `C_STEPS`, `C_KCAL`, `C_INT` |
+| Colores de los temas y de los anillos | `THEMES` (temas fijos) y `AUTO_DRAWN` (anillos en el tema automático) |
 | Métricas que se piden | `fetchData()`. Añade endpoints de la tabla de datos. |
-| Colores | `bbColor()`, `hrvColor()`, `scoreColor()` |
+| Colores de estado | `STATUS`, `bbColor()`, `hrvColor()`, `scoreColor()` |
 | Textos e idiomas | Objeto `T` (`es` y `en`) |
 | Diseño de cada tamaño | `buildSmall()`, `buildMedium()`, `buildLarge()`, `buildCircular()`, `buildRectangular()`, `buildInline()` y sus versiones `buildHealth…()` |
 

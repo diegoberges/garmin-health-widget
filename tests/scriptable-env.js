@@ -38,6 +38,12 @@ class Color {
   static white() {
     return new Color("#FFFFFF");
   }
+  // Light/dark pair: keeps the light colour's hex and alpha, and the dark one beside it.
+  static dynamic(light, dark) {
+    const c = new Color(light.hex, light.alpha);
+    c.dark = dark;
+    return c;
+  }
 }
 
 function base64UrlJson(value) {

@@ -14,19 +14,19 @@
     "lead": "Pasos, calorías y minutos de intensidad en anillos, más Body Battery, sueño y HRV, en la pantalla de bloqueo y de inicio. Garmin Connect no tiene widgets en iOS; este sí.",
     "cta": "Instalar en 5 pasos",
     "trust": "Gratis y de código abierto · API oficial de Garmin · sin servidor",
-    "ringsLabel": "Anillos de actividad de ejemplo: 7.643 de 10.000 pasos, 320 de 500 calorías activas y 190 de 500 minutos de intensidad esta semana",
+    "ringsLabel": "Anillos de actividad de ejemplo: 7.643 de 10.000 pasos, 320 de 500 calorías activas y 27 de 71 minutos de intensidad hoy",
     "mockLabel": "Ejemplo de pantalla de bloqueo con anillos de actividad y barras de pasos, calorías activas y minutos de intensidad"
   },
   "mock": {
     "date": "martes, 8 de diciembre",
-    "inline": "👟7,6k 🔥320 ⏱190′",
+    "inline": "👟7,6k 🔥320 ⏱27′",
     "rectSteps": "7,6k/10k",
     "steps": "Pasos",
     "stepsValue": "7.643<span>/10.000</span>",
     "active": "Calorías activas",
-    "intensity": "Intensidad · semana",
+    "intensity": "Intensidad (190/500 semana)",
     "kcalValue": "320<span>/500 kcal</span>",
-    "intValue": "190<span>/500 min</span>",
+    "intValue": "27<span>/71 min</span>",
     "smallSteps": "7,6k<span>/10k PASOS</span>",
     "sleep": "Sueño",
     "sleepValue": "84 · 7h32",
@@ -63,8 +63,8 @@
       "t": "Grande",
       "d": "Las dos vistas juntas: anillos, gráfica de Body Battery del día y el resto de datos."
     },
-    "smallLabel": "Ejemplo de widget pequeño: anillos, Body Battery 72, 7,6k de 10k pasos, 320 de 500 kcal y 190 de 500 minutos",
-    "mediumLabel": "Ejemplo de widget mediano: anillos de actividad, 7.643 de 10.000 pasos, 320 de 500 calorías activas y 190 de 500 minutos de intensidad esta semana",
+    "smallLabel": "Ejemplo de widget pequeño: anillos, Body Battery 72, 7,6k de 10k pasos, 320 de 500 kcal y 27 de 71 minutos",
+    "mediumLabel": "Ejemplo de widget mediano: anillos de actividad, 7.643 de 10.000 pasos, 320 de 500 calorías activas y 27 de 71 minutos de intensidad hoy",
     "healthLabel": "Ejemplo de vista de salud: Body Battery 72, sueño 84 en 7 h 32 min, HRV 58 ms equilibrada, reposo 52 lpm y estrés 31",
     "largeLabel": "Ejemplo de widget grande: anillos de actividad, gráfica de Body Battery del día (ahora 72), sueño 84, HRV 58 ms, reposo 52 lpm, estrés 31, 8 de 10 pisos, 5,8 km, 2.140 kcal totales, SpO2 96% y 14 respiraciones por minuto"
   },
@@ -95,7 +95,7 @@
       "home": "<strong>Pantalla de inicio:</strong> mantén pulsado un hueco → <kbd>Editar</kbd> → <kbd>Añadir widget</kbd> → Scriptable → elige el tamaño.",
       "lock": "<strong>Pantalla de bloqueo:</strong> mantén pulsada la pantalla de bloqueo → <kbd>Personalizar</kbd> → <kbd>Pantalla de bloqueo</kbd> → toca la zona de widgets → Scriptable.",
       "pick": "Después toca el widget (en modo edición) y en <strong>Script</strong> elige <strong>Garmin Health</strong>.",
-      "param": "Opcional: en <strong>Parameter</strong> escribe <code>kcal=600</code> para tu objetivo de calorías activas, <code>salud</code> para la vista de Body Battery o <code>tema=color</code> para cambiar el tema (también <code>blanco</code> o <code>negro</code>). Se pueden combinar: <code>kcal=600, tema=color</code>."
+      "param": "Opcional: en <strong>Parameter</strong> escribe <code>kcal=600</code> para tu objetivo de calorías activas, <code>min=30</code> para tu objetivo diario de intensidad, <code>salud</code> para la vista de Body Battery o <code>tema=color</code> para cambiar el tema (también <code>blanco</code> o <code>negro</code>). Se pueden combinar: <code>kcal=600, tema=color</code>."
     },
     "req": "Necesitas un reloj Garmin que sincronice con Garmin Connect y un iPhone con iOS 16 o superior. Lo demás es gratis y lo instalas en estos pasos.",
     "done": {
@@ -125,8 +125,8 @@
     "a3": "En el Keychain del iPhone, a través de Scriptable. Nunca está en el código ni sale de tu iPhone salvo hacia Garmin. Si crees que se ha filtrado, bórrala en Garmin Connect: se invalidan la clave y todos sus tokens.",
     "q4": "¿Por qué el objetivo de calorías es 500?",
     "a4": "Garmin no tiene objetivo de calorías activas, así que el widget usa 500 por defecto. Cámbialo con el parámetro del widget: <code>kcal=600</code>.",
-    "q5": "¿Por qué los minutos de intensidad son semanales?",
-    "a5": "Así los cuenta Garmin: objetivo semanal (lunes a domingo) y los minutos vigorosos valen doble. El widget muestra el total de la semana y, si has sumado alguno hoy, cuántos.",
+    "q5": "¿Cómo se calculan los minutos de intensidad?",
+    "a5": "El anillo muestra los minutos de hoy (los vigorosos valen doble, como en Garmin) frente a tu objetivo semanal de Garmin dividido entre 7. Puedes fijar un objetivo diario a mano con <code>min=30</code>. En los widgets mediano y grande también aparece el acumulado semanal.",
     "q6": "¿Cada cuánto se actualiza?",
     "a6": "El widget pide refrescarse cada 15 minutos, pero iOS decide el momento real. Además, Garmin solo tiene datos nuevos cuando el reloj sincroniza con la app Garmin Connect, que es lo que indica <em>Sync HH:MM</em>.",
     "q7": "¿Por qué no aparece Training Readiness?",

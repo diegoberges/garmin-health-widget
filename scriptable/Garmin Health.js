@@ -10,6 +10,7 @@
 //
 // Widget parameter (long-press the widget → Edit Widget → Parameter), optional:
 //   kcal=600     daily active-calorie goal (Garmin has none; default 500)
+//   min=30       daily intensity-minutes goal (default: Garmin's weekly goal ÷ 7)
 //   salud|health Body Battery-focused view instead of the activity rings
 //   tema=blanco|negro|color (or theme=white|black|color) fixed theme; without it the widget
 //                follows the iPhone's light or dark mode
@@ -21,7 +22,7 @@ const TOKEN_ID = "garmin_health_token";
 const CACHE_FILE = "garmin-health-cache.json";
 const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
-const VERSION = "2.3.0";
+const VERSION = "2.4.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
@@ -88,7 +89,6 @@ const T = {
     active: "Calorías activas",
     intensity: "Intensidad",
     week: "semana",
-    today: "hoy",
     sleep: "Sueño",
     rest: "Reposo",
     stress: "Estrés",
@@ -136,7 +136,6 @@ const T = {
     active: "Active calories",
     intensity: "Intensity",
     week: "week",
-    today: "today",
     sleep: "Sleep",
     rest: "Resting",
     stress: "Stress",
@@ -178,13 +177,15 @@ const T = {
 // ---------- Widget parameter ----------
 
 function parseParams(raw) {
-  const p = { kcalGoal: DEFAULT_KCAL_GOAL, health: false, theme: "auto" };
+  const p = { kcalGoal: DEFAULT_KCAL_GOAL, minGoal: null, health: false, theme: "auto" };
   for (const token of String(raw || "")
     .toLowerCase()
     .split(/[\s,;]+/)
     .filter(Boolean)) {
-    const m = token.match(/^kcal=(\d+)$/);
-    if (m) p.kcalGoal = Math.max(1, parseInt(m[1], 10));
+    const m = /^kcal=(\d+)$/.exec(token);
+    if (m) p.kcalGoal = Math.max(1, Number.parseInt(m[1], 10));
+    const mn = /^min=(\d+)$/.exec(token);
+    if (mn) p.minGoal = Math.max(1, Number.parseInt(mn[1], 10));
     if (token === "salud" || token === "health") p.health = true;
     const th = token.match(/^(?:tema|theme)=(\w+)$/);
     if (th && THEME_NAMES[th[1]]) p.theme = THEME_NAMES[th[1]];
@@ -400,6 +401,8 @@ async function loadData() {
 const dash = "—";
 const fmt = (v) => (v == null ? dash : String(v));
 const ratio = (v, goal) => (v == null || !goal ? 0 : v / goal);
+const dailyIntensityGoal = (d) =>
+  PARAMS.minGoal ?? (d.intensityGoal ? Math.max(1, Math.round(d.intensityGoal / 7)) : null);
 
 function fmtInt(n) {
   if (n == null) return dash;
@@ -525,7 +528,7 @@ function activityRings(d, size, opts = {}, mono = false) {
     [
       mk(ratio(d.steps, d.stepGoal), drawn("steps")),
       mk(ratio(d.kcalActive, PARAMS.kcalGoal), drawn("kcal")),
-      mk(ratio(d.intensityWeek, d.intensityGoal), drawn("int")),
+      mk(ratio(d.intensityToday, dailyIntensityGoal(d)), drawn("int")),
     ],
     size,
     opts,
@@ -666,9 +669,10 @@ function activityStats(parent, d, big) {
   parent.spacing = big > 18 ? 6 : 3;
   statBlock(parent, T.steps, fmtInt(d.steps), fmtInt(d.stepGoal), "", "steps", big);
   statBlock(parent, T.active, fmtInt(d.kcalActive), fmtInt(PARAMS.kcalGoal), "kcal", "kcal", big);
-  const today = d.intensityToday ? ` (+${d.intensityToday} ${T.today})` : "";
-  const intLabel = `${T.intensity} · ${T.week}${today}`;
-  statBlock(parent, intLabel, fmt(d.intensityWeek), fmt(d.intensityGoal), T.min, "int", big);
+  const weekGoal = d.intensityGoal ? `/${d.intensityGoal}` : "";
+  const weekRef = d.intensityWeek != null ? ` (${d.intensityWeek}${weekGoal} ${T.week})` : "";
+  const intLabel = `${T.intensity}${weekRef}`;
+  statBlock(parent, intLabel, fmt(d.intensityToday), fmt(dailyIntensityGoal(d)), T.min, "int", big);
 }
 
 function tile(parent, symbol, color, label, value) {
@@ -718,7 +722,7 @@ function buildSmall(d, stale) {
   };
   line(fmtK(d.steps), fmtK(d.stepGoal), T.steps.toUpperCase(), "steps");
   line(fmtInt(d.kcalActive), fmtInt(PARAMS.kcalGoal), "KCAL", "kcal");
-  line(fmt(d.intensityWeek), fmt(d.intensityGoal), "MIN", "int");
+  line(fmt(d.intensityToday), fmt(dailyIntensityGoal(d)), "MIN", "int");
   w.addSpacer();
   footer(w, d, stale);
   return w;
@@ -838,13 +842,14 @@ function buildRectangular(d) {
   };
   row("figure.walk", d.steps, d.stepGoal, `${fmtK(d.steps)}/${fmtK(d.stepGoal)}`);
   row("flame.fill", d.kcalActive, PARAMS.kcalGoal, `${fmt(d.kcalActive)}/${PARAMS.kcalGoal}`);
-  row("bolt.heart.fill", d.intensityWeek, d.intensityGoal, `${fmt(d.intensityWeek)}/${fmt(d.intensityGoal)}′`);
+  const intGoal = dailyIntensityGoal(d);
+  row("bolt.heart.fill", d.intensityToday, intGoal, `${fmt(d.intensityToday)}/${fmt(intGoal)}′`);
   return w;
 }
 
 function buildInline(d) {
   const w = new ListWidget();
-  w.addText(`👟${fmtK(d.steps)} 🔥${fmt(d.kcalActive)} ⏱${fmt(d.intensityWeek)}′`);
+  w.addText(`👟${fmtK(d.steps)} 🔥${fmt(d.kcalActive)} ⏱${fmt(d.intensityToday)}′`);
   return w;
 }
 

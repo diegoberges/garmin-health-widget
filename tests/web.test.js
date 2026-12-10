@@ -159,6 +159,20 @@ describe("language", () => {
   });
 });
 
+describe("widget mockups", () => {
+  it.each(["es", "en"])(
+    "show the same translated activity block in the medium and large widgets (%s)",
+    async (lang) => {
+      await loadSite({ path: `/${lang}` });
+      const [medium, large] = [".widget.medium", ".widget.large"].map((widget) =>
+        document.querySelector(`${widget} .medium-row`),
+      );
+      expect(large.innerHTML).toBe(medium.innerHTML);
+      expect(large.textContent).toContain(dicts[lang].mock.intensity);
+    },
+  );
+});
+
 describe("hero figures", () => {
   let panels;
   let frames;
@@ -194,7 +208,7 @@ describe("hero figures", () => {
     ["en", ",", "7,643/10,000"],
   ])("count up to their value once they are seen (%s)", async (lang, separator, steps) => {
     await loadSite({ path: `/${lang}` });
-    expect(values()).toEqual([`0/10${separator}000`, "0/500 kcal", "0/500 min"]);
+    expect(values()).toEqual([`0/10${separator}000`, "0/500 kcal", "0/71 min"]);
     panels[0]([{ isIntersecting: false }]);
     expect(frames).toHaveLength(0);
 
@@ -202,7 +216,7 @@ describe("hero figures", () => {
     frame(820); // half way for the first figure: 1 - 0.5^4 of 7643
     expect(values()[0]).toBe(`7${separator}165/10${separator}000`);
     frame(5000);
-    expect(values()).toEqual([steps, "320/500 kcal", "190/500 min"]);
+    expect(values()).toEqual([steps, "320/500 kcal", "27/71 min"]);
     expect(document.querySelector(".count")).toBeNull();
     expect(frames).toHaveLength(0);
   });
@@ -210,7 +224,7 @@ describe("hero figures", () => {
   it("stay still with reduced motion", async () => {
     vi.stubGlobal("matchMedia", () => ({ matches: true }));
     await loadSite({ path: "/es" });
-    expect(values()).toEqual(["7.643/10.000", "320/500 kcal", "190/500 min"]);
+    expect(values()).toEqual(["7.643/10.000", "320/500 kcal", "27/71 min"]);
     expect(panels).toHaveLength(0);
   });
 });

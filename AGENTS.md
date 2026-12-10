@@ -100,7 +100,8 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   1 min. Si todo falla, pinta la caché (`garmin-health-cache.json`) marcada con ⚠︎.
 - `fetchData()` es el modelo de datos del widget: aquí se decide qué se muestra. Intensidad = moderados + 2 ×
   vigorosos (como Garmin); la semana empieza el lunes; la serie de Body Battery se reduce a ≤ 96 puntos.
-- Parámetro del widget: `kcal=N` (objetivo de calorías activas, por defecto 500), `salud`/`health` (vista de salud) y
+- Parámetro del widget: `kcal=N` (objetivo de calorías activas, por defecto 500), `min=N` (objetivo diario de minutos
+  de intensidad, por defecto el objetivo semanal de Garmin ÷ 7), `salud`/`health` (vista de salud) y
   `tema=`/`theme=` (`blanco|white`, `negro|black`, `color`). Sin tema, el texto y el fondo usan `Color.dynamic` para
   seguir el modo claro u oscuro; los anillos y gráficas son imágenes y usan los colores del tema negro, los de la web (`AUTO_DRAWN`).
 - Textos en el objeto `T` (`es`/`en`, según `Device.language()`), incluidos separadores decimales y de miles.
@@ -134,6 +135,8 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - **Al añadir o cambiar un texto:** clave en `es.json` y en `en.json`, **y el mismo texto en español en el HTML**. Los
   tests fallan si las claves de los dos idiomas no coinciden, si alguna está vacía, si el HTML usa una clave que no
   existe o si el texto del HTML no coincide con `es.json` (se comparan con los espacios colapsados).
+- Las partes que comparten dos maquetas de widget se escriben una vez y se copian con `data-copy-of="id"` (`app.js`),
+  para que Sonar no las cuente como código duplicado.
 - Botón de copiar: Invoker Commands (`command="--copy"`, `commandfor="installer"`) con alternativa por `click`. Al
   repetirse el mismo resultado añade un espacio duro (U+00A0) para que VoiceOver lo vuelva a anunciar.
 - Si cambias el instalador, cámbialo en los cuatro sitios: `scriptable/install.js`, el `<pre>` de `web/index.html`,

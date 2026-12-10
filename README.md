@@ -25,13 +25,13 @@ Garmin Connect no tiene widgets en iOS. Este proyecto los añade con **un único
 Tres anillos que se llenan desde arriba, en el sentido de las agujas del reloj, cada uno con su color:
 - **Anillo exterior (azul):** pasos frente a tu objetivo.
 - **Anillo medio (naranja):** calorías activas frente a un objetivo configurable.
-- **Anillo interior (verde):** minutos de intensidad de la semana frente a tu objetivo semanal de Garmin.
+- **Anillo interior (verde):** minutos de intensidad de hoy frente a tu objetivo diario (por defecto, tu objetivo semanal de Garmin dividido entre 7).
 
 | Widget | Dónde | Contenido |
 |---|---|---|
 | Circular | 🔒 Pantalla de bloqueo | Los tres anillos de actividad |
 | Rectangular | 🔒 Pantalla de bloqueo | Barras de progreso de pasos, calorías activas y minutos de intensidad |
-| En línea | 🔒 Encima de la hora | `👟7,6k 🔥320 ⏱190′` |
+| En línea | 🔒 Encima de la hora | `👟7,6k 🔥320 ⏱27′` |
 | Pequeño | 🏠 Inicio | Anillos, Body Battery y los tres valores con su objetivo |
 | Mediano | 🏠 Inicio | Anillos y valores frente a objetivo, más Body Battery, sueño y HRV |
 | Grande | 🏠 Inicio | Todo: anillos, gráfica de Body Battery del día, sueño, HRV, pulso en reposo, estrés, pisos, distancia, calorías totales, SpO2 y respiración |
@@ -45,6 +45,7 @@ Mantén pulsado el widget → *Editar widget* → *Parameter*:
 | Parámetro | Efecto |
 |---|---|
 | `kcal=600` | Objetivo de calorías activas. Garmin no tiene uno; por defecto 500. |
+| `min=30` | Objetivo diario de minutos de intensidad. Por defecto, tu objetivo semanal de Garmin ÷ 7. |
 | `salud` (o `health`) | Vista centrada en Body Battery, sueño y HRV en lugar de los anillos |
 | `tema=blanco`, `tema=negro` o `tema=color` (o `theme=white\|black\|color`) | Tema fijo. Sin parámetro, el widget sigue el modo claro u oscuro del iPhone |
 
@@ -134,7 +135,7 @@ El menú del script ofrece:
 
 1. La **Personal API Key** se cambia por un **token de 24 h** (`POST /personalapitoken-service/.../token` con `Authorization: ApiKey …`). El token se guarda en el Keychain y se renueva solo.
 2. El widget hace cuatro peticiones (`Authorization: Bearer …`):
-   - **Resúmenes diarios desde el lunes:** pasos, calorías, minutos de intensidad de la semana, pisos, Body Battery, estrés, pulso, SpO2 y respiración.
+   - **Resúmenes diarios desde el lunes:** pasos, calorías, minutos de intensidad (de hoy y de la semana), pisos, Body Battery, estrés, pulso, SpO2 y respiración.
    - **Sueño.**
    - **HRV.**
    - **Serie de Body Battery del día**, para la gráfica del widget grande.
@@ -236,9 +237,9 @@ No. El widget es un script dentro de Scriptable, que se instala desde la App Sto
 Garmin no tiene objetivo de calorías activas. Cámbialo con el parámetro del widget: `kcal=600`.
 </details>
 
-<details><summary><b>¿Por qué los minutos de intensidad son semanales?</b></summary>
+<details><summary><b>¿Cómo se calculan los minutos de intensidad?</b></summary>
 
-Así los cuenta Garmin: objetivo semanal (de lunes a domingo) y los minutos vigorosos valen doble.
+El anillo muestra los minutos de hoy (los vigorosos valen doble, como en Garmin) frente a tu objetivo semanal de Garmin dividido entre 7. Puedes fijar un objetivo diario a mano con el parámetro `min=30`. En los widgets mediano y grande también aparece el acumulado semanal.
 </details>
 
 <details><summary><b>¿Por qué no aparece Training Readiness?</b></summary>

@@ -66,6 +66,7 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-count: cubic-bezier(0.25, 1, 0.5, 1);
   --module: 48px;
+  --half: calc(var(--module) / 2);
   --max: 1152px;
   --section: calc(var(--module) * 1.5);
   font-family: var(--font);
@@ -84,6 +85,11 @@
 }
 html {
   scroll-padding-block-start: 24px;
+}
+@media (max-width: 959px) {
+  html {
+    scroll-padding-block-start: 80px;
+  }
 }
 body {
   margin: 0;
@@ -149,6 +155,21 @@ a {
 a:hover {
   text-decoration-color: currentColor;
 }
+a[target="_blank"]::after {
+  content: "";
+  display: inline-block;
+  inline-size: 0.72em;
+  block-size: 0.72em;
+  margin-inline-start: 0.25em;
+  vertical-align: -0.05em;
+  background: currentColor;
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'%3E%3Cpath d='M3.5 2.5h6v6M9.5 2.5l-7 7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'%3E%3Cpath d='M3.5 2.5h6v6M9.5 2.5l-7 7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
 code,
 kbd {
   font-family: var(--mono);
@@ -186,6 +207,7 @@ kbd.k::before {
   -webkit-mask: var(--icon) center / 0.8em no-repeat;
   mask: var(--icon) center / 0.8em no-repeat;
 }
+.sr-only,
 kbd.k span {
   position: absolute;
   inline-size: 1px;
@@ -503,13 +525,76 @@ header.nav a.lang-switch {
 }
 
 /* ---------- Widgets: three iPhones at true point size, scaled as a whole ---------- */
+.theme-nav {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-inline-size: 240px;
+  inline-size: 100%;
+  margin-block-start: var(--half);
+}
+.theme-tab,
+.device-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-stretch: 106%;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+:is(.theme-tab, .device-tab)[aria-pressed="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  :is(.theme-tab, .device-tab)[aria-pressed="false"]:hover {
+    border-color: var(--muted);
+    color: var(--ink);
+  }
+}
+.swatch {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 1px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  flex: none;
+}
+.swatch-black {
+  background: #1b2029;
+}
+.swatch-white {
+  background: #ffffff;
+  border-color: rgb(19 41 75 / 0.35);
+}
+.device-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-inline-size: 360px;
+  margin-block-start: 10px;
+}
 .devices {
   --z: 0.72;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: max-content;
   gap: 24px;
-  margin-block-start: var(--module);
+  margin-block-start: var(--half);
   margin-inline: calc((100% - 100vw) / 2);
   padding-inline: clamp(20px, 4vw, 40px);
   padding-block-end: 16px;
@@ -518,6 +603,12 @@ header.nav a.lang-switch {
   scroll-snap-type: inline mandatory;
   scroll-padding-inline: clamp(20px, 4vw, 40px);
   scrollbar-width: thin;
+}
+@media (max-width: 440px) {
+  .devices {
+    --z: 0.68;
+    gap: 16px;
+  }
 }
 .device {
   margin: 0;
@@ -529,11 +620,15 @@ header.nav a.lang-switch {
 }
 /* Three phones and their gaps fill the 1072px container */
 @media (min-width: 1152px) {
+  .device-nav {
+    display: none;
+  }
   .devices {
     --z: 0.75;
     grid-auto-flow: row;
     grid-template-columns: repeat(3, max-content);
     justify-content: space-between;
+    margin-block-start: var(--module);
     margin-inline: 0;
     padding: 0;
     overflow: visible;
@@ -756,6 +851,25 @@ header.nav a.lang-switch {
 }
 
 /* Home Screen widgets, drawn like the real ones */
+.devices[data-widget-theme="white"] .widget {
+  --w-bg: linear-gradient(#ffffff, #eef2f7);
+  --w-edge: rgb(19 41 75 / 0.12);
+  --w-ink: #13294b;
+  --w-muted: rgb(19 41 75 / 0.62);
+  --w-faint: rgb(19 41 75 / 0.48);
+  --w-tile: rgb(19 41 75 / 0.06);
+  --w-line: rgb(19 41 75 / 0.1);
+  --track: #dde3ea;
+  --steps: #1d5fd0;
+  --kcal: #c25400;
+  --int: #17804a;
+  --bb: #4d7800;
+  --good: #05773b;
+  --info: #00738d;
+  --warn: #875900;
+  --heart: #ab285c;
+  --purple: #7a41af;
+}
 .widget {
   border-radius: 22px;
   background: var(--w-bg);
@@ -1050,7 +1164,8 @@ header.nav a.lang-switch {
   align-items: center;
   gap: 12px;
   margin-block-end: 32px;
-  padding-block: 12px;
+  margin-inline: calc(clamp(20px, 4vw, 40px) * -1);
+  padding: 12px clamp(20px, 4vw, 40px);
   background: var(--bg);
   box-shadow: 0 1px 0 var(--line);
 }
@@ -1176,9 +1291,10 @@ header.nav a.lang-switch {
 }
 .code-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 8px 8px 8px 18px;
   border-block-end: 1px solid rgb(255 255 255 / 0.1);
   color: rgb(255 255 255 / 0.62);
@@ -1187,10 +1303,12 @@ header.nav a.lang-switch {
 }
 .copy {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px 10px;
 }
 .copy-button {
+  min-inline-size: 13em;
   min-block-size: 44px;
   padding-inline: 22px;
   border: 0;
@@ -1198,6 +1316,7 @@ header.nav a.lang-switch {
   background: var(--action);
   color: var(--on-action);
   font: 700 1rem var(--font);
+  text-align: center;
   cursor: pointer;
   transition:
     background-color 0.2s,
@@ -1230,8 +1349,69 @@ header.nav a.lang-switch {
   inline-size: auto;
   block-size: auto;
   clip-path: none;
+  white-space: normal;
   color: var(--warn-ink);
   font-family: var(--font);
+}
+:is(.code-details, .param-details) summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0 44px 0 18px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s;
+}
+:is(.code-details, .param-details) summary::-webkit-details-marker {
+  display: none;
+}
+:is(.code-details, .param-details) summary::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 18px;
+  inline-size: 14px;
+  block-size: 14px;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  color: var(--muted);
+  transition:
+    transform 0.3s var(--ease-out),
+    color 0.2s;
+}
+:is(.code-details, .param-details) summary:hover,
+:is(.code-details, .param-details) summary:hover::after,
+:is(.code-details, .param-details)[open] summary {
+  color: var(--ink);
+}
+:is(.code-details, .param-details)[open] summary {
+  border-block-end: 1px solid rgb(255 255 255 / 0.08);
+}
+:is(.code-details, .param-details)[open] summary::after {
+  transform: rotate(135deg);
+}
+.param-details {
+  max-inline-size: 62ch;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.param-body {
+  display: grid;
+  gap: 12px;
+  padding: 14px 18px 18px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.param-body :is(th, td) {
+  padding: 10px 12px 10px 0;
+}
+.param-body tbody tr:last-child td {
+  border-block-end: 0;
 }
 pre {
   margin: 0;
@@ -1268,7 +1448,7 @@ pre code {
   display: grid;
   justify-items: center;
   gap: 32px;
-  margin-block-start: 40px;
+  margin-block-start: var(--section);
   text-align: center;
 }
 .done-rings {
@@ -1308,9 +1488,6 @@ pre code {
   }
   .step-bar {
     display: none;
-  }
-  .done {
-    grid-column: 1 / -1;
   }
 }
 
@@ -1374,11 +1551,33 @@ pre code {
 }
 
 /* ---------- FAQ ---------- */
-.faq-grid > h2 + * {
-  margin-block-start: 40px;
+.faq-jump {
+  margin-block-start: 16px;
+  color: var(--muted);
 }
-#trouble .table-wrap {
-  padding-block-end: 22px;
+.faq-groups {
+  display: grid;
+  gap: var(--module);
+  max-inline-size: 820px;
+  margin-block-start: var(--module);
+}
+.faq-group h3 {
+  margin-block-end: 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-stretch: 106%;
+}
+.trouble-block {
+  max-inline-size: 820px;
+  margin-block-start: var(--section);
+  scroll-margin-top: var(--half);
+}
+.trouble-block h3 {
+  margin-block-end: var(--half);
+  font-size: clamp(1.5rem, 2vw + 1rem, 2rem);
+  font-weight: 800;
+  font-stretch: 112%;
 }
 .accordion {
   max-inline-size: 820px;
@@ -1500,6 +1699,44 @@ footer strong {
   header.nav a.brand span {
     font-size: 0.92rem;
   }
+  .steps > li {
+    padding-inline-start: 0;
+  }
+  .steps > li:not(:last-child)::after {
+    display: none;
+  }
+  .steps > li::before {
+    inset-block-start: 0;
+    inline-size: 36px;
+    block-size: 36px;
+    font-size: 1.15rem;
+  }
+  .steps h3 {
+    display: flex;
+    align-items: center;
+    min-block-size: 36px;
+    padding-inline-start: 50px;
+  }
+  .trouble-block thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .trouble-block tr {
+    display: grid;
+    gap: 6px;
+    padding-block: 14px;
+    border-block-end: 1px solid var(--line);
+  }
+  .trouble-block td {
+    padding: 0;
+    border: 0;
+  }
+  .trouble-block td:first-child {
+    inline-size: auto;
+  }
 }
 @media (max-width: 480px) {
   /* The mark carries the brand on phones; the name stays for screen readers */
@@ -1560,17 +1797,17 @@ html:not(.i18n-ready) body {
     --s: 2;
   }
 
+  .done.is-drawn .done-rings .arc {
+    animation: draw 0.9s var(--ease-count) both;
+    animation-delay: calc(var(--i) * 120ms);
+  }
+
   @supports (animation-timeline: view()) {
     /* Install: the big ring and each step light up as you read */
     .progress .arc {
       animation: fill linear both;
       /* biome-ignore lint/correctness/noMissingVarFunction: a named scroll timeline, not a custom property */
       animation-timeline: --steps;
-    }
-    .done-rings .arc {
-      animation: close linear both;
-      animation-timeline: view();
-      animation-range: entry 40% cover 55%;
     }
   }
 }
@@ -1581,23 +1818,10 @@ html:not(.i18n-ready) body {
 }
 @keyframes fill {
   from {
-    stroke-dashoffset: 100;
-    opacity: 0;
-  }
-  1% {
-    opacity: 1;
+    stroke-dashoffset: 80;
   }
   to {
     stroke-dashoffset: 0;
-  }
-}
-@keyframes close {
-  from {
-    stroke-dashoffset: 100;
-    opacity: 0;
-  }
-  1% {
-    opacity: 1;
   }
 }
 @keyframes run {

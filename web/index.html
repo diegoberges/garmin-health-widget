@@ -44,7 +44,7 @@
           </svg><span>Garmin Health Widget</span></a
         >
         <a href="#install" data-i18n="nav.install">Instalar</a>
-        <a class="hide-sm" href="#faq" data-i18n="nav.faq">Preguntas</a>
+        <a href="#faq" data-i18n="nav.faq">Preguntas</a>
         <a class="hide-sm" href="https://github.com/diegoberges/garmin-health-widget">GitHub</a>
         <a class="lang-switch" href="/en">EN</a>
       </nav>
@@ -116,7 +116,7 @@
                 <dd data-i18n-html="mock.kcalValue">320<span>/500 kcal</span></dd>
               </div>
               <div class="c-int">
-                <dt data-i18n="mock.intensity">Intensidad (190/500 semana)</dt>
+                <dt data-i18n="hero.intensity">Intensidad</dt>
                 <dd data-i18n-html="mock.intValue">27<span>/71 min</span></dd>
               </div>
             </dl>
@@ -223,9 +223,40 @@
         <div class="wrap">
           <h2 data-i18n="widgets.title">Así queda en tu iPhone</h2>
           <p class="section-lead" data-i18n="widgets.lead">
-            Un solo script para los seis tamaños de widget, en tres temas: blanco, negro y color. Por defecto sigue el
-            modo claro u oscuro de tu iPhone, y los textos salen en su idioma.
+            Un solo script para los seis tamaños de widget, en dos temas: blanco y negro. Por defecto sigue el modo
+            claro u oscuro de tu iPhone, y los textos salen en su idioma.
           </p>
+
+          <div
+            class="theme-nav"
+            role="group"
+            aria-label="Tema de las maquetas"
+            data-i18n-attr="aria-label: widgets.themeLabel"
+          >
+            <button type="button" class="theme-tab" data-theme="black" aria-pressed="true">
+              <i class="swatch swatch-black" aria-hidden="true"></i><span data-i18n="widgets.themeBlack">Negro</span>
+            </button>
+            <button type="button" class="theme-tab" data-theme="white" aria-pressed="false">
+              <i class="swatch swatch-white" aria-hidden="true"></i><span data-i18n="widgets.themeWhite">Blanco</span>
+            </button>
+          </div>
+
+          <div
+            class="device-nav"
+            role="group"
+            aria-label="Pantallas de ejemplo"
+            data-i18n-attr="aria-label: widgets.navLabel"
+          >
+            <button type="button" class="device-tab" data-device="0" aria-pressed="true" data-i18n="widgets.tabLock">
+              Bloqueo
+            </button>
+            <button type="button" class="device-tab" data-device="1" aria-pressed="false" data-i18n="widgets.tabHome">
+              Inicio
+            </button>
+            <button type="button" class="device-tab" data-device="2" aria-pressed="false" data-i18n="widgets.tabHealth">
+              Salud
+            </button>
+          </div>
 
           <div class="devices">
             <figure class="device">
@@ -658,7 +689,10 @@
               <li>
                 <h3 data-i18n="install.s1.t">Instala Scriptable</h3>
                 <p data-i18n-html="install.s1.d">
-                  Descárgala gratis de la <a href="https://apps.apple.com/app/scriptable/id1405459188">App Store</a>.
+                  Descárgala gratis de la
+                  <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener noreferrer"
+                    >App Store<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+                  >.
                 </p>
               </li>
               <li>
@@ -670,7 +704,7 @@
                 </p>
                 <div class="code">
                   <div class="code-bar">
-                    <span>install.js</span>
+                    <span data-i18n="copy.file">Instalador · install.js</span>
                     <span class="copy">
                       <button
                         type="button"
@@ -681,13 +715,15 @@
                         aria-label="Copiar el código del instalador"
                         data-i18n-attr="aria-label: copy.aria"
                       >
-                        Copiar
+                        Copiar instalador
                       </button>
                       <span class="tip" role="status"></span>
                     </span>
                   </div>
-                  <pre
-                  ><code id="installer"><span class="t-k">const</span> url = <span class="t-s">"https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js"</span>;
+                  <details class="code-details">
+                    <summary data-i18n="install.s2.view">Ver código del instalador</summary>
+                    <pre
+                    ><code id="installer"><span class="t-k">const</span> url = <span class="t-s">"https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js"</span>;
 <span class="t-k">const</span> code = <span class="t-k">await</span> <span class="t-k">new</span> <span class="t-b">Request</span>(url).<span class="t-f">loadString</span>();
 <span class="t-k">let</span> fm = <span class="t-b">FileManager</span>.<span class="t-f">local</span>();
 <span class="t-k">try</span> { fm = <span class="t-b">FileManager</span>.<span class="t-f">iCloud</span>(); fm.<span class="t-f">documentsDirectory</span>(); } <span class="t-k">catch</span> { fm = <span class="t-b">FileManager</span>.<span class="t-f">local</span>(); }
@@ -696,18 +732,22 @@ fm.<span class="t-f">writeString</span>(fm.<span class="t-f">joinPath</span>(fm.
 <span class="t-k">const</span> es = <span class="t-b">String</span>(<span class="t-b">Device</span>.<span class="t-f">language</span>()).<span class="t-f">toLowerCase</span>().<span class="t-f">startsWith</span>(<span class="t-s">"es"</span>);
 a.title = es ? <span class="t-s">"Instalado ✅"</span> : <span class="t-s">"Installed ✅"</span>;
 a.message = es
-  ? <span class="t-s">"Abre el script «Garmin Health» y pulsa ▶️ para poner tu clave."</span>
-  : <span class="t-s">"Open the “Garmin Health” script and tap ▶️ to add your key."</span>;
+  ? <span class="t-s">"Crea tu API key en Garmin Connect (paso 3) y luego abre «Garmin Health» con ▶️."</span>
+  : <span class="t-s">"Create your Garmin Connect API key (step 3), then open “Garmin Health” and tap ▶️."</span>;
 a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
 <span class="t-k">await</span> a.<span class="t-f">present</span>();</code></pre>
+                  </details>
                 </div>
                 <p data-i18n-html="install.s2.next">
-                  Cuando veas <strong>Instalado ✅</strong>, crea tu clave (paso 3) antes de abrir el script.
+                  Cuando veas <strong>Instalado ✅</strong>, sigue al paso 3 para crear tu clave.
                 </p>
                 <p class="aside" data-i18n-html="install.s2.manual">
                   ¿Prefieres hacerlo a mano? Copia
-                  <a href="https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js"
-                    >el script completo</a
+                  <a
+                    href="https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >el script completo<span class="sr-only"> (se abre en una pestaña nueva)</span></a
                   >
                   en un script nuevo, o guárdalo en <code>iCloud Drive/Scriptable/</code>.
                 </p>
@@ -716,8 +756,13 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 <h3 data-i18n="install.s3.t">Crea tu Personal API Key de Garmin</h3>
                 <p data-i18n-html="install.s3.d">
                   Abre
-                  <a href="https://connect.garmin.com/app/settings/personalApiToken"
-                    >Garmin Connect → Settings → Personal API Key</a
+                  <a
+                    href="https://connect.garmin.com/app/settings/personalApiToken"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Garmin Connect → Settings → Personal API Key<span class="sr-only">
+                      (se abre en una pestaña nueva)</span
+                    ></a
                   >
                   en Safari en el iPhone o en el navegador del ordenador. Acepta las condiciones, elige caducidad (<strong
                     >1 año</strong
@@ -747,69 +792,108 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 <ul>
                   <li data-i18n-html="install.s5.home">
                     <strong>Pantalla de inicio:</strong> mantén pulsado un hueco → <kbd>Editar</kbd> →
-                    <kbd>Añadir widget</kbd> → Scriptable → elige el tamaño.
+                    <kbd>Añadir widget</kbd> (o <kbd>+</kbd> en iOS 16–17) → Scriptable → elige el tamaño.
                   </li>
                   <li data-i18n-html="install.s5.lock">
                     <strong>Pantalla de bloqueo:</strong> mantén pulsada la pantalla de bloqueo →
                     <kbd>Personalizar</kbd> → <kbd>Pantalla de bloqueo</kbd> → toca la zona de widgets → Scriptable.
                   </li>
                   <li data-i18n-html="install.s5.pick">
-                    Después toca el widget (en modo edición) y en <strong>Script</strong> elige
-                    <strong>Garmin Health</strong>.
-                  </li>
-                  <li data-i18n-html="install.s5.param">
-                    Opcional: en <strong>Parameter</strong> escribe <code>kcal=600</code> para tu objetivo de calorías
-                    activas, <code>min=30</code> para tu objetivo diario de intensidad, <code>salud</code> para la vista
-                    de Body Battery o <code>tema=color</code> para cambiar el tema (también <code>blanco</code> o
-                    <code>negro</code>). Se pueden combinar: <code>kcal=600, tema=color</code>.
+                    Después toca el widget en modo edición (o mantén pulsado el widget → <kbd>Editar widget</kbd>) y en
+                    <strong>Script</strong> elige <strong>Garmin Health</strong>.
                   </li>
                 </ul>
+                <details class="param-details">
+                  <summary data-i18n="install.s5.paramTitle">
+                    Opcional: personalizar objetivos, vista de salud o tema
+                  </summary>
+                  <div class="param-body">
+                    <p data-i18n-html="install.s5.paramIntro">
+                      En el campo <strong>Parameter</strong> del widget puedes combinar varios valores separados por
+                      comas, por ejemplo <code>kcal=600, tema=blanco</code>:
+                    </p>
+                    <div class="table-wrap">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th scope="col" data-i18n="install.s5.paramCol">Parámetro</th>
+                            <th scope="col" data-i18n="install.s5.paramDesc">Qué cambia</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td><code>kcal=600</code></td>
+                            <td data-i18n="install.s5.pKcal">Objetivo diario de calorías activas (por defecto 500).</td>
+                          </tr>
+                          <tr>
+                            <td><code>min=30</code></td>
+                            <td data-i18n="install.s5.pMin">
+                              Objetivo diario de minutos de intensidad (por defecto semanal ÷ 7).
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><code data-i18n="install.s5.pHealthCode">salud</code></td>
+                            <td data-i18n="install.s5.pHealth">
+                              Muestra la vista de salud (Body Battery, sueño, HRV, pulso y estrés).
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><code data-i18n="install.s5.pThemeCode">tema=blanco</code></td>
+                            <td data-i18n-html="install.s5.pTheme">
+                              Fija el tema del widget: <code>blanco</code> o <code>negro</code>.
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </details>
               </li>
             </ol>
           </div>
-          <div class="done">
-            <svg class="rings done-rings" viewBox="0 0 100 100" aria-hidden="true">
-              <circle class="track" cx="50" cy="50" r="44.5" stroke-width="11" />
-              <circle
-                class="arc"
-                cx="50"
-                cy="50"
-                r="44.5"
-                data-c="steps"
-                stroke-width="11"
-                pathLength="100"
-                style="--v: 100; --i: 0;"
-              />
-              <circle class="track" cx="50" cy="50" r="31.3" stroke-width="11" />
-              <circle
-                class="arc"
-                cx="50"
-                cy="50"
-                r="31.3"
-                data-c="kcal"
-                stroke-width="11"
-                pathLength="100"
-                style="--v: 100; --i: 1;"
-              />
-              <circle class="track" cx="50" cy="50" r="18.1" stroke-width="11" />
-              <circle
-                class="arc"
-                cx="50"
-                cy="50"
-                r="18.1"
-                data-c="int"
-                stroke-width="11"
-                pathLength="100"
-                style="--v: 100; --i: 2;"
-              />
-            </svg>
-            <div>
-              <h3 data-i18n="install.done.t">Listo</h3>
-              <p data-i18n-html="install.done.d">
-                Tus anillos ya están en el iPhone. iOS decide cuándo los refresca; <em>Sync HH:MM</em> te dice la hora
-                del último dato de Garmin.
-              </p>
-            </div>
+        </div>
+        <div class="wrap done">
+          <svg class="rings done-rings" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="track" cx="50" cy="50" r="44.5" stroke-width="11" />
+            <circle
+              class="arc"
+              cx="50"
+              cy="50"
+              r="44.5"
+              data-c="steps"
+              stroke-width="11"
+              pathLength="100"
+              style="--v: 100; --i: 0;"
+            />
+            <circle class="track" cx="50" cy="50" r="31.3" stroke-width="11" />
+            <circle
+              class="arc"
+              cx="50"
+              cy="50"
+              r="31.3"
+              data-c="kcal"
+              stroke-width="11"
+              pathLength="100"
+              style="--v: 100; --i: 1;"
+            />
+            <circle class="track" cx="50" cy="50" r="18.1" stroke-width="11" />
+            <circle
+              class="arc"
+              cx="50"
+              cy="50"
+              r="18.1"
+              data-c="int"
+              stroke-width="11"
+              pathLength="100"
+              style="--v: 100; --i: 2;"
+            />
+          </svg>
+          <div>
+            <h3 data-i18n="install.done.t">Listo</h3>
+            <p data-i18n-html="install.done.d">
+              Tus anillos ya están en el iPhone. iOS decide cuándo los refresca; <em>Sync HH:MM</em> te dice la hora del
+              último dato de Garmin.
+            </p>
           </div>
         </div>
       </section>
@@ -817,119 +901,134 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
       <section id="faq">
         <div class="wrap faq-grid">
           <h2 id="faq-heading" data-i18n="faq.title">Preguntas frecuentes</h2>
-          <div class="accordion" role="group" aria-labelledby="faq-heading">
-            <details>
-              <summary data-i18n="faq.q1">¿Cuesta algo?</summary>
-              <p data-i18n-html="faq.a1">
-                No. Scriptable es gratis, la Personal API de Garmin es gratis para uso personal y no hay ningún servidor
-                que pagar.
-              </p>
-            </details>
-            <details>
-              <summary data-i18n="faq.q2">¿Necesito una cuenta de desarrollador de Apple?</summary>
-              <p data-i18n-html="faq.a2">
-                No. Scriptable se instala desde la App Store y el widget es un script dentro de ella, así que no hay que
-                compilar ni firmar nada cada 7 días.
-              </p>
-            </details>
-            <details>
-              <summary data-i18n="faq.q3">¿Dónde se guarda mi clave? ¿Es seguro?</summary>
-              <p data-i18n-html="faq.a3">
-                En el Keychain del iPhone, a través de Scriptable. Nunca está en el código ni sale de tu iPhone salvo
-                hacia Garmin. Si crees que se ha filtrado, bórrala en Garmin Connect: se invalidan la clave y todos sus
-                tokens.
-              </p>
-            </details>
-            <details>
-              <summary data-i18n="faq.q4">¿Por qué el objetivo de calorías es 500?</summary>
-              <p data-i18n-html="faq.a4">
-                Garmin no tiene objetivo de calorías activas, así que el widget usa 500 por defecto. Cámbialo con el
-                parámetro del widget: <code>kcal=600</code>.
-              </p>
-            </details>
-            <details>
-              <summary data-i18n="faq.q5">¿Cómo se calculan los minutos de intensidad?</summary>
-              <p data-i18n-html="faq.a5">
-                El anillo muestra los minutos de hoy (los vigorosos valen doble, como en Garmin) frente a tu objetivo
-                semanal de Garmin dividido entre 7. Puedes fijar un objetivo diario a mano con <code>min=30</code>. En
-                los widgets mediano y grande también aparece el acumulado semanal.
-              </p>
-            </details>
-            <details>
-              <summary data-i18n="faq.q6">¿Cada cuánto se actualiza?</summary>
-              <p data-i18n-html="faq.a6">
-                El widget pide refrescarse cada 15 minutos, pero iOS decide el momento real. Además, Garmin solo tiene
-                datos nuevos cuando el reloj sincroniza con la app Garmin Connect, que es lo que indica
-                <em>Sync HH:MM</em>.
-              </p>
-            </details>
-            <details>
-              <summary data-i18n="faq.q7">¿Por qué no aparece Training Readiness?</summary>
-              <p data-i18n-html="faq.a7">
-                La Personal API todavía no ofrece Training Readiness, Training Status ni Endurance Score; responde 404.
-                Si Garmin los añade, se incorporarán al widget.
-              </p>
-            </details>
-            <details>
-              <summary data-i18n="faq.q8">¿Qué pasa cuando caduca la clave?</summary>
-              <p data-i18n-html="faq.a8">
-                Garmin te avisa por email una semana antes. Crea una nueva y, en Scriptable, abre Garmin Health →
-                <em>Cambiar clave</em>.
-              </p>
-            </details>
-            <details>
-              <summary data-i18n="faq.q9">¿Cómo actualizo el widget? ¿Funciona en Android?</summary>
-              <p data-i18n-html="faq.a9">
-                Abre Garmin Health en Scriptable → <em>Buscar actualización</em>. En Android no funciona: Scriptable es
-                solo para iOS y iPadOS.
-              </p>
-            </details>
-            <details id="trouble">
-              <summary data-i18n="trouble.title">Solución de problemas</summary>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col" data-i18n="trouble.symptom">Síntoma</th>
-                      <th scope="col" data-i18n="trouble.fix">Solución</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><code>Token HTTP 401</code></td>
-                      <td data-i18n-html="trouble.r1">
-                        La clave ha caducado o se ha borrado. Crea una nueva y usa <em>Cambiar clave</em>.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td><code>HTTP 5xx</code> / <code>504</code></td>
-                      <td data-i18n-html="trouble.r2">
-                        Fallo temporal de Garmin (su servidor de tokens a veces tarda). El widget reintenta y, mientras
-                        tanto, muestra los últimos datos guardados con ⚠︎.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r3s"><em>Sync</em> con una hora antigua</td>
-                      <td data-i18n-html="trouble.r3">
-                        El reloj no ha sincronizado. Abre la app Garmin Connect para forzar la sincronización.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r4s">Valores con <code>—</code></td>
-                      <td data-i18n-html="trouble.r4">
-                        Todavía no hay datos de hoy (por ejemplo, HRV y sueño necesitan que duermas con el reloj).
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r5s">El widget dice «Abre el script…»</td>
-                      <td data-i18n-html="trouble.r5">
-                        No hay clave guardada. Ejecuta Garmin Health en Scriptable y pégala.
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+          <p class="faq-jump" data-i18n-html="faq.jump">
+            ¿Algo no va bien? <a href="#trouble">Ir a solución de problemas</a>.
+          </p>
+          <div class="faq-groups">
+            <div class="faq-group">
+              <h3 id="faq-g1" data-i18n="faq.g1">Requisitos y seguridad</h3>
+              <div class="accordion" role="group" aria-labelledby="faq-g1">
+                <details>
+                  <summary data-i18n="faq.q1">¿Cuesta algo?</summary>
+                  <p data-i18n-html="faq.a1">
+                    No. Scriptable es gratis, la Personal API de Garmin es gratis para uso personal y no hay ningún
+                    servidor que pagar.
+                  </p>
+                </details>
+                <details>
+                  <summary data-i18n="faq.q2">¿Necesito una cuenta de desarrollador de Apple?</summary>
+                  <p data-i18n-html="faq.a2">
+                    No. Scriptable se instala desde la App Store y el widget es un script dentro de ella, así que no hay
+                    que compilar ni firmar nada cada 7 días.
+                  </p>
+                </details>
+                <details>
+                  <summary data-i18n="faq.q3">¿Dónde se guarda mi clave? ¿Es seguro?</summary>
+                  <p data-i18n-html="faq.a3">
+                    En el Keychain del iPhone, a través de Scriptable. Nunca está en el código ni sale de tu iPhone
+                    salvo hacia Garmin. Si crees que se ha filtrado, bórrala en Garmin Connect: se invalidan la clave y
+                    todos sus tokens.
+                  </p>
+                </details>
+                <details>
+                  <summary data-i18n="faq.q8">¿Qué pasa cuando caduca la clave?</summary>
+                  <p data-i18n-html="faq.a8">
+                    Garmin te avisa por email una semana antes. Crea una nueva y, en Scriptable, abre Garmin Health →
+                    <em>Cambiar clave</em>.
+                  </p>
+                </details>
               </div>
-            </details>
+            </div>
+            <div class="faq-group">
+              <h3 id="faq-g2" data-i18n="faq.g2">Datos y actualizaciones</h3>
+              <div class="accordion" role="group" aria-labelledby="faq-g2">
+                <details>
+                  <summary data-i18n="faq.q4">¿Por qué el objetivo de calorías es 500?</summary>
+                  <p data-i18n-html="faq.a4">
+                    Garmin no tiene objetivo de calorías activas, así que el widget usa 500 por defecto. Cámbialo con el
+                    parámetro del widget: <code>kcal=600</code>.
+                  </p>
+                </details>
+                <details>
+                  <summary data-i18n="faq.q5">¿Cómo se calculan los minutos de intensidad?</summary>
+                  <p data-i18n-html="faq.a5">
+                    El anillo muestra los minutos de hoy (los vigorosos valen doble, como en Garmin) frente a tu
+                    objetivo semanal de Garmin dividido entre 7. Puedes fijar un objetivo diario a mano con
+                    <code>min=30</code>. En los widgets mediano y grande también aparece el acumulado semanal.
+                  </p>
+                </details>
+                <details>
+                  <summary data-i18n="faq.q6">¿Cada cuánto se actualiza?</summary>
+                  <p data-i18n-html="faq.a6">
+                    El widget pide refrescarse cada 15 minutos, pero iOS decide el momento real. Además, Garmin solo
+                    tiene datos nuevos cuando el reloj sincroniza con la app Garmin Connect, que es lo que indica
+                    <em>Sync HH:MM</em>.
+                  </p>
+                </details>
+                <details>
+                  <summary data-i18n="faq.q7">¿Por qué no aparece Training Readiness?</summary>
+                  <p data-i18n-html="faq.a7">
+                    La Personal API todavía no ofrece Training Readiness, Training Status ni Endurance Score; responde
+                    404. Si Garmin los añade, se incorporarán al widget.
+                  </p>
+                </details>
+                <details>
+                  <summary data-i18n="faq.q9">¿Cómo actualizo el widget? ¿Funciona en Android?</summary>
+                  <p data-i18n-html="faq.a9">
+                    Abre Garmin Health en Scriptable → <em>Buscar actualización</em>. En Android no funciona: Scriptable
+                    es solo para iOS y iPadOS.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </div>
+          <div class="trouble-block" id="trouble">
+            <h3 data-i18n="trouble.title">Solución de problemas</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="trouble.symptom">Síntoma</th>
+                    <th scope="col" data-i18n="trouble.fix">Solución</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n-html="trouble.r1s">Error de clave (<code>Token HTTP 401</code>)</td>
+                    <td data-i18n-html="trouble.r1">
+                      La clave ha caducado o se ha borrado. Crea una nueva y usa <em>Cambiar clave</em>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-i18n-html="trouble.r2s">
+                      Aviso ⚠︎ o fallo temporal (<code>HTTP 5xx</code> / <code>504</code>)
+                    </td>
+                    <td data-i18n-html="trouble.r2">
+                      Fallo temporal de Garmin (su servidor de tokens a veces tarda). El widget reintenta y, mientras
+                      tanto, muestra los últimos datos guardados con ⚠︎.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-i18n-html="trouble.r3s"><em>Sync</em> con una hora antigua</td>
+                    <td data-i18n-html="trouble.r3">
+                      El reloj no ha sincronizado. Abre la app Garmin Connect para forzar la sincronización.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-i18n-html="trouble.r4s">Valores con <code>—</code></td>
+                    <td data-i18n-html="trouble.r4">
+                      Todavía no hay datos de hoy (por ejemplo, HRV y sueño necesitan que duermas con el reloj).
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-i18n-html="trouble.r5s">El widget dice «Abre el script…»</td>
+                    <td data-i18n-html="trouble.r5">
+                      No hay clave guardada. Ejecuta Garmin Health en Scriptable y pégala.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>

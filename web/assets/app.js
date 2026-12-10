@@ -24,18 +24,17 @@ function countUp() {
   if (!panel || !("IntersectionObserver" in window)) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const figures = [...panel.querySelectorAll("dd")].map((dd) => {
-    const final = dd.firstChild.textContent;
-    const box = document.createElement("b");
-    box.className = "count";
-    box.dataset.final = final;
-    box.textContent = "0";
-    dd.firstChild.replaceWith(box);
-    // The text carries the language's own thousands separator: "7.643" or "7,643".
-    return { box, final, value: Number(final.replace(/\D/g, "")), separator: final.match(/\D/)?.[0] ?? "" };
-  });
-
   const run = () => {
+    const figures = [...panel.querySelectorAll("dd")].map((dd) => {
+      const final = dd.firstChild.textContent;
+      const box = document.createElement("b");
+      box.className = "count";
+      box.dataset.final = final;
+      box.textContent = "0";
+      dd.firstChild.replaceWith(box);
+      // The text carries the language's own thousands separator: "7.643" or "7,643".
+      return { box, final, value: Number(final.replace(/\D/g, "")), separator: final.match(/\D/)?.[0] ?? "" };
+    });
     const start = performance.now();
     const tick = (now) => {
       let running = false;
@@ -53,7 +52,7 @@ function countUp() {
     };
     requestAnimationFrame(tick);
   };
-  // On phones the figures start below the fold: wait until they are seen.
+  // On phones the figures start below the fold: keep final numbers until they are seen.
   const observer = new IntersectionObserver((entries) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
     observer.disconnect();
@@ -113,6 +112,57 @@ for (const el of document.querySelectorAll("[data-copy-of]")) {
 
 load(pickLang()).catch(() => document.documentElement.classList.add("i18n-ready"));
 
+// ---------- Widgets: mockup theme preview + mobile carousel switcher ----------
+
+const devicesRail = document.querySelector(".devices");
+const themeTabs = [...document.querySelectorAll(".theme-tab")];
+
+if (devicesRail && themeTabs.length) {
+  document.addEventListener("click", (event) => {
+    const tab = event.target.closest(".theme-tab");
+    if (!tab) return;
+    const theme = tab.dataset.theme;
+    if (!theme) return;
+    devicesRail.dataset.widgetTheme = theme;
+    for (const btn of themeTabs) btn.setAttribute("aria-pressed", String(btn === tab));
+  });
+}
+
+const deviceItems = [...document.querySelectorAll(".devices > .device")];
+const deviceTabs = [...document.querySelectorAll(".device-tab")];
+
+function markDevice(index) {
+  deviceTabs.forEach((tab, i) => {
+    tab.setAttribute("aria-pressed", String(i === index));
+  });
+}
+
+if (devicesRail && deviceItems.length && deviceTabs.length) {
+  document.addEventListener("click", (event) => {
+    const tab = event.target.closest(".device-tab");
+    if (!tab) return;
+    const index = Number(tab.dataset.device);
+    const target = deviceItems[index];
+    if (!target) return;
+    markDevice(index);
+    const pad = Number.parseFloat(getComputedStyle(devicesRail).scrollPaddingInlineStart) || 0;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    devicesRail.scrollTo({ left: Math.max(0, target.offsetLeft - pad), behavior: reduced ? "auto" : "smooth" });
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) markDevice(deviceItems.indexOf(entry.target));
+        }
+      },
+      { root: devicesRail, threshold: 0.6 },
+    );
+    for (const item of deviceItems) observer.observe(item);
+  }
+}
+
 // ---------- Install: which step you are on ----------
 
 const steps = [...document.querySelectorAll(".steps > li")];
@@ -135,14 +185,28 @@ function markStep(index) {
 
 if (steps.length && "IntersectionObserver" in window) {
   document.querySelector(".steps").dataset.tracking = "";
-  // The step crossing the middle band of the screen is the one you are reading.
+  // The step crossing the upper band of the screen is the one you are reading.
   const observer = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries) if (entry.isIntersecting) markStep(steps.indexOf(entry.target));
+      const visible = entries.filter((entry) => entry.isIntersecting).map((entry) => steps.indexOf(entry.target));
+      if (visible.length) markStep(Math.min(...visible));
     },
-    { rootMargin: "-45% 0px -50% 0px" },
+    { rootMargin: "-15% 0px -75% 0px" },
   );
   for (const li of steps) observer.observe(li);
+}
+
+const doneBlock = document.querySelector(".done");
+if (doneBlock && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const doneObserver = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      doneObserver.disconnect();
+      doneBlock.classList.add("is-drawn");
+    },
+    { threshold: 0.2 },
+  );
+  doneObserver.observe(doneBlock);
 }
 
 // ---------- Copy button (Invoker Commands with a click fallback) ----------
@@ -163,11 +227,11 @@ function report(button, ok) {
   button.setAttribute(ok ? "data-copied" : "data-failed", "");
   button.textContent = ok ? t("copy.done") : t("copy.label");
   requestAnimationFrame(() => (tip.textContent = message));
+  if (!ok) return;
   timers.set(
     button,
     setTimeout(() => {
       button.removeAttribute("data-copied");
-      button.removeAttribute("data-failed");
       button.textContent = t("copy.label");
       tip.textContent = "";
     }, 2000),
@@ -181,6 +245,7 @@ async function copy(button, target) {
     await navigator.clipboard.writeText(text);
     report(button, true);
   } catch {
+    target.closest("details")?.setAttribute("open", "");
     report(button, false);
   }
 }

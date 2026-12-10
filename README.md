@@ -47,9 +47,9 @@ Mantén pulsado el widget → *Editar widget* → *Parameter*:
 | `kcal=600` | Objetivo de calorías activas. Garmin no tiene uno; por defecto 500. |
 | `min=30` | Objetivo diario de minutos de intensidad. Por defecto, tu objetivo semanal de Garmin ÷ 7. |
 | `salud` (o `health`) | Vista centrada en Body Battery, sueño y HRV en lugar de los anillos |
-| `tema=blanco`, `tema=negro` o `tema=color` (o `theme=white\|black\|color`) | Tema fijo. Sin parámetro, el widget sigue el modo claro u oscuro del iPhone |
+| `tema=blanco` o `tema=negro` (o `theme=white\|black`) | Tema fijo. Sin parámetro, el widget sigue el modo claro u oscuro del iPhone |
 
-Se pueden combinar: `salud, kcal=600, tema=color`.
+Se pueden combinar: `salud, kcal=600, tema=blanco`.
 
 ### Temas
 
@@ -88,8 +88,8 @@ const a = new Alert();
 const es = String(Device.language()).toLowerCase().startsWith("es");
 a.title = es ? "Instalado ✅" : "Installed ✅";
 a.message = es
-  ? "Abre el script «Garmin Health» y pulsa ▶️ para poner tu clave."
-  : "Open the “Garmin Health” script and tap ▶️ to add your key.";
+  ? "Crea tu API key en Garmin Connect (paso 3) y luego abre «Garmin Health» con ▶️."
+  : "Create your Garmin Connect API key (step 3), then open “Garmin Health” and tap ▶️.";
 a.addAction("OK");
 await a.present();
 ```

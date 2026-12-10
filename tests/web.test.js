@@ -208,11 +208,12 @@ describe("hero figures", () => {
     ["en", ",", "7,643/10,000"],
   ])("count up to their value once they are seen (%s)", async (lang, separator, steps) => {
     await loadSite({ path: `/${lang}` });
-    expect(values()).toEqual([`0/10${separator}000`, "0/500 kcal", "0/71 min"]);
+    expect(values()).toEqual([steps, "320/500 kcal", "27/71 min"]);
     panels[0]([{ isIntersecting: false }]);
     expect(frames).toHaveLength(0);
 
     panels[0]([{ isIntersecting: true }]);
+    expect(values()).toEqual([`0/10${separator}000`, "0/500 kcal", "0/71 min"]);
     frame(820); // half way for the first figure: 1 - 0.5^4 of 7643
     expect(values()[0]).toBe(`7${separator}165/10${separator}000`);
     frame(5000);
@@ -303,12 +304,19 @@ describe("copy button", () => {
     expect(tip().textContent).toBe("");
   });
 
-  it("says so when the clipboard is not available", async () => {
+  it("says so when the clipboard is not available and keeps guidance visible", async () => {
     writeText.mockRejectedValue(new Error("denied"));
     await loadSite({ path: "/en" });
+    vi.useFakeTimers();
+    const details = document.querySelector(".code-details");
+    expect(details.hasAttribute("open")).toBe(false);
     button().click();
     await vi.waitFor(() => expect(button().hasAttribute("data-failed")).toBe(true));
+    await vi.advanceTimersByTimeAsync(2500);
+    expect(button().hasAttribute("data-failed")).toBe(true);
     expect(button().textContent).toBe(dicts.en.copy.label);
+    expect(tip().textContent).toBe(dicts.en.copy.fail);
+    expect(details.hasAttribute("open")).toBe(true);
   });
 
   it("changes the announcement when the same result repeats, so screen readers read it again", async () => {
@@ -350,5 +358,103 @@ describe("copy button", () => {
     fire("--other");
     fire("--copy");
     await vi.waitFor(() => expect(writeText).toHaveBeenCalledOnce());
+  });
+});
+
+describe("device carousel switcher", () => {
+  it("scrolls to the selected phone and updates aria-pressed on click and intersection", async () => {
+    let deviceObserverCb;
+    const RealIO = globalThis.IntersectionObserver;
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(cb, opts) {
+          if (opts?.root?.classList?.contains("devices")) deviceObserverCb = cb;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    try {
+      await loadSite({ path: "/es" });
+      const rail = document.querySelector(".devices");
+      const scrollTo = vi.fn();
+      rail.scrollTo = scrollTo;
+      const tabs = [...document.querySelectorAll(".device-tab")];
+      const items = [...document.querySelectorAll(".devices > .device")];
+
+      tabs[1].click();
+      expect(tabs.map((t) => t.getAttribute("aria-pressed"))).toEqual(["false", "true", "false"]);
+      expect(scrollTo).toHaveBeenCalledWith({ left: 0, behavior: "smooth" });
+
+      deviceObserverCb([{ target: items[2], isIntersecting: true }]);
+      expect(tabs.map((t) => t.getAttribute("aria-pressed"))).toEqual(["false", "false", "true"]);
+
+      tabs[0].dataset.device = "99";
+      tabs[0].click();
+      expect(scrollTo).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.stubGlobal("IntersectionObserver", RealIO);
+    }
+  });
+});
+
+describe("widget mockup theme switcher", () => {
+  it("switches data-widget-theme on .devices and updates aria-pressed", async () => {
+    await loadSite({ path: "/es" });
+    const rail = document.querySelector(".devices");
+    const tabs = [...document.querySelectorAll(".theme-tab")];
+    expect(tabs.map((t) => t.getAttribute("aria-pressed"))).toEqual(["true", "false"]);
+
+    tabs[1].click();
+    expect(rail.dataset.widgetTheme).toBe("white");
+    expect(tabs.map((t) => t.getAttribute("aria-pressed"))).toEqual(["false", "true"]);
+
+    tabs[0].click();
+    expect(rail.dataset.widgetTheme).toBe("black");
+    expect(tabs.map((t) => t.getAttribute("aria-pressed"))).toEqual(["true", "false"]);
+  });
+});
+
+describe("install external links", () => {
+  it("open in a new tab with noopener and an accessible hint in both languages", async () => {
+    for (const path of ["/es", "/en"]) {
+      await loadSite({ path });
+      const links = [...document.querySelectorAll('#install a[href^="https://"]')];
+      expect(links.length).toBeGreaterThanOrEqual(3);
+      for (const link of links) {
+        expect(link.getAttribute("target")).toBe("_blank");
+        expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+        expect(link.querySelector(".sr-only")?.textContent.trim()).toBeTruthy();
+      }
+    }
+  });
+});
+
+describe("done closing rings", () => {
+  it("triggers the one-shot closing animation once when entering the viewport", async () => {
+    let doneCb;
+    const RealIO = globalThis.IntersectionObserver;
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(cb, opts) {
+          if (opts?.threshold === 0.2) doneCb = cb;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    try {
+      await loadSite({ path: "/es" });
+      const done = document.querySelector(".done");
+      expect(done.classList.contains("is-drawn")).toBe(false);
+      doneCb([{ isIntersecting: false }]);
+      expect(done.classList.contains("is-drawn")).toBe(false);
+      doneCb([{ isIntersecting: true }]);
+      expect(done.classList.contains("is-drawn")).toBe(true);
+    } finally {
+      vi.stubGlobal("IntersectionObserver", RealIO);
+    }
   });
 });

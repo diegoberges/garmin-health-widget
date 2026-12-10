@@ -77,19 +77,24 @@ afterEach(() => {
 describe("widget parameter", () => {
   it("defaults to the activity view with a 500 kcal goal", async () => {
     const { get } = await run();
-    expect(get("parseParams")(null)).toEqual({ kcalGoal: 500, health: false, theme: "auto" });
+    expect(get("parseParams")(null)).toEqual({ kcalGoal: 500, minGoal: null, health: false, theme: "auto" });
   });
 
-  it("reads the calorie goal and the health view in either language, combined", async () => {
+  it("reads the calorie and intensity goals and the health view in either language, combined", async () => {
     const { get } = await run();
     const parse = get("parseParams");
-    expect(parse("salud, kcal=600")).toEqual({ kcalGoal: 600, health: true, theme: "auto" });
-    expect(parse("HEALTH;kcal=750")).toEqual({ kcalGoal: 750, health: true, theme: "auto" });
+    expect(parse("salud, kcal=600, min=30")).toEqual({ kcalGoal: 600, minGoal: 30, health: true, theme: "auto" });
+    expect(parse("HEALTH;kcal=750")).toEqual({ kcalGoal: 750, minGoal: null, health: true, theme: "auto" });
   });
 
-  it("keeps the goal positive and ignores unknown tokens", async () => {
+  it("keeps the goals positive and ignores unknown tokens", async () => {
     const { get } = await run();
-    expect(get("parseParams")("kcal=0 foo kcal=abc tema=rosa")).toEqual({ kcalGoal: 1, health: false, theme: "auto" });
+    expect(get("parseParams")("kcal=0 min=0 foo kcal=abc tema=rosa")).toEqual({
+      kcalGoal: 1,
+      minGoal: 1,
+      health: false,
+      theme: "auto",
+    });
   });
 
   it.each([
@@ -104,8 +109,21 @@ describe("widget parameter", () => {
   });
 
   it("applies the parameter the widget was configured with", async () => {
-    const { get } = await run({ widgetParameter: "kcal=900" });
-    expect(get("PARAMS")).toEqual({ kcalGoal: 900, health: false, theme: "auto" });
+    const { get } = await run({ widgetParameter: "kcal=900, min=45" });
+    expect(get("PARAMS")).toEqual({ kcalGoal: 900, minGoal: 45, health: false, theme: "auto" });
+  });
+
+  it("computes the daily intensity goal from Garmin's weekly goal or the min= override", async () => {
+    const { get } = await run();
+    const goal = get("dailyIntensityGoal");
+    expect(goal({ intensityGoal: 150 })).toBe(21);
+    expect(goal({ intensityGoal: 500 })).toBe(71);
+    expect(goal({ intensityGoal: 1 })).toBe(1);
+    expect(goal({ intensityGoal: null })).toBeNull();
+
+    const { get: custom } = await run({ widgetParameter: "min=30" });
+    expect(custom("dailyIntensityGoal")({ intensityGoal: 150 })).toBe(30);
+    expect(custom("dailyIntensityGoal")({ intensityGoal: null })).toBe(30);
   });
 });
 
@@ -422,9 +440,31 @@ describe("widgets", () => {
     expect(texts).not.toContainEqual(expect.stringContaining("Error"));
   });
 
-  it("writes steps, active calories and weekly intensity on the inline widget", async () => {
+  it("writes steps, active calories and daily intensity on the inline widget", async () => {
     const { texts } = await run({ keychain: withKey, widgetFamily: "accessoryInline", route: garmin() });
-    expect(texts).toEqual(["👟7,6k 🔥320 ⏱110′"]);
+    expect(texts).toEqual(["👟7,6k 🔥320 ⏱40′"]);
+  });
+
+  it("shows daily intensity with the weekly total in the medium widget label", async () => {
+    const { texts } = await run({ keychain: withKey, widgetFamily: "medium", route: garmin() });
+    expect(texts).toContain("Intensidad (110/150 semana)");
+    expect(texts).toContain("40");
+    expect(texts).toContain("/21");
+
+    const { texts: enTexts } = await run({
+      language: "en",
+      keychain: withKey,
+      widgetFamily: "medium",
+      widgetParameter: "min=30",
+      route: garmin(),
+    });
+    expect(enTexts).toContain("Intensity (110/150 week)");
+    expect(enTexts).toContain("/30");
+  });
+
+  it("shows daily intensity against the daily goal on the rectangular Lock Screen widget", async () => {
+    const { texts } = await run({ keychain: withKey, widgetFamily: "accessoryRectangular", route: garmin() });
+    expect(texts).toContain("40/21′");
   });
 
   it.each([...families, "extraLarge"])("builds the %s health widget", async (widgetFamily) => {
@@ -550,7 +590,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 2.3.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 2.4.0)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -558,7 +598,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("2.3.0") }),
+        route: () => ({ status: 200, body: source("2.4.0") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

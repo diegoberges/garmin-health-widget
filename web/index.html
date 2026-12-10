@@ -68,7 +68,7 @@
           <figure
             class="hero-figure"
             role="img"
-            aria-label="Anillos de actividad de ejemplo: 7.643 de 10.000 pasos, 320 de 500 calorías activas y 190 de 500 minutos de intensidad esta semana"
+            aria-label="Anillos de actividad de ejemplo: 7.643 de 10.000 pasos, 320 de 500 calorías activas y 27 de 71 minutos de intensidad hoy"
             data-i18n-attr="aria-label: hero.ringsLabel"
           >
             <svg class="rings hero-rings" viewBox="0 0 100 100" aria-hidden="true">
@@ -116,8 +116,8 @@
                 <dd data-i18n-html="mock.kcalValue">320<span>/500 kcal</span></dd>
               </div>
               <div class="c-int">
-                <dt data-i18n="mock.intensity">Intensidad · semana</dt>
-                <dd data-i18n-html="mock.intValue">190<span>/500 min</span></dd>
+                <dt data-i18n="mock.intensity">Intensidad (190/500 semana)</dt>
+                <dd data-i18n-html="mock.intValue">27<span>/71 min</span></dd>
               </div>
             </dl>
           </figure>
@@ -241,7 +241,7 @@
                   </div>
                   <div class="screen">
                     <div class="ls-date" data-i18n="mock.date">martes, 8 de diciembre</div>
-                    <div class="ls-inline" data-i18n="mock.inline">👟7,6k 🔥320 ⏱190′</div>
+                    <div class="ls-inline" data-i18n="mock.inline">👟7,6k 🔥320 ⏱27′</div>
                     <div class="ls-time">18:47</div>
                     <div class="ls-row">
                       <div class="ls-circ">
@@ -292,7 +292,7 @@
                         </div>
                         <div>
                           <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
-                          ><span class="bar" style="--v: 38;"></span><span>190/500′</span>
+                          ><span class="bar" style="--v: 38;"></span><span>27/71′</span>
                         </div>
                       </div>
                     </div>
@@ -320,7 +320,7 @@
                     <div
                       class="widget medium"
                       role="img"
-                      aria-label="Ejemplo de widget mediano: anillos de actividad, 7.643 de 10.000 pasos, 320 de 500 calorías activas y 190 de 500 minutos de intensidad esta semana"
+                      aria-label="Ejemplo de widget mediano: anillos de actividad, 7.643 de 10.000 pasos, 320 de 500 calorías activas y 27 de 71 minutos de intensidad hoy"
                       data-i18n-attr="aria-label: widgets.mediumLabel"
                     >
                       <div class="medium-row">
@@ -335,8 +335,8 @@
                             ><b data-i18n-html="mock.kcalValue">320<span>/500 kcal</span></b>
                           </div>
                           <div class="c-int">
-                            <small data-i18n="mock.intensity">Intensidad · semana</small
-                            ><b data-i18n-html="mock.intValue">190<span>/500 min</span></b>
+                            <small data-i18n="mock.intensity">Intensidad (190/500 semana)</small
+                            ><b data-i18n-html="mock.intValue">27<span>/71 min</span></b>
                           </div>
                         </div>
                       </div>
@@ -346,7 +346,7 @@
                       <div
                         class="widget small"
                         role="img"
-                        aria-label="Ejemplo de widget pequeño: anillos, Body Battery 72, 7,6k de 10k pasos, 320 de 500 kcal y 190 de 500 minutos"
+                        aria-label="Ejemplo de widget pequeño: anillos, Body Battery 72, 7,6k de 10k pasos, 320 de 500 kcal y 27 de 71 minutos"
                         data-i18n-attr="aria-label: widgets.smallLabel"
                       >
                         <div class="small-top">
@@ -389,7 +389,7 @@
                         </div>
                         <b class="c-steps" data-i18n-html="mock.smallSteps">7,6k<span>/10k PASOS</span></b>
                         <b class="c-kcal">320<span>/500 KCAL</span></b>
-                        <b class="c-int">190<span>/500 MIN</span></b>
+                        <b class="c-int">27<span>/71 MIN</span></b>
                         <span class="w-foot">Sync 18:32</span>
                       </div>
                       <div class="app-grid" aria-hidden="true">
@@ -445,8 +445,8 @@
                             ><b data-i18n-html="mock.kcalValue">320<span>/500 kcal</span></b>
                           </div>
                           <div class="c-int">
-                            <small data-i18n="mock.intensity">Intensidad · semana</small
-                            ><b data-i18n-html="mock.intValue">190<span>/500 min</span></b>
+                            <small data-i18n="mock.intensity">Intensidad (190/500 semana)</small
+                            ><b data-i18n-html="mock.intValue">27<span>/71 min</span></b>
                           </div>
                         </div>
                       </div>
@@ -775,9 +775,9 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   </li>
                   <li data-i18n-html="install.s5.param">
                     Opcional: en <strong>Parameter</strong> escribe <code>kcal=600</code> para tu objetivo de calorías
-                    activas, <code>salud</code> para la vista de Body Battery o <code>tema=color</code> para cambiar el
-                    tema (también <code>blanco</code> o <code>negro</code>). Se pueden combinar:
-                    <code>kcal=600, tema=color</code>.
+                    activas, <code>min=30</code> para tu objetivo diario de intensidad, <code>salud</code> para la vista
+                    de Body Battery o <code>tema=color</code> para cambiar el tema (también <code>blanco</code> o
+                    <code>negro</code>). Se pueden combinar: <code>kcal=600, tema=color</code>.
                   </li>
                 </ul>
               </li>
@@ -864,10 +864,11 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
               </p>
             </details>
             <details>
-              <summary data-i18n="faq.q5">¿Por qué los minutos de intensidad son semanales?</summary>
+              <summary data-i18n="faq.q5">¿Cómo se calculan los minutos de intensidad?</summary>
               <p data-i18n-html="faq.a5">
-                Así los cuenta Garmin: objetivo semanal (lunes a domingo) y los minutos vigorosos valen doble. El widget
-                muestra el total de la semana y, si has sumado alguno hoy, cuántos.
+                El anillo muestra los minutos de hoy (los vigorosos valen doble, como en Garmin) frente a tu objetivo
+                semanal de Garmin dividido entre 7. Puedes fijar un objetivo diario a mano con <code>min=30</code>. En
+                los widgets mediano y grande también aparece el acumulado semanal.
               </p>
             </details>
             <details>

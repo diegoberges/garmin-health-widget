@@ -14,19 +14,19 @@
     "lead": "Steps, calories and intensity minutes as rings, plus Body Battery, sleep and HRV, on your Lock Screen and Home Screen. Garmin Connect has no iOS widgets; this does.",
     "cta": "Install in 5 steps",
     "trust": "Free and open source · official Garmin API · no server",
-    "ringsLabel": "Example activity rings: 7,643 of 10,000 steps, 320 of 500 active calories and 190 of 500 intensity minutes this week",
+    "ringsLabel": "Example activity rings: 7,643 of 10,000 steps, 320 of 500 active calories and 27 of 71 intensity minutes today",
     "mockLabel": "Example Lock Screen with activity rings and progress bars for steps, active calories and intensity minutes"
   },
   "mock": {
     "date": "Tuesday, December 8",
-    "inline": "👟7.6k 🔥320 ⏱190′",
+    "inline": "👟7.6k 🔥320 ⏱27′",
     "rectSteps": "7.6k/10k",
     "steps": "Steps",
     "stepsValue": "7,643<span>/10,000</span>",
     "active": "Active calories",
-    "intensity": "Intensity · week",
+    "intensity": "Intensity (190/500 week)",
     "kcalValue": "320<span>/500 kcal</span>",
-    "intValue": "190<span>/500 min</span>",
+    "intValue": "27<span>/71 min</span>",
     "smallSteps": "7.6k<span>/10k STEPS</span>",
     "sleep": "Sleep",
     "sleepValue": "84 · 7h32",
@@ -63,8 +63,8 @@
       "t": "Large",
       "d": "Both views together: rings, today's Body Battery chart and everything else."
     },
-    "smallLabel": "Example small widget: rings, Body Battery 72, 7.6k of 10k steps, 320 of 500 kcal and 190 of 500 minutes",
-    "mediumLabel": "Example medium widget: activity rings, 7,643 of 10,000 steps, 320 of 500 active calories and 190 of 500 intensity minutes this week",
+    "smallLabel": "Example small widget: rings, Body Battery 72, 7.6k of 10k steps, 320 of 500 kcal and 27 of 71 minutes",
+    "mediumLabel": "Example medium widget: activity rings, 7,643 of 10,000 steps, 320 of 500 active calories and 27 of 71 intensity minutes today",
     "healthLabel": "Example health view: Body Battery 72, sleep 84 over 7 h 32 min, HRV 58 ms balanced, resting 52 bpm and stress 31",
     "largeLabel": "Example large widget: activity rings, today's Body Battery chart (now 72), sleep 84, HRV 58 ms, resting 52 bpm, stress 31, 8 of 10 floors, 5.8 km, 2,140 total kcal, SpO2 96% and 14 breaths per minute"
   },
@@ -95,7 +95,7 @@
       "home": "<strong>Home Screen:</strong> touch and hold an empty area → <kbd>Edit</kbd> → <kbd>Add Widget</kbd> → Scriptable → pick a size.",
       "lock": "<strong>Lock Screen:</strong> touch and hold the Lock Screen → <kbd>Customize</kbd> → <kbd>Lock Screen</kbd> → tap the widget area → Scriptable.",
       "pick": "Then tap the widget (in edit mode) and under <strong>Script</strong> choose <strong>Garmin Health</strong>.",
-      "param": "Optional: under <strong>Parameter</strong> type <code>kcal=600</code> for your active-calorie goal, <code>health</code> for the Body Battery view or <code>theme=color</code> to change the theme (also <code>white</code> or <code>black</code>). They can be combined: <code>kcal=600, theme=color</code>."
+      "param": "Optional: under <strong>Parameter</strong> type <code>kcal=600</code> for your active-calorie goal, <code>min=30</code> for your daily intensity goal, <code>health</code> for the Body Battery view or <code>theme=color</code> to change the theme (also <code>white</code> or <code>black</code>). They can be combined: <code>kcal=600, theme=color</code>."
     },
     "req": "You need a Garmin watch that syncs with Garmin Connect and an iPhone on iOS 16 or later. Everything else is free and comes in these steps.",
     "done": {
@@ -125,8 +125,8 @@
     "a3": "In the iPhone Keychain, through Scriptable. It is never in the code and never leaves your iPhone except to Garmin. If you think it leaked, delete it in Garmin Connect: the key and all its tokens stop working.",
     "q4": "Why is the calorie goal 500?",
     "a4": "Garmin has no active-calorie goal, so the widget defaults to 500. Change it with the widget parameter: <code>kcal=600</code>.",
-    "q5": "Why are intensity minutes weekly?",
-    "a5": "That's how Garmin counts them: a weekly goal (Monday to Sunday) where vigorous minutes count double. The widget shows the week's total and, if you added any today, how many.",
+    "q5": "How are intensity minutes calculated?",
+    "a5": "The ring shows today's minutes (vigorous minutes count double, as in Garmin) against your Garmin weekly goal divided by 7. You can set a custom daily goal with <code>min=30</code>. The medium and large widgets also show your weekly total.",
     "q6": "How often does it update?",
     "a6": "The widget asks to refresh every 15 minutes, but iOS decides the actual timing. Garmin also only has new data when your watch syncs with the Garmin Connect app, which is what <em>Sync HH:MM</em> shows.",
     "q7": "Why is Training Readiness missing?",

@@ -25,13 +25,13 @@ Garmin Connect has no iOS widgets. This project adds them with **a single [Scrip
 Three rings that fill clockwise from the top, each with its own colour:
 - **Outer ring (blue):** steps against your goal.
 - **Middle ring (orange):** active calories against a configurable goal.
-- **Inner ring (green):** this week's intensity minutes against your Garmin weekly goal.
+- **Inner ring (green):** today's intensity minutes against your daily goal (default: your Garmin weekly goal divided by 7).
 
 | Widget | Where | Shows |
 |---|---|---|
 | Circular | 🔒 Lock Screen | The three activity rings |
 | Rectangular | 🔒 Lock Screen | Progress bars for steps, active calories and intensity minutes |
-| Inline | 🔒 Above the clock | `👟7.6k 🔥320 ⏱190′` |
+| Inline | 🔒 Above the clock | `👟7.6k 🔥320 ⏱27′` |
 | Small | 🏠 Home Screen | Rings, Body Battery and the three values against their goals |
 | Medium | 🏠 Home Screen | Rings and values against goal, plus Body Battery, sleep and HRV |
 | Large | 🏠 Home Screen | Everything: rings, today's Body Battery chart, sleep, HRV, resting heart rate, stress, floors, distance, total calories, SpO2 and respiration |
@@ -45,6 +45,7 @@ Touch and hold the widget → *Edit Widget* → *Parameter*:
 | Parameter | Effect |
 |---|---|
 | `kcal=600` | Active-calorie goal. Garmin has none; default 500. |
+| `min=30` | Daily intensity-minutes goal. Default: your Garmin weekly goal ÷ 7. |
 | `health` (or `salud`) | Body Battery, sleep and HRV view instead of the rings |
 | `theme=white`, `theme=black` or `theme=color` (or `tema=blanco\|negro\|color`) | Fixed theme. Without it, the widget follows the iPhone's light or dark mode |
 
@@ -134,7 +135,7 @@ The script's menu offers:
 
 1. The **Personal API Key** is exchanged for a **24-hour token** (`POST /personalapitoken-service/.../token` with `Authorization: ApiKey …`). The token is cached in the Keychain and renewed automatically.
 2. The widget makes four requests (`Authorization: Bearer …`):
-   - **Daily summaries since Monday:** steps, calories, the week's intensity minutes, floors, Body Battery, stress, heart rate, SpO2 and respiration.
+   - **Daily summaries since Monday:** steps, calories, daily and weekly intensity minutes, floors, Body Battery, stress, heart rate, SpO2 and respiration.
    - **Sleep.**
    - **HRV.**
    - **Today's Body Battery series**, for the large widget's chart.
@@ -236,9 +237,9 @@ No. The widget is a script inside Scriptable, which you install from the App Sto
 Garmin has no active-calorie goal. Change it with the widget parameter: `kcal=600`.
 </details>
 
-<details><summary><b>Why are intensity minutes weekly?</b></summary>
+<details><summary><b>How are intensity minutes calculated?</b></summary>
 
-That's how Garmin counts them: a weekly goal (Monday to Sunday) where vigorous minutes count double.
+The ring shows today's minutes (vigorous minutes count double, as in Garmin) against your Garmin weekly goal divided by 7. You can set a custom daily goal with the `min=30` parameter. The medium and large widgets also show your weekly total.
 </details>
 
 <details><summary><b>Why is Training Readiness missing?</b></summary>

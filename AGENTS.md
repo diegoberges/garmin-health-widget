@@ -100,7 +100,8 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   1 min. Si todo falla, pinta la caché (`garmin-health-cache.json`) marcada con ⚠︎.
 - `fetchData()` es el modelo de datos del widget: aquí se decide qué se muestra. Intensidad = moderados + 2 ×
   vigorosos (como Garmin); la semana empieza el lunes; la serie de Body Battery se reduce a ≤ 96 puntos.
-- Parámetro del widget: `kcal=N` (objetivo de calorías activas, por defecto 500), `salud`/`health` (vista de salud) y
+- Parámetro del widget: `kcal=N` (objetivo de calorías activas, por defecto 500), `min=N` (objetivo diario de minutos
+  de intensidad, por defecto el objetivo semanal de Garmin ÷ 7), `salud`/`health` (vista de salud) y
   `tema=`/`theme=` (`blanco|white`, `negro|black`, `color`). Sin tema, el texto y el fondo usan `Color.dynamic` para
   seguir el modo claro u oscuro; los anillos y gráficas son imágenes y usan los colores del tema negro, los de la web (`AUTO_DRAWN`).
 - Textos en el objeto `T` (`es`/`en`, según `Device.language()`), incluidos separadores decimales y de miles.

@@ -106,6 +106,11 @@ document.addEventListener("click", (event) => {
   if (sw) localStorage.setItem("lang", sw.lang);
 });
 
+// Mockup parts that two widgets share are written once in the HTML and copied here, before translating.
+for (const el of document.querySelectorAll("[data-copy-of]")) {
+  el.append(...document.getElementById(el.dataset.copyOf).cloneNode(true).childNodes);
+}
+
 load(pickLang()).catch(() => document.documentElement.classList.add("i18n-ready"));
 
 // ---------- Install: which step you are on ----------

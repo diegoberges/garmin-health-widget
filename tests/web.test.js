@@ -159,6 +159,20 @@ describe("language", () => {
   });
 });
 
+describe("widget mockups", () => {
+  it.each(["es", "en"])(
+    "show the same translated activity block in the medium and large widgets (%s)",
+    async (lang) => {
+      await loadSite({ path: `/${lang}` });
+      const [medium, large] = [".widget.medium", ".widget.large"].map((widget) =>
+        document.querySelector(`${widget} .medium-row`),
+      );
+      expect(large.innerHTML).toBe(medium.innerHTML);
+      expect(large.textContent).toContain(dicts[lang].mock.intensity);
+    },
+  );
+});
+
 describe("hero figures", () => {
   let panels;
   let frames;

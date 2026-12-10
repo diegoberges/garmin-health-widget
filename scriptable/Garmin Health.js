@@ -182,10 +182,10 @@ function parseParams(raw) {
     .toLowerCase()
     .split(/[\s,;]+/)
     .filter(Boolean)) {
-    const m = token.match(/^kcal=(\d+)$/);
-    if (m) p.kcalGoal = Math.max(1, parseInt(m[1], 10));
-    const mn = token.match(/^min=(\d+)$/);
-    if (mn) p.minGoal = Math.max(1, parseInt(mn[1], 10));
+    const m = /^kcal=(\d+)$/.exec(token);
+    if (m) p.kcalGoal = Math.max(1, Number.parseInt(m[1], 10));
+    const mn = /^min=(\d+)$/.exec(token);
+    if (mn) p.minGoal = Math.max(1, Number.parseInt(mn[1], 10));
     if (token === "salud" || token === "health") p.health = true;
     const th = token.match(/^(?:tema|theme)=(\w+)$/);
     if (th && THEME_NAMES[th[1]]) p.theme = THEME_NAMES[th[1]];

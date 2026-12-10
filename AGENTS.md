@@ -135,6 +135,8 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - **Al añadir o cambiar un texto:** clave en `es.json` y en `en.json`, **y el mismo texto en español en el HTML**. Los
   tests fallan si las claves de los dos idiomas no coinciden, si alguna está vacía, si el HTML usa una clave que no
   existe o si el texto del HTML no coincide con `es.json` (se comparan con los espacios colapsados).
+- Las partes que comparten dos maquetas de widget se escriben una vez y se copian con `data-copy-of="id"` (`app.js`),
+  para que Sonar no las cuente como código duplicado.
 - Botón de copiar: Invoker Commands (`command="--copy"`, `commandfor="installer"`) con alternativa por `click`. Al
   repetirse el mismo resultado añade un espacio duro (U+00A0) para que VoiceOver lo vuelva a anunciar.
 - Si cambias el instalador, cámbialo en los cuatro sitios: `scriptable/install.js`, el `<pre>` de `web/index.html`,

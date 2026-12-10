@@ -323,7 +323,7 @@
                       aria-label="Ejemplo de widget mediano: anillos de actividad, 7.643 de 10.000 pasos, 320 de 500 calorías activas y 27 de 71 minutos de intensidad hoy"
                       data-i18n-attr="aria-label: widgets.mediumLabel"
                     >
-                      <div class="medium-row">
+                      <div class="medium-row" id="mock-activity">
                         <svg class="rings" viewBox="0 0 100 100" aria-hidden="true"><use href="#mock-rings" /></svg>
                         <div class="stats">
                           <div class="c-steps">
@@ -433,23 +433,7 @@
                       aria-label="Ejemplo de widget grande: anillos de actividad, gráfica de Body Battery del día (ahora 72), sueño 84, HRV 58 ms, reposo 52 lpm, estrés 31, 8 de 10 pisos, 5,8 km, 2.140 kcal totales, SpO2 96% y 14 respiraciones por minuto"
                       data-i18n-attr="aria-label: widgets.largeLabel"
                     >
-                      <div class="medium-row">
-                        <svg class="rings" viewBox="0 0 100 100" aria-hidden="true"><use href="#mock-rings" /></svg>
-                        <div class="stats">
-                          <div class="c-steps">
-                            <small data-i18n="mock.steps">Pasos</small
-                            ><b data-i18n-html="mock.stepsValue">7.643<span>/10.000</span></b>
-                          </div>
-                          <div class="c-kcal">
-                            <small data-i18n="mock.active">Calorías activas</small
-                            ><b data-i18n-html="mock.kcalValue">320<span>/500 kcal</span></b>
-                          </div>
-                          <div class="c-int">
-                            <small data-i18n="mock.intensity">Intensidad (190/500 semana)</small
-                            ><b data-i18n-html="mock.intValue">27<span>/71 min</span></b>
-                          </div>
-                        </div>
-                      </div>
+                      <div class="medium-row" data-copy-of="mock-activity"></div>
                       <div class="bb-head">
                         <svg class="sym" data-c="bb" aria-hidden="true"><use href="#s-bolt" /></svg>
                         <span class="bb-label">Body Battery</span><b>72</b><span>+54 / −76 · 18–94</span>

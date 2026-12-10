@@ -36,6 +36,8 @@ function apply(lang) {
 }
 
 async function load(lang) {
+  // The HTML is already in Spanish: show it without waiting for the file.
+  if (lang === "es") document.documentElement.classList.add("i18n-ready");
   const res = await fetch(`/i18n/${lang}.json`);
   if (!res.ok) throw new Error(`i18n ${res.status}`);
   dict = await res.json();

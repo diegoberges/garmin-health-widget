@@ -22,7 +22,7 @@ Gratis · Sin cuenta de desarrollador de Apple · Sin servidor · API oficial de
 
 Garmin Connect no tiene widgets en iOS. Este proyecto los añade con **un único script de [Scriptable](https://scriptable.app)** (app gratuita), que lee tus datos con la **[Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) oficial de Garmin**. Corre entero en tu iPhone: no hay servidor, ni cuenta de desarrollador, ni nada que firmar cada 7 días.
 
-Tres indicadores abiertos (con el hueco abajo), cada uno con su color:
+Tres anillos que se llenan desde arriba, en el sentido de las agujas del reloj, cada uno con su color:
 - **Anillo exterior (azul):** pasos frente a tu objetivo.
 - **Anillo medio (naranja):** calorías activas frente a un objetivo configurable.
 - **Anillo interior (verde):** minutos de intensidad de la semana frente a tu objetivo semanal de Garmin.

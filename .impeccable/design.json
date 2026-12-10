@@ -134,7 +134,7 @@
       },
       "lemon": {
         "role": "primary",
-        "displayName": "Band Lemon",
+        "displayName": "Action Lemon",
         "canonical": "#f2d43a",
         "oklch": "oklch(87.0% 0.164 98)",
         "tonalRamp": [
@@ -711,7 +711,7 @@
       {
         "name": "band-run",
         "value": "0.9s ease-out scaleX from 0, stagger 90ms from 700ms",
-        "purpose": "The six band stripes run in one after another."
+        "purpose": "Each lane runs in with its ring."
       },
       {
         "name": "install-progress",
@@ -835,12 +835,12 @@
       "css": ".ds-nav { display: flex; align-items: center; gap: 4px; min-block-size: 68px; padding-inline: 20px; background: #0b0e13; font-family: Archivo, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; } .ds-nav a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 12px; color: #9ba8ba; text-decoration: none; font-size: 0.95rem; font-weight: 500; border-radius: 2px; transition: color 0.2s; } .ds-nav a:hover { color: #eef2f7; } .ds-nav a:focus-visible { outline: 3px solid #f2d43a; outline-offset: 3px; } .ds-nav .ds-brand { gap: 10px; margin-inline-end: auto; padding-inline-start: 0; color: #eef2f7; font-weight: 700; font-size: 1rem; } .ds-nav .ds-lang { margin-inline-start: 4px; padding-inline: 14px; color: #eef2f7; font-weight: 700; font-stretch: 112%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }"
     },
     {
-      "name": "Colour Band",
+      "name": "Ring Lanes",
       "kind": "custom",
       "refersTo": null,
-      "description": "Six full-bleed stripes, two modules tall: steps, int, lemon, kcal, int, steps.",
-      "html": "<div class=\"ds-band\"><i></i><i></i><i></i><i></i><i></i><i></i></div>",
-      "css": ".ds-band { display: grid; grid-template-rows: repeat(6, 1fr); block-size: 96px; } .ds-band i:nth-child(1), .ds-band i:nth-child(6) { background: #4a93fe; } .ds-band i:nth-child(2), .ds-band i:nth-child(5) { background: #27d271; } .ds-band i:nth-child(3) { background: #f2d43a; } .ds-band i:nth-child(4) { background: #f9762c; }"
+      "description": "Three full-bleed lanes, one per ring, one module tall: steps, kcal, int.",
+      "html": "<div class=\"ds-band\"><i></i><i></i><i></i></div>",
+      "css": ".ds-band { display: grid; grid-auto-rows: 12px; gap: 6px; } .ds-band i:nth-child(1) { background: #4a93fe; } .ds-band i:nth-child(2) { background: #f9762c; } .ds-band i:nth-child(3) { background: #27d271; }"
     },
     {
       "name": "Activity Rings",
@@ -885,11 +885,11 @@
   ],
   "narrative": {
     "northStar": "The Sports Programme",
-    "overview": "The website is the printed programme of a sports event, set on a near-black ground: a visible 48px grid ruled across the page, parallel colour bands, big figures and headings in one grotesque. It is deliberately not an Apple product page (no pure OLED black, no neon rings, no SF display type) and not a generic app landing. The rings are the subject, drawn in the project's own colours: steps blue, active-calorie orange, intensity green, with lemon as the band and action colour that never fills a ring.\n\nThe website has one world, dark. The widget has three themes (white, black, color) chosen by a widget parameter, following iOS light/dark by default. The website shows its widget mockups in the widget's black theme, which shares its ring colours and track with the page, and tells the reader the other two exist.\n\nDensity is generous and rhythmic: every section is a whole number of grid modules, and the only ornament is the band. Flat, square, unshadowed.",
+    "overview": "The website is the printed programme of a sports event, set on a near-black ground: a visible 48px grid ruled across the page, three parallel colour lanes, big figures and headings in one grotesque. It is deliberately not an Apple product page (no pure OLED black, no neon rings, no SF display type) and not a generic app landing. The rings are the subject, drawn in the project's own colours: steps blue, active-calorie orange, intensity green, with lemon as the action colour that never fills a ring.\n\nThe website has one world, dark. The widget has three themes (white, black, color) chosen by a widget parameter, following iOS light/dark by default. The website shows its widget mockups in the widget's black theme, which shares its ring colours and track with the page, and tells the reader the other two exist.\n\nDensity is generous and rhythmic: every section is a whole number of grid modules, and the only ornament is the three lanes. Flat, square, unshadowed.",
     "keyCharacteristics": [
       "One family, Archivo variable, used across its width axis: expanded heavy headings, condensed tabular figures, normal-width body.",
       "A visible 48px grid as the layout module; sections are 2 (phone) or 3 (desktop) modules of padding.",
-      "Six-stripe full-bleed colour band (two modules tall) in the hero; a thin four-stripe band crowns the footer.",
+      "Three full-bleed lanes in the ring colours (one module tall) in the hero; the same three, thinner, crown the footer.",
       "Own ring palette with one neutral solid track; square arc ends.",
       "Square controls (2px), rectangular lemon action with navy text, no shadows, no gradients outside the widget tile and the lock-screen device.",
       "The widget's three palettes are a contract with the script, recorded below."
@@ -902,7 +902,7 @@
       },
       {
         "name": "The Lemon-Is-Not-A-Ring Rule",
-        "body": "Lemon is the action, the band and the selection. It never fills a ring or colours a figure.",
+        "body": "Lemon is the action and the selection. It never fills a ring or a lane, or colours a figure.",
         "section": "colors"
       },
       {

@@ -55,7 +55,7 @@
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <h1 data-i18n="hero.title">Tus datos de Garmin en los widgets del iPhone</h1>
-            <div class="bands" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="bands" aria-hidden="true"><i data-c="steps"></i><i data-c="kcal"></i><i data-c="int"></i></div>
             <p class="lead" data-i18n="hero.lead">
               Pasos, calorías y minutos de intensidad en anillos, más Body Battery, sueño y HRV, en la pantalla de
               bloqueo y de inicio. Garmin Connect no tiene widgets en iOS; este sí.
@@ -72,7 +72,7 @@
             data-i18n-attr="aria-label: hero.ringsLabel"
           >
             <svg class="rings hero-rings" viewBox="0 0 100 100" aria-hidden="true">
-              <circle class="track" cx="50" cy="50" r="44.5" stroke-width="11" pathLength="100" />
+              <circle class="track" cx="50" cy="50" r="44.5" stroke-width="11" />
               <circle
                 class="arc"
                 cx="50"
@@ -83,7 +83,7 @@
                 pathLength="100"
                 style="--v: 76; --i: 0;"
               />
-              <circle class="track" cx="50" cy="50" r="31.3" stroke-width="11" pathLength="100" />
+              <circle class="track" cx="50" cy="50" r="31.3" stroke-width="11" />
               <circle
                 class="arc"
                 cx="50"
@@ -94,7 +94,7 @@
                 pathLength="100"
                 style="--v: 64; --i: 1;"
               />
-              <circle class="track" cx="50" cy="50" r="18.1" stroke-width="11" pathLength="100" />
+              <circle class="track" cx="50" cy="50" r="18.1" stroke-width="11" />
               <circle
                 class="arc"
                 cx="50"
@@ -120,7 +120,6 @@
                 <dd data-i18n-html="mock.intValue">190<span>/500 min</span></dd>
               </div>
             </dl>
-            <figcaption class="sample" data-i18n="hero.sample">Datos de ejemplo</figcaption>
           </figure>
         </div>
       </section>
@@ -129,16 +128,7 @@
         <svg class="sprite" aria-hidden="true">
           <symbol id="mock-rings" viewBox="0 0 100 100">
             <g fill="none">
-              <circle
-                class="track"
-                cx="50"
-                cy="50"
-                r="43.75"
-                stroke-width="12.5"
-                pathLength="100"
-                stroke-dasharray="83.333 100"
-                transform="rotate(120 50 50)"
-              />
+              <circle class="track" cx="50" cy="50" r="43.75" stroke-width="12.5" />
               <circle
                 cx="50"
                 cy="50"
@@ -146,20 +136,11 @@
                 data-c="steps"
                 stroke-width="12.5"
                 pathLength="100"
-                stroke-dasharray="83.333 100"
-                stroke-dashoffset="20"
-                transform="rotate(120 50 50)"
+                stroke-dasharray="100"
+                stroke-dashoffset="24"
+                transform="rotate(-90 50 50)"
               />
-              <circle
-                class="track"
-                cx="50"
-                cy="50"
-                r="28.55"
-                stroke-width="12.5"
-                pathLength="100"
-                stroke-dasharray="83.333 100"
-                transform="rotate(120 50 50)"
-              />
+              <circle class="track" cx="50" cy="50" r="28.55" stroke-width="12.5" />
               <circle
                 cx="50"
                 cy="50"
@@ -167,20 +148,11 @@
                 data-c="kcal"
                 stroke-width="12.5"
                 pathLength="100"
-                stroke-dasharray="83.333 100"
-                stroke-dashoffset="30"
-                transform="rotate(120 50 50)"
+                stroke-dasharray="100"
+                stroke-dashoffset="36"
+                transform="rotate(-90 50 50)"
               />
-              <circle
-                class="track"
-                cx="50"
-                cy="50"
-                r="13.35"
-                stroke-width="12.5"
-                pathLength="100"
-                stroke-dasharray="83.333 100"
-                transform="rotate(120 50 50)"
-              />
+              <circle class="track" cx="50" cy="50" r="13.35" stroke-width="12.5" />
               <circle
                 cx="50"
                 cy="50"
@@ -188,9 +160,9 @@
                 data-c="int"
                 stroke-width="12.5"
                 pathLength="100"
-                stroke-dasharray="83.333 100"
-                stroke-dashoffset="51.67"
-                transform="rotate(120 50 50)"
+                stroke-dasharray="100"
+                stroke-dashoffset="62"
+                transform="rotate(-90 50 50)"
               />
             </g>
           </symbol>
@@ -274,15 +246,7 @@
                     <div class="ls-row">
                       <div class="ls-circ">
                         <svg class="rings" viewBox="0 0 100 100" aria-hidden="true">
-                          <circle
-                            class="track"
-                            cx="50"
-                            cy="50"
-                            r="44.5"
-                            stroke="#fff"
-                            stroke-width="11"
-                            pathLength="100"
-                          />
+                          <circle class="track" cx="50" cy="50" r="44.5" stroke="#fff" stroke-width="11" />
                           <circle
                             class="arc"
                             cx="50"
@@ -293,15 +257,7 @@
                             pathLength="100"
                             style="--v: 76; --i: 0;"
                           />
-                          <circle
-                            class="track"
-                            cx="50"
-                            cy="50"
-                            r="30.5"
-                            stroke="#fff"
-                            stroke-width="11"
-                            pathLength="100"
-                          />
+                          <circle class="track" cx="50" cy="50" r="30.5" stroke="#fff" stroke-width="11" />
                           <circle
                             class="arc"
                             cx="50"
@@ -312,15 +268,7 @@
                             pathLength="100"
                             style="--v: 64; --i: 1;"
                           />
-                          <circle
-                            class="track"
-                            cx="50"
-                            cy="50"
-                            r="16.5"
-                            stroke="#fff"
-                            stroke-width="11"
-                            pathLength="100"
-                          />
+                          <circle class="track" cx="50" cy="50" r="16.5" stroke="#fff" stroke-width="11" />
                           <circle
                             class="arc"
                             cx="50"
@@ -403,15 +351,7 @@
                       >
                         <div class="small-top">
                           <svg class="rings" viewBox="0 0 100 100" aria-hidden="true">
-                            <circle
-                              class="track"
-                              cx="50"
-                              cy="50"
-                              r="44"
-                              data-c="steps"
-                              stroke-width="12"
-                              pathLength="100"
-                            />
+                            <circle class="track" cx="50" cy="50" r="44" data-c="steps" stroke-width="12" />
                             <circle
                               class="arc"
                               cx="50"
@@ -422,15 +362,7 @@
                               pathLength="100"
                               style="--v: 76; --i: 0;"
                             />
-                            <circle
-                              class="track"
-                              cx="50"
-                              cy="50"
-                              r="29"
-                              data-c="kcal"
-                              stroke-width="12"
-                              pathLength="100"
-                            />
+                            <circle class="track" cx="50" cy="50" r="29" data-c="kcal" stroke-width="12" />
                             <circle
                               class="arc"
                               cx="50"
@@ -441,15 +373,7 @@
                               pathLength="100"
                               style="--v: 64; --i: 1;"
                             />
-                            <circle
-                              class="track"
-                              cx="50"
-                              cy="50"
-                              r="14"
-                              data-c="int"
-                              stroke-width="12"
-                              pathLength="100"
-                            />
+                            <circle class="track" cx="50" cy="50" r="14" data-c="int" stroke-width="12" />
                             <circle
                               class="arc"
                               cx="50"
@@ -602,15 +526,7 @@
                       <div class="medium-row">
                         <div class="bb-ring">
                           <svg class="rings" viewBox="0 0 100 100" aria-hidden="true">
-                            <circle
-                              class="track"
-                              cx="50"
-                              cy="50"
-                              r="45"
-                              data-c="w-ink"
-                              stroke-width="10"
-                              pathLength="100"
-                            />
+                            <circle class="track" cx="50" cy="50" r="45" data-c="w-ink" stroke-width="10" />
                             <circle
                               class="arc"
                               cx="50"
@@ -732,7 +648,7 @@
             <div class="step-now" aria-hidden="true">
               <div class="step-ring">
                 <svg class="progress" viewBox="0 0 100 100" aria-hidden="true">
-                  <circle class="track" cx="50" cy="50" r="44" stroke-width="10" pathLength="100" />
+                  <circle class="track" cx="50" cy="50" r="44" stroke-width="10" />
                   <circle class="arc" cx="50" cy="50" r="44" data-c="action" stroke-width="10" pathLength="100" />
                 </svg>
                 <span class="step-num"><b data-step-num>1</b><span data-i18n="install.of">de 5</span></span>
@@ -744,7 +660,7 @@
             <div class="step-bar" aria-hidden="true">
               <span class="step-ring">
                 <svg class="progress" viewBox="0 0 100 100" aria-hidden="true">
-                  <circle class="track" cx="50" cy="50" r="40" stroke-width="14" pathLength="100" />
+                  <circle class="track" cx="50" cy="50" r="40" stroke-width="14" />
                   <circle class="arc" cx="50" cy="50" r="40" data-c="action" stroke-width="14" pathLength="100" />
                 </svg>
               </span>
@@ -869,7 +785,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
           </div>
           <div class="done">
             <svg class="rings done-rings" viewBox="0 0 100 100" aria-hidden="true">
-              <circle class="track" cx="50" cy="50" r="44.5" stroke-width="11" pathLength="100" />
+              <circle class="track" cx="50" cy="50" r="44.5" stroke-width="11" />
               <circle
                 class="arc"
                 cx="50"
@@ -880,7 +796,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 pathLength="100"
                 style="--v: 100; --i: 0;"
               />
-              <circle class="track" cx="50" cy="50" r="31.3" stroke-width="11" pathLength="100" />
+              <circle class="track" cx="50" cy="50" r="31.3" stroke-width="11" />
               <circle
                 class="arc"
                 cx="50"
@@ -891,7 +807,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 pathLength="100"
                 style="--v: 100; --i: 1;"
               />
-              <circle class="track" cx="50" cy="50" r="18.1" stroke-width="11" pathLength="100" />
+              <circle class="track" cx="50" cy="50" r="18.1" stroke-width="11" />
               <circle
                 class="arc"
                 cx="50"

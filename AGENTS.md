@@ -139,7 +139,7 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - Si cambias el instalador, cámbialo en los cuatro sitios: `scriptable/install.js`, el `<pre>` de `web/index.html`,
   `README.md` y `README.en.md`.
 - Las capturas `web/preview.png` y `web/preview-en.png` las usan los README y la imagen OG.
-- El sistema visual (fondo oscuro, retícula de 48 px, bandas de color, Archivo como única familia, animaciones) está en
+- El sistema visual (fondo oscuro, retícula de 48 px, tres líneas con los colores de los anillos, Archivo como única familia, animaciones) está en
   `DESIGN.md`: léelo antes de tocar `site.css`.
 
 ## SonarCloud

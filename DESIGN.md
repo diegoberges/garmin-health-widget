@@ -183,17 +183,17 @@ components:
 
 **Creative North Star: "The Sports Programme"**
 
-The website is the printed programme of a sports event, set on a near-black ground: a visible 48px grid ruled across the page, parallel colour bands, big figures and headings in one grotesque. It is deliberately not an Apple product page (no pure OLED black, no neon rings, no SF display type) and not a generic app landing. The rings are the subject, drawn in the project's own colours: steps blue, active-calorie orange, intensity green, with lemon as the band and action colour that never fills a ring.
+The website is the printed programme of a sports event, set on a near-black ground: a visible 48px grid ruled across the page, three parallel colour lanes, big figures and headings in one grotesque. It is deliberately not an Apple product page (no pure OLED black, no neon rings, no SF display type) and not a generic app landing. The rings are the subject, drawn in the project's own colours: steps blue, active-calorie orange, intensity green, with lemon as the action colour that never fills a ring.
 
 The website has one world, dark. The widget has three themes (white, black, color) chosen by a widget parameter, following iOS light/dark by default. The website shows its widget mockups in the widget's black theme, which shares its ring colours and track with the page, and tells the reader the other two exist.
 
-Density is generous and rhythmic: every section is a whole number of grid modules, and the only ornament is the band. Flat, square, unshadowed.
+Density is generous and rhythmic: every section is a whole number of grid modules, and the only ornament is the three lanes. Flat, square, unshadowed.
 
 **Key Characteristics:**
 - One family, Archivo variable, used across its width axis: expanded heavy headings, condensed tabular figures, normal-width body.
 - A visible 48px grid as the layout module; sections are 2 (phone) or 3 (desktop) modules of padding.
-- Six-stripe full-bleed colour band (two modules tall) in the hero; a thin four-stripe band crowns the footer.
-- Own ring palette with one neutral solid track; square arc ends; every ring is an open 300° gauge with the gap at the bottom.
+- Three full-bleed lanes in the ring colours (one module tall) in the hero; the same three, thinner, crown the footer.
+- Own ring palette with one neutral solid track; square arc ends; every ring is a closed circle that fills clockwise from the top.
 - Square controls (2px), rectangular lemon action with navy text, no shadows, no gradients outside the widget tile and the lock-screen device.
 - The widget's three palettes are a contract with the script, recorded below.
 
@@ -202,12 +202,12 @@ Density is generous and rhythmic: every section is a whole number of grid module
 The page is near-black with light ink; colour comes only from the three ring colours and lemon.
 
 ### Primary
-- **Steps Blue** (steps-blue): outer ring, step figures, links, the first and last stripes of the band.
-- **Band Lemon** (lemon): the primary action, the copy button, step markers and progress ring, focus outline, the band's middle stripe and the selection wash. Lemon Light on hover. Text on lemon is always **Programme Navy** (navy).
+- **Steps Blue** (steps-blue): outer ring, step figures, links, the first lane.
+- **Action Lemon** (lemon): the primary action, the copy button, step markers and progress ring, focus outline and the selection wash. Lemon Light on hover. Text on lemon is always **Programme Navy** (navy).
 
 ### Secondary
 - **Active-Calorie Orange** (kcal-orange): middle ring, calorie figures, the copy-failed state; tints the warning note (warn-wash, warn-ink).
-- **Intensity Green** (intensity-green): inner ring, intensity figures, band stripes two and five.
+- **Intensity Green** (intensity-green): inner ring, intensity figures, the third lane.
 
 ### Neutral
 - **Night Ground** (ground): the page, with the grid ruled over it in grid lines.
@@ -234,9 +234,9 @@ The page is near-black with light ink; colour comes only from the three ring col
 ### Named Rules
 **The Neutral Track Rule.** The empty part of a ring is one solid neutral (page `--track`, widget `track`), never a dimmed copy of the ring's colour. This holds on the page and in every widget theme.
 
-**The Open Gauge Rule.** Rings are never closed circles: each is a 300° gauge starting at the bottom-left and running clockwise, leaving a 60° gap centred at the bottom (web: `pathLength` 100, dash 83.333, `rotate(120deg)`; script: `GAUGE_START` 210°, `GAUGE_SWEEP` 300°). Concentric gauges share the gap, which reads as one notch. Status colours are our own (`STATUS`, page `--good`, `--info`, `--warn`, `--heart`, `--purple`), never the iOS system palette, and mockups show 18:47, not 9:41.
+**The Closed Ring Rule.** Rings are full circles: the neutral track closes, and the arc fills it clockwise from 12 o'clock (web: `pathLength` 100, dash 100, `rotate(-90deg)`; script: `strokeArc` from 0° to `ringEnd(v)`). An open gauge was tried and dropped because the gap read as a cut-off ring. What makes them ours is the square arc end, the neutral track and our own colours. Status colours are our own (`STATUS`, page `--good`, `--info`, `--warn`, `--heart`, `--purple`), never the iOS system palette, and mockups show 18:47, not 9:41.
 
-**The Lemon-Is-Not-A-Ring Rule.** Lemon is the action, the band and the selection. It never fills a ring or colours a figure.
+**The Lemon-Is-Not-A-Ring Rule.** Lemon is the action and the selection. It never fills a ring or a lane, or colours a figure.
 
 **The Palette Contract Rule.** A change to a widget palette changes `THEMES` in the script and the matching widget tokens here; a change to the page's ring colours or track changes the widget's black palette and the `--w-*` mockup tokens with it.
 
@@ -266,7 +266,7 @@ The page is near-black with light ink; colour comes only from the three ring col
 
 The ground carries a visible 48px grid (1px grid lines), centred at the top, so the module is literal. Sections take a module and a half (72px) of vertical padding on phones and 2 modules (96px) from 880px. The hero starts one module below the nav. The container is 1152px with gutters of clamp(20px, 4vw, 40px); hero columns are 1.1fr / 1fr with a one-module gap; the lock-screen phone is 9 modules tall; home-screen widgets sit on a 3-column grid with a one-module row gap from 1152px.
 
-The colour band breaks the container: six equal stripes in two modules of height, bled to the full viewport width (steps, int, lemon, kcal, int, steps). On desktop it crosses the page under the headline and rings; on phones the visitor first reads what it is: headline, lead, action and trust line fit the first screen, then the band and the rings with their figures follow as proof. The footer repeats the band as four 4px stripes (steps, int, lemon, kcal) across its top edge.
+The lanes break the container: three 12px lines with 6px gaps, one module in all, bled to the full viewport width. Each lane is a ring unrolled: steps, kcal, int, in the rings' order, with the ground showing between them as it does between the rings. No other colour enters the lanes. On desktop they cross the page under the headline and rings; on phones the visitor first reads what it is: headline, lead, action and trust line fit the first screen, then the lanes and the rings with their figures follow as proof. The footer repeats the lanes at 4px with 2px gaps across its top edge.
 
 Breakpoints observed: 480, 640, 760, 880, 960, 1152px. Install becomes two columns (5fr / 7fr, sticky head with a 168px progress ring) at 960px; below that a 44px progress ring sticks above the steps.
 
@@ -275,7 +275,7 @@ Breakpoints observed: 480, 640, 760, 880, 960, 1152px. Install becomes two colum
 
 ## Elevation & Depth
 
-None. The system is flat: no drop shadows, no glow, no blur, no gradients on the page. Depth is planes of colour: the panel under the figures, the code block, the band. Where an edge is needed it is a 1px inset hairline in line (language switch) or the widget edge (mockups). The hero rings and the small progress ring sit on a disc of the ground so the grid does not run through them.
+None. The system is flat: no drop shadows, no glow, no blur, no gradients on the page. Depth is planes of colour: the panel under the figures, the code block, the lanes. Where an edge is needed it is a 1px inset hairline in line (language switch) or the widget edge (mockups). The hero rings and the small progress ring sit on a disc of the ground so the grid does not run through them.
 
 ### Named Rules
 **The Flat Programme Rule.** Nothing floats. Hover lifts the action 2px in position, never with a shadow.
@@ -292,14 +292,14 @@ Rings are SVG circles with `pathLength="100"`, so a value is a dash offset. Arc 
 - **Shape:** rectangular, nearly square corners (2px).
 - **Primary:** lemon with navy text, 56px tall, 28px side padding, Archivo 700 at wdth 110.
 - **Hover / Focus:** Lemon Light and a 2px lift over 0.25s ease-out; press scales to 0.98. Focus is a 3px lemon outline offset 3px.
-- **Copy button:** lemon on the code bar, 44px tall; white with navy when copied, orange with white when copying failed (the failure text becomes visible beside it).
+- **Copy button:** lemon on the code bar, 44px tall; white with navy when copied, orange with navy when copying failed (the failure text becomes visible beside it).
 
 ### Navigation
 - **Style:** a 68px row on the grid: brand (mark + name, 700), Instalar, Preguntas, GitHub, language switch. Links muted, 500, 44px targets, ink on hover. The language switch is a 1px inset box in ink at wdth 112.
 - **Mobile:** below 640px Preguntas and GitHub hide; below 480px the brand name is visually hidden and the mark carries the brand.
 
 ### Figures panel
-- **Style:** the hero's three ring values in a flat panel block, labels muted at 0.78rem over condensed tabular figures in each ring's colour; "Datos de ejemplo" caption below.
+- **Style:** the hero's three ring values in a flat panel block, labels muted at 0.78rem over condensed tabular figures in each ring's colour. No caption: the figure's accessible name says the data is an example.
 
 ### Install steps
 - **Style:** an ordered list of five; numbered square markers joined by a 2px line. With JavaScript the step crossing the middle of the screen is current (`aria-current="step"`, a lemon marker with a double frame), earlier steps are done (filled lemon, navy number) and later ones pending (line-colour frame, muted number; the title keeps the ink). Without JavaScript every marker shows the lemon frame.
@@ -316,7 +316,7 @@ Rings are SVG circles with `pathLength="100"`, so a value is a dash offset. Arc 
 
 ### Motion
 - Ease-out `cubic-bezier(0.16, 1, 0.3, 1)` throughout; nothing re-animates.
-- On load (after texts are applied): hero rings draw over 1.05s, staggered 140ms from 120ms; figures rise 8px over 0.7s, staggered 120ms from 380ms; band stripes run in from the left over 0.9s, staggered 90ms from 700ms.
+- On load (after texts are applied): hero rings draw over 1.4s (`--ease-count`), staggered 140ms from 120ms; figures rise 8px over 0.7s with the same stagger and count up from 0 on the rings' duration and curve (`countUp()`), once the panel is on screen; each lane runs in from the left with its ring (same duration, curve and stagger).
 - Scroll-driven, where `animation-timeline` is supported: the install progress ring fills with the steps, and the "Listo" rings close as they enter. Without support everything shows its final state.
 - `prefers-reduced-motion: reduce`: every element shows its final state.
 

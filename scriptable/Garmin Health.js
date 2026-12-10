@@ -21,7 +21,7 @@ const TOKEN_ID = "garmin_health_token";
 const CACHE_FILE = "garmin-health-cache.json";
 const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
-const VERSION = "2.2.1";
+const VERSION = "2.3.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
@@ -491,21 +491,19 @@ function strokeArc(ctx, cx, cy, r, fromDeg, toDeg, color, width) {
   ctx.strokePath();
 }
 
-// Our rings are open gauges: 300° from bottom-left, clockwise, with the gap at the bottom (same as the website).
-const GAUGE_START = 210;
-const GAUGE_SWEEP = 300;
-const gaugeEnd = (v) => GAUGE_START + Math.max(3, GAUGE_SWEEP * v);
+// Rings are closed circles that fill clockwise from 12 o'clock, with square ends (same as the website).
+const ringEnd = (v) => Math.max(3, 360 * v);
 
-// Concentric progress gauges. rings: [{ value: 0..n, color, track }]
+// Concentric progress rings. rings: [{ value: 0..n, color, track }]
 function ringsImage(rings, size, { width = size * 0.12, gap = size * 0.025, center = null } = {}) {
   const ctx = newCtx(size, size);
   const c = size / 2;
   rings.forEach((ring, i) => {
     const r = c - width / 2 - 1 - i * (width + gap);
     if (r <= width / 2) return;
-    strokeArc(ctx, c, c, r, GAUGE_START, GAUGE_START + GAUGE_SWEEP, ring.track, width);
+    strokeArc(ctx, c, c, r, 0, 360, ring.track, width);
     const v = Math.max(0, Math.min(ring.value, 1));
-    if (v > 0.005) strokeArc(ctx, c, c, r, GAUGE_START, gaugeEnd(v), ring.color, width);
+    if (v > 0.005) strokeArc(ctx, c, c, r, 0, ringEnd(v), ring.color, width);
   });
   if (center) {
     const fs = center.size || size * 0.28;
@@ -593,14 +591,13 @@ function bbChartImage(series, w, h, color) {
   return ctx.getImage();
 }
 
-// A single gauge with a number inside (health mode).
+// A single ring with a number inside (health mode).
 function ringImage(value, { size, lineWidth, color, track, textColor, label }) {
   const ctx = newCtx(size, size);
   const c = size / 2;
   const r = c - lineWidth / 2 - 1;
-  strokeArc(ctx, c, c, r, GAUGE_START, GAUGE_START + GAUGE_SWEEP, track, lineWidth);
-  if (value != null && value > 0)
-    strokeArc(ctx, c, c, r, GAUGE_START, gaugeEnd(Math.min(value, 100) / 100), color, lineWidth);
+  strokeArc(ctx, c, c, r, 0, 360, track, lineWidth);
+  if (value != null && value > 0) strokeArc(ctx, c, c, r, 0, ringEnd(Math.min(value, 100) / 100), color, lineWidth);
   const fontSize = size * (label ? 0.3 : 0.36);
   ctx.setTextAlignedCenter();
   ctx.setTextColor(textColor);

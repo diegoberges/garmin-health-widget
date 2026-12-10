@@ -15,8 +15,7 @@
     "cta": "Install in 5 steps",
     "trust": "Free and open source · official Garmin API · no server",
     "ringsLabel": "Example activity rings: 7,643 of 10,000 steps, 320 of 500 active calories and 190 of 500 intensity minutes this week",
-    "mockLabel": "Example Lock Screen with activity rings and progress bars for steps, active calories and intensity minutes",
-    "sample": "Sample data"
+    "mockLabel": "Example Lock Screen with activity rings and progress bars for steps, active calories and intensity minutes"
   },
   "mock": {
     "date": "Tuesday, December 8",

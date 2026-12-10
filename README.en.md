@@ -22,7 +22,7 @@ Free · No Apple developer account · No server · Official Garmin API
 
 Garmin Connect has no iOS widgets. This project adds them with **a single [Scriptable](https://scriptable.app) script** (a free app) that reads your data through **Garmin's official [Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api)**. It runs entirely on your iPhone: no server, no developer account, nothing to re-sign every 7 days.
 
-Three open gauges (the gap at the bottom), each with its own colour:
+Three rings that fill clockwise from the top, each with its own colour:
 - **Outer ring (blue):** steps against your goal.
 - **Middle ring (orange):** active calories against a configurable goal.
 - **Inner ring (green):** this week's intensity minutes against your Garmin weekly goal.

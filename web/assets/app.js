@@ -13,11 +13,63 @@ function pickLang() {
 
 const t = (key) => key.split(".").reduce((o, k) => (o == null ? o : o[k]), dict) ?? key;
 
+// ---------- Hero: the three figures count up with their rings ----------
+
+let counted = false;
+
+function countUp() {
+  if (counted) return;
+  counted = true;
+  const panel = document.querySelector(".ring-values");
+  if (!panel || !("IntersectionObserver" in window)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const figures = [...panel.querySelectorAll("dd")].map((dd) => {
+    const final = dd.firstChild.textContent;
+    const box = document.createElement("b");
+    box.className = "count";
+    box.dataset.final = final;
+    box.textContent = "0";
+    dd.firstChild.replaceWith(box);
+    // The text carries the language's own thousands separator: "7.643" or "7,643".
+    return { box, final, value: Number(final.replace(/\D/g, "")), separator: final.match(/\D/)?.[0] ?? "" };
+  });
+
+  const run = () => {
+    const start = performance.now();
+    const tick = (now) => {
+      let running = false;
+      figures.forEach(({ box, final, value, separator }, i) => {
+        const time = Math.min(1, Math.max(0, (now - start - 120 - i * 140) / 1400));
+        if (time === 1) {
+          if (box.isConnected) box.replaceWith(final);
+          return;
+        }
+        running = true;
+        const current = Math.round(value * (1 - (1 - time) ** 4));
+        box.textContent = String(current).replace(/\B(?=(\d{3})+$)/g, separator);
+      });
+      if (running) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  // On phones the figures start below the fold: wait until they are seen.
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    run();
+  });
+  observer.observe(panel);
+}
+
 function apply(lang) {
   document.documentElement.lang = lang;
   for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
   // Only our own translation files are inserted as HTML (links, <strong>, <kbd>…).
-  for (const el of document.querySelectorAll("[data-i18n-html]")) el.innerHTML = t(el.dataset.i18nHtml);
+  // A figure that is already counting (Spanish page, shown before its file arrives) keeps its own text.
+  for (const el of document.querySelectorAll("[data-i18n-html]")) {
+    if (!el.querySelector(".count")) el.innerHTML = t(el.dataset.i18nHtml);
+  }
   for (const el of document.querySelectorAll("[data-i18n-attr]")) {
     for (const pair of el.dataset.i18nAttr.split(";")) {
       const [attr, key] = pair.split(":").map((s) => s.trim());
@@ -32,12 +84,16 @@ function apply(lang) {
   sw.lang = other;
   sw.textContent = other.toUpperCase();
   document.documentElement.classList.add("i18n-ready");
+  countUp();
   markStep(currentStep);
 }
 
 async function load(lang) {
   // The HTML is already in Spanish: show it without waiting for the file.
-  if (lang === "es") document.documentElement.classList.add("i18n-ready");
+  if (lang === "es") {
+    document.documentElement.classList.add("i18n-ready");
+    countUp();
+  }
   const res = await fetch(`/i18n/${lang}.json`);
   if (!res.ok) throw new Error(`i18n ${res.status}`);
   dict = await res.json();
@@ -66,6 +122,8 @@ function markStep(index) {
     else li.removeAttribute("aria-current");
   });
   const title = steps[index]?.querySelector("h3")?.textContent ?? "";
+  const progress = String(((index + 1) * 100) / steps.length);
+  for (const el of document.querySelectorAll(".progress")) el.style.setProperty("--v", progress);
   for (const el of document.querySelectorAll("[data-step-num]")) el.textContent = String(index + 1);
   for (const el of document.querySelectorAll("[data-step-title]")) el.textContent = title;
 }

@@ -64,6 +64,7 @@
   --rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-count: cubic-bezier(0.25, 1, 0.5, 1);
   --module: 48px;
   --max: 1152px;
   --section: calc(var(--module) * 1.5);
@@ -268,16 +269,19 @@ rect[data-c] {
 circle.track {
   stroke: var(--track);
 }
-/* Our rings are open gauges: 300° from bottom-left, clockwise, the gap at the bottom (pathLength 100 → 83.333) */
-.rings circle,
-.progress circle {
-  stroke-linecap: butt;
-  stroke-dasharray: 83.333 100;
-  transform: rotate(120deg);
+/* Closed rings: the track is a plain circle, the arc fills it from 12 o'clock, clockwise, with square ends */
+.arc {
+  stroke-dasharray: 100;
+  transform: rotate(-90deg);
   transform-origin: 50% 50%;
 }
+/* These end full: a dash slightly longer than the circle leaves no seam at the top */
+.done-rings .arc,
+.progress .arc {
+  stroke-dasharray: 101 200;
+}
 .rings .arc {
-  stroke-dashoffset: calc((100 - var(--v)) * 0.83333);
+  stroke-dashoffset: calc(100 - var(--v));
 }
 
 /* ---------- Nav ---------- */
@@ -330,30 +334,16 @@ header.nav a.lang-switch {
   padding-block: var(--module) var(--section);
   overflow-x: clip;
 }
-/* The programme's colour band: six parallel stripes, two modules tall, full bleed across the hero */
+/* Three lanes, one per ring: same colours, same order, dark gaps between them. One module tall, full bleed */
 .bands {
   display: grid;
-  grid-template-rows: repeat(6, 1fr);
-  block-size: calc(var(--module) * 2);
+  grid-auto-rows: 12px;
+  gap: 6px;
   margin-inline: calc((100% - 100vw) / 2);
 }
 .bands i {
-  background: var(--b);
+  background: var(--c);
   transform-origin: 0 50%;
-}
-.bands i:nth-child(1),
-.bands i:nth-child(6) {
-  --b: var(--steps);
-}
-.bands i:nth-child(2),
-.bands i:nth-child(5) {
-  --b: var(--int);
-}
-.bands i:nth-child(3) {
-  --b: var(--lemon);
-}
-.bands i:nth-child(4) {
-  --b: var(--kcal);
 }
 .hero-grid {
   display: grid;
@@ -427,10 +417,17 @@ header.nav a.lang-switch {
 .ring-values dd span {
   font-size: 0.62em;
 }
-.sample {
-  margin-block-start: -16px;
-  color: var(--muted);
-  font-size: 0.78rem;
+/* The figure while it counts up: a hidden copy of the final value keeps its width, so nothing beside it moves */
+.count {
+  display: inline-grid;
+  justify-items: end;
+  font-weight: inherit;
+}
+.count::after {
+  content: attr(data-final);
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
 }
 .c-steps {
   color: var(--steps);
@@ -1077,8 +1074,9 @@ header.nav a.lang-switch {
 .progress circle {
   fill: none;
 }
+/* Without scroll animations the ring follows the current step (--v, set by app.js) */
 .progress .arc {
-  stroke-dashoffset: 0;
+  stroke-dashoffset: calc(100 - var(--v, 100));
 }
 .steps {
   counter-reset: step;
@@ -1469,12 +1467,14 @@ td:last-child {
 /* ---------- Footer ---------- */
 footer {
   padding-block: 64px 56px;
+  /* The three lanes again, thin */
   background:
     linear-gradient(
       var(--steps) 0 4px,
-      var(--int) 4px 8px,
-      var(--lemon) 8px 12px,
-      var(--kcal) 12px 16px,
+      transparent 4px 6px,
+      var(--kcal) 6px 10px,
+      transparent 10px 12px,
+      var(--int) 12px 16px,
       transparent 16px
     )
     top / 100% 16px no-repeat;
@@ -1531,12 +1531,13 @@ html:not(.i18n-ready) body {
   }
   /* The one authored moment: the rings close when the page arrives */
   .i18n-ready .hero-rings .arc {
-    animation: draw 1.05s var(--ease-out) both;
+    /* Same duration, stagger and curve as countUp() in app.js */
+    animation: draw 1.4s var(--ease-count) both;
     animation-delay: calc(var(--i) * 140ms + 120ms);
   }
   .i18n-ready .ring-values :is(dt, dd) {
     animation: rise 0.7s var(--ease-out) both;
-    animation-delay: calc(var(--n) * 120ms + 380ms);
+    animation-delay: calc(var(--n) * 140ms + 120ms);
   }
   .ring-values > div:nth-child(1) {
     --n: 0;
@@ -1547,28 +1548,16 @@ html:not(.i18n-ready) body {
   .ring-values > div:nth-child(3) {
     --n: 2;
   }
-  /* Then the band's stripes run in, one after another */
+  /* Each lane runs in with its ring */
   .i18n-ready .bands i {
-    animation: run 0.9s var(--ease-out) both;
-    animation-delay: calc(var(--s) * 90ms + 700ms);
+    animation: run 1.4s var(--ease-count) both;
+    animation-delay: calc(var(--s, 0) * 140ms + 120ms);
   }
   .bands i:nth-child(2) {
     --s: 1;
   }
   .bands i:nth-child(3) {
     --s: 2;
-  }
-  .bands i:nth-child(4) {
-    --s: 3;
-  }
-  .bands i:nth-child(5) {
-    --s: 4;
-  }
-  .bands i:nth-child(6) {
-    --s: 5;
-  }
-  .bands i:nth-child(1) {
-    --s: 0;
   }
 
   @supports (animation-timeline: view()) {
@@ -1587,12 +1576,12 @@ html:not(.i18n-ready) body {
 }
 @keyframes draw {
   from {
-    stroke-dashoffset: 83.333;
+    stroke-dashoffset: 100;
   }
 }
 @keyframes fill {
   from {
-    stroke-dashoffset: 83.333;
+    stroke-dashoffset: 100;
     opacity: 0;
   }
   1% {
@@ -1604,7 +1593,7 @@ html:not(.i18n-ready) body {
 }
 @keyframes close {
   from {
-    stroke-dashoffset: 83.333;
+    stroke-dashoffset: 100;
     opacity: 0;
   }
   1% {

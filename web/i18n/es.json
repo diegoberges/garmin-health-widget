@@ -15,8 +15,7 @@
     "cta": "Instalar en 5 pasos",
     "trust": "Gratis y de código abierto · API oficial de Garmin · sin servidor",
     "ringsLabel": "Anillos de actividad de ejemplo: 7.643 de 10.000 pasos, 320 de 500 calorías activas y 190 de 500 minutos de intensidad esta semana",
-    "mockLabel": "Ejemplo de pantalla de bloqueo con anillos de actividad y barras de pasos, calorías activas y minutos de intensidad",
-    "sample": "Datos de ejemplo"
+    "mockLabel": "Ejemplo de pantalla de bloqueo con anillos de actividad y barras de pasos, calorías activas y minutos de intensidad"
   },
   "mock": {
     "date": "martes, 8 de diciembre",

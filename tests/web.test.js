@@ -159,6 +159,62 @@ describe("language", () => {
   });
 });
 
+describe("hero figures", () => {
+  let panels;
+  let frames;
+  const values = () => [...document.querySelectorAll(".ring-values dd")].map((dd) => dd.textContent);
+  const frame = (ms) => {
+    for (const callback of frames.splice(0)) callback(ms);
+  };
+  beforeEach(() => {
+    panels = [];
+    frames = [];
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback) {
+          this.callback = callback;
+        }
+        observe(el) {
+          if (el.matches(".ring-values")) panels.push(this.callback);
+        }
+        disconnect() {}
+      },
+    );
+    vi.stubGlobal("requestAnimationFrame", (callback) => frames.push(callback));
+    vi.spyOn(performance, "now").mockReturnValue(0);
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it.each([
+    ["es", ".", "7.643/10.000"],
+    ["en", ",", "7,643/10,000"],
+  ])("count up to their value once they are seen (%s)", async (lang, separator, steps) => {
+    await loadSite({ path: `/${lang}` });
+    expect(values()).toEqual([`0/10${separator}000`, "0/500 kcal", "0/500 min"]);
+    panels[0]([{ isIntersecting: false }]);
+    expect(frames).toHaveLength(0);
+
+    panels[0]([{ isIntersecting: true }]);
+    frame(820); // half way for the first figure: 1 - 0.5^4 of 7643
+    expect(values()[0]).toBe(`7${separator}165/10${separator}000`);
+    frame(5000);
+    expect(values()).toEqual([steps, "320/500 kcal", "190/500 min"]);
+    expect(document.querySelector(".count")).toBeNull();
+    expect(frames).toHaveLength(0);
+  });
+
+  it("stay still with reduced motion", async () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    await loadSite({ path: "/es" });
+    expect(values()).toEqual(["7.643/10.000", "320/500 kcal", "190/500 min"]);
+    expect(panels).toHaveLength(0);
+  });
+});
+
 describe("install steps", () => {
   let observed;
   beforeEach(() => {
@@ -167,9 +223,11 @@ describe("install steps", () => {
       "IntersectionObserver",
       class {
         constructor(callback) {
-          observed = { callback, targets: [] };
+          this.callback = callback;
         }
         observe(el) {
+          if (!el.matches(".steps > li")) return;
+          observed ??= { callback: this.callback, targets: [] };
           observed.targets.push(el);
         }
       },
@@ -198,6 +256,7 @@ describe("install steps", () => {
     expect(steps[2].getAttribute("aria-current")).toBe("step");
     expect(steps[0].hasAttribute("aria-current")).toBe(false);
     for (const el of document.querySelectorAll("[data-step-num]")) expect(el.textContent).toBe("3");
+    for (const el of document.querySelectorAll(".progress")) expect(el.style.getPropertyValue("--v")).toBe("60");
     expect(document.querySelector(".step-bar [data-step-title]").textContent).toBe(dicts.en.install.s3.t);
   });
 });

@@ -266,7 +266,7 @@ The page is near-black with light ink; colour comes only from the three ring col
 
 The ground carries a visible 48px grid (1px grid lines), centred at the top, so the module is literal. Sections are whole modules: 2 modules (96px) of vertical padding on phones, 3 modules (144px) from 880px. The hero starts one module below the nav. The container is 1152px with gutters of clamp(20px, 4vw, 40px); hero columns are 1.1fr / 1fr with a one-module gap; the lock-screen phone is 9 modules tall; home-screen widgets sit on a 3-column grid with a one-module row gap from 1100px.
 
-The colour band breaks the container: six equal stripes in two modules of height, bled to the full viewport width (steps, int, lemon, kcal, int, steps). On desktop it crosses the page under the headline and rings; on phones the order is rings, figures, band, headline, lead, action. The footer repeats the band as four 4px stripes (steps, int, lemon, kcal) across its top edge.
+The colour band breaks the container: six equal stripes in two modules of height, bled to the full viewport width (steps, int, lemon, kcal, int, steps). On desktop it crosses the page under the headline and rings; on phones the visitor first reads what it is: headline, lead, action and trust line fit the first screen, then the band and the rings with their figures follow as proof. The footer repeats the band as four 4px stripes (steps, int, lemon, kcal) across its top edge.
 
 Breakpoints observed: 480, 640, 760, 880, 960, 1000, 1100px. Install becomes two columns (5fr / 7fr, sticky head with a 168px progress ring) at 960px; below that a 44px progress ring sticks above the steps.
 

@@ -111,7 +111,7 @@
     "lead": "Desde octubre de 2026 Garmin ofrece una <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\">Personal API</a> oficial y gratuita para leer tus propios datos. El widget la consulta directamente desde el iPhone: no hay ningún servidor por medio.",
     "watch": "Tu reloj",
     "watchD": "Sincroniza con la app Garmin Connect.",
-    "connectD": "Personal API oficial",
+    "connectD": "Personal API oficial.",
     "iphone": "Tu iPhone",
     "iphoneD": "Scriptable pide los datos y dibuja el widget. La clave se guarda solo en el Keychain.",
     "more": "Lista completa de datos disponibles en el <a href=\"https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api\">README</a>."

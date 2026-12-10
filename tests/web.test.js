@@ -50,6 +50,8 @@ async function loadSite({ path = "/", saved = null, languages = ["es-ES"], i18nO
   vi.resetModules();
   await import("../web/assets/app.js");
   await vi.waitFor(() => expect(document.documentElement.classList.contains("i18n-ready")).toBe(true));
+  // Spanish is shown before its file arrives: let the pending fetch settle too.
+  await new Promise((done) => setTimeout(done));
   return { fetchMock };
 }
 
@@ -101,6 +103,22 @@ describe("translation files", () => {
 });
 
 describe("language", () => {
+  it("shows the Spanish page at once and waits for the texts in English", async () => {
+    const ready = () => document.documentElement.classList.contains("i18n-ready");
+    let shownAtFetch;
+    const open = async (path) => {
+      const set = vi.spyOn(Response.prototype, "json").mockImplementationOnce(async function () {
+        shownAtFetch = ready();
+        return JSON.parse(await this.text());
+      });
+      await loadSite({ path });
+      set.mockRestore();
+      return shownAtFetch;
+    };
+    expect(await open("/es")).toBe(true);
+    expect(await open("/en")).toBe(false);
+  });
+
   it.each([
     ["the path", { path: "/en", saved: "es" }, "en"],
     ["the saved choice", { path: "/", saved: "en", languages: ["es-ES"] }, "en"],

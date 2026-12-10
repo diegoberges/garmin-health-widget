@@ -127,7 +127,7 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
   confianza de nuestros JSON: enlaces, `<strong>`, `<kbd>`) o `data-i18n-attr="attr: clave; attr2: clave2"`.
 - Idioma: primer segmento de la ruta (`/es`, `/en`) → elección guardada en `localStorage.lang` → idiomas del navegador
   → inglés. El `body` está oculto (`visibility: hidden`) hasta que se aplica la traducción (`html.i18n-ready`)
-  o, como red de seguridad, durante 2 s como máximo.
+  o, como red de seguridad, durante 2 s como máximo. En español se muestra sin esperar al JSON: el HTML ya lo lleva.
 - El HTML lleva **el texto en español escrito dentro** (también `<title>`, `content` de las meta y `aria-label`), para
   que la página tenga contenido sin JS, para buscadores y para que Sonar/Biome no vean títulos vacíos. `app.js` lo
   sobrescribe con el idioma elegido.

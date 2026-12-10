@@ -33,7 +33,6 @@
   --grid: rgb(255 255 255 / 0.045);
   --panel: #151a22;
   --track: #2a313c;
-  --w-track: #2a313c;
   --steps: #4a93fe;
   --kcal: #f9762c;
   --int: #27d271;
@@ -67,7 +66,7 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --module: 48px;
   --max: 1152px;
-  --section: calc(var(--module) * 2);
+  --section: calc(var(--module) * 1.5);
   font-family: var(--font);
   background-color: var(--bg);
   background-image:
@@ -83,7 +82,6 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
   scroll-padding-block-start: 24px;
 }
 body {
@@ -132,6 +130,11 @@ h3 {
 }
 p {
   margin: 0;
+}
+p,
+li,
+dd,
+td {
   text-wrap: pretty;
 }
 
@@ -377,30 +380,30 @@ header.nav a.lang-switch {
   font-size: 0.92rem;
 }
 .hero-figure {
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
   margin: 0;
   display: grid;
   justify-items: center;
   gap: 28px;
 }
 .hero-rings {
-  inline-size: min(68vw, 440px);
+  inline-size: min(100%, 440px);
   aspect-ratio: 1;
   padding: 12px;
   border-radius: 50%;
   background: var(--bg);
-}
-.hero-figure {
-  position: relative;
-  z-index: 1;
 }
 .ring-values {
   justify-self: center;
   display: grid;
   grid-template-rows: auto auto;
   grid-auto-flow: column;
-  gap: 2px clamp(16px, 4vw, 40px);
+  /* Sized from the figure's own column, so the three values never leave the container */
+  gap: 2px clamp(8px, 6cqi - 9px, 40px);
   margin: 0;
-  padding: 16px clamp(16px, 3vw, 28px);
+  padding: 16px clamp(8px, 6cqi - 9px, 28px);
   background: var(--panel);
 }
 .ring-values > div {
@@ -416,7 +419,7 @@ header.nav a.lang-switch {
   margin: 0;
   font-weight: 750;
   font-stretch: 75%;
-  font-size: clamp(1.6rem, 1.6vw + 1.1rem, 2.15rem);
+  font-size: clamp(1.25rem, 6.4cqi, 2.15rem);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
   white-space: nowrap;
@@ -467,7 +470,7 @@ header.nav a.lang-switch {
 
 @media (min-width: 880px) {
   :root {
-    --section: calc(var(--module) * 3);
+    --section: calc(var(--module) * 2);
   }
   /* Headline, then the band crossing the page under the rings, then lead and action */
   .hero-grid {
@@ -511,12 +514,12 @@ header.nav a.lang-switch {
   gap: 24px;
   margin-block-start: var(--module);
   margin-inline: calc((100% - 100vw) / 2);
-  padding-inline: max(20px, (100vw - var(--max)) / 2);
+  padding-inline: clamp(20px, 4vw, 40px);
   padding-block-end: 16px;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scroll-snap-type: inline mandatory;
-  scroll-padding-inline: max(20px, (100vw - var(--max)) / 2);
+  scroll-padding-inline: clamp(20px, 4vw, 40px);
   scrollbar-width: thin;
 }
 .device {
@@ -527,9 +530,10 @@ header.nav a.lang-switch {
   scroll-snap-align: start;
   inline-size: calc(454px * var(--z));
 }
-@media (min-width: 1100px) {
+/* Three phones and their gaps fill the 1072px container */
+@media (min-width: 1152px) {
   .devices {
-    --z: 0.775;
+    --z: 0.75;
     grid-auto-flow: row;
     grid-template-columns: repeat(3, max-content);
     justify-content: space-between;
@@ -869,10 +873,9 @@ header.nav a.lang-switch {
   font-size: 11px;
   font-weight: 600;
 }
-.bb-head .bb-label::before {
-  content: "⚡";
-  color: var(--bb);
-  margin-inline-end: 4px;
+.bb-head .sym {
+  align-self: center;
+  margin-inline-end: -2px;
 }
 .bb-head b {
   color: var(--bb);
@@ -940,9 +943,6 @@ header.nav a.lang-switch {
   inline-size: 30%;
   aspect-ratio: 1;
   flex: none;
-}
-.widget {
-  --track: var(--w-track);
 }
 .bb-value {
   position: absolute;
@@ -1087,16 +1087,17 @@ header.nav a.lang-switch {
   padding: 0;
   display: grid;
   gap: 48px;
-  position: relative;
+  isolation: isolate;
   /* biome-ignore lint/correctness/noMissingVarFunction: a named scroll timeline, not a custom property */
   view-timeline: --steps block;
   view-timeline-inset: 45% 45%;
 }
-/* One continuous line joining the five steps */
-.steps::before {
+/* The line joins each marker to the next one and ends at the fifth */
+.steps > li:not(:last-child)::after {
   content: "";
   position: absolute;
-  inset-block: 22px 22px;
+  z-index: -1;
+  inset-block: 36px -40px;
   inset-inline-start: 21px;
   inline-size: 2px;
   background: var(--line);
@@ -1125,8 +1126,6 @@ header.nav a.lang-switch {
   font-weight: 800;
   font-stretch: 75%;
   font-size: 1.35rem;
-}
-.steps > li::before {
   transition:
     background-color 0.25s,
     color 0.25s,
@@ -1134,9 +1133,6 @@ header.nav a.lang-switch {
 }
 .steps[data-tracking] > li:not(.is-done, .is-current)::before {
   box-shadow: inset 0 0 0 2px var(--line);
-  color: var(--muted);
-}
-.steps[data-tracking] > li:not(.is-done, .is-current) h3 {
   color: var(--muted);
 }
 .steps > li.is-done::before {
@@ -1157,6 +1153,7 @@ header.nav a.lang-switch {
   max-inline-size: 62ch;
 }
 .steps ul {
+  list-style-type: square;
   margin: 0;
   padding-inline-start: 1.1em;
   display: grid;
@@ -1200,8 +1197,8 @@ header.nav a.lang-switch {
   padding-inline: 22px;
   border: 0;
   border-radius: 2px;
-  background: var(--lemon);
-  color: #13294b;
+  background: var(--action);
+  color: var(--on-action);
   font: 700 1rem var(--font);
   cursor: pointer;
   transition:
@@ -1209,18 +1206,16 @@ header.nav a.lang-switch {
     transform 0.2s var(--ease-out);
 }
 .copy-button:hover {
-  background: #f7e27a;
+  background: var(--action-hover);
 }
 .copy-button:active {
   transform: scale(0.96);
 }
 .copy-button[data-copied] {
   background: #ffffff;
-  color: #13294b;
 }
 .copy-button[data-failed] {
   background: var(--kcal);
-  color: #fff;
 }
 /* The status text is for screen readers, except when copying failed */
 .tip {
@@ -1237,8 +1232,8 @@ header.nav a.lang-switch {
   inline-size: auto;
   block-size: auto;
   clip-path: none;
-  color: #ffb27a;
-  font-family: system-ui, sans-serif;
+  color: var(--warn-ink);
+  font-family: var(--font);
 }
 pre {
   margin: 0;
@@ -1247,6 +1242,10 @@ pre {
   color: var(--code-ink);
   font: 0.8rem / 1.65 var(--mono);
   tab-size: 2;
+}
+/* Browsers focus a scrolling block: draw the ring inside, .code clips the rest */
+pre:focus-visible {
+  outline-offset: -3px;
 }
 pre code {
   padding: 0;
@@ -1324,7 +1323,6 @@ pre code {
   padding: 0;
   display: grid;
   gap: 28px;
-  position: relative;
 }
 .flow li {
   position: relative;
@@ -1351,10 +1349,10 @@ pre code {
 .flow span {
   color: var(--muted);
 }
-.flow::before {
+.flow li:not(:last-child)::after {
   content: "";
   position: absolute;
-  inset-block: 14px 14px;
+  inset-block: 24px -32px;
   inset-inline-start: 9px;
   inline-size: 2px;
   background: var(--line);
@@ -1369,9 +1367,9 @@ pre code {
     padding-inline-start: 0;
     padding-block-start: 40px;
   }
-  .flow::before {
-    inset-block: 9px auto;
-    inset-inline: 10px 10px;
+  .flow li:not(:last-child)::after {
+    inset-block: 13px auto;
+    inset-inline: 20px -32px;
     inline-size: auto;
     block-size: 2px;
   }
@@ -1513,9 +1511,6 @@ footer strong {
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .ring-values {
-    gap: 6px 18px;
-  }
 }
 
 /* ---------- i18n: hide until texts are applied (with a safety reveal) ---------- */
@@ -1531,6 +1526,9 @@ html:not(.i18n-ready) body {
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
   /* The one authored moment: the rings close when the page arrives */
   .i18n-ready .hero-rings .arc {
     animation: draw 1.05s var(--ease-out) both;

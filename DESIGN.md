@@ -114,8 +114,8 @@ rounded:
 spacing:
   half-module: "24px"
   module: "48px"
-  section: "96px"
-  section-wide: "144px"
+  section: "72px"
+  section-wide: "96px"
   gutter: "clamp(20px, 4vw, 40px)"
   container: "1152px"
 components:
@@ -264,11 +264,11 @@ The page is near-black with light ink; colour comes only from the three ring col
 
 ## Layout
 
-The ground carries a visible 48px grid (1px grid lines), centred at the top, so the module is literal. Sections are whole modules: 2 modules (96px) of vertical padding on phones, 3 modules (144px) from 880px. The hero starts one module below the nav. The container is 1152px with gutters of clamp(20px, 4vw, 40px); hero columns are 1.1fr / 1fr with a one-module gap; the lock-screen phone is 9 modules tall; home-screen widgets sit on a 3-column grid with a one-module row gap from 1100px.
+The ground carries a visible 48px grid (1px grid lines), centred at the top, so the module is literal. Sections take a module and a half (72px) of vertical padding on phones and 2 modules (96px) from 880px. The hero starts one module below the nav. The container is 1152px with gutters of clamp(20px, 4vw, 40px); hero columns are 1.1fr / 1fr with a one-module gap; the lock-screen phone is 9 modules tall; home-screen widgets sit on a 3-column grid with a one-module row gap from 1152px.
 
 The colour band breaks the container: six equal stripes in two modules of height, bled to the full viewport width (steps, int, lemon, kcal, int, steps). On desktop it crosses the page under the headline and rings; on phones the visitor first reads what it is: headline, lead, action and trust line fit the first screen, then the band and the rings with their figures follow as proof. The footer repeats the band as four 4px stripes (steps, int, lemon, kcal) across its top edge.
 
-Breakpoints observed: 480, 640, 760, 880, 960, 1000, 1100px. Install becomes two columns (5fr / 7fr, sticky head with a 168px progress ring) at 960px; below that a 44px progress ring sticks above the steps.
+Breakpoints observed: 480, 640, 760, 880, 960, 1152px. Install becomes two columns (5fr / 7fr, sticky head with a 168px progress ring) at 960px; below that a 44px progress ring sticks above the steps.
 
 ### Named Rules
 **The Whole-Module Rule.** Vertical rhythm is counted in 48px modules (24px halves inside groups). Section padding that is not a multiple of the module breaks the programme.
@@ -282,7 +282,7 @@ None. The system is flat: no drop shadows, no glow, no blur, no gradients on the
 
 ## Shapes
 
-Square by default. Controls take 2px corners (buttons, nav links, focus ring); inline code and keys 3px. Step markers (44px) and "how it works" markers (20px) are squares drawn with a 3px inset stroke, joined by a 2px line. Rounded forms belong only to the objects being depicted: widget mockups (22px tiles, 10px inner tiles, round legend dots) and the lock-screen phone (50px frame).
+Square by default. Controls take 2px corners (buttons, nav links, focus ring); inline code and keys 3px. Step markers (44px) and "how it works" markers (20px) are squares drawn with a 3px inset stroke, joined by a 2px line that ends at the last marker. Rounded forms belong only to the objects being depicted: widget mockups (22px tiles, 10px inner tiles, round legend dots) and the lock-screen phone (50px frame).
 
 Rings are SVG circles with `pathLength="100"`, so a value is a dash offset. Arc ends are square (`stroke-linecap: butt` on the web; polyline strokes in the widget). Stroke width is proportional, about a tenth of the ring's diameter (10-12.5 units in a 100 viewBox; 16 for the small progress ring). The brand mark is three vertical bars in the ring colours; the favicon puts them on navy.
 
@@ -302,7 +302,7 @@ Rings are SVG circles with `pathLength="100"`, so a value is a dash offset. Arc 
 - **Style:** the hero's three ring values in a flat panel block, labels muted at 0.78rem over condensed tabular figures in each ring's colour; "Datos de ejemplo" caption below.
 
 ### Install steps
-- **Style:** an ordered list of five; numbered square markers joined by a 2px line. With JavaScript the step crossing the middle of the screen is current (`aria-current="step"`, a lemon marker with a double frame), earlier steps are done (filled lemon, navy number) and later ones pending (line-colour frame, muted title). Without JavaScript every marker shows the lemon frame.
+- **Style:** an ordered list of five; numbered square markers joined by a 2px line. With JavaScript the step crossing the middle of the screen is current (`aria-current="step"`, a lemon marker with a double frame), earlier steps are done (filled lemon, navy number) and later ones pending (line-colour frame, muted number; the title keeps the ink). Without JavaScript every marker shows the lemon frame.
 - **Where you are:** on desktop the sticky ring holds the step number at display size, "de 5" and the step's title; on phones a sticky bar reads "Paso N de 5 · title" beside a small ring.
 - **Installer syntax:** keywords lemon, strings intensity green, built-ins steps blue, calls kcal orange: the ring colours, read as syntax. A warning note is a flat orange wash with its strong text in warn-ink.
 - **Code block:** panel ground, mono 0.8rem/1.65, with a mono bar holding the copy button.
@@ -312,7 +312,7 @@ Rings are SVG circles with `pathLength="100"`, so a value is a dash offset. Arc 
 - **Style:** rows between 1px lines, 64px minimum, 600 weight question; a drawn plus rotates 135deg into a cross; content height animates over 0.35s.
 
 ### Widget mockups (signature)
-- Three iPhones (430 × 932 pt display, 12 pt bezel, Dynamic Island, status bar, home bar), scaled as a whole with `zoom` (0.775 on desktop in three columns, 0.72 in a horizontal snap scroller on smaller screens): the Lock Screen; a Home Screen with the medium and small widgets, ghost app icons and the dock; a Home Screen with the large widget and the health view. Widgets sit at their iOS point sizes (170, 364 × 170, 364 × 382) and copy what the script draws, element for element: SF-Symbol-like icons, rounded system face, tabular figures, the inline line `👟7,6k 🔥320 ⏱190′`, and the black palette. App icons and labels are blank shapes, never real apps. Captions sit under each phone as a name/description list.
+- Three iPhones (430 × 932 pt display, 12 pt bezel, Dynamic Island, status bar, home bar), scaled as a whole with `zoom` (0.75 from 1152px in three columns that fill the container, 0.72 in a horizontal snap scroller on smaller screens): the Lock Screen; a Home Screen with the medium and small widgets, ghost app icons and the dock; a Home Screen with the large widget and the health view. Widgets sit at their iOS point sizes (170, 364 × 170, 364 × 382) and copy what the script draws, element for element: SF-Symbol-like icons, rounded system face, tabular figures, the inline line `👟7,6k 🔥320 ⏱190′`, and the black palette. App icons and labels are blank shapes, never real apps. Captions sit under each phone as a name/description list.
 
 ### Motion
 - Ease-out `cubic-bezier(0.16, 1, 0.3, 1)` throughout; nothing re-animates.

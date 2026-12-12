@@ -222,7 +222,7 @@ The page is near-black with light ink; colour comes only from the three ring col
 ### Named Rules
 **The Neutral Track Rule.** The empty part of a ring is one solid neutral (page `--track`, widget `track`), never a dimmed copy of the ring's colour. This holds on the page and in every widget theme.
 
-**The Closed Ring Rule.** Rings are full circles: the neutral track closes, and the arc fills it clockwise from 12 o'clock (web: `pathLength` 100, dash 100, `rotate(-90deg)`; script: `strokeArc` from 0° to `ringEnd(v)`). An open gauge was tried and dropped because the gap read as a cut-off ring. What makes them ours is the square arc end, the neutral track and our own colours. Status colours are our own (`STATUS`, page `--good`, `--info`, `--warn`, `--heart`, `--purple`), never the iOS system palette, and mockups show 18:47, not 9:41.
+**The Closed Ring Rule.** Rings are full circles: the neutral track closes, and the arc fills it clockwise from 12 o'clock (web: `pathLength` 100, dash 100, `rotate(-90deg)`; script: `strokeArc` from 0° to `ringEnd(v)`). An open gauge was tried and dropped because the gap read as a cut-off ring. What makes them ours is the square arc end, the neutral track and our own colours. Status colours are our own (`STATUS`, page `--good`, `--info`, `--warn`, `--heart`, `--purple`), never the iOS system palette, and mockup times read 18:32 (Sync), never 9:41.
 
 **The Lemon-Is-Not-A-Ring Rule.** Lemon is the action and the selection. It never fills a ring or a lane, or colours a figure.
 
@@ -284,18 +284,22 @@ Rings are SVG circles with `pathLength="100"`, so a value is a dash offset. Arc 
 
 ### Navigation
 - **Style:** a 68px row on the grid: brand (mark + name, 700), Instalar, Preguntas, GitHub, language switch. Links muted, 500, 44px targets, ink on hover. The language switch is a 1px inset box in ink at wdth 112.
-- **Mobile:** below 640px GitHub hides; below 480px the name shortens to "Garmin Health" (the name Scriptable shows) and Instalar hides, since the hero button sits right under it.
+- **Mobile:** the FAQ link reads "Ayuda". Below 640px GitHub hides; below 480px the name shortens to "Garmin Health" (the name Scriptable shows) and Instalar hides, since the hero button sits right under it.
 
 ### Privacy band
 - **Style:** no panel. The heading ("Tus datos no pasan por nadie más") and the lead side by side from 880px, then the route the data takes: three stops (watch → Garmin Connect → iPhone) as 56px square tiles with icons drawn in one stroke, joined by legs of the three ring-colour lanes (the hero bands, 6px). The first leg reads "Sincroniza con la app Garmin Connect"; the second reads "Directo · sin servidor intermedio" and the lanes run straight through a ghost stop: a 56px dashed tile struck corner to corner in kcal orange, captioned with a struck "Servidor" (on phones the caption drops and the label beside it carries the claim). The list is named "Camino de tus datos". The iPhone tile has a 2px ink frame and "Tu clave, solo en el Keychain". Below 880px the route runs top to bottom with the lanes vertical.
 
 ### Install steps
-- **Style:** an ordered list of five; numbered square markers joined by a 2px line. With JavaScript the step crossing the middle of the screen is current (`aria-current="step"`, a lemon marker with a double frame), earlier steps are done (filled lemon, navy number) and later ones pending (line-colour frame, muted number; the title keeps the ink). Without JavaScript every marker shows the lemon frame.
+- **Style:** an ordered list of five; numbered square markers joined by a 2px line. With JavaScript the step crossing the middle of the screen is current (`aria-current="step"`, a lemon marker with a double frame); every other step is neutral (line-colour frame, muted number; the title keeps the ink). Scrolling past a step does not mark it done: the page cannot know what the user did. Without JavaScript every marker shows the lemon frame.
 - **Where you are:** on desktop the sticky ring holds the step number at display size, "de 5" and the step's title; on phones a sticky bar reads "Paso N de 5 · title" beside a small ring. The ring's fill is the step (n/5), set by app.js with the number, so the two never disagree; scrolling back above the list returns to step 1.
 - **Installer syntax:** keywords lemon, strings intensity green, built-ins steps blue, calls kcal orange: the ring colours, read as syntax. A warning note is a flat orange wash with its strong text in warn-ink.
 - **Code block:** panel ground, mono 0.8rem/1.65, with a mono bar holding the copy button; the code itself sits in a collapsed "Ver código del instalador" details.
 - **Step 5:** leads with the one step people miss (choose Garmin Health under Script); the optional widget parameters sit in a collapsed details with a table.
 - **Close:** the three rings closing and "Listo" at display size, with a link to troubleshooting.
+- **Open on iPhone (from 960px):** under the section lead, a 104px QR (`web/assets/qr.svg`, static, ink on light with a 4-module quiet zone, encodes the site root so the phone picks its own language) beside "Ábrelo en tu iPhone", the short URL and a note that the key can be created on the computer. Hidden on phones.
+- **Step 2:** in the order you act: copy (the code bar labelled "Instalador"), then "abre Scriptable, pulsa +, pega y pulsa ▶", then what the installer does as an aside.
+- **Step 5:** the lead warns about the last point (choosing the script) and links to troubleshooting.
+- **Wording:** the key is "tu clave" everywhere (the step 3 title adds "Personal API Key" once); in Spanish the Keychain is "el llavero (Keychain) del iPhone" on first use.
 
 ### Accordion (FAQ)
 - **Style:** rows between 1px lines, 64px minimum, 600 weight question; a drawn plus rotates 135deg into a cross; content height animates over 0.35s.
@@ -304,7 +308,7 @@ Rings are SVG circles with `pathLength="100"`, so a value is a dash offset. Arc 
 ### Widget mockups (signature)
 - Bare widget tiles on the grid, no phone frames: a widget grid (`.widget-grid`) of one column on phones, two from 880px and three from 1152px (364px, 364px, rest). Medium, health view, large, small, and a lock-screen card with the inline, circular and rectangular widgets. Widgets sit at their iOS point sizes (170, 364 × 170, 364 × 382) and copy what the script draws, element for element: SF-Symbol-like icons, rounded system face, tabular figures, and the black palette (or the white one with the preview). Tiles carry no captions; one muted legend line under the grid names them in order and says the health view is the `salud` parameter, linking to the parameters in step 5 (`#params`, opened by app.js).
 - The grid track is `minmax(0, 1fr)` so a widget never widens the page; below 404px the medium and large tiles scale as a whole with `zoom` (0.92, 0.76 below 360px) instead of squeezing their contents.
-- **Theme preview:** two square buttons (Negro / Blanco, `aria-pressed`) set `data-widget-theme` on the grid; it recolours the Home Screen tiles, not the lock-screen card (iOS tints lock-screen widgets itself).
+- **Theme preview:** two square buttons (Negro / Blanco, `aria-pressed`) with a muted hint under them that the default is automatic, set `data-widget-theme` on the grid; it recolours the Home Screen tiles, not the lock-screen card (iOS tints lock-screen widgets itself).
 
 ### Motion
 - Ease-out `cubic-bezier(0.16, 1, 0.3, 1)` throughout; nothing re-animates.

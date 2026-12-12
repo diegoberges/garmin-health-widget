@@ -95,7 +95,6 @@ let currentStep = 0;
 function markStep(index) {
   currentStep = index;
   steps.forEach((li, i) => {
-    li.classList.toggle("is-done", i < index);
     li.classList.toggle("is-current", i === index);
     if (i === index) li.setAttribute("aria-current", "step");
     else li.removeAttribute("aria-current");
@@ -109,15 +108,15 @@ function markStep(index) {
 
 if (steps.length && "IntersectionObserver" in window) {
   document.querySelector(".steps").dataset.tracking = "";
-  // The step crossing the upper band of the screen is the one you are reading.
+  // The step crossing the middle of the screen is the one you are reading.
   const observer = new IntersectionObserver(
     (entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).map((entry) => steps.indexOf(entry.target));
       if (visible.length) markStep(Math.min(...visible));
       // Back above the list: start again at step 1 instead of keeping the last step read.
-      else if (steps[0].getBoundingClientRect().top > innerHeight * 0.15) markStep(0);
+      else if (steps[0].getBoundingClientRect().top > innerHeight * 0.45) markStep(0);
     },
-    { rootMargin: "-15% 0px -75% 0px" },
+    { rootMargin: "-45% 0px -50% 0px" },
   );
   for (const li of steps) observer.observe(li);
 }

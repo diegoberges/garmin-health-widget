@@ -88,8 +88,8 @@ const a = new Alert();
 const es = String(Device.language()).toLowerCase().startsWith("es");
 a.title = es ? "Instalado ✅" : "Installed ✅";
 a.message = es
-  ? "Crea tu API key en Garmin Connect (paso 3) y luego abre «Garmin Health» con ▶️."
-  : "Create your Garmin Connect API key (step 3), then open “Garmin Health” and tap ▶️.";
+  ? "Crea tu clave en Garmin Connect (paso 3) y luego abre «Garmin Health» con ▶️."
+  : "Create your key in Garmin Connect (step 3), then open “Garmin Health” and tap ▶️.";
 a.addAction("OK");
 await a.present();
 ```

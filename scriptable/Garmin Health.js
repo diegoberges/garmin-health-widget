@@ -12,7 +12,7 @@
 //   kcal=600     daily active-calorie goal (Garmin has none; default 500)
 //   min=30       daily intensity-minutes goal (default: Garmin's weekly goal ÷ 7)
 //   salud|health Body Battery-focused view instead of the activity rings
-//   tema=blanco|negro|color (or theme=white|black|color) fixed theme; without it the widget
+//   tema=blanco|negro (or theme=white|black) fixed theme; without it the widget
 //                follows the iPhone's light or dark mode
 
 const BASE = "https://personal.connectapi.garmin.com";
@@ -22,12 +22,12 @@ const TOKEN_ID = "garmin_health_token";
 const CACHE_FILE = "garmin-health-cache.json";
 const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
-const VERSION = "2.4.0";
+const VERSION = "2.4.1";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
 // Activity ring colors (outer → inner)
-// Themes: white, black and color. Ring colours are the widget's own: steps blue, calories orange, intensity green.
+// Themes: white and black. Ring colours are the widget's own: steps blue, calories orange, intensity green.
 const THEMES = {
   white: {
     bg: ["#FFFFFF", "#EEF2F7"],
@@ -45,14 +45,6 @@ const THEMES = {
     kcal: "#F9762C",
     int: "#27D271",
   },
-  color: {
-    bg: ["#B4DDF6", "#8CC5EA"],
-    track: "#EAF6FD",
-    ink: "#13294B",
-    steps: "#1A4FB0",
-    kcal: "#B84A00",
-    int: "#146E3F",
-  },
 };
 // Drawn images cannot follow light/dark on their own. The automatic theme draws the rings in the black theme's
 // colours, the same as the website, which also stay vivid on a light ground; the track is a grey that reads on both.
@@ -66,8 +58,6 @@ const THEME_NAMES = {
   black: "black",
   oscuro: "black",
   dark: "black",
-  color: "color",
-  colour: "color",
 };
 
 // ---------- Language (Spanish or English, from the iPhone's language) ----------

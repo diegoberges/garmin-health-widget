@@ -98,7 +98,6 @@ describe("widget parameter", () => {
   });
 
   it.each([
-    ["tema=color", "color"],
     ["theme=white", "white"],
     ["tema=blanco", "white"],
     ["Theme=Dark, kcal=600", "black"],
@@ -213,7 +212,6 @@ describe("themes", () => {
   });
 
   it.each([
-    ["tema=color", "#B4DDF6", "#1A4FB0"],
     ["theme=black", "#1B2029", "#4A93FE"],
     ["tema=blanco", "#FFFFFF", "#1D5FD0"],
   ])("draws %s in its own colours", async (widgetParameter, bg, steps) => {
@@ -473,8 +471,8 @@ describe("widgets", () => {
   });
 
   it.each([
-    ["tema=color", "medium"],
-    ["salud, tema=color", "large"],
+    ["tema=blanco", "medium"],
+    ["salud, tema=blanco", "large"],
     ["health, theme=black", "small"],
     ["theme=white", "large"],
   ])("builds a widget with %s (%s)", async (widgetParameter, widgetFamily) => {
@@ -590,7 +588,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 2.4.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 2.4.1)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -598,7 +596,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("2.4.0") }),
+        route: () => ({ status: 200, body: source("2.4.1") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

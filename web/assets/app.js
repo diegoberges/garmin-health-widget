@@ -13,63 +13,11 @@ function pickLang() {
 
 const t = (key) => key.split(".").reduce((o, k) => (o == null ? o : o[k]), dict) ?? key;
 
-// ---------- Hero: the three figures count up with their rings ----------
-
-let counted = false;
-
-function countUp() {
-  if (counted) return;
-  counted = true;
-  const panel = document.querySelector(".ring-values");
-  if (!panel || !("IntersectionObserver" in window)) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const figures = [...panel.querySelectorAll("dd")].map((dd) => {
-    const final = dd.firstChild.textContent;
-    const box = document.createElement("b");
-    box.className = "count";
-    box.dataset.final = final;
-    box.textContent = "0";
-    dd.firstChild.replaceWith(box);
-    // The text carries the language's own thousands separator: "7.643" or "7,643".
-    return { box, final, value: Number(final.replace(/\D/g, "")), separator: final.match(/\D/)?.[0] ?? "" };
-  });
-
-  const run = () => {
-    const start = performance.now();
-    const tick = (now) => {
-      let running = false;
-      figures.forEach(({ box, final, value, separator }, i) => {
-        const time = Math.min(1, Math.max(0, (now - start - 120 - i * 140) / 1400));
-        if (time === 1) {
-          if (box.isConnected) box.replaceWith(final);
-          return;
-        }
-        running = true;
-        const current = Math.round(value * (1 - (1 - time) ** 4));
-        box.textContent = String(current).replace(/\B(?=(\d{3})+$)/g, separator);
-      });
-      if (running) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  // On phones the figures start below the fold: wait until they are seen.
-  const observer = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    observer.disconnect();
-    run();
-  });
-  observer.observe(panel);
-}
-
 function apply(lang) {
   document.documentElement.lang = lang;
   for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
   // Only our own translation files are inserted as HTML (links, <strong>, <kbd>…).
-  // A figure that is already counting (Spanish page, shown before its file arrives) keeps its own text.
-  for (const el of document.querySelectorAll("[data-i18n-html]")) {
-    if (!el.querySelector(".count")) el.innerHTML = t(el.dataset.i18nHtml);
-  }
+  for (const el of document.querySelectorAll("[data-i18n-html]")) el.innerHTML = t(el.dataset.i18nHtml);
   for (const el of document.querySelectorAll("[data-i18n-attr]")) {
     for (const pair of el.dataset.i18nAttr.split(";")) {
       const [attr, key] = pair.split(":").map((s) => s.trim());
@@ -84,16 +32,12 @@ function apply(lang) {
   sw.lang = other;
   sw.textContent = other.toUpperCase();
   document.documentElement.classList.add("i18n-ready");
-  countUp();
   markStep(currentStep);
 }
 
 async function load(lang) {
   // The HTML is already in Spanish: show it without waiting for the file.
-  if (lang === "es") {
-    document.documentElement.classList.add("i18n-ready");
-    countUp();
-  }
+  if (lang === "es") document.documentElement.classList.add("i18n-ready");
   const res = await fetch(`/i18n/${lang}.json`);
   if (!res.ok) throw new Error(`i18n ${res.status}`);
   dict = await res.json();
@@ -112,6 +56,30 @@ for (const el of document.querySelectorAll("[data-copy-of]")) {
 }
 
 load(pickLang()).catch(() => document.documentElement.classList.add("i18n-ready"));
+
+// ---------- Widgets: mockup theme preview ----------
+
+const devicesRail = document.querySelector(".devices");
+const themeTabs = [...document.querySelectorAll(".theme-tab")];
+
+if (devicesRail && themeTabs.length) {
+  document.addEventListener("click", (event) => {
+    const tab = event.target.closest(".theme-tab");
+    if (!tab) return;
+    const theme = tab.dataset.theme;
+    if (!theme) return;
+    devicesRail.dataset.widgetTheme = theme;
+    for (const btn of themeTabs) btn.setAttribute("aria-pressed", String(btn === tab));
+  });
+}
+
+// ---------- FAQ: auto-open #trouble when linked directly ----------
+
+function openHashTarget() {
+  if (location.hash === "#trouble") document.getElementById("trouble")?.setAttribute("open", "");
+}
+openHashTarget();
+window.addEventListener("hashchange", openHashTarget);
 
 // ---------- Install: which step you are on ----------
 
@@ -135,14 +103,28 @@ function markStep(index) {
 
 if (steps.length && "IntersectionObserver" in window) {
   document.querySelector(".steps").dataset.tracking = "";
-  // The step crossing the middle band of the screen is the one you are reading.
+  // The step crossing the upper band of the screen is the one you are reading.
   const observer = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries) if (entry.isIntersecting) markStep(steps.indexOf(entry.target));
+      const visible = entries.filter((entry) => entry.isIntersecting).map((entry) => steps.indexOf(entry.target));
+      if (visible.length) markStep(Math.min(...visible));
     },
-    { rootMargin: "-45% 0px -50% 0px" },
+    { rootMargin: "-15% 0px -75% 0px" },
   );
   for (const li of steps) observer.observe(li);
+}
+
+const doneBlock = document.querySelector(".done");
+if (doneBlock && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const doneObserver = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      doneObserver.disconnect();
+      doneBlock.classList.add("is-drawn");
+    },
+    { threshold: 0.2 },
+  );
+  doneObserver.observe(doneBlock);
 }
 
 // ---------- Copy button (Invoker Commands with a click fallback) ----------
@@ -163,11 +145,11 @@ function report(button, ok) {
   button.setAttribute(ok ? "data-copied" : "data-failed", "");
   button.textContent = ok ? t("copy.done") : t("copy.label");
   requestAnimationFrame(() => (tip.textContent = message));
+  if (!ok) return;
   timers.set(
     button,
     setTimeout(() => {
       button.removeAttribute("data-copied");
-      button.removeAttribute("data-failed");
       button.textContent = t("copy.label");
       tip.textContent = "";
     }, 2000),
@@ -181,6 +163,7 @@ async function copy(button, target) {
     await navigator.clipboard.writeText(text);
     report(button, true);
   } catch {
+    target.closest("details")?.setAttribute("open", "");
     report(button, false);
   }
 }

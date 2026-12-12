@@ -11,7 +11,7 @@
   },
   "hero": {
     "title": "Your Garmin in iPhone widgets",
-    "lead": "Garmin Connect has no iPhone widgets. This one does.",
+    "lead": "Steps, calories, Body Battery, sleep and HRV on your Home Screen and Lock Screen.",
     "cta": "Install in 5 steps",
     "trust": "Free · independent project · official Garmin connection, no server",
     "ringsLabel": "Example activity rings: 7,643 of 10,000 steps, 320 of 500 active calories and 27 of 71 intensity minutes today",
@@ -47,19 +47,6 @@
     "themeLabel": "Widget mockup theme",
     "themeBlack": "Black",
     "themeWhite": "White",
-    "lock": "Lock Screen · inline, circular and rectangular",
-    "small": {
-      "t": "Small"
-    },
-    "medium": {
-      "t": "Medium"
-    },
-    "health": {
-      "t": "Medium · health view"
-    },
-    "large": {
-      "t": "Large"
-    },
     "smallLabel": "Example small widget: rings, Body Battery 72, 7.6k of 10k steps, 320 of 500 kcal and 27 of 71 minutes",
     "mediumLabel": "Example medium widget: activity rings, 7,643 of 10,000 steps, 320 of 500 active calories and 27 of 71 intensity minutes today",
     "healthLabel": "Example health view: Body Battery 72, sleep 84 over 7 h 32 min, HRV 58 ms balanced, resting 52 bpm and stress 31",
@@ -121,8 +108,9 @@
     "watchD": "Syncs over Bluetooth",
     "connectD": "Official Personal API",
     "iphone": "Your iPhone",
-    "iphoneD": "Direct · no server",
-    "more": "Full list of metrics in the <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/README.en.md#data-available-from-the-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (opens in a new tab)</span></a>."
+    "iphoneD": "Your key, only in the Keychain",
+    "more": "Full list of metrics in the <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/README.en.md#data-available-from-the-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (opens in a new tab)</span></a>.",
+    "direct": "Direct · no server in between"
   },
   "faq": {
     "title": "Frequently asked questions",

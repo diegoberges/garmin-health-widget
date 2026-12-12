@@ -577,12 +577,6 @@ header.nav a.lang-switch {
   gap: 10px;
   max-inline-size: 100%;
 }
-.w-card figcaption {
-  text-wrap: pretty;
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
 .lock-card {
   display: grid;
   gap: 14px;
@@ -1309,82 +1303,174 @@ pre code {
   }
 }
 
-/* ---------- How it works: compact visual privacy band ---------- */
-#how {
-  padding-block: var(--module);
-}
-.privacy-band {
+/* ---------- How it works: the route your data takes ---------- */
+.privacy {
   display: grid;
-  gap: var(--half);
-  padding: clamp(24px, 4vw, 40px);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 2px;
+  gap: var(--half) var(--module);
 }
 .privacy-copy {
   display: grid;
   gap: 12px;
   align-content: start;
 }
-.privacy-copy h2 {
-  font-size: clamp(1.5rem, 2.2vw + 1rem, 2.1rem);
-}
 .privacy-copy p {
   max-inline-size: 56ch;
   color: var(--muted);
 }
-.flow-strip {
+.route {
   list-style: none;
-  margin: 0;
+  margin: var(--half) 0 0;
   padding: 0;
   display: grid;
-  gap: 12px;
+}
+.stop {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 16px;
   align-items: center;
 }
-.flow-node {
+.stop-tile {
+  grid-row: 1 / span 2;
   display: grid;
-  gap: 4px;
-  padding: 16px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 2px;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
-.flow-node-direct {
-  border-color: var(--int);
+.stop-end .stop-tile {
+  box-shadow: inset 0 0 0 2px var(--ink);
 }
-.flow-icon {
-  inline-size: 22px;
-  block-size: 22px;
-  margin-block-end: 4px;
+.stop-icon {
+  inline-size: 26px;
+  block-size: 26px;
   fill: none;
   stroke: var(--ink);
   stroke-width: 1.8;
   stroke-linecap: square;
   stroke-linejoin: miter;
 }
-.flow-node-direct .flow-icon {
-  stroke: var(--int);
-}
-.flow-node strong {
-  font-size: 1rem;
+.stop strong {
+  align-self: end;
+  font-size: 1.15rem;
   font-weight: 700;
 }
-.flow-node span {
-  color: var(--muted);
-  font-size: 0.85rem;
+.stop strong:last-child {
+  grid-row: 1 / span 2;
+  align-self: center;
 }
-.flow-arrow {
+.stop > span:not(.stop-tile) {
+  align-self: start;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.leg {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 16px;
+  min-block-size: 80px;
+}
+.leg-lanes {
+  grid-area: 1 / 1;
   justify-self: center;
-  color: var(--muted);
-  font-weight: 700;
-  transform: rotate(90deg);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 6px;
+  gap: 4px;
+  margin-block: 8px;
 }
-@media (min-width: 760px) {
-  .flow-strip {
-    grid-template-columns: 1fr auto 1fr auto 1fr;
+.leg-lanes i {
+  background: var(--c);
+}
+.leg-label {
+  grid-area: 1 / 2;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.leg-direct .leg-label {
+  color: var(--ink);
+  font-weight: 600;
+}
+.no-server {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 2;
+}
+.no-server path {
+  stroke: var(--kcal);
+  stroke-dasharray: none;
+  stroke-width: 2;
+}
+@media (min-width: 880px) {
+  .privacy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
   }
-  .flow-arrow {
-    transform: none;
+  .route {
+    grid-column: 1 / -1;
+    grid-template-columns: 56px minmax(0, 1fr) 56px minmax(0, 1fr) 56px;
+    align-items: start;
+    margin-block-start: var(--module);
+    padding-block-start: var(--half);
+  }
+  .stop {
+    grid-template-columns: 56px;
+    row-gap: 6px;
+  }
+  .stop-tile {
+    grid-row: auto;
+  }
+  .stop strong,
+  .stop strong:last-child,
+  .stop > span:not(.stop-tile) {
+    grid-row: auto;
+    align-self: start;
+    inline-size: max-content;
+    max-inline-size: 240px;
+  }
+  .stop strong {
+    margin-block-start: 10px;
+  }
+  .stop:not(:first-child, .stop-end) > :not(.stop-tile) {
+    justify-self: start;
+    translate: calc(28px - 50%) 0;
+    text-align: center;
+  }
+  .stop-end > :not(.stop-tile) {
+    translate: calc(56px - 100%) 0;
+    text-align: end;
+  }
+  .leg {
+    position: relative;
+    display: block;
+    block-size: 56px;
+    min-block-size: 0;
+  }
+  .leg-lanes {
+    position: absolute;
+    justify-self: stretch;
+    inset-inline: 12px;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-auto-rows: 6px;
+    margin: 0;
+  }
+  .leg-label {
+    position: absolute;
+    inset-inline: 12px;
+    inset-block-end: calc(50% + 26px);
+    justify-content: center;
+    text-align: center;
   }
 }
 

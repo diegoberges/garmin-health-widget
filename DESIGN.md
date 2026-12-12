@@ -287,7 +287,7 @@ Rings are SVG circles with `pathLength="100"`, so a value is a dash offset. Arc 
 - **Mobile:** below 640px GitHub hides; below 480px the brand name is visually hidden and the mark carries the brand.
 
 ### Privacy band
-- **Style:** a panel block with the heading and lead ("Tus datos no pasan por nadie más") over a three-node flow strip: watch → Garmin Connect → iPhone, drawn icons in one stroke, the last node marked "Directo · sin servidor".
+- **Style:** no panel. The heading ("Tus datos no pasan por nadie más") and the lead side by side from 880px, then the route the data takes: three stops (watch → Garmin Connect → iPhone) as 56px square tiles with icons drawn in one stroke, joined by legs of the three ring-colour lanes (the hero bands, 6px). The first leg reads "Sincroniza por Bluetooth"; the second carries a dashed server crossed out in kcal orange and "Directo · sin servidor intermedio". The iPhone tile has a 2px ink frame and "Tu clave, solo en el Keychain". Below 880px the route runs top to bottom with the lanes vertical.
 
 ### Install steps
 - **Style:** an ordered list of five; numbered square markers joined by a 2px line. With JavaScript the step crossing the middle of the screen is current (`aria-current="step"`, a lemon marker with a double frame), earlier steps are done (filled lemon, navy number) and later ones pending (line-colour frame, muted number; the title keeps the ink). Without JavaScript every marker shows the lemon frame.
@@ -302,7 +302,7 @@ Rings are SVG circles with `pathLength="100"`, so a value is a dash offset. Arc 
 - **Troubleshooting** is the last row (`#trouble`), a symptom/fix table. Any in-page link to a collapsed `details` opens it before the browser scrolls, also when the hash is already in the address.
 
 ### Widget mockups (signature)
-- Bare widget tiles on the grid, no phone frames: a widget grid (`.widget-grid`) of one column on phones, two from 880px and three from 1152px (364px, 364px, rest). Medium, health view, large, small, and a lock-screen card with the inline, circular and rectangular widgets. Widgets sit at their iOS point sizes (170, 364 × 170, 364 × 382) and copy what the script draws, element for element: SF-Symbol-like icons, rounded system face, tabular figures, and the black palette (or the white one with the preview). Each tile has a one-line figcaption under it.
+- Bare widget tiles on the grid, no phone frames: a widget grid (`.widget-grid`) of one column on phones, two from 880px and three from 1152px (364px, 364px, rest). Medium, health view, large, small, and a lock-screen card with the inline, circular and rectangular widgets. Widgets sit at their iOS point sizes (170, 364 × 170, 364 × 382) and copy what the script draws, element for element: SF-Symbol-like icons, rounded system face, tabular figures, and the black palette (or the white one with the preview). Tiles carry no captions: the widgets speak for themselves.
 - The grid track is `minmax(0, 1fr)` so a widget never widens the page; below 404px the medium and large tiles scale as a whole with `zoom` (0.92, 0.76 below 360px) instead of squeezing their contents.
 - **Theme preview:** two square buttons (Negro / Blanco, `aria-pressed`) set `data-widget-theme` on the grid; it recolours the Home Screen tiles, not the lock-screen card (iOS tints lock-screen widgets itself).
 

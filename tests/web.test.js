@@ -173,63 +173,6 @@ describe("widget mockups", () => {
   );
 });
 
-describe("hero figures", () => {
-  let panels;
-  let frames;
-  const values = () => [...document.querySelectorAll(".ring-values dd")].map((dd) => dd.textContent);
-  const frame = (ms) => {
-    for (const callback of frames.splice(0)) callback(ms);
-  };
-  beforeEach(() => {
-    panels = [];
-    frames = [];
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor(callback) {
-          this.callback = callback;
-        }
-        observe(el) {
-          if (el.matches(".ring-values")) panels.push(this.callback);
-        }
-        disconnect() {}
-      },
-    );
-    vi.stubGlobal("requestAnimationFrame", (callback) => frames.push(callback));
-    vi.spyOn(performance, "now").mockReturnValue(0);
-  });
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    vi.restoreAllMocks();
-  });
-
-  it.each([
-    ["es", ".", "7.643/10.000"],
-    ["en", ",", "7,643/10,000"],
-  ])("count up to their value once they are seen (%s)", async (lang, separator, steps) => {
-    await loadSite({ path: `/${lang}` });
-    expect(values()).toEqual([steps, "320/500 kcal", "27/71 min"]);
-    panels[0]([{ isIntersecting: false }]);
-    expect(frames).toHaveLength(0);
-
-    panels[0]([{ isIntersecting: true }]);
-    expect(values()).toEqual([`0/10${separator}000`, "0/500 kcal", "0/71 min"]);
-    frame(820); // half way for the first figure: 1 - 0.5^4 of 7643
-    expect(values()[0]).toBe(`7${separator}165/10${separator}000`);
-    frame(5000);
-    expect(values()).toEqual([steps, "320/500 kcal", "27/71 min"]);
-    expect(document.querySelector(".count")).toBeNull();
-    expect(frames).toHaveLength(0);
-  });
-
-  it("stay still with reduced motion", async () => {
-    vi.stubGlobal("matchMedia", () => ({ matches: true }));
-    await loadSite({ path: "/es" });
-    expect(values()).toEqual(["7.643/10.000", "320/500 kcal", "27/71 min"]);
-    expect(panels).toHaveLength(0);
-  });
-});
-
 describe("install steps", () => {
   let observed;
   beforeEach(() => {
@@ -361,41 +304,10 @@ describe("copy button", () => {
   });
 });
 
-describe("device carousel switcher", () => {
-  it("scrolls to the selected phone and updates aria-pressed on click and intersection", async () => {
-    let deviceObserverCb;
-    const RealIO = globalThis.IntersectionObserver;
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor(cb, opts) {
-          if (opts?.root?.classList?.contains("devices")) deviceObserverCb = cb;
-        }
-        observe() {}
-        disconnect() {}
-      },
-    );
-    try {
-      await loadSite({ path: "/es" });
-      const rail = document.querySelector(".devices");
-      const scrollTo = vi.fn();
-      rail.scrollTo = scrollTo;
-      const tabs = [...document.querySelectorAll(".device-tab")];
-      const items = [...document.querySelectorAll(".devices > .device")];
-
-      tabs[1].click();
-      expect(tabs.map((t) => t.getAttribute("aria-pressed"))).toEqual(["false", "true", "false"]);
-      expect(scrollTo).toHaveBeenCalledWith({ left: 0, behavior: "smooth" });
-
-      deviceObserverCb([{ target: items[2], isIntersecting: true }]);
-      expect(tabs.map((t) => t.getAttribute("aria-pressed"))).toEqual(["false", "false", "true"]);
-
-      tabs[0].dataset.device = "99";
-      tabs[0].click();
-      expect(scrollTo).toHaveBeenCalledTimes(1);
-    } finally {
-      vi.stubGlobal("IntersectionObserver", RealIO);
-    }
+describe("troubleshooting hash", () => {
+  it("opens #trouble automatically when linked directly", async () => {
+    await loadSite({ path: "/es#trouble" });
+    expect(document.getElementById("trouble").hasAttribute("open")).toBe(true);
   });
 });
 

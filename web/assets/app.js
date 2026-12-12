@@ -13,62 +13,11 @@ function pickLang() {
 
 const t = (key) => key.split(".").reduce((o, k) => (o == null ? o : o[k]), dict) ?? key;
 
-// ---------- Hero: the three figures count up with their rings ----------
-
-let counted = false;
-
-function countUp() {
-  if (counted) return;
-  counted = true;
-  const panel = document.querySelector(".ring-values");
-  if (!panel || !("IntersectionObserver" in window)) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const run = () => {
-    const figures = [...panel.querySelectorAll("dd")].map((dd) => {
-      const final = dd.firstChild.textContent;
-      const box = document.createElement("b");
-      box.className = "count";
-      box.dataset.final = final;
-      box.textContent = "0";
-      dd.firstChild.replaceWith(box);
-      // The text carries the language's own thousands separator: "7.643" or "7,643".
-      return { box, final, value: Number(final.replace(/\D/g, "")), separator: final.match(/\D/)?.[0] ?? "" };
-    });
-    const start = performance.now();
-    const tick = (now) => {
-      let running = false;
-      figures.forEach(({ box, final, value, separator }, i) => {
-        const time = Math.min(1, Math.max(0, (now - start - 120 - i * 140) / 1400));
-        if (time === 1) {
-          if (box.isConnected) box.replaceWith(final);
-          return;
-        }
-        running = true;
-        const current = Math.round(value * (1 - (1 - time) ** 4));
-        box.textContent = String(current).replace(/\B(?=(\d{3})+$)/g, separator);
-      });
-      if (running) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  // On phones the figures start below the fold: keep final numbers until they are seen.
-  const observer = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    observer.disconnect();
-    run();
-  });
-  observer.observe(panel);
-}
-
 function apply(lang) {
   document.documentElement.lang = lang;
   for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
   // Only our own translation files are inserted as HTML (links, <strong>, <kbd>…).
-  // A figure that is already counting (Spanish page, shown before its file arrives) keeps its own text.
-  for (const el of document.querySelectorAll("[data-i18n-html]")) {
-    if (!el.querySelector(".count")) el.innerHTML = t(el.dataset.i18nHtml);
-  }
+  for (const el of document.querySelectorAll("[data-i18n-html]")) el.innerHTML = t(el.dataset.i18nHtml);
   for (const el of document.querySelectorAll("[data-i18n-attr]")) {
     for (const pair of el.dataset.i18nAttr.split(";")) {
       const [attr, key] = pair.split(":").map((s) => s.trim());
@@ -83,16 +32,12 @@ function apply(lang) {
   sw.lang = other;
   sw.textContent = other.toUpperCase();
   document.documentElement.classList.add("i18n-ready");
-  countUp();
   markStep(currentStep);
 }
 
 async function load(lang) {
   // The HTML is already in Spanish: show it without waiting for the file.
-  if (lang === "es") {
-    document.documentElement.classList.add("i18n-ready");
-    countUp();
-  }
+  if (lang === "es") document.documentElement.classList.add("i18n-ready");
   const res = await fetch(`/i18n/${lang}.json`);
   if (!res.ok) throw new Error(`i18n ${res.status}`);
   dict = await res.json();
@@ -112,7 +57,7 @@ for (const el of document.querySelectorAll("[data-copy-of]")) {
 
 load(pickLang()).catch(() => document.documentElement.classList.add("i18n-ready"));
 
-// ---------- Widgets: mockup theme preview + mobile carousel switcher ----------
+// ---------- Widgets: mockup theme preview ----------
 
 const devicesRail = document.querySelector(".devices");
 const themeTabs = [...document.querySelectorAll(".theme-tab")];
@@ -128,40 +73,13 @@ if (devicesRail && themeTabs.length) {
   });
 }
 
-const deviceItems = [...document.querySelectorAll(".devices > .device")];
-const deviceTabs = [...document.querySelectorAll(".device-tab")];
+// ---------- FAQ: auto-open #trouble when linked directly ----------
 
-function markDevice(index) {
-  deviceTabs.forEach((tab, i) => {
-    tab.setAttribute("aria-pressed", String(i === index));
-  });
+function openHashTarget() {
+  if (location.hash === "#trouble") document.getElementById("trouble")?.setAttribute("open", "");
 }
-
-if (devicesRail && deviceItems.length && deviceTabs.length) {
-  document.addEventListener("click", (event) => {
-    const tab = event.target.closest(".device-tab");
-    if (!tab) return;
-    const index = Number(tab.dataset.device);
-    const target = deviceItems[index];
-    if (!target) return;
-    markDevice(index);
-    const pad = Number.parseFloat(getComputedStyle(devicesRail).scrollPaddingInlineStart) || 0;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    devicesRail.scrollTo({ left: Math.max(0, target.offsetLeft - pad), behavior: reduced ? "auto" : "smooth" });
-  });
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) markDevice(deviceItems.indexOf(entry.target));
-        }
-      },
-      { root: devicesRail, threshold: 0.6 },
-    );
-    for (const item of deviceItems) observer.observe(item);
-  }
-}
+openHashTarget();
+window.addEventListener("hashchange", openHashTarget);
 
 // ---------- Install: which step you are on ----------
 

@@ -10,16 +10,14 @@
     "faq": "FAQ"
   },
   "hero": {
-    "title": "Your Garmin data in iPhone widgets",
-    "lead": "Steps, calories and intensity minutes as rings, plus Body Battery, sleep and HRV, on your Lock Screen and Home Screen. Garmin Connect has no iOS widgets; this does.",
+    "title": "Your Garmin in iPhone widgets",
+    "lead": "Garmin Connect has no iOS widgets; this does.",
     "cta": "Install in 5 steps",
-    "trust": "Free and open source · official Garmin API · no server",
+    "trust": "Free · official Garmin API · no server",
     "ringsLabel": "Example activity rings: 7,643 of 10,000 steps, 320 of 500 active calories and 27 of 71 intensity minutes today",
-    "intensity": "Intensity",
     "mockLabel": "Example Lock Screen with activity rings and progress bars for steps, active calories and intensity minutes"
   },
   "mock": {
-    "date": "Tuesday, December 8",
     "inline": "👟7.6k 🔥320 ⏱27′",
     "rectSteps": "7.6k/10k",
     "steps": "Steps",
@@ -45,31 +43,22 @@
   },
   "widgets": {
     "title": "How it looks on your iPhone",
-    "lead": "One script for all six widget sizes, in two themes: white and black. By default it follows your iPhone's light or dark mode, and text follows its language.",
+    "lead": "Six sizes in one script: white, black, or automatic with your iPhone.",
     "themeLabel": "Widget mockup theme",
     "themeBlack": "Black",
     "themeWhite": "White",
-    "navLabel": "Example screens",
-    "tabLock": "Lock",
-    "tabHome": "Home",
-    "tabHealth": "Health",
-    "lock": "Lock Screen",
-    "lockD": "Circular with the three rings, rectangular with bars, and a line above the clock.",
+    "lock": "Lock Screen · inline, circular and rectangular",
     "small": {
-      "t": "Small",
-      "d": "Rings, Body Battery and the three values against their goals."
+      "t": "Small"
     },
     "medium": {
-      "t": "Medium",
-      "d": "Rings and values against goals, with Body Battery, sleep and HRV below."
+      "t": "Medium"
     },
     "health": {
-      "t": "Health view",
-      "d": "Type <code>health</code> in the widget parameter: Body Battery, sleep, HRV, heart rate and stress."
+      "t": "Medium · health view"
     },
     "large": {
-      "t": "Large",
-      "d": "Both views together: rings, today's Body Battery chart and everything else."
+      "t": "Large"
     },
     "smallLabel": "Example small widget: rings, Body Battery 72, 7.6k of 10k steps, 320 of 500 kcal and 27 of 71 minutes",
     "mediumLabel": "Example medium widget: activity rings, 7,643 of 10,000 steps, 320 of 500 active calories and 27 of 71 intensity minutes today",
@@ -118,44 +107,34 @@
     "req": "You need a Garmin watch that syncs with Garmin Connect and an iPhone on iOS 16 or later. Everything else is free and comes in these steps.",
     "done": {
       "t": "Done",
-      "d": "Your rings are on your iPhone. iOS decides when to refresh them; <em>Sync HH:MM</em> tells you the time of Garmin's latest data."
+      "d": "Your rings are on your iPhone. iOS decides when to refresh them; <em>Sync HH:MM</em> tells you the time of Garmin's latest data.",
+      "help": "Something not working? <a href=\"#trouble\">See troubleshooting</a>."
     },
     "step": "Step",
     "of": "of 5"
   },
   "how": {
     "title": "Your data goes through no one else",
-    "lead": "Since October 2026 Garmin offers an official, free <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\">Personal API</a> to read your own data. The widget calls it directly from your iPhone: there is no server in between.",
+    "lead": "The widget calls Garmin's official <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API<span class=\"sr-only\"> (opens in a new tab)</span></a> directly from your iPhone: no server in between, and your key stays only in your Keychain.",
     "watch": "Your watch",
-    "watchD": "Syncs with the Garmin Connect app.",
-    "connectD": "Official Personal API.",
+    "watchD": "Syncs over Bluetooth",
+    "connectD": "Official Personal API",
     "iphone": "Your iPhone",
-    "iphoneD": "Scriptable fetches the data and draws the widget. The key is stored only in the Keychain.",
-    "more": "Full list of available data in the <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/README.en.md#data-available-from-the-personal-api\">README</a>."
+    "iphoneD": "Direct · no server",
+    "more": "Full list of metrics in the <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/README.en.md#data-available-from-the-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (opens in a new tab)</span></a>."
   },
   "faq": {
     "title": "Frequently asked questions",
-    "jump": "Something not working? <a href=\"#trouble\">Jump to troubleshooting</a>.",
-    "g1": "Requirements and security",
-    "g2": "Data and updates",
-    "q1": "Does it cost anything?",
-    "a1": "No. Scriptable is free, Garmin's Personal API is free for personal use and there is no server to pay for.",
-    "q2": "Do I need an Apple developer account?",
-    "a2": "No. Scriptable is installed from the App Store and the widget is a script inside it, so there is nothing to build or re-sign every 7 days.",
-    "q3": "Where is my key stored? Is it safe?",
-    "a3": "In the iPhone Keychain, through Scriptable. It is never in the code and never leaves your iPhone except to Garmin. If you think it leaked, delete it in Garmin Connect: the key and all its tokens stop working.",
-    "q4": "Why is the calorie goal 500?",
-    "a4": "Garmin has no active-calorie goal, so the widget defaults to 500. Change it with the widget parameter: <code>kcal=600</code>.",
-    "q5": "How are intensity minutes calculated?",
-    "a5": "The ring shows today's minutes (vigorous minutes count double, as in Garmin) against your Garmin weekly goal divided by 7. You can set a custom daily goal with <code>min=30</code>. The medium and large widgets also show your weekly total.",
-    "q6": "How often does it update?",
-    "a6": "The widget asks to refresh every 15 minutes, but iOS decides the actual timing. Garmin also only has new data when your watch syncs with the Garmin Connect app, which is what <em>Sync HH:MM</em> shows.",
-    "q7": "Why is Training Readiness missing?",
-    "a7": "The Personal API does not yet offer Training Readiness, Training Status or Endurance Score; it returns 404. If Garmin adds them, they will be added to the widget.",
-    "q8": "What happens when the key expires?",
-    "a8": "Garmin emails you a week before. Create a new one and, in Scriptable, open Garmin Health → <em>Change key</em>.",
-    "q9": "How do I update the widget? Does it work on Android?",
-    "a9": "Open Garmin Health in Scriptable → <em>Check for update</em>. It does not work on Android: Scriptable is iOS and iPadOS only."
+    "q1": "Does it cost anything or need a developer account?",
+    "a1": "No. Scriptable and Garmin's Personal API are free, there is no server, and you don't need an Apple developer account or 7-day re-signing.",
+    "q2": "Where is my key stored? Is it safe?",
+    "a2": "In the iPhone Keychain, through Scriptable. It is never in the code and never leaves your iPhone except to Garmin. If it expires or leaks, delete it in Garmin Connect and add a new one via <em>Change key</em>.",
+    "q3": "How often does it update?",
+    "a3": "The widget asks to refresh every 15 minutes, but iOS decides the actual timing. Garmin only has new data when your watch syncs with Garmin Connect (<em>Sync HH:MM</em>).",
+    "q4": "Why is Training Readiness missing?",
+    "a4": "The Personal API does not yet offer Training Readiness, Training Status or Endurance Score. If Garmin adds them, they will be added to the widget.",
+    "q5": "How do I update it? Does it work on Android?",
+    "a5": "Open Garmin Health in Scriptable → <em>Check for update</em>. It does not work on Android: Scriptable is iOS and iPadOS only."
   },
   "trouble": {
     "title": "Troubleshooting",

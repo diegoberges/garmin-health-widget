@@ -10,16 +10,14 @@
     "faq": "Preguntas"
   },
   "hero": {
-    "title": "Tus datos de Garmin en los widgets del iPhone",
-    "lead": "Pasos, calorías y minutos de intensidad en anillos, más Body Battery, sueño y HRV, en la pantalla de bloqueo y de inicio. Garmin Connect no tiene widgets en iOS; este sí.",
+    "title": "Tu Garmin en los widgets del iPhone",
+    "lead": "Garmin Connect no tiene widgets en iOS; este sí.",
     "cta": "Instalar en 5 pasos",
-    "trust": "Gratis y de código abierto · API oficial de Garmin · sin servidor",
+    "trust": "Gratis · API oficial de Garmin · sin servidor",
     "ringsLabel": "Anillos de actividad de ejemplo: 7.643 de 10.000 pasos, 320 de 500 calorías activas y 27 de 71 minutos de intensidad hoy",
-    "intensity": "Intensidad",
     "mockLabel": "Ejemplo de pantalla de bloqueo con anillos de actividad y barras de pasos, calorías activas y minutos de intensidad"
   },
   "mock": {
-    "date": "martes, 8 de diciembre",
     "inline": "👟7,6k 🔥320 ⏱27′",
     "rectSteps": "7,6k/10k",
     "steps": "Pasos",
@@ -45,31 +43,22 @@
   },
   "widgets": {
     "title": "Así queda en tu iPhone",
-    "lead": "Un solo script para los seis tamaños de widget, en dos temas: blanco y negro. Por defecto sigue el modo claro u oscuro de tu iPhone, y los textos salen en su idioma.",
+    "lead": "Seis tamaños en un solo script: blanco, negro o automático según el modo de tu iPhone.",
     "themeLabel": "Tema de las maquetas",
     "themeBlack": "Negro",
     "themeWhite": "Blanco",
-    "navLabel": "Pantallas de ejemplo",
-    "tabLock": "Bloqueo",
-    "tabHome": "Inicio",
-    "tabHealth": "Salud",
-    "lock": "Pantalla de bloqueo",
-    "lockD": "Circular con los tres anillos, rectangular con barras y una línea encima de la hora.",
+    "lock": "Pantalla de bloqueo · en línea, circular y rectangular",
     "small": {
-      "t": "Pequeño",
-      "d": "Anillos, Body Battery y los tres valores con su objetivo."
+      "t": "Pequeño"
     },
     "medium": {
-      "t": "Mediano",
-      "d": "Anillos y valores frente a objetivo, con Body Battery, sueño y HRV abajo."
+      "t": "Mediano"
     },
     "health": {
-      "t": "Vista de salud",
-      "d": "Escribe <code>salud</code> en el parámetro del widget: Body Battery, sueño, HRV, pulso y estrés."
+      "t": "Mediano · vista de salud"
     },
     "large": {
-      "t": "Grande",
-      "d": "Las dos vistas juntas: anillos, gráfica de Body Battery del día y el resto de datos."
+      "t": "Grande"
     },
     "smallLabel": "Ejemplo de widget pequeño: anillos, Body Battery 72, 7,6k de 10k pasos, 320 de 500 kcal y 27 de 71 minutos",
     "mediumLabel": "Ejemplo de widget mediano: anillos de actividad, 7.643 de 10.000 pasos, 320 de 500 calorías activas y 27 de 71 minutos de intensidad hoy",
@@ -118,44 +107,34 @@
     "req": "Necesitas un reloj Garmin que sincronice con Garmin Connect y un iPhone con iOS 16 o superior. Lo demás es gratis y lo instalas en estos pasos.",
     "done": {
       "t": "Listo",
-      "d": "Tus anillos ya están en el iPhone. iOS decide cuándo los refresca; <em>Sync HH:MM</em> te dice la hora del último dato de Garmin."
+      "d": "Tus anillos ya están en el iPhone. iOS decide cuándo los refresca; <em>Sync HH:MM</em> te dice la hora del último dato de Garmin.",
+      "help": "¿Algo no va bien? <a href=\"#trouble\">Ver solución de problemas</a>."
     },
     "step": "Paso",
     "of": "de 5"
   },
   "how": {
     "title": "Tus datos no pasan por nadie más",
-    "lead": "Desde octubre de 2026 Garmin ofrece una <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\">Personal API</a> oficial y gratuita para leer tus propios datos. El widget la consulta directamente desde el iPhone: no hay ningún servidor por medio.",
+    "lead": "El widget consulta directamente la <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API oficial de Garmin<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a> desde tu iPhone: sin servidor intermedio y con tu clave guardada solo en el Keychain.",
     "watch": "Tu reloj",
-    "watchD": "Sincroniza con la app Garmin Connect.",
-    "connectD": "Personal API oficial.",
+    "watchD": "Sincroniza por Bluetooth",
+    "connectD": "Personal API oficial",
     "iphone": "Tu iPhone",
-    "iphoneD": "Scriptable pide los datos y dibuja el widget. La clave se guarda solo en el Keychain.",
-    "more": "Lista completa de datos disponibles en el <a href=\"https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api\">README</a>."
+    "iphoneD": "Directo · sin servidor",
+    "more": "Lista completa de métricas en el <a href=\"https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>."
   },
   "faq": {
     "title": "Preguntas frecuentes",
-    "jump": "¿Algo no va bien? <a href=\"#trouble\">Ir a solución de problemas</a>.",
-    "g1": "Requisitos y seguridad",
-    "g2": "Datos y actualizaciones",
-    "q1": "¿Cuesta algo?",
-    "a1": "No. Scriptable es gratis, la Personal API de Garmin es gratis para uso personal y no hay ningún servidor que pagar.",
-    "q2": "¿Necesito una cuenta de desarrollador de Apple?",
-    "a2": "No. Scriptable se instala desde la App Store y el widget es un script dentro de ella, así que no hay que compilar ni firmar nada cada 7 días.",
-    "q3": "¿Dónde se guarda mi clave? ¿Es seguro?",
-    "a3": "En el Keychain del iPhone, a través de Scriptable. Nunca está en el código ni sale de tu iPhone salvo hacia Garmin. Si crees que se ha filtrado, bórrala en Garmin Connect: se invalidan la clave y todos sus tokens.",
-    "q4": "¿Por qué el objetivo de calorías es 500?",
-    "a4": "Garmin no tiene objetivo de calorías activas, así que el widget usa 500 por defecto. Cámbialo con el parámetro del widget: <code>kcal=600</code>.",
-    "q5": "¿Cómo se calculan los minutos de intensidad?",
-    "a5": "El anillo muestra los minutos de hoy (los vigorosos valen doble, como en Garmin) frente a tu objetivo semanal de Garmin dividido entre 7. Puedes fijar un objetivo diario a mano con <code>min=30</code>. En los widgets mediano y grande también aparece el acumulado semanal.",
-    "q6": "¿Cada cuánto se actualiza?",
-    "a6": "El widget pide refrescarse cada 15 minutos, pero iOS decide el momento real. Además, Garmin solo tiene datos nuevos cuando el reloj sincroniza con la app Garmin Connect, que es lo que indica <em>Sync HH:MM</em>.",
-    "q7": "¿Por qué no aparece Training Readiness?",
-    "a7": "La Personal API todavía no ofrece Training Readiness, Training Status ni Endurance Score; responde 404. Si Garmin los añade, se incorporarán al widget.",
-    "q8": "¿Qué pasa cuando caduca la clave?",
-    "a8": "Garmin te avisa por email una semana antes. Crea una nueva y, en Scriptable, abre Garmin Health → <em>Cambiar clave</em>.",
-    "q9": "¿Cómo actualizo el widget? ¿Funciona en Android?",
-    "a9": "Abre Garmin Health en Scriptable → <em>Buscar actualización</em>. En Android no funciona: Scriptable es solo para iOS y iPadOS."
+    "q1": "¿Cuesta algo o hace falta cuenta de desarrollador?",
+    "a1": "No. Scriptable y la Personal API de Garmin son gratis, no hay servidor y no hace falta cuenta de desarrollador de Apple ni firmar nada cada 7 días.",
+    "q2": "¿Dónde se guarda mi clave? ¿Es seguro?",
+    "a2": "En el Keychain del iPhone, a través de Scriptable. Nunca está en el código ni sale de tu iPhone salvo hacia Garmin. Si caduca o quieres revocarla, bórrala en Garmin Connect y pon una nueva desde <em>Cambiar clave</em>.",
+    "q3": "¿Cada cuánto se actualiza?",
+    "a3": "El widget pide refrescarse cada 15 minutos, pero iOS decide el momento real. Garmin solo tiene datos nuevos cuando el reloj sincroniza con la app Garmin Connect (<em>Sync HH:MM</em>).",
+    "q4": "¿Por qué falta Training Readiness?",
+    "a4": "La Personal API todavía no ofrece Training Readiness, Training Status ni Endurance Score. Si Garmin los añade, se incorporarán al widget.",
+    "q5": "¿Cómo se actualiza? ¿Funciona en Android?",
+    "a5": "Abre Garmin Health en Scriptable → <em>Buscar actualización</em>. En Android no funciona: Scriptable es solo para iOS y iPadOS."
   },
   "trouble": {
     "title": "Solución de problemas",

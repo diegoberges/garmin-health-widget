@@ -155,6 +155,9 @@ a {
 a:hover {
   text-decoration-color: currentColor;
 }
+.privacy-copy .aside a {
+  white-space: nowrap;
+}
 a[target="_blank"]::after {
   content: "";
   display: inline-block;
@@ -544,6 +547,7 @@ header.nav a.lang-switch {
 }
 .widget-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--half);
   margin-block-start: var(--module);
   align-items: start;
@@ -552,6 +556,20 @@ header.nav a.lang-switch {
   display: grid;
   gap: var(--half);
   justify-items: start;
+  min-inline-size: 0;
+}
+/* Narrow phones: shrink the 364pt mockups as a whole instead of squeezing their contents */
+@media (max-width: 403px) {
+  .widget.medium,
+  .widget.large {
+    zoom: 0.92;
+  }
+}
+@media (max-width: 359px) {
+  .widget.medium,
+  .widget.large {
+    zoom: 0.76;
+  }
 }
 .w-card {
   margin: 0;
@@ -560,6 +578,7 @@ header.nav a.lang-switch {
   max-inline-size: 100%;
 }
 .w-card figcaption {
+  text-wrap: pretty;
   color: var(--muted);
   font-size: 0.85rem;
   font-weight: 600;
@@ -860,8 +879,8 @@ header.nav a.lang-switch {
 }
 .bb-value small {
   margin-block-start: 3px;
-  font-size: 6.5px;
-  letter-spacing: 0.04em;
+  font-size: 8px;
+  letter-spacing: 0.02em;
   color: var(--w-muted);
 }
 .metrics {
@@ -903,8 +922,6 @@ header.nav a.lang-switch {
 .install-grid {
   display: grid;
   gap: 48px;
-  /* biome-ignore lint/correctness/noMissingVarFunction: a named scroll timeline, not a custom property */
-  timeline-scope: --steps;
 }
 /* Where you are: a ring with the step number (sticky beside the steps on desktop, a bar on phones) */
 .step-now {
@@ -982,7 +999,7 @@ header.nav a.lang-switch {
 .progress circle {
   fill: none;
 }
-/* Without scroll animations the ring follows the current step (--v, set by app.js) */
+/* The ring follows the current step (--v, set by app.js), like the number inside it */
 .progress .arc {
   stroke-dashoffset: calc(100 - var(--v, 100));
 }
@@ -994,9 +1011,6 @@ header.nav a.lang-switch {
   display: grid;
   gap: 48px;
   isolation: isolate;
-  /* biome-ignore lint/correctness/noMissingVarFunction: a named scroll timeline, not a custom property */
-  view-timeline: --steps block;
-  view-timeline-inset: 45% 45%;
 }
 /* The line joins each marker to the next one and ends at the fifth */
 .steps > li:not(:last-child)::after {
@@ -1096,7 +1110,9 @@ header.nav a.lang-switch {
 }
 .copy {
   display: inline-flex;
+  flex: 1 1 auto;
   flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 8px 10px;
 }
@@ -1137,7 +1153,8 @@ header.nav a.lang-switch {
   white-space: nowrap;
 }
 .copy-button[data-failed] + .tip {
-  order: -1;
+  flex-basis: 100%;
+  text-align: end;
   position: static;
   inline-size: auto;
   block-size: auto;
@@ -1217,6 +1234,10 @@ pre {
 /* Browsers focus a scrolling block: draw the ring inside, .code clips the rest */
 pre:focus-visible {
   outline-offset: -3px;
+}
+.code:has(.copy-button[data-failed]) pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 pre code {
   padding: 0;
@@ -1578,18 +1599,16 @@ html:not(.i18n-ready) body {
     --s: 2;
   }
 
+  .done[data-draw]:not(.is-drawn) .done-rings .arc {
+    stroke-dashoffset: 100;
+  }
   .done.is-drawn .done-rings .arc {
     animation: draw 0.9s var(--ease-count) both;
     animation-delay: calc(var(--i) * 120ms);
   }
 
-  @supports (animation-timeline: view()) {
-    /* Install: the big ring and each step light up as you read */
-    .progress .arc {
-      animation: fill linear both;
-      /* biome-ignore lint/correctness/noMissingVarFunction: a named scroll timeline, not a custom property */
-      animation-timeline: --steps;
-    }
+  .progress .arc {
+    transition: stroke-dashoffset 0.6s var(--ease-out);
   }
 }
 @keyframes draw {
@@ -1597,22 +1616,8 @@ html:not(.i18n-ready) body {
     stroke-dashoffset: 100;
   }
 }
-@keyframes fill {
-  from {
-    stroke-dashoffset: 80;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
 @keyframes run {
   from {
     transform: scaleX(0);
-  }
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
   }
 }

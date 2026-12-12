@@ -1395,19 +1395,42 @@ pre code {
   color: var(--ink);
   font-weight: 600;
 }
-.no-server {
-  flex: none;
-  inline-size: 20px;
-  block-size: 20px;
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 1.6;
-  stroke-dasharray: 3 2;
+.leg-direct {
+  min-block-size: 152px;
 }
-.no-server path {
+.ghost {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: center;
+  position: relative;
+  inline-size: 56px;
+  block-size: 56px;
+  border: 2px dashed var(--muted);
+}
+.ghost svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  fill: none;
   stroke: var(--kcal);
-  stroke-dasharray: none;
-  stroke-width: 2;
+  stroke-width: 3;
+  stroke-linecap: square;
+}
+.ghost-name {
+  display: none;
+}
+.grid-legend {
+  margin-block-start: var(--half);
+  max-inline-size: 72ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.grid-legend code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: var(--ink);
 }
 @media (min-width: 880px) {
   .privacy {
@@ -1464,6 +1487,29 @@ pre code {
     grid-auto-columns: auto;
     grid-auto-rows: 6px;
     margin: 0;
+  }
+  .leg-direct {
+    min-block-size: 0;
+  }
+  .ghost {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+  }
+  .ghost-name {
+    display: block;
+    position: absolute;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-decoration-color: var(--kcal);
+    text-decoration-thickness: 2px;
+  }
+  .leg-direct .leg-label {
+    inset-block-end: calc(50% + 40px);
   }
   .leg-label {
     position: absolute;
@@ -1641,14 +1687,16 @@ footer strong {
   }
 }
 @media (max-width: 480px) {
-  /* The mark carries the brand on phones; the name stays for screen readers */
-  header.nav a.brand span {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  /* Phones keep the name Scriptable shows (Garmin Health) and drop the tail */
+  .brand-tail {
+    display: none;
+  }
+  header.nav a.brand {
     white-space: nowrap;
+  }
+  /* The hero's own button installs on phones; the nav keeps room for the name */
+  header.nav a.nav-install {
+    display: none;
   }
 }
 

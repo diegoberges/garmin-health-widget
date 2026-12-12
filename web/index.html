@@ -41,9 +41,9 @@
             <rect x="3" y="3" width="4" height="18" data-c="steps" />
             <rect x="10" y="3" width="4" height="18" data-c="kcal" />
             <rect x="17" y="3" width="4" height="18" data-c="int" />
-          </svg><span>Garmin Health Widget</span></a
+          </svg><span>Garmin Health<span class="brand-tail"> Widget</span></span></a
         >
-        <a href="#install" data-i18n="nav.install">Instalar</a>
+        <a class="nav-install" href="#install" data-i18n="nav.install">Instalar</a>
         <a href="#faq" data-i18n="nav.faq">Preguntas</a>
         <a class="hide-sm" href="https://github.com/diegoberges/garmin-health-widget">GitHub</a>
         <a class="lang-switch" href="/en">EN</a>
@@ -61,7 +61,7 @@
             </p>
             <a class="btn" href="#install" data-i18n="hero.cta">Instalar en 5 pasos</a>
             <p class="trust" data-i18n="hero.trust">
-              Gratis · proyecto independiente · conexión oficial de Garmin, sin servidor
+              Gratis · proyecto independiente, no afiliado a Garmin · usa la API oficial de Garmin, sin servidor
             </p>
           </div>
           <figure
@@ -522,6 +522,12 @@
               </figure>
             </div>
           </div>
+          <p class="grid-legend" data-i18n-html="widgets.legend">
+            En orden: mediano, mediano con la vista de salud, grande, pequeño y la pantalla de bloqueo (en línea,
+            circular y rectangular). La vista de salud se activa con el parámetro <code>salud</code> (<a href="#params"
+              >paso 5</a
+            >).
+          </p>
         </div>
       </section>
 
@@ -549,7 +555,7 @@
               >.
             </p>
           </div>
-          <ol class="route">
+          <ol class="route" aria-label="Camino de tus datos" data-i18n-attr="aria-label: how.routeLabel">
             <li class="stop">
               <span class="stop-tile">
                 <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -560,7 +566,7 @@
               <strong data-i18n="how.watch">Tu reloj</strong>
             </li>
             <li class="leg">
-              <span class="leg-label" data-i18n="how.watchD">Sincroniza por Bluetooth</span>
+              <span class="leg-label" data-i18n="how.watchD">Sincroniza con la app Garmin Connect</span>
               <span class="leg-lanes" aria-hidden="true"
                 ><i data-c="steps"></i><i data-c="kcal"></i><i data-c="int"></i></span
               >
@@ -575,17 +581,14 @@
               <span data-i18n="how.connectD">Personal API oficial</span>
             </li>
             <li class="leg leg-direct">
-              <span class="leg-label">
-                <svg class="no-server" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="4" y="4" width="16" height="6" />
-                  <rect x="4" y="14" width="16" height="6" />
-                  <path d="M2 22 22 2" />
-                </svg>
-                <span data-i18n="how.direct">Directo · sin servidor intermedio</span>
-              </span>
+              <span class="leg-label" data-i18n="how.direct">Directo · sin servidor intermedio</span>
               <span class="leg-lanes" aria-hidden="true"
                 ><i data-c="steps"></i><i data-c="kcal"></i><i data-c="int"></i></span
               >
+              <span class="ghost" aria-hidden="true">
+                <svg viewBox="0 0 56 56" preserveAspectRatio="none" aria-hidden="true"><path d="M2 54 54 2" /></svg>
+                <s class="ghost-name" data-i18n="how.server">Servidor</s>
+              </span>
             </li>
             <li class="stop stop-end">
               <span class="stop-tile">
@@ -710,14 +713,18 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     href="https://connect.garmin.com/app/settings/personalApiToken"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Garmin Connect → Settings → Personal API Key<span class="sr-only">
+                    >Garmin Connect → Configuración (Settings) → Personal API Key<span class="sr-only">
                       (se abre en una pestaña nueva)</span
                     ></a
                   >
                   en Safari en el iPhone o en el navegador del ordenador. Acepta las condiciones, elige caducidad (<strong
                     >1 año</strong
                   >
-                  recomendado) y pulsa <kbd>Create</kbd>.
+                  recomendado) y pulsa <kbd>Crear</kbd> (<kbd>Create</kbd>).
+                </p>
+                <p data-i18n="install.s3.what">
+                  La clave es como una contraseña para que el widget lea tus datos de Garmin. Puedes borrarla en Garmin
+                  Connect cuando quieras.
                 </p>
                 <p class="note" data-i18n-html="install.s3.warn">
                   <strong>Solo se muestra una vez:</strong> cópiala y pégala en el paso 4 antes de copiar nada más. Si
@@ -757,7 +764,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     <strong>Script</strong> elige <strong>Garmin Health</strong>.
                   </li>
                 </ul>
-                <details class="param-details">
+                <details class="param-details" id="params">
                   <summary data-i18n="install.s5.paramTitle">
                     Opcional: personalizar objetivos, vista de salud o tema
                   </summary>

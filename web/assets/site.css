@@ -527,8 +527,46 @@ header.nav a.lang-switch {
   scroll-snap-align: start;
   inline-size: calc(454px * var(--z));
 }
+/* Below 1152px the phones scroll sideways: name them, so the Home Screen widgets are found */
+.device-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: var(--module);
+}
+.device-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 18px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out);
+}
+.device-tabs a:hover {
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+.device-tabs a[aria-current="true"] {
+  background: var(--action);
+  box-shadow: none;
+  color: var(--on-action);
+}
+.device-tabs + .devices {
+  margin-block-start: 24px;
+}
 /* Three phones and their gaps fill the 1072px container */
 @media (min-width: 1152px) {
+  .device-tabs {
+    display: none;
+  }
+  .device-tabs + .devices {
+    margin-block-start: var(--module);
+  }
   .devices {
     --z: 0.75;
     grid-auto-flow: row;
@@ -1288,6 +1326,39 @@ pre code {
   font-size: 1.1rem;
 }
 
+/* Links into the guide land below the sticky step bar */
+.steps > li,
+.custom,
+#trouble {
+  scroll-margin-block-start: 88px;
+}
+
+/* Optional parameters, after Done */
+.custom {
+  margin-block-start: var(--module);
+  max-inline-size: 820px;
+}
+.custom h3 {
+  font-size: clamp(1.3rem, 1vw + 1rem, 1.6rem);
+}
+.custom > p:not(.aside) {
+  margin-block-start: 12px;
+  color: var(--muted);
+}
+.custom .table-wrap {
+  margin-block: 16px;
+}
+.custom td:first-child {
+  inline-size: 58%;
+  font-weight: 400;
+}
+.custom td code {
+  white-space: nowrap;
+}
+.custom td:last-child {
+  color: var(--ink);
+}
+
 @media (min-width: 960px) {
   .install-grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -1309,8 +1380,13 @@ pre code {
   .step-bar {
     display: none;
   }
-  .done {
+  .done,
+  .custom {
     grid-column: 1 / -1;
+  }
+  .custom {
+    justify-self: center;
+    inline-size: 100%;
   }
 }
 

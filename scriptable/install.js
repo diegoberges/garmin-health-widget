@@ -15,7 +15,7 @@ const a = new Alert();
 const es = String(Device.language()).toLowerCase().startsWith("es");
 a.title = es ? "Instalado ✅" : "Installed ✅";
 a.message = es
-  ? "Abre el script «Garmin Health» y pulsa ▶️ para poner tu clave."
-  : "Open the “Garmin Health” script and tap ▶️ to add your key.";
+  ? "Ahora crea tu clave en Garmin Connect (paso 3 de la web) y después abre el script «Garmin Health»."
+  : "Now create your key in Garmin Connect (step 3 on the website), then open the “Garmin Health” script.";
 a.addAction("OK");
 await a.present();

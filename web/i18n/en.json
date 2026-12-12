@@ -13,7 +13,7 @@
     "title": "Your Garmin data in iPhone widgets",
     "lead": "Steps, calories and intensity minutes as rings, plus Body Battery, sleep and HRV, on your Lock Screen and Home Screen. Garmin Connect has no iOS widgets; this does.",
     "cta": "Install in 5 steps",
-    "trust": "Free and open source · official Garmin API · no server",
+    "trust": "Free and open source · independent project · official Garmin API · no server",
     "ringsLabel": "Example activity rings: 7,643 of 10,000 steps, 320 of 500 active calories and 27 of 71 intensity minutes today",
     "mockLabel": "Example Lock Screen with activity rings and progress bars for steps, active calories and intensity minutes"
   },
@@ -25,6 +25,7 @@
     "stepsValue": "7,643<span>/10,000</span>",
     "active": "Active calories",
     "intensity": "Intensity (190/500 week)",
+    "intensityToday": "Intensity today",
     "kcalValue": "320<span>/500 kcal</span>",
     "intValue": "27<span>/71 min</span>",
     "smallSteps": "7.6k<span>/10k STEPS</span>",
@@ -66,7 +67,13 @@
     "smallLabel": "Example small widget: rings, Body Battery 72, 7.6k of 10k steps, 320 of 500 kcal and 27 of 71 minutes",
     "mediumLabel": "Example medium widget: activity rings, 7,643 of 10,000 steps, 320 of 500 active calories and 27 of 71 intensity minutes today",
     "healthLabel": "Example health view: Body Battery 72, sleep 84 over 7 h 32 min, HRV 58 ms balanced, resting 52 bpm and stress 31",
-    "largeLabel": "Example large widget: activity rings, today's Body Battery chart (now 72), sleep 84, HRV 58 ms, resting 52 bpm, stress 31, 8 of 10 floors, 5.8 km, 2,140 total kcal, SpO2 96% and 14 breaths per minute"
+    "largeLabel": "Example large widget: activity rings, today's Body Battery chart (now 72), sleep 84, HRV 58 ms, resting 52 bpm, stress 31, 8 of 10 floors, 5.8 km, 2,140 total kcal, SpO2 96% and 14 breaths per minute",
+    "tabs": {
+      "label": "Choose which phone to see",
+      "lock": "Lock",
+      "home": "Home",
+      "large": "Large"
+    }
   },
   "install": {
     "title": "Install it in 5 steps",
@@ -77,33 +84,50 @@
     "s2": {
       "t": "Install the widget with this installer",
       "d": "In Scriptable tap <kbd class=\"k k-plus\"><span>+</span></kbd>, paste this code and tap <kbd class=\"k k-run\"><span>run</span></kbd>. It downloads the widget from GitHub and saves it as <strong>Garmin Health</strong>. You can delete the installer afterwards.",
-      "next": "When you see <strong>Installed ✅</strong>, create your key (step 3) before opening the script.",
+      "next": "When you see <strong>Installed ✅</strong>, go on to step 3: create your key before opening the script. Not showing up? See <a href=\"#trouble\">troubleshooting</a>.",
       "manual": "Prefer doing it by hand? Copy <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\">the full script</a> into a new script, or save it to <code>iCloud Drive/Scriptable/</code>."
     },
     "s3": {
       "t": "Create your Garmin Personal API Key",
-      "d": "Open <a href=\"https://connect.garmin.com/app/settings/personalApiToken\">Garmin Connect → Settings → Personal API Key</a> in Safari on your iPhone or in a browser on your computer. Accept the terms, choose an expiration (<strong>1 year</strong> recommended) and tap <kbd>Create</kbd>.",
-      "warn": "<strong>It is shown only once:</strong> copy it and paste it in step 4 before you copy anything else. If you create it on your computer, send it to your iPhone (AirDrop, Notes or the Passwords app). If you lose it, create another one."
+      "intro": "The key lets the widget read your Garmin data. Treat it like a password: don't share it.",
+      "warn": "<strong>Before you tap Create:</strong> the key is shown only once. Have Scriptable at hand to paste it in step 4 before you copy anything else. If you create it on your computer, send it to your iPhone (AirDrop, Notes or the Passwords app) and delete it from there when you're done. If you lose it, create another one.",
+      "d": "Open <a href=\"https://connect.garmin.com/app/settings/personalApiToken\">Garmin Connect → Settings → Personal API Key</a> in Safari on your iPhone or in a browser on your computer. Accept the terms, choose an expiration (<strong>1 year</strong> recommended) and tap <kbd>Create</kbd>."
     },
     "s4": {
       "t": "Add your key",
-      "d": "Open <strong>Garmin Health</strong> in Scriptable and tap <kbd class=\"k k-run\"><span>run</span></kbd>. Paste your key: it is stored in the <strong>iPhone Keychain</strong>, not in the script.",
+      "d": "Open <strong>Garmin Health</strong> in Scriptable and tap <kbd class=\"k k-run\"><span>run</span></kbd>. It asks for your <strong>Garmin key</strong>: paste it and tap <kbd>Save</kbd>. It is stored in the <strong>iPhone Keychain</strong>, not in the script.",
+      "ok": "Then the widget's menu appears. Choose <em>Preview: medium</em>: if you see your rings, you're set. If you get an error, see <a href=\"#trouble\">troubleshooting</a>.",
       "menu": "The menu lets you preview each size, view the data as JSON, change the key or check for updates."
     },
     "s5": {
       "t": "Add the widget",
       "home": "<strong>Home Screen:</strong> touch and hold an empty area → <kbd>Edit</kbd> → <kbd>Add Widget</kbd> → Scriptable → pick a size.",
       "lock": "<strong>Lock Screen:</strong> touch and hold the Lock Screen → <kbd>Customize</kbd> → <kbd>Lock Screen</kbd> → tap the widget area → Scriptable.",
-      "pick": "Then tap the widget (in edit mode) and under <strong>Script</strong> choose <strong>Garmin Health</strong>.",
-      "param": "Optional: under <strong>Parameter</strong> type <code>kcal=600</code> for your active-calorie goal, <code>min=30</code> for your daily intensity goal, <code>health</code> for the Body Battery view or <code>theme=color</code> to change the theme (also <code>white</code> or <code>black</code>). They can be combined: <code>kcal=600, theme=color</code>."
+      "pick": "Then tap the widget (in edit mode) and under <strong>Script</strong> choose <strong>Garmin Health</strong>."
     },
     "req": "You need a Garmin watch that syncs with Garmin Connect and an iPhone on iOS 16 or later. Everything else is free and comes in these steps.",
     "done": {
       "t": "Done",
-      "d": "Your rings are on your iPhone. iOS decides when to refresh them; <em>Sync HH:MM</em> tells you the time of Garmin's latest data."
+      "d": "Your rings are on your iPhone. iOS decides when to refresh them; <em>Sync HH:MM</em> tells you the time of Garmin's latest data.",
+      "help": "Rings missing, or values showing <code>—</code>? See <a href=\"#trouble\">troubleshooting</a>."
     },
     "step": "Step",
-    "of": "of 5"
+    "of": "of 5",
+    "custom": {
+      "t": "Make it yours",
+      "d": "Optional. With the screen in edit mode, tap the widget and type under <strong>Parameter</strong>:",
+      "for": "To set",
+      "type": "Type",
+      "kcal": "Your active-calorie goal (500 if you leave it empty)",
+      "kcalCode": "<code>kcal=600</code>",
+      "min": "Your daily intensity-minutes goal",
+      "minCode": "<code>min=30</code>",
+      "health": "The health view: Body Battery, sleep and HRV",
+      "healthCode": "<code>health</code>",
+      "theme": "The theme",
+      "themeCode": "<code>theme=color</code>, <code>theme=white</code> or <code>theme=black</code>",
+      "combine": "They can be combined, separated by commas: <code>kcal=600, theme=color</code>."
+    }
   },
   "how": {
     "title": "Your data goes through no one else",
@@ -147,13 +171,15 @@
     "r4s": "Values show <code>—</code>",
     "r4": "There is no data for today yet (for example, HRV and sleep need you to sleep with the watch).",
     "r5s": "The widget says “Open the script…”",
-    "r5": "No key saved yet. Run Garmin Health in Scriptable and paste it."
+    "r5": "No key saved yet. Run Garmin Health in Scriptable and paste it.",
+    "r0s": "The installer doesn't show <strong>Installed ✅</strong>",
+    "r0": "Check that your iPhone is online and run it again. If it still fails, copy the full script by hand (step 2)."
   },
   "copy": {
     "label": "Copy",
     "aria": "Copy the installer code",
     "ok": "Copied",
-    "fail": "Copy failed",
+    "fail": "Couldn't copy: touch and hold the code and choose Copy",
     "done": "Copied"
   },
   "footer": {

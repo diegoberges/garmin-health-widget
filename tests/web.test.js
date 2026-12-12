@@ -309,6 +309,9 @@ describe("copy button", () => {
     button().click();
     await vi.waitFor(() => expect(button().hasAttribute("data-failed")).toBe(true));
     expect(button().textContent).toBe(dicts.en.copy.label);
+    await vi.waitFor(() => expect(tip().textContent).toBe(dicts.en.copy.fail));
+    // The code is left selected, so copying by hand is one tap away.
+    expect(getSelection().toString().trim()).toBe(document.getElementById("installer").textContent.trim());
   });
 
   it("changes the announcement when the same result repeats, so screen readers read it again", async () => {
@@ -350,5 +353,93 @@ describe("copy button", () => {
     fire("--other");
     fire("--copy");
     await vi.waitFor(() => expect(writeText).toHaveBeenCalledOnce());
+  });
+});
+
+describe("troubleshooting links", () => {
+  const trouble = () => document.getElementById("trouble");
+
+  it("open the troubleshooting table from every link to it", async () => {
+    await loadSite();
+    const links = document.querySelectorAll('a[href="#trouble"]');
+    expect(links.length).toBe(3);
+    expect(trouble().open).toBe(false);
+    links[2].click();
+    expect(trouble().open).toBe(true);
+  });
+
+  it("open it when the page is loaded or moved to its address", async () => {
+    await loadSite({ path: "/#trouble" });
+    expect(trouble().open).toBe(true);
+    trouble().open = false;
+    window.happyDOM.setURL("https://garmin-health-widget.vercel.app/#trouble");
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    expect(trouble().open).toBe(true);
+  });
+
+  it("leave other in-page links alone", async () => {
+    await loadSite();
+    document.querySelector('a[href="#install"]').click();
+    expect(trouble().open).toBe(false);
+  });
+});
+
+describe("phone tabs", () => {
+  let observed;
+  beforeEach(() => {
+    observed = null;
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback, options) {
+          if (options?.root) observed = { callback, options, targets: [] };
+          this.mine = Boolean(options?.root);
+        }
+        observe(el) {
+          if (this.mine) observed.targets.push(el);
+        }
+      },
+    );
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const tabs = () => [...document.querySelectorAll(".device-tabs a")];
+  const current = () => tabs().map((tab) => tab.getAttribute("aria-current"));
+
+  it("name the three phones and start on the Lock Screen", async () => {
+    await loadSite({ path: "/en" });
+    expect(tabs().map((tab) => tab.textContent)).toEqual(["Lock", "Home", "Large"]);
+    expect(current()).toEqual(["true", null, null]);
+    expect(observed.options.root).toBe(document.querySelector(".devices"));
+    expect(observed.targets.map((el) => el.id)).toEqual(["device-lock", "device-home", "device-large"]);
+  });
+
+  it("scroll the row to the phone they name", async () => {
+    await loadSite();
+    const scrollIntoView = vi.fn();
+    document.getElementById("device-large").scrollIntoView = scrollIntoView;
+    const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+    tabs()[2].dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(true);
+    expect(scrollIntoView).toHaveBeenCalledWith({ inline: "start", block: "nearest", behavior: "smooth" });
+    expect(current()).toEqual([null, null, "true"]);
+  });
+
+  it("follow the phone in view when the row is swiped", async () => {
+    await loadSite();
+    const home = document.getElementById("device-home");
+    observed.callback([
+      { target: document.getElementById("device-lock"), isIntersecting: false },
+      { target: home, isIntersecting: true },
+    ]);
+    expect(current()).toEqual([null, "true", null]);
+  });
+
+  it("ignore a tab whose phone is missing", async () => {
+    await loadSite();
+    document.getElementById("device-home").remove();
+    const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+    tabs()[1].dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(false);
   });
 });

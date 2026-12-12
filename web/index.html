@@ -62,7 +62,7 @@
             </p>
             <a class="btn" href="#install" data-i18n="hero.cta">Instalar en 5 pasos</a>
             <p class="trust" data-i18n="hero.trust">
-              Gratis y de código abierto · API oficial de Garmin · sin servidor
+              Gratis y de código abierto · proyecto independiente · API oficial de Garmin · sin servidor
             </p>
           </div>
           <figure
@@ -116,7 +116,7 @@
                 <dd data-i18n-html="mock.kcalValue">320<span>/500 kcal</span></dd>
               </div>
               <div class="c-int">
-                <dt data-i18n="mock.intensity">Intensidad (190/500 semana)</dt>
+                <dt data-i18n="mock.intensityToday">Intensidad hoy</dt>
                 <dd data-i18n-html="mock.intValue">27<span>/71 min</span></dd>
               </div>
             </dl>
@@ -227,8 +227,13 @@
             modo claro u oscuro de tu iPhone, y los textos salen en su idioma.
           </p>
 
+          <nav class="device-tabs" aria-label="Elige qué teléfono ver" data-i18n-attr="aria-label: widgets.tabs.label">
+            <a href="#device-lock" aria-current="true" data-i18n="widgets.tabs.lock">Bloqueo</a>
+            <a href="#device-home" data-i18n="widgets.tabs.home">Inicio</a>
+            <a href="#device-large" data-i18n="widgets.tabs.large">Grande</a>
+          </nav>
           <div class="devices">
-            <figure class="device">
+            <figure class="device" id="device-lock">
               <div
                 class="iphone"
                 role="img"
@@ -310,7 +315,7 @@
                 </dl>
               </figcaption>
             </figure>
-            <figure class="device">
+            <figure class="device" id="device-home">
               <div class="iphone">
                 <div class="display home">
                   <div class="status" aria-hidden="true">
@@ -420,7 +425,7 @@
                 </dl>
               </figcaption>
             </figure>
-            <figure class="device">
+            <figure class="device" id="device-large">
               <div class="iphone">
                 <div class="display home">
                   <div class="status" aria-hidden="true">
@@ -655,13 +660,13 @@
               <span class="step-title" data-step-title>Instala Scriptable</span>
             </div>
             <ol class="steps">
-              <li>
+              <li id="step-1">
                 <h3 data-i18n="install.s1.t">Instala Scriptable</h3>
                 <p data-i18n-html="install.s1.d">
                   Descárgala gratis de la <a href="https://apps.apple.com/app/scriptable/id1405459188">App Store</a>.
                 </p>
               </li>
-              <li>
+              <li id="step-2">
                 <h3 data-i18n="install.s2.t">Instala el widget con este instalador</h3>
                 <p data-i18n-html="install.s2.d">
                   En Scriptable pulsa <kbd class="k k-plus"><span>+</span></kbd>, pega este código y pulsa
@@ -696,13 +701,14 @@ fm.<span class="t-f">writeString</span>(fm.<span class="t-f">joinPath</span>(fm.
 <span class="t-k">const</span> es = <span class="t-b">String</span>(<span class="t-b">Device</span>.<span class="t-f">language</span>()).<span class="t-f">toLowerCase</span>().<span class="t-f">startsWith</span>(<span class="t-s">"es"</span>);
 a.title = es ? <span class="t-s">"Instalado ✅"</span> : <span class="t-s">"Installed ✅"</span>;
 a.message = es
-  ? <span class="t-s">"Abre el script «Garmin Health» y pulsa ▶️ para poner tu clave."</span>
-  : <span class="t-s">"Open the “Garmin Health” script and tap ▶️ to add your key."</span>;
+  ? <span class="t-s">"Ahora crea tu clave en Garmin Connect (paso 3 de la web) y después abre el script «Garmin Health»."</span>
+  : <span class="t-s">"Now create your key in Garmin Connect (step 3 on the website), then open the “Garmin Health” script."</span>;
 a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
 <span class="t-k">await</span> a.<span class="t-f">present</span>();</code></pre>
                 </div>
                 <p data-i18n-html="install.s2.next">
-                  Cuando veas <strong>Instalado ✅</strong>, crea tu clave (paso 3) antes de abrir el script.
+                  Cuando veas <strong>Instalado ✅</strong>, sigue con el paso 3: crea tu clave antes de abrir el
+                  script. ¿No aparece? Mira la <a href="#trouble">solución de problemas</a>.
                 </p>
                 <p class="aside" data-i18n-html="install.s2.manual">
                   ¿Prefieres hacerlo a mano? Copia
@@ -712,8 +718,16 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   en un script nuevo, o guárdalo en <code>iCloud Drive/Scriptable/</code>.
                 </p>
               </li>
-              <li>
+              <li id="step-3">
                 <h3 data-i18n="install.s3.t">Crea tu Personal API Key de Garmin</h3>
+                <p data-i18n="install.s3.intro">
+                  La clave deja que el widget lea tus datos de Garmin. Trátala como una contraseña: no la compartas.
+                </p>
+                <p class="note" data-i18n-html="install.s3.warn">
+                  <strong>Antes de pulsar Create:</strong> la clave se muestra una sola vez. Ten Scriptable a mano para
+                  pegarla en el paso 4 antes de copiar nada más. Si la creas en el ordenador, pásala al iPhone (AirDrop,
+                  Notas o la app Contraseñas) y bórrala de allí al terminar. Si la pierdes, crea otra.
+                </p>
                 <p data-i18n-html="install.s3.d">
                   Abre
                   <a href="https://connect.garmin.com/app/settings/personalApiToken"
@@ -724,25 +738,24 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   >
                   recomendado) y pulsa <kbd>Create</kbd>.
                 </p>
-                <p class="note" data-i18n-html="install.s3.warn">
-                  <strong>Solo se muestra una vez:</strong> cópiala y pégala en el paso 4 antes de copiar nada más. Si
-                  la creas en el ordenador, pásala al iPhone (AirDrop, Notas o la app Contraseñas). Si la pierdes, crea
-                  otra.
-                </p>
               </li>
-              <li>
+              <li id="step-4">
                 <h3 data-i18n="install.s4.t">Pon tu clave</h3>
                 <p data-i18n-html="install.s4.d">
                   Abre <strong>Garmin Health</strong> en Scriptable y pulsa
-                  <kbd class="k k-run"><span>ejecutar</span></kbd>. Pega la clave: se guarda en el
-                  <strong>Keychain del iPhone</strong>, no en el script.
+                  <kbd class="k k-run"><span>ejecutar</span></kbd>. Te pide la <strong>Clave de Garmin</strong>: pégala
+                  y pulsa <kbd>Guardar</kbd>. Se guarda en el <strong>Keychain del iPhone</strong>, no en el script.
+                </p>
+                <p data-i18n-html="install.s4.ok">
+                  Después aparece el menú del widget. Elige <em>Vista previa: mediano</em>: si ves tus anillos, ya está.
+                  Si sale un error, mira la <a href="#trouble">solución de problemas</a>.
                 </p>
                 <p class="aside" data-i18n="install.s4.menu">
                   En el menú puedes ver la vista previa de cada tamaño, consultar los datos en JSON, cambiar la clave o
                   buscar actualizaciones.
                 </p>
               </li>
-              <li>
+              <li id="step-5">
                 <h3 data-i18n="install.s5.t">Añade el widget</h3>
                 <ul>
                   <li data-i18n-html="install.s5.home">
@@ -756,12 +769,6 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   <li data-i18n-html="install.s5.pick">
                     Después toca el widget (en modo edición) y en <strong>Script</strong> elige
                     <strong>Garmin Health</strong>.
-                  </li>
-                  <li data-i18n-html="install.s5.param">
-                    Opcional: en <strong>Parameter</strong> escribe <code>kcal=600</code> para tu objetivo de calorías
-                    activas, <code>min=30</code> para tu objetivo diario de intensidad, <code>salud</code> para la vista
-                    de Body Battery o <code>tema=color</code> para cambiar el tema (también <code>blanco</code> o
-                    <code>negro</code>). Se pueden combinar: <code>kcal=600, tema=color</code>.
                   </li>
                 </ul>
               </li>
@@ -809,7 +816,50 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 Tus anillos ya están en el iPhone. iOS decide cuándo los refresca; <em>Sync HH:MM</em> te dice la hora
                 del último dato de Garmin.
               </p>
+              <p class="done-help" data-i18n-html="install.done.help">
+                ¿No ves tus anillos o salen valores con <code>—</code>? Mira la
+                <a href="#trouble">solución de problemas</a>.
+              </p>
             </div>
+          </div>
+          <div class="custom" id="customize">
+            <h3 data-i18n="install.custom.t">Personalízalo</h3>
+            <p data-i18n-html="install.custom.d">
+              Opcional. Con la pantalla en modo edición, toca el widget y escribe en <strong>Parameter</strong>:
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="install.custom.for">Para</th>
+                    <th scope="col" data-i18n="install.custom.type">Escribe</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n="install.custom.kcal">Tu objetivo de calorías activas (500 si no pones nada)</td>
+                    <td data-i18n-html="install.custom.kcalCode"><code>kcal=600</code></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="install.custom.min">Tu objetivo diario de minutos de intensidad</td>
+                    <td data-i18n-html="install.custom.minCode"><code>min=30</code></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="install.custom.health">La vista de salud: Body Battery, sueño y HRV</td>
+                    <td data-i18n-html="install.custom.healthCode"><code>salud</code></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="install.custom.theme">El tema</td>
+                    <td data-i18n-html="install.custom.themeCode">
+                      <code>tema=color</code>, <code>tema=blanco</code> o <code>tema=negro</code>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="aside" data-i18n-html="install.custom.combine">
+              Se pueden combinar, separados por comas: <code>kcal=600, tema=color</code>.
+            </p>
           </div>
         </div>
       </section>
@@ -895,6 +945,13 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     </tr>
                   </thead>
                   <tbody>
+                    <tr>
+                      <td data-i18n-html="trouble.r0s">El instalador no muestra <strong>Instalado ✅</strong></td>
+                      <td data-i18n-html="trouble.r0">
+                        Comprueba que el iPhone tiene conexión y vuelve a ejecutarlo. Si sigue fallando, copia el script
+                        completo a mano (paso 2).
+                      </td>
+                    </tr>
                     <tr>
                       <td><code>Token HTTP 401</code></td>
                       <td data-i18n-html="trouble.r1">

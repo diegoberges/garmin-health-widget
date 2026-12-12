@@ -88,15 +88,15 @@ const a = new Alert();
 const es = String(Device.language()).toLowerCase().startsWith("es");
 a.title = es ? "Instalado ✅" : "Installed ✅";
 a.message = es
-  ? "Abre el script «Garmin Health» y pulsa ▶️ para poner tu clave."
-  : "Open the “Garmin Health” script and tap ▶️ to add your key.";
+  ? "Ahora crea tu clave en Garmin Connect (paso 3 de la web) y después abre el script «Garmin Health»."
+  : "Now create your key in Garmin Connect (step 3 on the website), then open the “Garmin Health” script.";
 a.addAction("OK");
 await a.present();
 ```
 
 Descarga el widget y lo guarda como **Garmin Health**. Después puedes borrar el instalador.
 
-Cuando veas **Instalado ✅**, crea tu clave (paso 3) antes de abrir el script.
+Cuando veas **Instalado ✅**, sigue con el paso 3: crea tu clave antes de abrir el script.
 
 <details>
 <summary>Instalación manual</summary>
@@ -107,9 +107,9 @@ Copia el contenido de [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health
 
 ### 3. Crea tu Personal API Key
 
-Abre [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken) en Safari en el iPhone o en el navegador del ordenador. Acepta las condiciones, elige la caducidad (**1 año** recomendado) y pulsa *Create*.
+> ⚠️ **Antes de pulsar *Create*:** la clave **solo se muestra una vez**. Ten Scriptable a mano para pegarla en el paso 4 antes de copiar nada más. Si la creas en el ordenador, pásala al iPhone (AirDrop, Notas o la app Contraseñas) y bórrala de allí al terminar. Si la pierdes, crea otra.
 
-> ⚠️ La clave **solo se muestra una vez**: cópiala y pégala en el paso 4 antes de copiar nada más. Si la creas en el ordenador, pásala al iPhone (AirDrop, Notas o la app Contraseñas). Si la pierdes, crea otra.
+Abre [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken) en Safari en el iPhone o en el navegador del ordenador. Acepta las condiciones, elige la caducidad (**1 año** recomendado) y pulsa *Create*.
 
 ### 4. Pon tu clave
 

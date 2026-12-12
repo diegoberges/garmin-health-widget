@@ -145,6 +145,55 @@ if (steps.length && "IntersectionObserver" in window) {
   for (const li of steps) observer.observe(li);
 }
 
+// ---------- Widgets: tabs for the sideways phone scroller ----------
+
+const tabs = [...document.querySelectorAll(".device-tabs a")];
+const scroller = document.querySelector(".devices");
+
+function markTab(id) {
+  for (const tab of tabs) {
+    if (tab.hash === `#${id}`) tab.setAttribute("aria-current", "true");
+    else tab.removeAttribute("aria-current");
+  }
+}
+
+document.addEventListener("click", (event) => {
+  const tab = event.target.closest(".device-tabs a");
+  if (!tab) return;
+  const device = document.querySelector(tab.hash);
+  if (!device) return;
+  // Scroll the row, not the page, and keep the URL as it is.
+  event.preventDefault();
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  device.scrollIntoView({ inline: "start", block: "nearest", behavior: still ? "auto" : "smooth" });
+  markTab(device.id);
+});
+
+if (scroller && tabs.length && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) if (entry.isIntersecting) markTab(entry.target.id);
+    },
+    { root: scroller, threshold: 0.6 },
+  );
+  for (const device of scroller.querySelectorAll(".device[id]")) observer.observe(device);
+}
+
+// ---------- Links to troubleshooting open it ----------
+
+function openDetails(hash) {
+  const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}
+
+// A click on a link to the current hash fires no hashchange, so listen to both.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link) openDetails(link.hash);
+});
+window.addEventListener("hashchange", () => openDetails(location.hash));
+openDetails(location.hash);
+
 // ---------- Copy button (Invoker Commands with a click fallback) ----------
 
 const timers = new WeakMap();
@@ -165,12 +214,15 @@ function report(button, ok) {
   requestAnimationFrame(() => (tip.textContent = message));
   timers.set(
     button,
-    setTimeout(() => {
-      button.removeAttribute("data-copied");
-      button.removeAttribute("data-failed");
-      button.textContent = t("copy.label");
-      tip.textContent = "";
-    }, 2000),
+    setTimeout(
+      () => {
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        button.textContent = t("copy.label");
+        tip.textContent = "";
+      },
+      ok ? 2000 : 8000,
+    ),
   );
 }
 
@@ -181,6 +233,8 @@ async function copy(button, target) {
     await navigator.clipboard.writeText(text);
     report(button, true);
   } catch {
+    // Select the code so copying by hand is one tap away.
+    getSelection()?.selectAllChildren(target);
     report(button, false);
   }
 }

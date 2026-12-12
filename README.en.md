@@ -88,15 +88,15 @@ const a = new Alert();
 const es = String(Device.language()).toLowerCase().startsWith("es");
 a.title = es ? "Instalado ✅" : "Installed ✅";
 a.message = es
-  ? "Abre el script «Garmin Health» y pulsa ▶️ para poner tu clave."
-  : "Open the “Garmin Health” script and tap ▶️ to add your key.";
+  ? "Ahora crea tu clave en Garmin Connect (paso 3 de la web) y después abre el script «Garmin Health»."
+  : "Now create your key in Garmin Connect (step 3 on the website), then open the “Garmin Health” script.";
 a.addAction("OK");
 await a.present();
 ```
 
 It downloads the widget and saves it as **Garmin Health**. You can delete the installer afterwards.
 
-When you see **Installed ✅**, create your key (step 3) before opening the script.
+When you see **Installed ✅**, go on to step 3: create your key before opening the script.
 
 <details>
 <summary>Manual install</summary>
@@ -107,9 +107,9 @@ Copy the contents of [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.
 
 ### 3. Create your Personal API Key
 
-Open [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken) in Safari on your iPhone or in a browser on your computer. Accept the terms, choose an expiration (**1 year** recommended) and tap *Create*.
+> ⚠️ **Before you tap *Create*:** the key is **shown only once**. Have Scriptable at hand to paste it in step 4 before you copy anything else. If you create it on your computer, send it to your iPhone (AirDrop, Notes or the Passwords app) and delete it from there when you're done. If you lose it, create another one.
 
-> ⚠️ The key is **shown only once**: copy it and paste it in step 4 before you copy anything else. If you create it on your computer, send it to your iPhone (AirDrop, Notes or the Passwords app). If you lose it, create another one.
+Open [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken) in Safari on your iPhone or in a browser on your computer. Accept the terms, choose an expiration (**1 year** recommended) and tap *Create*.
 
 ### 4. Add your key
 

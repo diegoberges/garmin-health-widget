@@ -41,9 +41,9 @@
             <rect x="3" y="3" width="4" height="18" data-c="steps" />
             <rect x="10" y="3" width="4" height="18" data-c="kcal" />
             <rect x="17" y="3" width="4" height="18" data-c="int" />
-          </svg><span>Garmin Health Widget</span></a
+          </svg><span>Garmin Health<span class="brand-tail"> Widget</span></span></a
         >
-        <a href="#install" data-i18n="nav.install">Instalar</a>
+        <a class="nav-install" href="#install" data-i18n="nav.install">Instalar</a>
         <a href="#faq" data-i18n="nav.faq">Preguntas</a>
         <a class="hide-sm" href="https://github.com/diegoberges/garmin-health-widget">GitHub</a>
         <a class="lang-switch" href="/en">EN</a>
@@ -56,10 +56,12 @@
           <div class="hero-copy">
             <h1 data-i18n="hero.title">Tu Garmin en los widgets del iPhone</h1>
             <div class="bands" aria-hidden="true"><i data-c="steps"></i><i data-c="kcal"></i><i data-c="int"></i></div>
-            <p class="lead" data-i18n="hero.lead">Garmin Connect no tiene widgets en iOS; este sí.</p>
+            <p class="lead" data-i18n="hero.lead">
+              Pasos, calorías, Body Battery, sueño y HRV en tu pantalla de inicio y de bloqueo.
+            </p>
             <a class="btn" href="#install" data-i18n="hero.cta">Instalar en 5 pasos</a>
             <p class="trust" data-i18n="hero.trust">
-              Gratis · proyecto independiente · conexión oficial de Garmin, sin servidor
+              Gratis · proyecto independiente, no afiliado a Garmin · usa la API oficial de Garmin, sin servidor
             </p>
           </div>
           <figure
@@ -255,7 +257,6 @@
                   </div>
                   <span class="w-foot"><span>⚡72 ☾84 HRV 58</span><span>Sync 18:32</span></span>
                 </div>
-                <figcaption data-i18n="widgets.medium.t">Mediano</figcaption>
               </figure>
 
               <figure class="w-card">
@@ -322,7 +323,6 @@
                   </div>
                   <span class="w-foot"><span></span><span>Sync 18:32</span></span>
                 </div>
-                <figcaption data-i18n="widgets.health.t">Mediano · vista de salud</figcaption>
               </figure>
             </div>
 
@@ -401,7 +401,6 @@
                   </div>
                   <span class="w-foot"><span></span><span>Sync 18:32</span></span>
                 </div>
-                <figcaption data-i18n="widgets.large.t">Grande</figcaption>
               </figure>
             </div>
 
@@ -456,7 +455,6 @@
                   <b class="c-int">27<span>/71 MIN</span></b>
                   <span class="w-foot">Sync 18:32</span>
                 </div>
-                <figcaption data-i18n="widgets.small.t">Pequeño</figcaption>
               </figure>
 
               <figure class="w-card">
@@ -521,66 +519,88 @@
                     </div>
                   </div>
                 </div>
-                <figcaption data-i18n="widgets.lock">Pantalla de bloqueo · en línea, circular y rectangular</figcaption>
               </figure>
             </div>
           </div>
+          <p class="grid-legend" data-i18n-html="widgets.legend">
+            En orden: mediano, mediano con la vista de salud, grande, pequeño y la pantalla de bloqueo (en línea,
+            circular y rectangular). La vista de salud se activa con el parámetro <code>salud</code> (<a href="#params"
+              >paso 5</a
+            >).
+          </p>
         </div>
       </section>
 
       <section id="how">
-        <div class="wrap">
-          <div class="privacy-band">
-            <div class="privacy-copy">
-              <h2 data-i18n="how.title">Tus datos no pasan por nadie más</h2>
-              <p data-i18n-html="how.lead">
-                El widget consulta directamente la
-                <a
-                  href="https://developer.garmin.com/gc-developer-program/personal/personal-api"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Personal API oficial de Garmin<span class="sr-only"> (se abre en una pestaña nueva)</span></a
-                >
-                desde tu iPhone: sin servidor intermedio y con tu clave guardada solo en el Keychain.
-              </p>
-              <p class="aside" data-i18n-html="how.more">
-                Lista completa de métricas en el
-                <a
-                  href="https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >README<span class="sr-only"> (se abre en una pestaña nueva)</span></a
-                >.
-              </p>
-            </div>
-            <ol class="flow-strip">
-              <li class="flow-node">
-                <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <div class="wrap privacy">
+          <h2 data-i18n="how.title">Tus datos no pasan por nadie más</h2>
+          <div class="privacy-copy">
+            <p data-i18n-html="how.lead">
+              El widget consulta directamente la
+              <a
+                href="https://developer.garmin.com/gc-developer-program/personal/personal-api"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Personal API oficial de Garmin<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+              >
+              desde tu iPhone: sin servidor intermedio y con tu clave guardada solo en el Keychain.
+            </p>
+            <p class="aside" data-i18n-html="how.more">
+              Lista completa de métricas en el
+              <a
+                href="https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api"
+                target="_blank"
+                rel="noopener noreferrer"
+                >README<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+              >.
+            </p>
+          </div>
+          <ol class="route" aria-label="Camino de tus datos" data-i18n-attr="aria-label: how.routeLabel">
+            <li class="stop">
+              <span class="stop-tile">
+                <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="6" y="5" width="12" height="14" rx="3" />
                   <path d="M9 2h6M9 22h6" />
                 </svg>
-                <strong data-i18n="how.watch">Tu reloj</strong>
-                <span data-i18n="how.watchD">Sincroniza por Bluetooth</span>
-              </li>
-              <li class="flow-arrow" aria-hidden="true">→</li>
-              <li class="flow-node">
-                <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true">
+              </span>
+              <strong data-i18n="how.watch">Tu reloj</strong>
+            </li>
+            <li class="leg">
+              <span class="leg-label" data-i18n="how.watchD">Sincroniza con la app Garmin Connect</span>
+              <span class="leg-lanes" aria-hidden="true"
+                ><i data-c="steps"></i><i data-c="kcal"></i><i data-c="int"></i></span
+              >
+            </li>
+            <li class="stop">
+              <span class="stop-tile">
+                <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 17h14a4 4 0 0 0 .5-7.97A6 6 0 0 0 8 7.5 4.5 4.5 0 0 0 5 17z" />
                 </svg>
-                <strong>Garmin Connect</strong>
-                <span data-i18n="how.connectD">Personal API oficial</span>
-              </li>
-              <li class="flow-arrow" aria-hidden="true">→</li>
-              <li class="flow-node flow-node-direct">
-                <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true">
+              </span>
+              <strong>Garmin Connect</strong>
+              <span data-i18n="how.connectD">Personal API oficial</span>
+            </li>
+            <li class="leg leg-direct">
+              <span class="leg-label" data-i18n="how.direct">Directo · sin servidor intermedio</span>
+              <span class="leg-lanes" aria-hidden="true"
+                ><i data-c="steps"></i><i data-c="kcal"></i><i data-c="int"></i></span
+              >
+              <span class="ghost" aria-hidden="true">
+                <svg viewBox="0 0 56 56" preserveAspectRatio="none" aria-hidden="true"><path d="M2 54 54 2" /></svg>
+                <s class="ghost-name" data-i18n="how.server">Servidor</s>
+              </span>
+            </li>
+            <li class="stop stop-end">
+              <span class="stop-tile">
+                <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="6" y="2" width="12" height="20" rx="2.5" />
                   <path d="M10 18h4" />
                 </svg>
-                <strong data-i18n="how.iphone">Tu iPhone</strong>
-                <span data-i18n="how.iphoneD">Directo · sin servidor</span>
-              </li>
-            </ol>
-          </div>
+              </span>
+              <strong data-i18n="how.iphone">Tu iPhone</strong>
+              <span data-i18n="how.iphoneD">Tu clave, solo en el Keychain</span>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -693,14 +713,18 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     href="https://connect.garmin.com/app/settings/personalApiToken"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Garmin Connect → Settings → Personal API Key<span class="sr-only">
+                    >Garmin Connect → Configuración (Settings) → Personal API Key<span class="sr-only">
                       (se abre en una pestaña nueva)</span
                     ></a
                   >
                   en Safari en el iPhone o en el navegador del ordenador. Acepta las condiciones, elige caducidad (<strong
                     >1 año</strong
                   >
-                  recomendado) y pulsa <kbd>Create</kbd>.
+                  recomendado) y pulsa <kbd>Crear</kbd> (<kbd>Create</kbd>).
+                </p>
+                <p data-i18n="install.s3.what">
+                  La clave es como una contraseña para que el widget lea tus datos de Garmin. Puedes borrarla en Garmin
+                  Connect cuando quieras.
                 </p>
                 <p class="note" data-i18n-html="install.s3.warn">
                   <strong>Solo se muestra una vez:</strong> cópiala y pégala en el paso 4 antes de copiar nada más. Si
@@ -740,7 +764,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     <strong>Script</strong> elige <strong>Garmin Health</strong>.
                   </li>
                 </ul>
-                <details class="param-details">
+                <details class="param-details" id="params">
                   <summary data-i18n="install.s5.paramTitle">
                     Opcional: personalizar objetivos, vista de salud o tema
                   </summary>

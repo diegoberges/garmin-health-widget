@@ -11,9 +11,9 @@
   },
   "hero": {
     "title": "Your Garmin in iPhone widgets",
-    "lead": "Garmin Connect has no iOS widgets; this does.",
+    "lead": "Garmin Connect has no iPhone widgets. This one does.",
     "cta": "Install in 5 steps",
-    "trust": "Free · official Garmin API · no server",
+    "trust": "Free · independent project · official Garmin connection, no server",
     "ringsLabel": "Example activity rings: 7,643 of 10,000 steps, 320 of 500 active calories and 27 of 71 intensity minutes today",
     "mockLabel": "Example Lock Screen with activity rings and progress bars for steps, active calories and intensity minutes"
   },
@@ -43,7 +43,7 @@
   },
   "widgets": {
     "title": "How it looks on your iPhone",
-    "lead": "Six sizes in one script: white, black, or automatic with your iPhone.",
+    "lead": "Six sizes in one script. By default it follows your iPhone's light or dark mode; preview both themes here.",
     "themeLabel": "Widget mockup theme",
     "themeBlack": "Black",
     "themeWhite": "White",
@@ -72,8 +72,8 @@
       "d": "Get it free from the <a href=\"https://apps.apple.com/app/scriptable/id1405459188\" target=\"_blank\" rel=\"noopener noreferrer\">App Store<span class=\"sr-only\"> (opens in a new tab)</span></a>."
     },
     "s2": {
-      "t": "Install the widget with this installer",
-      "d": "In Scriptable tap <kbd class=\"k k-plus\"><span>+</span></kbd>, paste this code and tap <kbd class=\"k k-run\"><span>run</span></kbd>. It downloads the widget from GitHub and saves it as <strong>Garmin Health</strong>. You can delete the installer afterwards.",
+      "t": "Paste the installer into Scriptable",
+      "d": "In Scriptable tap <kbd class=\"k k-plus\"><span>+</span></kbd>, paste this code and tap <kbd class=\"k k-run\"><span>run</span></kbd>. It only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>: it asks for no data or permissions. You can delete the installer afterwards.",
       "view": "View installer code",
       "next": "When you see <strong>Installed ✅</strong>, continue to step 3 to create your key.",
       "manual": "Prefer doing it by hand? Copy <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\" target=\"_blank\" rel=\"noopener noreferrer\">the full script<span class=\"sr-only\"> (opens in a new tab)</span></a> into a new script, or save it to <code>iCloud Drive/Scriptable/</code>."
@@ -90,6 +90,7 @@
     },
     "s5": {
       "t": "Add the widget",
+      "lead": "The one step you can't skip: at the end, under <strong>Script</strong>, choose <strong>Garmin Health</strong>. Otherwise the widget stays empty.",
       "home": "<strong>Home Screen:</strong> touch and hold an empty area → <kbd>Edit</kbd> → <kbd>Add Widget</kbd> (or <kbd>+</kbd> on iOS 16–17) → Scriptable → pick a size.",
       "lock": "<strong>Lock Screen:</strong> touch and hold the Lock Screen → <kbd>Customize</kbd> → <kbd>Lock Screen</kbd> → tap the widget area → Scriptable.",
       "pick": "Then tap the widget in edit mode (or touch and hold the widget → <kbd>Edit Widget</kbd>) and under <strong>Script</strong> choose <strong>Garmin Health</strong>.",
@@ -104,7 +105,7 @@
       "pThemeCode": "theme=white",
       "pTheme": "Fixes the widget theme: <code>white</code> or <code>black</code>."
     },
-    "req": "You need a Garmin watch that syncs with Garmin Connect and an iPhone on iOS 16 or later. Everything else is free and comes in these steps.",
+    "req": "You need a Garmin watch that syncs with Garmin Connect and an iPhone on iOS 16 or later. Everything else is free and covered in these steps.",
     "done": {
       "t": "Done",
       "d": "Your rings are on your iPhone. iOS decides when to refresh them; <em>Sync HH:MM</em> tells you the time of Garmin's latest data.",
@@ -140,6 +141,8 @@
     "title": "Troubleshooting",
     "symptom": "Symptom",
     "fix": "Fix",
+    "r0s": "The widget is empty or asks you to choose a script",
+    "r0": "The script isn't chosen yet. Touch and hold the widget → <kbd>Edit Widget</kbd> → under <strong>Script</strong> choose <strong>Garmin Health</strong>.",
     "r1s": "Key error (<code>Token HTTP 401</code>)",
     "r1": "The key expired or was deleted. Create a new one and use <em>Change key</em>.",
     "r2s": "Warning ⚠︎ or temporary error (<code>HTTP 5xx</code> / <code>504</code>)",
@@ -156,7 +159,7 @@
     "label": "Copy installer",
     "aria": "Copy the installer code",
     "ok": "Copied",
-    "fail": "Copy failed: select the code below",
+    "fail": "Couldn't copy: touch and hold the selected code and choose Copy",
     "done": "Copied"
   },
   "footer": {

@@ -13,7 +13,7 @@
     "title": "Tu Garmin en los widgets del iPhone",
     "lead": "Garmin Connect no tiene widgets en iOS; este sí.",
     "cta": "Instalar en 5 pasos",
-    "trust": "Gratis · API oficial de Garmin · sin servidor",
+    "trust": "Gratis · proyecto independiente · conexión oficial de Garmin, sin servidor",
     "ringsLabel": "Anillos de actividad de ejemplo: 7.643 de 10.000 pasos, 320 de 500 calorías activas y 27 de 71 minutos de intensidad hoy",
     "mockLabel": "Ejemplo de pantalla de bloqueo con anillos de actividad y barras de pasos, calorías activas y minutos de intensidad"
   },
@@ -43,7 +43,7 @@
   },
   "widgets": {
     "title": "Así queda en tu iPhone",
-    "lead": "Seis tamaños en un solo script: blanco, negro o automático según el modo de tu iPhone.",
+    "lead": "Seis tamaños en un solo script. Por defecto sigue el modo claro u oscuro de tu iPhone; aquí puedes ver los dos temas.",
     "themeLabel": "Tema de las maquetas",
     "themeBlack": "Negro",
     "themeWhite": "Blanco",
@@ -72,8 +72,8 @@
       "d": "Descárgala gratis de la <a href=\"https://apps.apple.com/app/scriptable/id1405459188\" target=\"_blank\" rel=\"noopener noreferrer\">App Store<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>."
     },
     "s2": {
-      "t": "Instala el widget con este instalador",
-      "d": "En Scriptable pulsa <kbd class=\"k k-plus\"><span>+</span></kbd>, pega este código y pulsa <kbd class=\"k k-run\"><span>ejecutar</span></kbd>. Descarga el widget desde GitHub y lo guarda como <strong>Garmin Health</strong>. Después puedes borrar el instalador.",
+      "t": "Pega el instalador en Scriptable",
+      "d": "En Scriptable pulsa <kbd class=\"k k-plus\"><span>+</span></kbd>, pega este código y pulsa <kbd class=\"k k-run\"><span>ejecutar</span></kbd>. Solo descarga el widget de este proyecto desde GitHub y lo guarda como <strong>Garmin Health</strong>: no pide datos ni permisos. Después puedes borrar el instalador.",
       "view": "Ver código del instalador",
       "next": "Cuando veas <strong>Instalado ✅</strong>, sigue al paso 3 para crear tu clave.",
       "manual": "¿Prefieres hacerlo a mano? Copia <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\" target=\"_blank\" rel=\"noopener noreferrer\">el script completo<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a> en un script nuevo, o guárdalo en <code>iCloud Drive/Scriptable/</code>."
@@ -90,6 +90,7 @@
     },
     "s5": {
       "t": "Añade el widget",
+      "lead": "El paso que no te puedes saltar: al final, en <strong>Script</strong> elige <strong>Garmin Health</strong>. Si no, el widget se queda vacío.",
       "home": "<strong>Pantalla de inicio:</strong> mantén pulsado un hueco → <kbd>Editar</kbd> → <kbd>Añadir widget</kbd> (o <kbd>+</kbd> en iOS 16–17) → Scriptable → elige el tamaño.",
       "lock": "<strong>Pantalla de bloqueo:</strong> mantén pulsada la pantalla de bloqueo → <kbd>Personalizar</kbd> → <kbd>Pantalla de bloqueo</kbd> → toca la zona de widgets → Scriptable.",
       "pick": "Después toca el widget en modo edición (o mantén pulsado el widget → <kbd>Editar widget</kbd>) y en <strong>Script</strong> elige <strong>Garmin Health</strong>.",
@@ -140,6 +141,8 @@
     "title": "Solución de problemas",
     "symptom": "Síntoma",
     "fix": "Solución",
+    "r0s": "El widget está vacío o te pide elegir un script",
+    "r0": "Falta elegir el script. Mantén pulsado el widget → <kbd>Editar widget</kbd> → en <strong>Script</strong> elige <strong>Garmin Health</strong>.",
     "r1s": "Error de clave (<code>Token HTTP 401</code>)",
     "r1": "La clave ha caducado o se ha borrado. Crea una nueva y usa <em>Cambiar clave</em>.",
     "r2s": "Aviso ⚠︎ o fallo temporal (<code>HTTP 5xx</code> / <code>504</code>)",
@@ -156,7 +159,7 @@
     "label": "Copiar instalador",
     "aria": "Copiar el código del instalador",
     "ok": "Copiado",
-    "fail": "No se pudo copiar: selecciona el código de abajo",
+    "fail": "No se pudo copiar: mantén pulsado el código seleccionado y elige Copiar",
     "done": "Copiado"
   },
   "footer": {

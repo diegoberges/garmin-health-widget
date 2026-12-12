@@ -217,6 +217,21 @@ describe("install steps", () => {
     for (const el of document.querySelectorAll(".progress")) expect(el.style.getPropertyValue("--v")).toBe("60");
     expect(document.querySelector(".step-bar [data-step-title]").textContent).toBe(dicts.en.install.s3.t);
   });
+
+  it("goes back to step 1 when the list is scrolled back below the reading band", async () => {
+    await loadSite();
+    const steps = [...document.querySelectorAll(".steps > li")];
+    observed.callback([{ target: steps[4], isIntersecting: true }]);
+    expect(steps[4].getAttribute("aria-current")).toBe("step");
+    // Still inside the list (first step above the band): keep the last step read.
+    steps[0].getBoundingClientRect = () => ({ top: -500 });
+    observed.callback([{ target: steps[4], isIntersecting: false }]);
+    expect(steps[4].getAttribute("aria-current")).toBe("step");
+    steps[0].getBoundingClientRect = () => ({ top: innerHeight });
+    observed.callback([{ target: steps[0], isIntersecting: false }]);
+    expect(steps[0].getAttribute("aria-current")).toBe("step");
+    for (const el of document.querySelectorAll("[data-step-num]")) expect(el.textContent).toBe("1");
+  });
 });
 
 describe("copy button", () => {
@@ -260,6 +275,11 @@ describe("copy button", () => {
     expect(button().textContent).toBe(dicts.en.copy.label);
     expect(tip().textContent).toBe(dicts.en.copy.fail);
     expect(details.hasAttribute("open")).toBe(true);
+    // The code is left selected, so copying by hand is one long-press away.
+    expect(getSelection().toString().trim()).toBe(document.getElementById("installer").textContent.trim());
+    await vi.advanceTimersByTimeAsync(8000);
+    expect(button().hasAttribute("data-failed")).toBe(false);
+    expect(tip().textContent).toBe("");
   });
 
   it("changes the announcement when the same result repeats, so screen readers read it again", async () => {
@@ -305,9 +325,27 @@ describe("copy button", () => {
 });
 
 describe("troubleshooting hash", () => {
+  const trouble = () => document.getElementById("trouble");
+
   it("opens #trouble automatically when linked directly", async () => {
     await loadSite({ path: "/es#trouble" });
-    expect(document.getElementById("trouble").hasAttribute("open")).toBe(true);
+    expect(trouble().hasAttribute("open")).toBe(true);
+  });
+
+  it("opens it again from the link after it was closed, even with #trouble already in the address", async () => {
+    await loadSite({ path: "/es#trouble" });
+    trouble().open = false;
+    document.querySelector('.done a[href="#trouble"]').click();
+    expect(trouble().open).toBe(true);
+  });
+
+  it("opens it when the address changes to #trouble and leaves other links alone", async () => {
+    await loadSite({ path: "/es" });
+    document.querySelector('a[href="#install"]').click();
+    expect(trouble().open).toBe(false);
+    window.happyDOM.setURL("https://garmin-health-widget.vercel.app/es#trouble");
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    expect(trouble().open).toBe(true);
   });
 });
 
@@ -360,6 +398,8 @@ describe("done closing rings", () => {
     try {
       await loadSite({ path: "/es" });
       const done = document.querySelector(".done");
+      // The rings wait empty until they draw, instead of showing full first.
+      expect(done.hasAttribute("data-draw")).toBe(true);
       expect(done.classList.contains("is-drawn")).toBe(false);
       doneCb([{ isIntersecting: false }]);
       expect(done.classList.contains("is-drawn")).toBe(false);
@@ -368,5 +408,15 @@ describe("done closing rings", () => {
     } finally {
       vi.stubGlobal("IntersectionObserver", RealIO);
     }
+  });
+});
+
+describe("troubleshooting table", () => {
+  it("covers a widget added without choosing the script, in both languages", () => {
+    for (const dict of Object.values(dicts)) {
+      expect(dict.trouble.r0s).toBeTruthy();
+      expect(dict.trouble.r0).toContain("Garmin Health");
+    }
+    expect(html).toContain('data-i18n-html="trouble.r0s"');
   });
 });

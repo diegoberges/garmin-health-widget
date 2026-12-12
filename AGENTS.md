@@ -71,8 +71,6 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
 - Reglas desactivadas:
   - `web/index.html`: `useSemanticElements` (el acordeón de la FAQ es un `div role="group"`).
   - CSS: `noDescendingSpecificity` (4 reglas; reordenarlas puede cambiar la cascada).
-  - CSS: las líneas con línea de tiempo de scroll con nombre (`--steps`) llevan `biome-ignore noMissingVarFunction`:
-    Biome las confunde con propiedades personalizadas sin `var()`.
 - **Cuidado con `biome lint --write --unsafe`:** `useMathMinMax` convierte comparaciones de strings en
   `Math.min(...)` y devuelve `NaN` (pasó con las fechas `yyyy-MM-dd` de `fetchData`, ahora con `biome-ignore`).
   Revisa el diff de cualquier autofix inseguro.

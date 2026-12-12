@@ -58,7 +58,9 @@
             <div class="bands" aria-hidden="true"><i data-c="steps"></i><i data-c="kcal"></i><i data-c="int"></i></div>
             <p class="lead" data-i18n="hero.lead">Garmin Connect no tiene widgets en iOS; este sí.</p>
             <a class="btn" href="#install" data-i18n="hero.cta">Instalar en 5 pasos</a>
-            <p class="trust" data-i18n="hero.trust">Gratis · API oficial de Garmin · sin servidor</p>
+            <p class="trust" data-i18n="hero.trust">
+              Gratis · proyecto independiente · conexión oficial de Garmin, sin servidor
+            </p>
           </div>
           <figure
             class="hero-figure"
@@ -206,7 +208,8 @@
             <div>
               <h2 data-i18n="widgets.title">Así queda en tu iPhone</h2>
               <p class="section-lead" data-i18n="widgets.lead">
-                Seis tamaños en un solo script: blanco, negro o automático según el modo de tu iPhone.
+                Seis tamaños en un solo script. Por defecto sigue el modo claro u oscuro de tu iPhone; aquí puedes ver
+                los dos temas.
               </p>
             </div>
             <div
@@ -625,11 +628,12 @@
                 </p>
               </li>
               <li>
-                <h3 data-i18n="install.s2.t">Instala el widget con este instalador</h3>
+                <h3 data-i18n="install.s2.t">Pega el instalador en Scriptable</h3>
                 <p data-i18n-html="install.s2.d">
                   En Scriptable pulsa <kbd class="k k-plus"><span>+</span></kbd>, pega este código y pulsa
-                  <kbd class="k k-run"><span>ejecutar</span></kbd>. Descarga el widget desde GitHub y lo guarda como
-                  <strong>Garmin Health</strong>. Después puedes borrar el instalador.
+                  <kbd class="k k-run"><span>ejecutar</span></kbd>. Solo descarga el widget de este proyecto desde
+                  GitHub y lo guarda como <strong>Garmin Health</strong>: no pide datos ni permisos. Después puedes
+                  borrar el instalador.
                 </p>
                 <div class="code">
                   <div class="code-bar">
@@ -718,6 +722,10 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
               </li>
               <li>
                 <h3 data-i18n="install.s5.t">Añade el widget</h3>
+                <p data-i18n-html="install.s5.lead">
+                  El paso que no te puedes saltar: al final, en <strong>Script</strong> elige
+                  <strong>Garmin Health</strong>. Si no, el widget se queda vacío.
+                </p>
                 <ul>
                   <li data-i18n-html="install.s5.home">
                     <strong>Pantalla de inicio:</strong> mantén pulsado un hueco → <kbd>Editar</kbd> →
@@ -881,6 +889,13 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     </tr>
                   </thead>
                   <tbody>
+                    <tr>
+                      <td data-i18n-html="trouble.r0s">El widget está vacío o te pide elegir un script</td>
+                      <td data-i18n-html="trouble.r0">
+                        Falta elegir el script. Mantén pulsado el widget → <kbd>Editar widget</kbd> → en
+                        <strong>Script</strong> elige <strong>Garmin Health</strong>.
+                      </td>
+                    </tr>
                     <tr>
                       <td data-i18n-html="trouble.r1s">Error de clave (<code>Token HTTP 401</code>)</td>
                       <td data-i18n-html="trouble.r1">

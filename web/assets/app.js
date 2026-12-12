@@ -73,13 +73,19 @@ if (devicesRail && themeTabs.length) {
   });
 }
 
-// ---------- FAQ: auto-open #trouble when linked directly ----------
+// ---------- FAQ: links to a collapsed section open it ----------
 
-function openHashTarget() {
-  if (location.hash === "#trouble") document.getElementById("trouble")?.setAttribute("open", "");
+function openDetails(hash) {
+  const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+  if (target instanceof HTMLDetailsElement) target.open = true;
 }
-openHashTarget();
-window.addEventListener("hashchange", openHashTarget);
+openDetails(location.hash);
+window.addEventListener("hashchange", () => openDetails(location.hash));
+// A click on a link to the hash already in the address bar fires no hashchange: open it before the browser scrolls.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link) openDetails(link.hash);
+});
 
 // ---------- Install: which step you are on ----------
 
@@ -108,6 +114,8 @@ if (steps.length && "IntersectionObserver" in window) {
     (entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).map((entry) => steps.indexOf(entry.target));
       if (visible.length) markStep(Math.min(...visible));
+      // Back above the list: start again at step 1 instead of keeping the last step read.
+      else if (steps[0].getBoundingClientRect().top > innerHeight * 0.15) markStep(0);
     },
     { rootMargin: "-15% 0px -75% 0px" },
   );
@@ -116,6 +124,8 @@ if (steps.length && "IntersectionObserver" in window) {
 
 const doneBlock = document.querySelector(".done");
 if (doneBlock && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // The rings wait empty (CSS) so they draw once instead of showing full first.
+  doneBlock.dataset.draw = "";
   const doneObserver = new IntersectionObserver(
     (entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
@@ -145,14 +155,18 @@ function report(button, ok) {
   button.setAttribute(ok ? "data-copied" : "data-failed", "");
   button.textContent = ok ? t("copy.done") : t("copy.label");
   requestAnimationFrame(() => (tip.textContent = message));
-  if (!ok) return;
+  // A failure stays long enough to follow its instruction; the next attempt clears it at once.
   timers.set(
     button,
-    setTimeout(() => {
-      button.removeAttribute("data-copied");
-      button.textContent = t("copy.label");
-      tip.textContent = "";
-    }, 2000),
+    setTimeout(
+      () => {
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        button.textContent = t("copy.label");
+        tip.textContent = "";
+      },
+      ok ? 2000 : 10000,
+    ),
   );
 }
 
@@ -164,6 +178,8 @@ async function copy(button, target) {
     report(button, true);
   } catch {
     target.closest("details")?.setAttribute("open", "");
+    // Select the code so copying by hand is one long-press away.
+    getSelection()?.selectAllChildren(target);
     report(button, false);
   }
 }

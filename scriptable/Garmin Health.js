@@ -22,7 +22,7 @@ const TOKEN_ID = "garmin_health_token";
 const CACHE_FILE = "garmin-health-cache.json";
 const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
-const VERSION = "2.4.0";
+const VERSION = "2.4.1";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 

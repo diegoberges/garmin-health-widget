@@ -7,7 +7,7 @@
   "nav": {
     "label": "Main",
     "install": "Install",
-    "faq": "FAQ"
+    "faq": "Help"
   },
   "hero": {
     "title": "Your Garmin in iPhone widgets",
@@ -51,7 +51,8 @@
     "mediumLabel": "Example medium widget: activity rings, 7,643 of 10,000 steps, 320 of 500 active calories and 27 of 71 intensity minutes today",
     "healthLabel": "Example health view: Body Battery 72, sleep 84 over 7 h 32 min, HRV 58 ms balanced, resting 52 bpm and stress 31",
     "largeLabel": "Example large widget: activity rings, today's Body Battery chart (now 72), sleep 84, HRV 58 ms, resting 52 bpm, stress 31, 8 of 10 floors, 5.8 km, 2,140 total kcal, SpO2 96% and 14 breaths per minute",
-    "legend": "In order: medium, medium with the health view, large, small and the Lock Screen (inline, circular and rectangular). The health view is turned on with the <code>health</code> parameter (<a href=\"#params\">step 5</a>)."
+    "legend": "In order: medium, medium with the health view, large, small and the Lock Screen (inline, circular and rectangular). The health view is turned on with the <code>health</code> parameter (<a href=\"#params\">step 5</a>). The daily intensity goal is your weekly Garmin goal ÷ 7 (500 ÷ 7 ≈ 71 min), and +54 / −76 is what your Body Battery has charged and drained today.",
+    "themeAuto": "By default, automatic with your iPhone"
   },
   "install": {
     "title": "Install it in 5 steps",
@@ -61,13 +62,15 @@
     },
     "s2": {
       "t": "Paste the installer into Scriptable",
-      "d": "In Scriptable tap <kbd class=\"k k-plus\"><span>+</span></kbd>, paste this code and tap <kbd class=\"k k-run\"><span>run</span></kbd>. It only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>: it asks for no data or permissions. You can delete the installer afterwards.",
+      "d": "First, copy the installer:",
       "view": "View installer code",
       "next": "When you see <strong>Installed ✅</strong>, continue to step 3 to create your key.",
-      "manual": "Prefer doing it by hand? Copy <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\" target=\"_blank\" rel=\"noopener noreferrer\">the full script<span class=\"sr-only\"> (opens in a new tab)</span></a> into a new script, or save it to <code>iCloud Drive/Scriptable/</code>."
+      "manual": "Prefer doing it by hand? Copy <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\" target=\"_blank\" rel=\"noopener noreferrer\">the full script<span class=\"sr-only\"> (opens in a new tab)</span></a> into a new script, or save it to <code>iCloud Drive/Scriptable/</code>.",
+      "paste": "Then open Scriptable, tap <kbd class=\"k k-plus\"><span>+</span></kbd>, paste the code and tap <kbd class=\"k k-run\"><span>run</span></kbd>.",
+      "safe": "It only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>: it asks for no data or permissions. You can delete the installer afterwards."
     },
     "s3": {
-      "t": "Create your Garmin Personal API Key",
+      "t": "Create your Garmin key (Personal API Key)",
       "d": "Open <a href=\"https://connect.garmin.com/app/settings/personalApiToken\" target=\"_blank\" rel=\"noopener noreferrer\">Garmin Connect → Settings → Personal API Key<span class=\"sr-only\"> (opens in a new tab)</span></a> in Safari on your iPhone or in a browser on your computer. Accept the terms, choose an expiration (<strong>1 year</strong> recommended) and tap <kbd>Create</kbd>.",
       "what": "The key works like a password that lets the widget read your Garmin data. You can delete it in Garmin Connect at any time.",
       "warn": "<strong>It is shown only once:</strong> copy it and paste it in step 4 before you copy anything else. If you create it on your computer, send it to your iPhone (AirDrop, Notes or the Passwords app). If you lose it, create another one."
@@ -75,11 +78,11 @@
     "s4": {
       "t": "Add your key",
       "d": "Open <strong>Garmin Health</strong> in Scriptable and tap <kbd class=\"k k-run\"><span>run</span></kbd>. Paste your key: it is stored in the <strong>iPhone Keychain</strong>, not in the script.",
-      "menu": "The menu lets you preview each size, view the data as JSON, change the key or check for updates."
+      "menu": "The menu lets you preview each size, see all the data it receives, change the key or check for updates."
     },
     "s5": {
       "t": "Add the widget",
-      "lead": "The one step you can't skip: at the end, under <strong>Script</strong>, choose <strong>Garmin Health</strong>. Otherwise the widget stays empty.",
+      "lead": "Don't skip the last point: if you don't choose the script, the widget stays empty. Still empty? <a href=\"#trouble\">Troubleshooting</a>.",
       "home": "<strong>Home Screen:</strong> touch and hold an empty area → <kbd>Edit</kbd> → <kbd>Add Widget</kbd> (or <kbd>+</kbd> on iOS 16–17) → Scriptable → pick a size.",
       "lock": "<strong>Lock Screen:</strong> touch and hold the Lock Screen → <kbd>Customize</kbd> → <kbd>Lock Screen</kbd> → tap the widget area → Scriptable.",
       "pick": "Then tap the widget in edit mode (or touch and hold the widget → <kbd>Edit Widget</kbd>) and under <strong>Script</strong> choose <strong>Garmin Health</strong>.",
@@ -101,7 +104,10 @@
       "help": "Something not working? <a href=\"#trouble\">See troubleshooting</a>."
     },
     "step": "Step",
-    "of": "of 5"
+    "of": "of 5",
+    "handoffT": "Open it on your iPhone",
+    "handoffD": "Point the camera at the code or type <b>garmin-health-widget.vercel.app</b> in Safari. You can create the key in step 3 on this computer.",
+    "handoffQr": "QR code with this site's address"
   },
   "how": {
     "title": "Your data goes through no one else",
@@ -147,7 +153,7 @@
     "r5": "No key saved yet. Run Garmin Health in Scriptable and paste it."
   },
   "copy": {
-    "file": "Installer · install.js",
+    "file": "Installer",
     "label": "Copy installer",
     "aria": "Copy the installer code",
     "ok": "Copied",

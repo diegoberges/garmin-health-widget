@@ -44,7 +44,7 @@
           </svg><span>Garmin Health<span class="brand-tail"> Widget</span></span></a
         >
         <a class="nav-install" href="#install" data-i18n="nav.install">Instalar</a>
-        <a href="#faq" data-i18n="nav.faq">Preguntas</a>
+        <a href="#faq" data-i18n="nav.faq">Ayuda</a>
         <a class="hide-sm" href="https://github.com/diegoberges/garmin-health-widget">GitHub</a>
         <a class="lang-switch" href="/en">EN</a>
       </nav>
@@ -226,6 +226,7 @@
               <button type="button" class="theme-tab" data-theme="white" aria-pressed="false">
                 <i class="swatch swatch-white" aria-hidden="true"></i><span data-i18n="widgets.themeWhite">Blanco</span>
               </button>
+              <p class="theme-hint" data-i18n="widgets.themeAuto">Por defecto, automático según tu iPhone</p>
             </div>
           </div>
 
@@ -526,7 +527,8 @@
             En orden: mediano, mediano con la vista de salud, grande, pequeño y la pantalla de bloqueo (en línea,
             circular y rectangular). La vista de salud se activa con el parámetro <code>salud</code> (<a href="#params"
               >paso 5</a
-            >).
+            >). El objetivo diario de intensidad es tu objetivo semanal de Garmin ÷ 7 (500 ÷ 7 ≈ 71 min), y +54 / −76 es
+            lo que tu Body Battery ha cargado y gastado hoy.
           </p>
         </div>
       </section>
@@ -543,7 +545,7 @@
                 rel="noopener noreferrer"
                 >Personal API oficial de Garmin<span class="sr-only"> (se abre en una pestaña nueva)</span></a
               >
-              desde tu iPhone: sin servidor intermedio y con tu clave guardada solo en el Keychain.
+              desde tu iPhone: sin servidor intermedio y con tu clave guardada solo en el llavero (Keychain) del iPhone.
             </p>
             <p class="aside" data-i18n-html="how.more">
               Lista completa de métricas en el
@@ -598,7 +600,7 @@
                 </svg>
               </span>
               <strong data-i18n="how.iphone">Tu iPhone</strong>
-              <span data-i18n="how.iphoneD">Tu clave, solo en el Keychain</span>
+              <span data-i18n="how.iphoneD">Tu clave, solo en el llavero del iPhone</span>
             </li>
           </ol>
         </div>
@@ -612,6 +614,23 @@
               Necesitas un reloj Garmin que sincronice con Garmin Connect y un iPhone con iOS 16 o superior. Lo demás es
               gratis y lo instalas en estos pasos.
             </p>
+            <div class="handoff">
+              <img
+                class="handoff-qr"
+                src="assets/qr.svg"
+                width="104"
+                height="104"
+                alt="Código QR con la dirección de esta web"
+                data-i18n-attr="alt: install.handoffQr"
+              >
+              <p>
+                <strong data-i18n="install.handoffT">Ábrelo en tu iPhone</strong>
+                <span data-i18n-html="install.handoffD"
+                  >Apunta la cámara al código o escribe <b>garmin-health-widget.vercel.app</b> en Safari. La clave del
+                  paso 3 puedes crearla en este ordenador.</span
+                >
+              </p>
+            </div>
             <div class="step-now" aria-hidden="true">
               <div class="step-ring">
                 <svg class="progress" viewBox="0 0 100 100" aria-hidden="true">
@@ -649,15 +668,10 @@
               </li>
               <li>
                 <h3 data-i18n="install.s2.t">Pega el instalador en Scriptable</h3>
-                <p data-i18n-html="install.s2.d">
-                  En Scriptable pulsa <kbd class="k k-plus"><span>+</span></kbd>, pega este código y pulsa
-                  <kbd class="k k-run"><span>ejecutar</span></kbd>. Solo descarga el widget de este proyecto desde
-                  GitHub y lo guarda como <strong>Garmin Health</strong>: no pide datos ni permisos. Después puedes
-                  borrar el instalador.
-                </p>
+                <p data-i18n-html="install.s2.d">Primero copia el instalador:</p>
                 <div class="code">
                   <div class="code-bar">
-                    <span data-i18n="copy.file">Instalador · install.js</span>
+                    <span data-i18n="copy.file">Instalador</span>
                     <span class="copy">
                       <button
                         type="button"
@@ -685,12 +699,20 @@ fm.<span class="t-f">writeString</span>(fm.<span class="t-f">joinPath</span>(fm.
 <span class="t-k">const</span> es = <span class="t-b">String</span>(<span class="t-b">Device</span>.<span class="t-f">language</span>()).<span class="t-f">toLowerCase</span>().<span class="t-f">startsWith</span>(<span class="t-s">"es"</span>);
 a.title = es ? <span class="t-s">"Instalado ✅"</span> : <span class="t-s">"Installed ✅"</span>;
 a.message = es
-  ? <span class="t-s">"Crea tu API key en Garmin Connect (paso 3) y luego abre «Garmin Health» con ▶️."</span>
-  : <span class="t-s">"Create your Garmin Connect API key (step 3), then open “Garmin Health” and tap ▶️."</span>;
+  ? <span class="t-s">"Crea tu clave en Garmin Connect (paso 3) y luego abre «Garmin Health» con ▶️."</span>
+  : <span class="t-s">"Create your key in Garmin Connect (step 3), then open “Garmin Health” and tap ▶️."</span>;
 a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
 <span class="t-k">await</span> a.<span class="t-f">present</span>();</code></pre>
                   </details>
                 </div>
+                <p data-i18n-html="install.s2.paste">
+                  Luego abre Scriptable, pulsa <kbd class="k k-plus"><span>+</span></kbd>, pega el código y pulsa
+                  <kbd class="k k-run"><span>ejecutar</span></kbd>.
+                </p>
+                <p class="aside" data-i18n-html="install.s2.safe">
+                  Solo descarga el widget de este proyecto desde GitHub y lo guarda como <strong>Garmin Health</strong>:
+                  no pide datos ni permisos. Después puedes borrar el instalador.
+                </p>
                 <p data-i18n-html="install.s2.next">
                   Cuando veas <strong>Instalado ✅</strong>, sigue al paso 3 para crear tu clave.
                 </p>
@@ -706,7 +728,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 </p>
               </li>
               <li>
-                <h3 data-i18n="install.s3.t">Crea tu Personal API Key de Garmin</h3>
+                <h3 data-i18n="install.s3.t">Crea tu clave de Garmin (Personal API Key)</h3>
                 <p data-i18n-html="install.s3.d">
                   Abre
                   <a
@@ -737,18 +759,18 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 <p data-i18n-html="install.s4.d">
                   Abre <strong>Garmin Health</strong> en Scriptable y pulsa
                   <kbd class="k k-run"><span>ejecutar</span></kbd>. Pega la clave: se guarda en el
-                  <strong>Keychain del iPhone</strong>, no en el script.
+                  <strong>llavero (Keychain) del iPhone</strong>, no en el script.
                 </p>
                 <p class="aside" data-i18n="install.s4.menu">
-                  En el menú puedes ver la vista previa de cada tamaño, consultar los datos en JSON, cambiar la clave o
-                  buscar actualizaciones.
+                  En el menú puedes ver la vista previa de cada tamaño, ver todos los datos que recibe, cambiar la clave
+                  o buscar actualizaciones.
                 </p>
               </li>
               <li>
                 <h3 data-i18n="install.s5.t">Añade el widget</h3>
                 <p data-i18n-html="install.s5.lead">
-                  El paso que no te puedes saltar: al final, en <strong>Script</strong> elige
-                  <strong>Garmin Health</strong>. Si no, el widget se queda vacío.
+                  No te saltes el último punto: si no eliges el script, el widget se queda vacío. ¿Sigue vacío?
+                  <a href="#trouble">Solución de problemas</a>.
                 </p>
                 <ul>
                   <li data-i18n-html="install.s5.home">
@@ -876,9 +898,9 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
             <details>
               <summary data-i18n="faq.q2">¿Dónde se guarda mi clave? ¿Es seguro?</summary>
               <p data-i18n-html="faq.a2">
-                En el Keychain del iPhone, a través de Scriptable. Nunca está en el código ni sale de tu iPhone salvo
-                hacia Garmin. Si caduca o quieres revocarla, bórrala en Garmin Connect y pon una nueva desde
-                <em>Cambiar clave</em>.
+                En el llavero (Keychain) del iPhone, a través de Scriptable. Nunca está en el código ni sale de tu
+                iPhone salvo hacia Garmin. Si caduca o quieres revocarla, bórrala en Garmin Connect y pon una nueva
+                desde <em>Cambiar clave</em>.
               </p>
             </details>
             <details>

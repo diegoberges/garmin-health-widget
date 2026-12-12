@@ -210,7 +210,7 @@ describe("install steps", () => {
       { target: steps[1], isIntersecting: false },
       { target: steps[2], isIntersecting: true },
     ]);
-    expect(steps.map((li) => li.className)).toEqual(["is-done", "is-done", "is-current", "", ""]);
+    expect(steps.map((li) => li.className)).toEqual(["", "", "is-current", "", ""]);
     expect(steps[2].getAttribute("aria-current")).toBe("step");
     expect(steps[0].hasAttribute("aria-current")).toBe(false);
     for (const el of document.querySelectorAll("[data-step-num]")) expect(el.textContent).toBe("3");

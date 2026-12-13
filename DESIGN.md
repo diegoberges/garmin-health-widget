@@ -190,7 +190,7 @@ Density is generous and rhythmic: every section is a whole number of grid module
 - A visible 48px grid as the layout module; sections are 2 (phone) or 3 (desktop) modules of padding.
 - The normal-range band (a green-tinted strip with an ink line running through it) is the page's motif: one module tall across the hero, on the legs of the data route and, thin, on the footer.
 - The hero figure is fourteen days of steps: grey bars, the days that met the goal in muted green, today inside its goal-high slot.
-- Square controls (2px), rectangular lemon action with navy text, no shadows, no gradients outside the widget tile and the lock-screen wallpaper.
+- Square controls (2px), rectangular lemon action with navy text, no shadows, no gradients outside the widget tile.
 - The widget's palettes are a contract with the script, recorded below.
 
 ## Colors
@@ -222,7 +222,7 @@ The page is near-black with light ink; colour comes only from status (green, amb
 
 - **Choice:** the parameter `tema=blanco|negro` (or `theme=white|black`) fixes a theme. Without it the widget follows iOS light/dark: text, background and chips through `Color.dynamic`.
 - **Drawn images in the automatic theme:** charts are images and cannot switch with the system, so `AUTO_DRAWN` draws them in a grey that reads on both grounds (line #8a94a6, plot and bars in it at 14 % and 38 %, met #3a9d68, good #22a95c, bad #d48a00).
-- **Lock Screen:** white only; iOS tints it.
+- **Lock Screen:** the widget draws white and iOS tints it; the web mockup puts it on the same tile as the others so every mockup shares one background.
 
 ### Named Rules
 **The Status-Only Rule.** Colour says whether a value matters, never which metric it is. Green = in range, good deviation or goal met; amber = worth a look; everything else is ink, muted ink or grey. The arrow and the word give the direction. No blue for steps, orange for calories or any per-metric hue, on the page or in the widget.
@@ -277,7 +277,7 @@ None. The system is flat: no drop shadows, no glow, no blur, no gradients on the
 
 Square by default. Controls take 2px corners (buttons, nav links, focus ring); inline code and keys 3px. Step markers (44px) are squares drawn with a 3px inset stroke, joined by a 2px line that ends at the last marker. Rounded forms belong only to the objects being depicted: widget mockups (22px tiles, 5px chart plots, 3px chips) and the lock-screen card; and the big "Listo" check, which is the widget's chip.
 
-Rings remain only in the install progress ring and on the Lock Screen mockup (white, as iOS tints them): SVG circles with `pathLength="100"`, square arc ends, filling clockwise from the top. The brand mark is a tiny bar chart: two grey bars rising to a green one, the day the goal was met; the favicon puts it on the widget's black ground.
+Rings remain only in the install progress ring and on the Lock Screen mockup (in the tile's ink, on the same tile as every other mockup): SVG circles with `pathLength="100"`, square arc ends, filling clockwise from the top. The brand mark is a tiny bar chart: two grey bars rising to a green one, the day the goal was met; the favicon puts it on the widget's black ground.
 
 ## Components
 
@@ -315,7 +315,7 @@ Rings remain only in the install progress ring and on the Lock Screen mockup (wh
 - Widgets sit at their iOS point sizes (170, 364 × 170, 364 × 382) and copy what the script draws, element for element: header (symbol, name, sync time at the right), the figure in bold mono, the status chip, and the charts as inline SVG at the script's pixel sizes (sparklines with the normal band, daily bars with the dashed goal and today's slot, the cumulative week, the Body Battery curve, progress bars). Chart parts are classes (`d-plot`, `d-band`, `d-line`, `d-bar`, `d-met`…) coloured by the `--d-*` tokens, so the theme preview recolours them.
 - The sample data are the proposal's: 7.643 steps of 10.000, 320 of 500 kcal, 190 of 500 weekly minutes (27 today), Body Battery 72, resting 49 (low, green), stress 45 (high, amber). Values that change with the language (separators, words) carry i18n keys.
 - Below 404px the medium and large tiles, the pairs of small ones and the lock card scale as a whole with `zoom` (0.92, 0.76 below 360px) instead of squeezing their contents.
-- **Theme preview:** two square buttons (Negro / Blanco, `aria-pressed`; the section lead says the default follows iOS), sticky at the top on phones (below 880px), set `data-widget-theme` on the grid; it recolours the Home Screen tiles, not the lock card.
+- **Theme preview:** two square buttons (Negro / Blanco, `aria-pressed`; the section lead says the default follows iOS), sticky at the top on phones (below 880px), set `data-widget-theme` on the grid; it recolours every tile, the lock card included: all mockups share one tile background.
 
 ### Motion
 - Ease-out `cubic-bezier(0.16, 1, 0.3, 1)` throughout; nothing re-animates.
@@ -327,7 +327,7 @@ Rings remain only in the install progress ring and on the Lock Screen mockup (wh
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every page colour on a `:root` custom property; literal colours stay inside the lock-screen wallpaper and the theme swatches.
+- **Do** put every page colour on a `:root` custom property; literal colours stay inside the theme swatches.
 - **Do** use colour for status only: green in range or done, amber worth a look, grey and ink for the rest.
 - **Do** mirror any change to the widget's `THEMES` or `AUTO_DRAWN` in the widget tokens here and the mockup tokens in `site.css`.
 - **Do** count vertical space in 48px modules and keep the grid visible.
@@ -340,7 +340,7 @@ Rings remain only in the install progress ring and on the Lock Screen mockup (wh
 - **Don't** add shadows, glows or blur; depth is planes of colour and 1px inset hairlines.
 - **Don't** use lemon in a chart, a band or as a figure colour.
 - **Don't** add a second typeface; the system faces stay inside widget mockups and mono inside code.
-- **Don't** add gradients outside the widget tile and the lock-screen wallpaper.
+- **Don't** add gradients outside the widget tile.
 - **Don't** round controls beyond 2-3px; rounded corners belong to the depicted widgets and phone.
 - **Don't** add a light theme or theme switch to the website; the themes belong to the widget (the preview recolours only its mockups).
 - **Don't** use Garmin's logo, colours or brand marks.

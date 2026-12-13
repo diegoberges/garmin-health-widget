@@ -279,10 +279,11 @@ circle.track {
   stroke: var(--track);
 }
 /* Closed ring: the track is a plain circle, the arc fills it from 12 o'clock, clockwise, with square ends.
-   A dash slightly longer than the circle leaves no seam at the top when it is full. */
+   A dash slightly longer than the circle leaves no seam at the top when it is full.
+   It follows the current step (--v, set by app.js), like the number inside it. */
 .progress .arc {
   stroke-dasharray: 101 200;
-  stroke-dashoffset: calc(100 - var(--v));
+  stroke-dashoffset: calc(100 - var(--v, 100));
   transform: rotate(-90deg);
   transform-origin: 50% 50%;
 }
@@ -1160,13 +1161,6 @@ header.nav a.lang-switch {
   color: var(--muted);
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.progress circle {
-  fill: none;
-}
-/* The ring follows the current step (--v, set by app.js), like the number inside it */
-.progress .arc {
-  stroke-dashoffset: calc(100 - var(--v, 100));
 }
 .steps {
   counter-reset: step;

@@ -73,13 +73,14 @@
               nadie
             </p>
           </div>
-          <figure
-            class="hero-figure"
-            role="img"
-            aria-label="Pasos de ejemplo de los últimos 14 días: en verde, los 5 días con el objetivo de 10.000 cumplido; hoy, 7.643"
-            data-i18n-attr="aria-label: hero.chartLabel"
-          >
-            <svg class="hero-chart" viewBox="0 0 420 300" aria-hidden="true">
+          <figure class="hero-figure">
+            <svg
+              class="hero-chart"
+              viewBox="0 0 420 300"
+              role="img"
+              aria-label="Pasos de ejemplo de los últimos 14 días: en verde, los 5 días con el objetivo de 10.000 cumplido; hoy, 7.643"
+              data-i18n-attr="aria-label: hero.chartLabel"
+            >
               <path class="h-goal" d="M0 69.2H420" />
               <rect class="h-bar" x="5.7" y="110.8" width="18.6" height="189.2" style="--i: 0;" />
               <rect class="h-bar h-met" x="35.7" y="60" width="18.6" height="240" style="--i: 1;" />
@@ -196,12 +197,11 @@
             <div class="w-col">
               <h3 class="w-group" data-i18n="widgets.gActivity">Actividad (por defecto)</h3>
               <figure class="w-card">
-                <div
-                  class="widget medium act-medium"
-                  role="img"
-                  aria-label="Ejemplo de widget mediano de actividad: 7.643 pasos, el 76 % de 10.000, con los últimos 7 días; 320 de 500 calorías activas; 190 de 500 minutos de intensidad esta semana, 27 hoy"
-                  data-i18n-attr="aria-label: widgets.actMediumLabel"
-                >
+                <p class="sr-only" data-i18n="widgets.actMediumLabel">
+                  Ejemplo de widget mediano de actividad: 7.643 pasos, el 76 % de 10.000, con los últimos 7 días; 320 de
+                  500 calorías activas; 190 de 500 minutos de intensidad esta semana, 27 hoy
+                </p>
+                <div class="widget medium act-medium" aria-hidden="true">
                   <div class="act-main">
                     <div class="w-head">
                       <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
@@ -257,12 +257,12 @@
               </figure>
 
               <figure class="w-card">
-                <div
-                  class="widget large act-large"
-                  role="img"
-                  aria-label="Ejemplo de widget grande de actividad: 7.643 pasos, el 76 % de 10.000, con los últimos 14 días y en verde los 5 con el objetivo cumplido; 320 de 500 calorías activas; 190 de 500 minutos de intensidad esta semana"
-                  data-i18n-attr="aria-label: widgets.actLargeLabel"
-                >
+                <p class="sr-only" data-i18n="widgets.actLargeLabel">
+                  Ejemplo de widget grande de actividad: 7.643 pasos, el 76 % de 10.000, con los últimos 14 días y en
+                  verde los 5 con el objetivo cumplido; 320 de 500 calorías activas; 190 de 500 minutos de intensidad
+                  esta semana
+                </p>
+                <div class="widget large act-large" aria-hidden="true">
                   <div class="w-head">
                     <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
                     ><span data-i18n="mock.steps">Pasos</span><span class="w-time">18:32</span>
@@ -323,12 +323,10 @@
 
               <div class="w-pair">
                 <figure class="w-card">
-                  <div
-                    class="widget small"
-                    role="img"
-                    aria-label="Ejemplo de widget pequeño de pasos: 7.643, el 76 % de 10.000, con los últimos 7 días"
-                    data-i18n-attr="aria-label: widgets.stepsSmallLabel"
-                  >
+                  <p class="sr-only" data-i18n="widgets.stepsSmallLabel">
+                    Ejemplo de widget pequeño de pasos: 7.643, el 76 % de 10.000, con los últimos 7 días
+                  </p>
+                  <div class="widget small" aria-hidden="true">
                     <div class="w-head">
                       <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
                       ><span data-i18n="mock.steps">Pasos</span><span class="w-time">18:32</span>
@@ -350,12 +348,11 @@
                   <figcaption data-i18n="widgets.cSmall">Pequeño</figcaption>
                 </figure>
                 <figure class="w-card">
-                  <div
-                    class="widget small"
-                    role="img"
-                    aria-label="Ejemplo de widget pequeño de intensidad: 190 minutos esta semana, el 38 % de 500, sumados de lunes a hoy"
-                    data-i18n-attr="aria-label: widgets.intSmallLabel"
-                  >
+                  <p class="sr-only" data-i18n="widgets.intSmallLabel">
+                    Ejemplo de widget pequeño de intensidad: 190 minutos esta semana, el 38 % de 500, sumados de lunes a
+                    hoy
+                  </p>
+                  <div class="widget small" aria-hidden="true">
                     <div class="w-head">
                       <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
                       ><span data-i18n="mock.intensity">Intensidad</span><span class="w-time">18:32</span>
@@ -381,12 +378,11 @@
             <div class="w-col">
               <h3 class="w-group" data-i18n="widgets.gHealth">Salud</h3>
               <figure class="w-card">
-                <div
-                  class="widget medium"
-                  role="img"
-                  aria-label="Ejemplo de widget mediano de Body Battery: 72 %, media; esta noche cargó 54, lo normal para ti; 76 gastada hoy, con la curva del día"
-                  data-i18n-attr="aria-label: widgets.bbMediumLabel"
-                >
+                <p class="sr-only" data-i18n="widgets.bbMediumLabel">
+                  Ejemplo de widget mediano de Body Battery: 72 %, media; esta noche cargó 54, lo normal para ti; 76
+                  gastada hoy, con la curva del día
+                </p>
+                <div class="widget medium" aria-hidden="true">
                   <div class="w-head">
                     <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg>Body Battery<span class="w-time"
                       >18:32</span
@@ -421,12 +417,11 @@
               </figure>
 
               <figure class="w-card">
-                <div
-                  class="widget medium"
-                  role="img"
-                  aria-label="Ejemplo de widget mediano de métricas: reposo 49 lpm, bajo, en verde; HRV 58 ms, respiración 14,0 rpm y SpO2 96 %, normales; estrés 45, alto, en ámbar; cada una con sus últimos 7 días"
-                  data-i18n-attr="aria-label: widgets.metricsLabel"
-                >
+                <p class="sr-only" data-i18n="widgets.metricsLabel">
+                  Ejemplo de widget mediano de métricas: reposo 49 lpm, bajo, en verde; HRV 58 ms, respiración 14,0 rpm
+                  y SpO2 96 %, normales; estrés 45, alto, en ámbar; cada una con sus últimos 7 días
+                </p>
+                <div class="widget medium" aria-hidden="true">
                   <div class="w-head">
                     <span data-i18n="mock.metrics">Métricas</span><span class="w-time">18:32</span>
                   </div>
@@ -528,12 +523,11 @@
 
               <div class="w-pair">
                 <figure class="w-card">
-                  <div
-                    class="widget small"
-                    role="img"
-                    aria-label="Ejemplo de widget pequeño de pulso en reposo: 49 lpm, bajo frente a tu rango normal (bueno, en verde), con los últimos 14 días"
-                    data-i18n-attr="aria-label: widgets.restSmallLabel"
-                  >
+                  <p class="sr-only" data-i18n="widgets.restSmallLabel">
+                    Ejemplo de widget pequeño de pulso en reposo: 49 lpm, bajo frente a tu rango normal (bueno, en
+                    verde), con los últimos 14 días
+                  </p>
+                  <div class="widget small" aria-hidden="true">
                     <div class="w-head">
                       <svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
                       ><span data-i18n="mock.rest">Reposo</span><span class="w-time">18:32</span>
@@ -557,12 +551,10 @@
                   <figcaption data-i18n-html="widgets.cRest">Pequeño · <code>reposo</code></figcaption>
                 </figure>
                 <figure class="w-card">
-                  <div
-                    class="widget small"
-                    role="img"
-                    aria-label="Ejemplo de widget pequeño de HRV: 58 ms, normal, con los últimos 14 días sobre tu rango normal"
-                    data-i18n-attr="aria-label: widgets.hrvSmallLabel"
-                  >
+                  <p class="sr-only" data-i18n="widgets.hrvSmallLabel">
+                    Ejemplo de widget pequeño de HRV: 58 ms, normal, con los últimos 14 días sobre tu rango normal
+                  </p>
+                  <div class="widget small" aria-hidden="true">
                     <div class="w-head">
                       <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg>HRV<span class="w-time"
                         >18:32</span
@@ -592,12 +584,12 @@
             <div class="w-col">
               <h3 class="w-group" data-i18n="widgets.gLock">Pantalla de bloqueo</h3>
               <figure class="w-card">
-                <div
-                  class="lock-card"
-                  role="img"
-                  aria-label="Ejemplo de pantalla de bloqueo: en línea, 7.643 pasos, 320 kcal y 27 min; anillos de pasos, calorías e intensidad de la semana con el 76 % de los pasos; con salud, Body Battery 72, reposo 49 lpm bajo, HRV 58 ms normal y sueño 84 bueno"
-                  data-i18n-attr="aria-label: widgets.lockLabel"
-                >
+                <p class="sr-only" data-i18n="widgets.lockLabel">
+                  Ejemplo de pantalla de bloqueo: en línea, 7.643 pasos, 320 kcal y 27 min; anillos de pasos, calorías e
+                  intensidad de la semana con el 76 % de los pasos; con salud, Body Battery 72, reposo 49 lpm bajo, HRV
+                  58 ms normal y sueño 84 bueno
+                </p>
+                <div class="lock-card" aria-hidden="true">
                   <div class="ls-inline" data-i18n="mock.inline">7.643 · 320 kcal · 27 min</div>
                   <div class="ls-clock">18:32</div>
                   <div class="ls-row">

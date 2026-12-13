@@ -162,11 +162,13 @@ describe("language", () => {
 describe("widget mockups", () => {
   it.each(["es", "en"])("name every mockup and its parameter in the chosen language (%s)", async (lang) => {
     await loadSite({ path: `/${lang}` });
-    const mockups = [...document.querySelectorAll('#widgets [role="img"]')];
+    // Each drawing is hidden from screen readers and described by the text just before it.
+    const mockups = [...document.querySelectorAll('#widgets .w-card > [aria-hidden="true"]')];
     expect(mockups).toHaveLength(9);
     for (const el of mockups) {
-      const key = el.dataset.i18nAttr.split(":")[1].trim();
-      expect(el.getAttribute("aria-label"), key).toBe(lookup(dicts[lang], key));
+      const name = el.previousElementSibling;
+      expect(name.className).toBe("sr-only");
+      expect(name.textContent).toBe(lookup(dicts[lang], name.dataset.i18n));
     }
     const captions = [...document.querySelectorAll("#widgets figcaption code")].map((c) => c.textContent);
     expect(captions).toContain(lang === "es" ? "salud" : "health");

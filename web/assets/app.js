@@ -50,11 +50,6 @@ document.addEventListener("click", (event) => {
   if (sw) localStorage.setItem("lang", sw.lang);
 });
 
-// Mockup parts that two widgets share are written once in the HTML and copied here, before translating.
-for (const el of document.querySelectorAll("[data-copy-of]")) {
-  el.append(...document.getElementById(el.dataset.copyOf).cloneNode(true).childNodes);
-}
-
 load(pickLang()).catch(() => document.documentElement.classList.add("i18n-ready"));
 
 // ---------- Widgets: mockup theme preview ----------
@@ -123,7 +118,7 @@ if (steps.length && "IntersectionObserver" in window) {
 
 const doneBlock = document.querySelector(".done");
 if (doneBlock && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  // The rings wait empty (CSS) so they draw once instead of showing full first.
+  // The check waits undrawn (CSS) so it draws once instead of showing complete first.
   doneBlock.dataset.draw = "";
   const doneObserver = new IntersectionObserver(
     (entries) => {

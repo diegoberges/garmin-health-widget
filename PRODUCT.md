@@ -21,8 +21,10 @@ ordenador al lado para crear la API key en Garmin Connect.
 Dos piezas:
 
 - **El widget** (`scriptable/Garmin Health.js`): un único script de Scriptable para los seis tamaños de widget
-  (inicio: pequeño, mediano, grande; bloqueo: circular, rectangular, en línea), con una vista de actividad (anillos de
-  pasos, calorías activas y minutos de intensidad) y una de salud (Body Battery, sueño, HRV).
+  (inicio: pequeño, mediano, grande; bloqueo: circular, rectangular, en línea), con tarjetas de métrica: una cifra
+  grande, su estado frente a tu rango normal y los últimos días. Vista de actividad por defecto (pasos, calorías
+  activas, intensidad de la semana) y de salud con un parámetro (Body Battery, sueño, HRV, reposo, estrés, SpO2,
+  respiración).
 - **La web** (`web/`, <https://garmin-health-widget.vercel.app>): explica qué es, enseña cómo queda y guía la
   instalación en 5 pasos.
 
@@ -44,14 +46,16 @@ servidor intermedio, sin cuenta de desarrollador de Apple, sin firmar nada cada 
 - Instalación: crear la Personal API Key en Garmin Connect (web, se muestra una sola vez) → instalar Scriptable desde
   la App Store → pegar el instalador en Scriptable → abrir el script y pegar la clave → añadir el widget.
 - El widget se actualiza desde el propio script (*Buscar actualización*), que descarga la versión de `main` en GitHub.
-- iOS decide cuándo refresca el widget (se piden 15 min); "Sync HH:MM" es la hora del último dato que tiene Garmin.
+- iOS decide cuándo refresca el widget (se piden 15 min); la hora arriba a la derecha de cada tarjeta es la del último dato
+  que tiene Garmin.
 - Requisitos: reloj Garmin que sincronice con Garmin Connect, iPhone con iOS 16 o superior, Scriptable.
 
 ## Capabilities and Constraints
 
-- Datos que muestra el widget: pasos, calorías activas y totales, minutos de intensidad (semanales, los vigorosos
-  cuentan doble, como en Garmin), pisos, distancia, Body Battery (actual y gráfica del día), sueño (puntuación y
-  duración), HRV (noche y semanal, con estado), pulso en reposo, estrés, SpO2 y respiración.
+- Datos que muestra el widget: pasos, calorías activas, minutos de intensidad (semanales, los vigorosos cuentan
+  doble, como en Garmin), Body Battery (actual, carga de la noche y gráfica del día), sueño (puntuación, valoración y
+  duración), HRV (con el rango de Garmin), pulso en reposo, estrés, SpO2 y respiración, con 28 días de historia para
+  el rango normal (media ± 1,5 desviaciones).
 - La Personal API **no ofrece** Training Readiness, Training Status ni Endurance Score: no se pueden prometer.
 - Las métricas disponibles dependen del modelo de reloj.
 - Garmin no tiene objetivo de calorías activas: el widget usa 500 por defecto, configurable con el parámetro `kcal=`.
@@ -63,9 +67,10 @@ servidor intermedio, sin cuenta de desarrollador de Apple, sin firmar nada cada 
 - **Proyecto independiente: no debe parecer de Garmin.** Ni logo, ni colores, ni marca de Garmin. Siempre visible el
   aviso de que no está afiliado ni respaldado por Garmin (Garmin, Garmin Connect y Body Battery son marcas de Garmin).
 - **Siempre bilingüe**: español e inglés con la misma calidad, en la web y en el widget.
-- **Lenguaje propio**: tres anillos (exterior pasos en azul, medio calorías activas en naranja, interior minutos de
-  intensidad en verde) con colores propios y pista neutra, nunca una copia de la app Actividad de Apple. La web es
-  oscura; el widget tiene tres temas (blanco, negro y color) y por defecto sigue el modo del iPhone.
+- **Lenguaje propio**: tarjetas de métrica en gris donde **el color solo dice el estado** (verde normal o cumplido,
+  ámbar a mirar), nunca un color por métrica ni una copia de la app Actividad de Apple. Los anillos quedan solo en la
+  pantalla de bloqueo, en blanco. La web es oscura; el widget tiene dos temas (blanco y negro) y por defecto sigue el
+  modo del iPhone.
 - Nombre: Garmin Health Widget.
 
 ## Evidence on Hand

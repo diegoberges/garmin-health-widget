@@ -1,4 +1,5 @@
-/* Garmin Health Widget website. A sports programme on a dark ground: one grotesque, a 48px grid, colour bands. */
+/* Garmin Health Widget website. A sports programme on a dark ground: one grotesque, a 48px grid, grey charts whose
+   only colour is status. */
 
 @font-face {
   font-family: "Archivo";
@@ -33,35 +34,36 @@
   --grid: rgb(255 255 255 / 0.045);
   --panel: #151a22;
   --track: #2a313c;
-  --steps: #4a93fe;
-  --kcal: #f9762c;
-  --int: #27d271;
+  /* Colour means status only, as in the widget: green = normal or goal met, amber = worth a look */
+  --good: #27d271;
+  --warn: #e6a400;
+  --bar: #454c57;
+  --met: #2f8a5a;
+  --range: rgb(39 210 113 / 0.16);
   --lemon: #f2d43a;
   --action: #f2d43a;
   --action-hover: #f7e27a;
   --on-action: #13294b;
   --code-bg: #151a22;
   --code-ink: #d6dde8;
-  --warn-bg: rgb(255 148 64 / 0.12);
-  --warn-ink: #ffb27a;
+  --warn-bg: rgb(230 164 0 / 0.12);
+  --warn-ink: #f2c75c;
   --selection: rgb(242 212 58 / 0.35);
-  /* Widget mockups, in the widget's black theme */
-  --w-bg: linear-gradient(#1b2029, #0d1016);
-  --w-edge: rgb(255 255 255 / 0.07);
+  /* Widget mockups, in the widget's black theme (THEMES.black in the script) */
+  --w-bg: linear-gradient(#272c35, #15181e);
+  --w-edge: rgb(255 255 255 / 0.08);
   --w-ink: #ffffff;
-  --w-muted: rgb(255 255 255 / 0.58);
-  --w-faint: rgb(255 255 255 / 0.45);
-  --w-tile: rgb(255 255 255 / 0.07);
-  --w-line: rgb(255 255 255 / 0.08);
-  --bb: #94d53c;
-  /* Status colours: our own, the same as the widget's STATUS on a dark ground */
-  --good: #27d271;
-  --info: #00c6e8;
-  --warn: #e6a400;
-  --heart: #f56696;
-  --purple: #b682ed;
+  --w-muted: rgb(255 255 255 / 0.55);
+  --w-good: #27d271;
+  --w-bad: #e6a400;
+  --w-glyph: #0d1016;
+  --d-line: #ffffff;
+  --d-plot: rgb(255 255 255 / 0.07);
+  --d-bar: #454c57;
+  --d-met: #2f8a5a;
+  --d-dot: #15181e;
   --font: "Archivo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-count: cubic-bezier(0.25, 1, 0.5, 1);
@@ -146,8 +148,8 @@ td {
 }
 
 a {
-  color: var(--steps);
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  color: var(--ink);
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: text-decoration-color 0.2s;
@@ -252,61 +254,38 @@ section {
   font-size: 0.95rem;
 }
 
-/* ---------- Rings (SVG, pathLength 100) ---------- */
+/* ---------- Progress ring (SVG, pathLength 100) ---------- */
 .sprite {
   position: absolute;
   inline-size: 0;
   block-size: 0;
   overflow: hidden;
 }
-[data-c="steps"] {
-  --c: var(--steps);
-}
-[data-c="kcal"] {
-  --c: var(--kcal);
-}
-[data-c="int"] {
-  --c: var(--int);
-}
 [data-c="action"] {
   --c: var(--action);
-}
-[data-c="bb"] {
-  --c: var(--bb);
-}
-[data-c="w-ink"] {
-  --c: var(--w-ink);
 }
 circle[data-c] {
   stroke: var(--c);
 }
-rect[data-c] {
-  fill: var(--c);
-}
-.rings {
+.progress {
   display: block;
   overflow: visible;
 }
-.rings circle {
+.progress circle {
   fill: none;
 }
 /* One neutral track: the empty part of a ring is never a dim copy of its colour */
 circle.track {
   stroke: var(--track);
 }
-/* Closed rings: the track is a plain circle, the arc fills it from 12 o'clock, clockwise, with square ends */
-.arc {
-  stroke-dasharray: 100;
-  transform: rotate(-90deg);
-  transform-origin: 50% 50%;
-}
-/* These end full: a dash slightly longer than the circle leaves no seam at the top */
-.done-rings .arc,
+/* Closed ring: the track is a plain circle, the arc fills it from 12 o'clock, clockwise, with square ends.
+   A dash slightly longer than the circle leaves no seam at the top when it is full.
+   It follows the current step (--v, set by app.js), like the number inside it. */
 .progress .arc {
   stroke-dasharray: 101 200;
-}
-.rings .arc {
-  stroke-dashoffset: calc(100 - var(--v));
+  stroke-dashoffset: calc(100 - var(--v, 100));
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
 }
 
 /* ---------- Nav ---------- */
@@ -341,9 +320,14 @@ header.nav a.brand {
   font-size: 1rem;
   letter-spacing: -0.01em;
 }
+/* The mark is a tiny bar chart: two days in grey, the last one met */
 .brand-mark {
   inline-size: 24px;
   block-size: 24px;
+  fill: var(--muted);
+}
+.brand-mark .met {
+  fill: var(--good);
 }
 header.nav a.lang-switch {
   margin-inline-start: 4px;
@@ -359,16 +343,23 @@ header.nav a.lang-switch {
   padding-block: var(--module) var(--section);
   overflow-x: clip;
 }
-/* Three lanes, one per ring: same colours, same order, dark gaps between them. One module tall, full bleed */
+/* The normal range, shaded, with a day-to-day line running through it. One module tall, full bleed */
 .bands {
-  display: grid;
-  grid-auto-rows: 12px;
-  gap: 6px;
+  display: block;
+  inline-size: 100vw;
+  block-size: var(--module);
   margin-inline: calc((100% - 100vw) / 2);
+  overflow: visible;
 }
-.bands i {
-  background: var(--c);
-  transform-origin: 0 50%;
+.band-range {
+  fill: var(--range);
+}
+.band-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
 .hero-grid {
   display: grid;
@@ -404,21 +395,30 @@ header.nav a.lang-switch {
   justify-items: center;
   gap: 28px;
 }
-.hero-rings {
-  inline-size: min(100%, 400px);
-  aspect-ratio: 1;
-  padding: 12px;
-  border-radius: 50%;
-  background: var(--bg);
+/* Steps over 14 days: grey, green where the goal was met, today inside its goal-high slot */
+.hero-chart {
+  display: block;
+  inline-size: min(100%, 420px);
+  overflow: visible;
 }
-.c-steps {
-  color: var(--steps);
+.h-goal {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
 }
-.c-kcal {
-  color: var(--kcal);
+.h-bar {
+  fill: var(--bar);
 }
-.c-int {
-  color: var(--int);
+.h-met {
+  fill: var(--met);
+}
+.h-today {
+  fill: var(--ink);
+}
+.h-slot {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
 }
 
 .btn {
@@ -451,7 +451,7 @@ header.nav a.lang-switch {
   :root {
     --section: calc(var(--module) * 2);
   }
-  /* Headline, then the band crossing the page under the rings, then lead and action */
+  /* Headline, then the band crossing the page under the chart, then lead and action */
   .hero-grid {
     grid-template-columns: 1.1fr 1fr;
     column-gap: var(--module);
@@ -471,7 +471,7 @@ header.nav a.lang-switch {
   }
 }
 @media (max-width: 879px) {
-  /* Phones: say what it is first. Headline, lead, action, then the band and the rings as proof */
+  /* Phones: say what it is first. Headline, lead, action, then the band and the chart as proof */
   .hero-copy > .bands {
     order: 1;
     margin-block: 24px 8px;
@@ -479,8 +479,8 @@ header.nav a.lang-switch {
   .hero-figure {
     order: 2;
   }
-  .hero-rings {
-    inline-size: min(44vw, 180px);
+  .hero-chart {
+    inline-size: min(100%, 360px);
   }
   .hero {
     padding-block-end: var(--half);
@@ -559,7 +559,7 @@ header.nav a.lang-switch {
   flex: none;
 }
 .swatch-black {
-  background: #1b2029;
+  background: #272c35;
 }
 .swatch-white {
   background: #ffffff;
@@ -587,15 +587,37 @@ header.nav a.lang-switch {
 /* Narrow phones: shrink the 364pt mockups as a whole instead of squeezing their contents */
 @media (max-width: 403px) {
   .widget.medium,
-  .widget.large {
+  .widget.large,
+  .w-pair,
+  .lock-card {
     zoom: 0.92;
   }
 }
 @media (max-width: 359px) {
   .widget.medium,
-  .widget.large {
+  .widget.large,
+  .w-pair,
+  .lock-card {
     zoom: 0.76;
   }
+}
+.w-group {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+.w-pair {
+  display: flex;
+  gap: 24px;
+}
+.w-card figcaption {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.w-card figcaption code {
+  color: var(--ink);
 }
 .w-card {
   margin: 0;
@@ -603,68 +625,115 @@ header.nav a.lang-switch {
   gap: 10px;
   max-inline-size: 100%;
 }
+/* Lock Screen widgets, on the same tile as the Home Screen ones (and the same theme); the rings live only here */
 .lock-card {
   display: grid;
-  gap: 14px;
-  align-content: center;
+  gap: 12px;
+  justify-items: center;
   inline-size: 100%;
   max-inline-size: 364px;
-  min-block-size: 170px;
-  padding: 16px 18px;
+  padding: 18px 16px 16px;
   border-radius: 22px;
-  color: #fff;
-  font-family: var(--rounded);
-  background: linear-gradient(180deg, #1b2029, #0d1016);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  color: var(--w-ink);
+  font-family: var(--sys);
+  line-height: 1.15;
+  background: var(--w-bg);
+  box-shadow: inset 0 0 0 1px var(--w-edge);
 }
-.lock-card .ls-inline {
-  margin: 0;
-  font-size: 13px;
+.ls-inline {
+  font-size: 15px;
   font-weight: 600;
-  opacity: 0.85;
-  text-align: start;
+  opacity: 0.9;
 }
-.lock-card .ls-row {
+.ls-clock {
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.ls-row {
   display: flex;
   align-items: center;
-  margin: 0;
-  gap: 14px;
-  justify-content: flex-start;
+  gap: 12px;
 }
-.lock-card .ls-circ {
-  inline-size: 52px;
-  block-size: 52px;
-  padding: 6px;
+.ls-circ {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  inline-size: 76px;
+  block-size: 76px;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.14);
+  background: color-mix(in srgb, var(--w-ink) 12%, transparent);
   flex: none;
 }
-.ls-circ .track {
-  stroke: #ffffff;
-  opacity: 0.3;
+.ls-rings {
+  display: block;
+  flex: none;
 }
-.ls-bars {
-  display: grid;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+.ls-rings circle {
+  fill: none;
 }
-.ls-bars div {
+.ls-track {
+  stroke: color-mix(in srgb, var(--w-ink) 22%, transparent);
+}
+.ls-arc {
+  stroke: var(--w-ink);
+}
+.ls-rings text {
+  fill: var(--w-ink);
+  font: 700 10px var(--mono);
+  text-anchor: middle;
+}
+.ls-bb .sym {
+  font-size: 10px;
+  opacity: 0.75;
+}
+.lock-card .big {
+  color: var(--w-ink);
+  font-size: 22px;
+}
+.ls-rect {
   display: flex;
   align-items: center;
+  gap: 10px;
+  inline-size: 172px;
+  block-size: 76px;
+}
+.ls-lines {
+  display: grid;
+  gap: 1px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ls-lines > span {
+  opacity: 0.85;
+}
+.ls-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ls-metrics {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+}
+.ls-metrics > span {
+  display: grid;
+  grid-template-columns: 12px auto auto 1fr;
+  align-items: center;
   gap: 6px;
+  font-size: 13px;
 }
-.ls-bars .sym {
-  --c: #fff;
-  inline-size: 14px;
-  block-size: 14px;
+.ls-metrics .big {
+  font-size: 15px;
 }
-.bar {
-  inline-size: 68px;
-  block-size: 6px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #fff calc(var(--v) * 1%), rgb(255 255 255 / 0.3) 0);
+.ls-metrics span span {
+  opacity: 0.75;
+}
+.ls-metrics span span:last-child {
+  justify-self: end;
+  opacity: 0.9;
 }
 @media (min-width: 880px) {
   .widget-grid {
@@ -682,260 +751,315 @@ header.nav a.lang-switch {
   }
 }
 
-/* Home Screen widgets, drawn like the real ones */
-.devices[data-widget-theme="white"] .widget {
-  --w-bg: linear-gradient(#ffffff, #eef2f7);
+/* Home Screen widgets, drawn like the real ones: text and chips in the theme, charts in the drawn palette (--d-*) */
+.devices[data-widget-theme="white"] {
+  --w-bg: linear-gradient(#ffffff, #eef1f5);
   --w-edge: rgb(19 41 75 / 0.12);
   --w-ink: #13294b;
-  --w-muted: rgb(19 41 75 / 0.62);
-  --w-faint: rgb(19 41 75 / 0.65);
-  --w-tile: rgb(19 41 75 / 0.06);
-  --w-line: rgb(19 41 75 / 0.1);
-  --track: #dde3ea;
-  --steps: #1d5fd0;
-  --kcal: #c25400;
-  --int: #17804a;
-  --bb: #4d7800;
-  --good: #05773b;
-  --info: #00738d;
-  --warn: #875900;
-  --heart: #ab285c;
-  --purple: #7a41af;
+  --w-muted: rgb(19 41 75 / 0.72);
+  --w-good: #05773b;
+  --w-bad: #875900;
+  --w-glyph: #ffffff;
+  --d-line: #13294b;
+  --d-plot: rgb(19 41 75 / 0.06);
+  --d-bar: #c9d0da;
+  --d-met: #4fa97a;
+  --d-dot: #ffffff;
 }
 .widget {
+  display: flex;
+  flex-direction: column;
   border-radius: 22px;
   background: var(--w-bg);
   color: var(--w-ink);
-  font-family: var(--rounded);
+  font-family: var(--sys);
+  line-height: 1.15;
   box-shadow: inset 0 0 0 1px var(--w-edge);
-  display: flex;
-  flex-direction: column;
 }
 .widget.small {
   inline-size: 170px;
   block-size: 170px;
-  padding: 12px 12px 10px;
+  padding: 13px 13px 12px;
 }
 .widget.medium {
   inline-size: 364px;
-  max-inline-size: 100%;
-  aspect-ratio: 364 / 170;
-  padding: 14px 14px 10px;
-}
-.small-top {
-  display: flex;
-  justify-content: space-between;
-  margin-block-end: 6px;
-}
-.small-top .rings {
-  inline-size: 66px;
-  block-size: 66px;
-}
-.bb {
-  color: var(--bb);
-  font-weight: 700;
-  font-size: 15px;
-}
-.bb::before {
-  content: "⚡";
-  display: block;
-  font-size: 11px;
-}
-.widget.small b {
-  font-weight: 650;
-  font-size: 15px;
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
-}
-.widget.small b span {
-  font-size: 11px;
-}
-.medium-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex: 1;
-}
-.medium-row > .rings {
-  inline-size: 31%;
-  aspect-ratio: 1;
-  flex: none;
-}
-.stats {
-  display: grid;
-  gap: 3px;
-}
-.stats small {
-  display: block;
-  color: var(--w-muted);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-.stats b {
-  font-weight: 650;
-  font-size: 17px;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-.stats b span {
-  font-size: 12px;
-}
-.w-foot {
-  display: flex;
-  justify-content: space-between;
-  margin-block-start: auto;
-  color: var(--w-faint);
-  font-size: 10px;
-  font-weight: 500;
-}
-.widget.small .w-foot {
-  justify-content: flex-end;
+  block-size: 170px;
+  padding: 13px 14px 12px;
 }
 .widget.large {
   inline-size: 364px;
-  max-inline-size: 100%;
-  aspect-ratio: 364 / 382;
-  padding: 14px 14px 10px;
+  block-size: 382px;
+  padding: 13px 14px 12px;
 }
-.widget.large .medium-row {
+.w-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--w-muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.w-time {
+  margin-inline-start: auto;
+  font-size: 11px;
+  font-weight: 500;
+}
+.sym {
+  inline-size: 1em;
+  block-size: 1em;
   flex: none;
 }
-.widget.large .medium-row > .rings {
-  inline-size: 29%;
+/* Figures: the widget draws them in bold SF Mono; the unit sits lower and lighter */
+.big {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
-.bb-head {
+.big .th {
+  margin-inline: -0.22em;
+}
+.big .u {
+  margin-inline-start: 3px;
+  color: var(--w-muted);
+  font-family: var(--sys);
+  font-size: max(11px, 0.42em);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.widget.small .big {
+  margin-block: 4px;
+}
+.sub {
+  color: var(--w-muted);
+  font-size: 12px;
+}
+/* Status chip: a rounded square in the tone with the mark cut out, then the word */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: start;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip i {
+  display: grid;
+  place-items: center;
+  inline-size: 11px;
+  block-size: 11px;
+  border-radius: 3px;
+  background: var(--tone);
+}
+.chip svg {
+  inline-size: 8px;
+  block-size: 8px;
+}
+.mark {
+  fill: none;
+  stroke: var(--w-glyph);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.good {
+  --tone: var(--w-good);
+}
+.bad {
+  --tone: var(--w-bad);
+}
+/* Charts: drawn images in the widget, so they keep their pixel size */
+.chart {
+  display: block;
+  flex: none;
+  margin-block-start: auto;
+  overflow: visible;
+}
+.d-plot {
+  fill: var(--d-plot);
+}
+.d-band {
+  fill: var(--w-good);
+  fill-opacity: 0.22;
+}
+.d-line {
+  fill: none;
+  stroke: var(--d-line);
+  stroke-opacity: 0.85;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.d-area {
+  fill: var(--d-line);
+  fill-opacity: 0.12;
+}
+.d-dot {
+  fill: var(--d-dot);
+  stroke: var(--tone, var(--d-line));
+  stroke-width: 2.2;
+}
+.d-goal {
+  stroke: var(--d-line);
+  stroke-opacity: 0.5;
+  stroke-dasharray: 3 3;
+}
+.d-bar {
+  fill: var(--d-bar);
+}
+.d-met {
+  fill: var(--d-met);
+}
+.d-slot {
+  fill: none;
+  stroke: var(--d-line);
+  stroke-opacity: 0.55;
+}
+.d-today,
+.d-fill {
+  fill: var(--d-line);
+}
+.progress-bar {
+  margin-block: 3px 0;
+}
+
+/* Activity: steps with their bars on the left; calories and this week's intensity on the right */
+.act-medium {
+  flex-direction: row;
+  gap: 16px;
+}
+.act-main {
+  display: flex;
+  flex-direction: column;
+  inline-size: 172px;
+  flex: none;
+}
+.act-main .big {
+  margin-block: 3px;
+}
+.act-side {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  flex: 1;
+  min-inline-size: 0;
+}
+.act-row {
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
+}
+.act-row .w-head {
+  font-size: 11.5px;
+}
+.act-row .sub:last-child {
+  font-size: 11px;
+}
+.act-figure {
   display: flex;
   align-items: baseline;
-  gap: 6px;
-  margin-block-start: 10px;
-  font-size: 10px;
-  color: var(--w-muted);
+  gap: 8px;
 }
-.bb-head .bb-label {
+.act-figure .sub {
+  margin-inline-start: auto;
+  font-size: 11px;
+}
+.act-side .big {
+  font-size: 20px;
+}
+.act-large .act-figure {
+  justify-content: flex-start;
+  gap: 10px;
+  margin-block-start: 2px;
+}
+.act-large .act-figure .big {
+  font-size: 40px;
+}
+.act-large .act-figure .sub {
+  margin-inline-start: 0;
+  font-size: 12px;
+}
+.act-large > .chart {
+  margin-block: 8px 0;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  padding-inline: 3px;
+  color: var(--w-muted);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+}
+.days span:last-child {
+  color: var(--w-ink);
+  font-weight: 700;
+}
+.act-halves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-block-start: auto;
+}
+.act-halves .big {
+  font-size: 24px;
+}
+
+/* Health: Body Battery and the metrics, in the same grey; only the chips carry colour */
+.bb-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-block-start: 4px;
+}
+.bb-hero .big {
+  font-size: 44px;
+}
+.bb-hero .big .u {
+  font-size: 18px;
+}
+.bb-hero div {
+  display: grid;
+  gap: 3px;
+}
+.bb-level {
+  font-size: 13px;
+  font-weight: 600;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1;
+  margin-block-start: 6px;
+}
+.cols > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.col-name {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--w-muted);
   font-size: 11px;
   font-weight: 600;
 }
-.bb-head .sym {
-  align-self: center;
-  margin-inline-end: -2px;
-}
-.bb-head b {
-  color: var(--bb);
-  font-size: 15px;
-}
-.bb-head b + span {
-  margin-inline-start: auto;
-}
-.bb-chart {
-  display: block;
-  inline-size: 100%;
-  block-size: 40px;
-  margin-block: 3px 8px;
-}
-.bb-chart line {
-  stroke: var(--w-line);
-}
-.bb-chart polyline {
-  fill: none;
-  stroke: var(--bb);
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-}
-.bb-chart .area {
-  fill: color-mix(in srgb, var(--bb) 18%, transparent);
-}
-.tiles {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5px 6px;
-}
-.tiles > div {
-  display: grid;
-  padding: 5px 8px;
-  border-radius: 10px;
-  background: var(--w-tile);
-}
-.tiles > div > span {
+.col-value {
   display: flex;
   align-items: center;
-  gap: 4px;
-  color: var(--w-muted);
-  font-size: 10px;
-  font-weight: 600;
-}
-.sym {
-  inline-size: 11px;
-  block-size: 11px;
-  flex: none;
-  color: var(--c);
-}
-.metrics .sym {
-  inline-size: 13px;
-  block-size: 13px;
-}
-.tiles b {
-  font-size: 13px;
-  font-weight: 650;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.bb-ring {
-  position: relative;
-  inline-size: 30%;
-  aspect-ratio: 1;
-  flex: none;
-}
-.bb-value {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  font-weight: 700;
-  font-size: 26px;
-  line-height: 1;
-}
-.bb-value small {
-  margin-block-start: 3px;
-  font-size: 8px;
-  letter-spacing: 0.02em;
-  color: var(--w-muted);
-}
-.metrics {
-  display: grid;
   gap: 3px;
-  margin: 0;
-  font-size: 12px;
-  flex: 1;
-}
-.metrics div {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-}
-.metrics dt {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--w-muted);
-  font-weight: 500;
-}
-.bb-range {
-  position: absolute;
-  inset-block-start: 100%;
-  inset-inline: 0;
   margin-block-start: 2px;
-  text-align: center;
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--w-muted);
 }
-.metrics dd {
-  margin: 0;
-  font-weight: 650;
-  white-space: nowrap;
+.cols .big {
+  font-size: 18px;
+}
+.cols .sub {
+  font-size: 11px;
 }
 
 /* ---------- Install ---------- */
@@ -1038,13 +1162,6 @@ header.nav a.lang-switch {
   color: var(--muted);
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.progress circle {
-  fill: none;
-}
-/* The ring follows the current step (--v, set by app.js), like the number inside it */
-.progress .arc {
-  stroke-dashoffset: calc(100 - var(--v, 100));
 }
 .steps {
   counter-reset: step;
@@ -1196,7 +1313,7 @@ header.nav a.lang-switch {
   background: #ffffff;
 }
 .copy-button[data-failed] {
-  background: var(--kcal);
+  background: var(--warn);
 }
 /* The status text is for screen readers, except when copying failed */
 .tip {
@@ -1299,18 +1416,16 @@ pre code {
   background: none;
   font-size: inherit;
 }
-/* The installer in colour: the ring colours, read as syntax */
+/* The installer: keywords in lemon, strings in full ink, names in muted ink; no status colours */
 .t-k {
   color: var(--lemon);
 }
 .t-s {
-  color: var(--int);
+  color: var(--ink);
 }
-.t-b {
-  color: var(--steps);
-}
+.t-b,
 .t-f {
-  color: var(--kcal);
+  color: var(--muted);
 }
 
 .done {
@@ -1320,9 +1435,21 @@ pre code {
   margin-block-start: var(--section);
   text-align: center;
 }
-.done-rings {
-  inline-size: min(64vw, 320px);
+/* The widget's "done" chip, drawn big: a green square with the check cut out */
+.done-check {
+  inline-size: min(36vw, 144px);
   aspect-ratio: 1;
+}
+.done-check rect {
+  fill: var(--good);
+}
+.done-check path {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 101 200;
 }
 .done h3 {
   font-size: clamp(2.6rem, 5vw + 1rem, 4.5rem);
@@ -1440,14 +1567,9 @@ pre code {
 .leg-lanes {
   grid-area: 1 / 1;
   justify-self: center;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 6px;
-  gap: 4px;
+  inline-size: 18px;
   margin-block: 8px;
-}
-.leg-lanes i {
-  background: var(--c);
+  background: linear-gradient(90deg, transparent 8px, var(--ink) 8px 10px, transparent 10px), var(--range);
 }
 .leg-label {
   grid-area: 1 / 2;
@@ -1481,7 +1603,7 @@ pre code {
   block-size: 100%;
   overflow: visible;
   fill: none;
-  stroke: var(--kcal);
+  stroke: var(--warn);
   stroke-width: 3;
   stroke-linecap: square;
 }
@@ -1492,7 +1614,7 @@ pre code {
   inset-inline-start: calc(100% + 16px);
   color: var(--muted);
   font-size: 0.8rem;
-  text-decoration-color: var(--kcal);
+  text-decoration-color: var(--warn);
   text-decoration-thickness: 2px;
 }
 .grid-legend {
@@ -1558,10 +1680,10 @@ pre code {
     inset-inline: 12px;
     inset-block-start: 50%;
     translate: 0 -50%;
-    grid-auto-flow: row;
-    grid-auto-columns: auto;
-    grid-auto-rows: 6px;
+    inline-size: auto;
+    block-size: 18px;
     margin: 0;
+    background: linear-gradient(transparent 8px, var(--ink) 8px 10px, transparent 10px), var(--range);
   }
   .leg-direct {
     min-block-size: 0;
@@ -1684,17 +1806,10 @@ td:last-child {
 /* ---------- Footer ---------- */
 footer {
   padding-block: 64px 56px;
-  /* The three lanes again, thin */
+  /* The normal band again, thin */
   background:
-    linear-gradient(
-      var(--steps) 0 4px,
-      transparent 4px 6px,
-      var(--kcal) 6px 10px,
-      transparent 10px 12px,
-      var(--int) 12px 16px,
-      transparent 16px
-    )
-    top / 100% 16px no-repeat;
+    linear-gradient(transparent 5px, var(--ink) 5px 7px, transparent 7px) top / 100% 12px no-repeat,
+    linear-gradient(var(--range) 0 12px, transparent 12px) top / 100% 12px no-repeat;
   color: var(--muted);
   font-size: 0.9rem;
 }
@@ -1786,29 +1901,23 @@ html:not(.i18n-ready) body {
   html {
     scroll-behavior: smooth;
   }
-  /* The one authored moment: the rings close when the page arrives */
-  .i18n-ready .hero-rings .arc {
-    animation: draw 1.4s var(--ease-count) both;
-    animation-delay: calc(var(--i) * 140ms + 120ms);
+  /* The one authored moment: the days rise in turn when the page arrives, and the line runs along the band */
+  .i18n-ready .hero-chart .h-bar {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: rise 0.9s var(--ease-count) both;
+    animation-delay: calc(var(--i) * 45ms + 120ms);
   }
-  /* Each lane runs in with its ring */
-  .i18n-ready .bands i {
-    animation: run 1.4s var(--ease-count) both;
-    animation-delay: calc(var(--s, 0) * 140ms + 120ms);
-  }
-  .bands i:nth-child(2) {
-    --s: 1;
-  }
-  .bands i:nth-child(3) {
-    --s: 2;
+  .i18n-ready .band-line {
+    stroke-dasharray: 100 200;
+    animation: run 1.4s var(--ease-count) 120ms both;
   }
 
-  .done[data-draw]:not(.is-drawn) .done-rings .arc {
-    stroke-dashoffset: 100;
+  .done[data-draw]:not(.is-drawn) .done-check path {
+    stroke-dashoffset: 101;
   }
-  .done.is-drawn .done-rings .arc {
-    animation: draw 0.9s var(--ease-count) both;
-    animation-delay: calc(var(--i) * 120ms);
+  .done.is-drawn .done-check path {
+    animation: draw 0.7s var(--ease-count) 0.1s both;
   }
 
   .progress .arc {
@@ -1817,11 +1926,16 @@ html:not(.i18n-ready) body {
 }
 @keyframes draw {
   from {
-    stroke-dashoffset: 100;
+    stroke-dashoffset: 101;
   }
 }
 @keyframes run {
   from {
-    transform: scaleX(0);
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
   }
 }

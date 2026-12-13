@@ -12,7 +12,7 @@ Gratis · Sin cuenta de desarrollador de Apple · Sin servidor · API oficial de
 
 [**🌐 Web e instrucciones**](https://garmin-health-widget.vercel.app/es) · [Instalación](#instalación) · [Datos](#datos-disponibles-en-la-personal-api) · [FAQ](#preguntas-frecuentes)
 
-<img src="web/preview.png" alt="Pantalla de bloqueo de iPhone con anillos de actividad y barras de pasos, calorías activas y minutos de intensidad" width="720">
+<img src="web/preview.png" alt="Web de Garmin Health Widget: titular, banda del rango normal y gráfica de pasos de 14 días con los días cumplidos en verde" width="720">
 
 </div>
 
@@ -273,7 +273,7 @@ No. Scriptable es solo para iOS y iPadOS.
 |---|---|
 | `Token HTTP 401` | La clave ha caducado o se ha borrado. Crea una nueva y usa *Cambiar clave*. |
 | `HTTP 5xx` / `504` | Fallo temporal de Garmin. El widget reintenta y muestra los datos guardados con ⚠︎. |
-| *Sync* con una hora antigua | El reloj no ha sincronizado. Abre la app Garmin Connect. |
+| Una hora antigua arriba a la derecha, o *Sin sincronizar hoy* | El reloj no ha sincronizado hoy. Abre la app Garmin Connect. |
 | Valores con `—` | Todavía no hay datos de hoy. Por ejemplo, HRV y sueño necesitan que duermas con el reloj. |
 | «Abre el script…» | No hay clave guardada. Ejecuta Garmin Health en Scriptable. |
 

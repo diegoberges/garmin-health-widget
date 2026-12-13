@@ -160,17 +160,24 @@ describe("language", () => {
 });
 
 describe("widget mockups", () => {
-  it.each(["es", "en"])(
-    "show the same translated activity block in the medium and large widgets (%s)",
-    async (lang) => {
-      await loadSite({ path: `/${lang}` });
-      const [medium, large] = [".widget.medium", ".widget.large"].map((widget) =>
-        document.querySelector(`${widget} .medium-row`),
-      );
-      expect(large.innerHTML).toBe(medium.innerHTML);
-      expect(large.textContent).toContain(dicts[lang].mock.intensity);
-    },
-  );
+  it.each(["es", "en"])("name every mockup and its parameter in the chosen language (%s)", async (lang) => {
+    await loadSite({ path: `/${lang}` });
+    // Each drawing is hidden from screen readers and described by the text just before it.
+    const mockups = [...document.querySelectorAll('#widgets .w-card > [aria-hidden="true"]')];
+    expect(mockups).toHaveLength(9);
+    for (const el of mockups) {
+      const name = el.previousElementSibling;
+      expect(name.className).toBe("sr-only");
+      expect(name.textContent).toBe(lookup(dicts[lang], name.dataset.i18n));
+    }
+    const captions = [...document.querySelectorAll("#widgets figcaption code")].map((c) => c.textContent);
+    expect(captions).toContain(lang === "es" ? "salud" : "health");
+  });
+
+  it("use colour only for status: no metric colours are left in the page", () => {
+    expect(html).not.toMatch(/data-c="(steps|kcal|int)"/);
+    expect(read("assets/site.css")).not.toMatch(/--(steps|kcal|int):/);
+  });
 });
 
 describe("install steps", () => {
@@ -381,8 +388,8 @@ describe("install external links", () => {
   });
 });
 
-describe("done closing rings", () => {
-  it("triggers the one-shot closing animation once when entering the viewport", async () => {
+describe("done check", () => {
+  it("draws the check once once when entering the viewport", async () => {
     let doneCb;
     const RealIO = globalThis.IntersectionObserver;
     vi.stubGlobal(
@@ -398,7 +405,7 @@ describe("done closing rings", () => {
     try {
       await loadSite({ path: "/es" });
       const done = document.querySelector(".done");
-      // The rings wait empty until they draw, instead of showing full first.
+      // The check waits undrawn until it draws, instead of showing complete first.
       expect(done.hasAttribute("data-draw")).toBe(true);
       expect(done.classList.contains("is-drawn")).toBe(false);
       doneCb([{ isIntersecting: false }]);

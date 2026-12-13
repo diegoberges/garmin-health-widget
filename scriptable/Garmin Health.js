@@ -1328,9 +1328,9 @@ function build(family, d, stale, view = PARAMS.view) {
   const health = !ACTIVITY_VIEWS.has(view);
   if (BUILDERS[family]) return BUILDERS[family][health ? 1 : 0](d, stale);
   if (health) return buildHealthCard(family, d, stale, view);
-  return family === "small"
-    ? buildActivitySmall(d, stale, view === "activity" ? "steps" : view)
-    : buildActivityMedium(d, stale);
+  if (family !== "small") return buildActivityMedium(d, stale);
+  const kind = view === "activity" ? "steps" : view;
+  return buildActivitySmall(d, stale, kind);
 }
 
 // ---------- Self-update ----------

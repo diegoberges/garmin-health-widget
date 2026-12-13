@@ -12,7 +12,7 @@ Free · No Apple developer account · No server · Official Garmin API
 
 [**🌐 Website & guide**](https://garmin-health-widget.vercel.app/en) · [Install](#install) · [Data](#data-available-from-the-personal-api) · [FAQ](#faq)
 
-<img src="web/preview-en.png" alt="Garmin Health Widget website: headline, the normal-range band and a 14-day steps chart with the days that met the goal in green" width="720">
+<img src="web/preview-en.png" alt="Garmin Health Widget website: the headline on a white tile beside six example widgets, light and dark" width="720">
 
 </div>
 
@@ -23,9 +23,9 @@ Free · No Apple developer account · No server · Official Garmin API
 Garmin Connect has no iOS widgets. This project adds them with **a single [Scriptable](https://scriptable.app) script** (a free app) that reads your data through **Garmin's official [Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api)**. It runs entirely on your iPhone: no server, no developer account, nothing to re-sign every 7 days.
 
 Each card shows **one big figure, its status against your normal range and the last days**, in the style of The Outsiders app's metric cards:
-- **Colour only means status.** Green: within your normal range or goal met. Amber: worth a look. The arrow and the word give the direction; the colour, whether it matters (a low resting heart rate is green, a low HRV amber). Everything else is white and grey.
+- **Colour means status.** Green: within your normal range. Amber: worth a look. The arrow and the word give the direction; the colour, whether it matters (a low resting heart rate is green, a low HRV amber). The one accent, cobalt blue, marks the days that met the goal; everything else is white and grey.
 - **Your normal range** is your last-28-day mean ± 1.5 standard deviations, with a minimum width per metric. HRV uses Garmin's own range, and sleep its rating (Excellent, Good, Fair, Poor).
-- **Activity:** steps and active calories against their goal, with bars for the last days (muted green on days you met it, grey otherwise, and today inside the goal-high slot). Intensity minutes are counted by week, as Garmin does.
+- **Activity:** steps and active calories against their goal, with bars for the last days (cobalt on days you met it, grey otherwise, and today inside the goal-high slot). Intensity minutes are counted by week, as Garmin does.
 - The activity rings (steps, calories and weekly intensity) live on the Lock Screen.
 
 | Widget | Where | Shows |
@@ -61,10 +61,10 @@ You can combine them: `health, kcal=600, theme=white`. Add several small cards, 
 
 | Theme | Background | Green (normal) | Amber (worth a look) | Bars: met / missed |
 |---|---|---|---|---|
-| `black` | `#272C35` → `#15181E` | `#27D271` | `#E6A400` | `#2F8A5A` / `#454C57` |
-| `white` | `#FFFFFF` → `#EEF1F5` | `#05773B` | `#875900` | `#4FA97A` / `#C9D0DA` |
+| `black` | `#1C212B` → `#161A22` | `#3DDC84` | `#FFB224` | `#6F8CFF` / `#363D4A` |
+| `white` | `#FFFFFF` → `#F4F6F9` | `#1F9D55` | `#D98A00` | `#2F5BFF` / `#D5DAE2` |
 
-Without a fixed theme, the background, text and chips follow the iPhone's mode. Charts are images and cannot switch on their own, so they use a grey palette (`#8A94A6`) and mid-tone greens and ambers that read on both backgrounds.
+Without a fixed theme, the background, text and chips follow the iPhone's mode. Charts are images and cannot switch on their own, so they use a grey palette (`#8A94A6`), a cobalt (`#4A72FF`) and mid-tone greens and ambers that read on both backgrounds. It is the same palette as the website.
 
 ## Requirements
 

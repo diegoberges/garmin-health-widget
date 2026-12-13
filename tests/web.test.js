@@ -132,7 +132,7 @@ describe("language", () => {
 
   it("fills texts, HTML snippets, attributes and the title", async () => {
     await loadSite({ path: "/en" });
-    expect(document.querySelector("h1").textContent).toBe(dicts.en.hero.title);
+    expect(document.querySelector("h1").innerHTML).toBe(dicts.en.hero.title);
     expect(document.querySelector('[data-i18n-html="faq.a1"]').innerHTML).toBe(dicts.en.faq.a1);
     expect(document.querySelector("nav").getAttribute("aria-label")).toBe(dicts.en.nav.label);
     expect(document.querySelector('meta[name="description"]').getAttribute("content")).toBe(dicts.en.meta.description);
@@ -155,7 +155,7 @@ describe("language", () => {
 
   it("still shows the page, in the Spanish of the HTML, when the translations fail to load", async () => {
     await loadSite({ path: "/en", i18nOk: false });
-    expect(document.querySelector("h1").textContent).toBe(dicts.es.hero.title);
+    expect(document.querySelector("h1").innerHTML).toBe(dicts.es.hero.title);
   });
 });
 
@@ -180,64 +180,56 @@ describe("widget mockups", () => {
   });
 });
 
-describe("install steps", () => {
+describe("reveal on scroll", () => {
   let observed;
-  beforeEach(() => {
-    observed = null;
+  const stubObserver = () =>
     vi.stubGlobal(
       "IntersectionObserver",
       class {
-        constructor(callback) {
-          this.callback = callback;
+        constructor(callback, opts) {
+          if (opts?.threshold === 0.12) observed = { callback, targets: [], observer: this };
         }
         observe(el) {
-          if (!el.matches(".steps > li")) return;
-          observed ??= { callback: this.callback, targets: [] };
-          observed.targets.push(el);
+          if (el.matches(".reveal")) observed.targets.push(el);
         }
+        unobserve(el) {
+          observed.targets.splice(observed.targets.indexOf(el), 1);
+        }
+        disconnect() {}
       },
     );
-  });
   afterEach(() => vi.unstubAllGlobals());
 
-  it("starts at step 1 and marks it as the current one", async () => {
+  it("hides the tiles until they arrive, then shows each one once", async () => {
+    stubObserver();
     await loadSite();
-    const steps = [...document.querySelectorAll(".steps > li")];
-    expect(observed.targets).toEqual(steps);
-    expect(document.querySelector(".steps").hasAttribute("data-tracking")).toBe(true);
-    expect(steps[0].getAttribute("aria-current")).toBe("step");
-    for (const el of document.querySelectorAll("[data-step-num]")) expect(el.textContent).toBe("1");
-    expect(document.querySelector(".step-now [data-step-title]").textContent).toBe(dicts.es.install.s1.t);
-  });
+    expect(document.documentElement.classList.contains("motion")).toBe(true);
+    const tiles = [...document.querySelectorAll(".reveal")];
+    expect(tiles.length).toBeGreaterThan(10);
+    expect(observed.targets).toEqual(tiles);
+    // Neighbours in a row arrive one after another.
+    const steps = [...document.querySelectorAll(".steps > .reveal")];
+    expect(steps.map((el) => el.style.getPropertyValue("--d"))).toEqual(["0", "1", "2", "0", "1"]);
 
-  it("follows the step crossing the middle of the screen", async () => {
-    await loadSite({ path: "/en" });
-    const steps = [...document.querySelectorAll(".steps > li")];
     observed.callback([
-      { target: steps[1], isIntersecting: false },
-      { target: steps[2], isIntersecting: true },
+      { target: tiles[0], isIntersecting: true },
+      { target: tiles[1], isIntersecting: false },
     ]);
-    expect(steps.map((li) => li.className)).toEqual(["", "", "is-current", "", ""]);
-    expect(steps[2].getAttribute("aria-current")).toBe("step");
-    expect(steps[0].hasAttribute("aria-current")).toBe(false);
-    for (const el of document.querySelectorAll("[data-step-num]")) expect(el.textContent).toBe("3");
-    for (const el of document.querySelectorAll(".progress")) expect(el.style.getPropertyValue("--v")).toBe("60");
-    expect(document.querySelector(".step-bar [data-step-title]").textContent).toBe(dicts.en.install.s3.t);
+    expect(tiles[0].classList.contains("in")).toBe(true);
+    expect(tiles[1].classList.contains("in")).toBe(false);
+    expect(observed.targets).not.toContain(tiles[0]);
   });
 
-  it("goes back to step 1 when the list is scrolled back below the reading band", async () => {
-    await loadSite();
-    const steps = [...document.querySelectorAll(".steps > li")];
-    observed.callback([{ target: steps[4], isIntersecting: true }]);
-    expect(steps[4].getAttribute("aria-current")).toBe("step");
-    // Still inside the list (first step above the band): keep the last step read.
-    steps[0].getBoundingClientRect = () => ({ top: -500 });
-    observed.callback([{ target: steps[4], isIntersecting: false }]);
-    expect(steps[4].getAttribute("aria-current")).toBe("step");
-    steps[0].getBoundingClientRect = () => ({ top: innerHeight });
-    observed.callback([{ target: steps[0], isIntersecting: false }]);
-    expect(steps[0].getAttribute("aria-current")).toBe("step");
-    for (const el of document.querySelectorAll("[data-step-num]")) expect(el.textContent).toBe("1");
+  it("leaves every tile visible when the visitor prefers less motion", async () => {
+    stubObserver();
+    const media = vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true });
+    try {
+      await loadSite();
+      expect(document.documentElement.classList.contains("motion")).toBe(false);
+      expect(document.querySelector(".done").hasAttribute("data-draw")).toBe(false);
+    } finally {
+      media.mockRestore();
+    }
   });
 });
 
@@ -357,19 +349,26 @@ describe("troubleshooting hash", () => {
 });
 
 describe("widget mockup theme switcher", () => {
-  it("switches data-widget-theme on .devices and updates aria-pressed", async () => {
+  it("shows both themes by default and switches every mockup to white or black", async () => {
     await loadSite({ path: "/es" });
     const rail = document.querySelector(".devices");
     const tabs = [...document.querySelectorAll(".theme-tab")];
-    expect(tabs.map((t) => t.getAttribute("aria-pressed"))).toEqual(["true", "false"]);
+    const pressed = () => tabs.map((t) => t.getAttribute("aria-pressed"));
+    expect(rail.dataset.widgetTheme).toBe("auto");
+    expect(pressed()).toEqual(["true", "false", "false"]);
+    // The rail holds every mockup on the page, the hero's included.
+    expect(rail.querySelector(".hero-widgets")).not.toBeNull();
 
     tabs[1].click();
     expect(rail.dataset.widgetTheme).toBe("white");
-    expect(tabs.map((t) => t.getAttribute("aria-pressed"))).toEqual(["false", "true"]);
+    expect(pressed()).toEqual(["false", "true", "false"]);
+
+    tabs[2].click();
+    expect(rail.dataset.widgetTheme).toBe("black");
+    expect(pressed()).toEqual(["false", "false", "true"]);
 
     tabs[0].click();
-    expect(rail.dataset.widgetTheme).toBe("black");
-    expect(tabs.map((t) => t.getAttribute("aria-pressed"))).toEqual(["true", "false"]);
+    expect(rail.dataset.widgetTheme).toBe("auto");
   });
 });
 

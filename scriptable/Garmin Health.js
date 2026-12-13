@@ -27,47 +27,48 @@ const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
 const HISTORY_DAYS = 28; // days of daily summaries: the normal range comes from them
 const CHART_DAYS = 14; // days drawn in the charts (and asked for sleep and HRV)
-const VERSION = "3.0.0";
+const VERSION = "3.1.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
-// Themes: white and black. Colour only means status: green = normal or goal met, amber = worth a look.
+// Themes: white and black, the same palette as the website. Colour means status (green = normal, amber = worth a
+// look); the one accent, cobalt, marks the days with the goal met.
 // Charts are drawn images: line, plot, bar (missed day), met (day with the goal met) and dot (inside the last point).
 const THEMES = {
   white: {
-    bg: ["#FFFFFF", "#EEF1F5"],
-    ink: "#13294B",
-    muted: 0.72,
-    good: "#05773B",
-    bad: "#875900",
+    bg: ["#FFFFFF", "#F4F6F9"],
+    ink: "#12161D",
+    muted: 0.62,
+    good: "#1F9D55",
+    bad: "#D98A00",
     glyph: "#FFFFFF",
-    line: "#13294B",
-    plot: ["#13294B", 0.06],
-    bar: "#C9D0DA",
-    met: "#4FA97A",
+    line: "#12161D",
+    plot: ["#12161D", 0.05],
+    bar: "#D5DAE2",
+    met: "#2F5BFF",
     dot: "#FFFFFF",
   },
   black: {
-    bg: ["#272C35", "#15181E"],
-    ink: "#FFFFFF",
-    muted: 0.55,
-    good: "#27D271",
-    bad: "#E6A400",
-    glyph: "#0D1016",
-    line: "#FFFFFF",
-    plot: ["#FFFFFF", 0.07],
-    bar: "#454C57",
-    met: "#2F8A5A",
-    dot: "#15181E",
+    bg: ["#1C212B", "#161A22"],
+    ink: "#F3F5F8",
+    muted: 0.6,
+    good: "#3DDC84",
+    bad: "#FFB224",
+    glyph: "#0F131B",
+    line: "#F3F5F8",
+    plot: ["#FFFFFF", 0.06],
+    bar: "#363D4A",
+    met: "#6F8CFF",
+    dot: "#161A22",
   },
 };
-// Drawn images cannot follow light/dark on their own. The automatic theme draws them in greys and status colours
-// that read on both grounds; text and chips do follow the mode.
+// Drawn images cannot follow light/dark on their own. The automatic theme draws them in greys, the cobalt of a met
+// goal and status colours, all of which read on both grounds; text and chips do follow the mode.
 const AUTO_DRAWN = {
   line: "#8A94A6",
   plot: ["#8A94A6", 0.14],
   bar: ["#8A94A6", 0.38],
-  met: "#3A9D68",
+  met: "#4A72FF",
   dot: "#8A94A6",
   good: "#22A95C",
   bad: "#D48A00",
@@ -674,7 +675,7 @@ function drawBar(ctx, g, i, value, color) {
   fillRound(ctx, g.x(i), top, g.width, Math.max(1.5, g.base - top), color);
 }
 
-// Today's bar: an outline as high as the goal, filled up to today's value (ink, or green once met).
+// Today's bar: an outline as high as the goal, filled up to today's value (ink, or cobalt once met).
 function drawTodaySlot(ctx, g, i, value, goal) {
   const top = goal ? g.y(goal) : 3;
   strokeRound(ctx, g.x(i) + 0.5, top + 0.5, g.width - 1, g.base - top - 1, withAlpha(drawn("line"), 0.55));
@@ -682,7 +683,7 @@ function drawTodaySlot(ctx, g, i, value, goal) {
 }
 
 /**
- * Daily bars with the goal line: days that met the goal in muted green, the rest grey, today in its slot.
+ * Daily bars with the goal line: days that met the goal in cobalt, the rest grey, today in its slot.
  * `labels` adds a row of weekday initials under the bars.
  */
 function barsImage(series, goal, w, h, today, labels = null) {
@@ -730,7 +731,7 @@ function weekImage(d, w, h) {
   return ctx.getImage();
 }
 
-/** A thin progress bar: neutral track, ink fill, muted green once met. */
+/** A thin progress bar: neutral track, ink fill, cobalt once met. */
 function progressImage(value, goal, w) {
   const ctx = newCtx(w, 5);
   fillRound(ctx, 0, 0, w, 5, drawn("bar"), 2.5);

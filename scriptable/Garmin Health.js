@@ -1304,27 +1304,33 @@ function buildMessage(message) {
   return w;
 }
 
+// Home Screen cards with a body-metric view: small and medium per view, one large for all of them.
+function buildHealthCard(family, d, stale, view) {
+  const metricView = view === "metrics" || METRICS[view];
+  if (family === "small") {
+    if (view === "metrics") return buildMetricsSmall(d, stale);
+    return METRICS[view] ? buildSingle(d, stale, view) : buildBBSmall(d, stale);
+  }
+  return metricView ? buildMetricsMedium(d, stale) : buildBBMedium(d, stale);
+}
+
+// Activity cards and Lock Screen widgets, by family: [activity view, health view].
+const BUILDERS = {
+  accessoryInline: [(d) => buildInline(d, false), (d) => buildInline(d, true)],
+  accessoryCircular: [buildCircular, buildHealthCircular],
+  accessoryRectangular: [buildRectangular, buildHealthRectangular],
+  large: [buildActivityLarge, buildHealthLarge],
+  extraLarge: [buildActivityLarge, buildHealthLarge],
+};
+
 /** Picks the card for a widget size and the parameter's view. */
 function build(family, d, stale, view = PARAMS.view) {
   const health = !ACTIVITY_VIEWS.has(view);
-  switch (family) {
-    case "accessoryInline":
-      return buildInline(d, health);
-    case "accessoryCircular":
-      return health ? buildHealthCircular(d) : buildCircular(d);
-    case "accessoryRectangular":
-      return health ? buildHealthRectangular(d) : buildRectangular(d);
-    case "large":
-    case "extraLarge":
-      return health ? buildHealthLarge(d, stale) : buildActivityLarge(d, stale);
-    case "small":
-      if (!health) return buildActivitySmall(d, stale, view === "activity" ? "steps" : view);
-      if (view === "metrics") return buildMetricsSmall(d, stale);
-      return METRICS[view] ? buildSingle(d, stale, view) : buildBBSmall(d, stale);
-    default:
-      if (!health) return buildActivityMedium(d, stale);
-      return view === "metrics" || METRICS[view] ? buildMetricsMedium(d, stale) : buildBBMedium(d, stale);
-  }
+  if (BUILDERS[family]) return BUILDERS[family][health ? 1 : 0](d, stale);
+  if (health) return buildHealthCard(family, d, stale, view);
+  return family === "small"
+    ? buildActivitySmall(d, stale, view === "activity" ? "steps" : view)
+    : buildActivityMedium(d, stale);
 }
 
 // ---------- Self-update ----------

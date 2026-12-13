@@ -22,44 +22,49 @@ Free · No Apple developer account · No server · Official Garmin API
 
 Garmin Connect has no iOS widgets. This project adds them with **a single [Scriptable](https://scriptable.app) script** (a free app) that reads your data through **Garmin's official [Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api)**. It runs entirely on your iPhone: no server, no developer account, nothing to re-sign every 7 days.
 
-Three rings that fill clockwise from the top, each with its own colour:
-- **Outer ring (blue):** steps against your goal.
-- **Middle ring (orange):** active calories against a configurable goal.
-- **Inner ring (green):** today's intensity minutes against your daily goal (default: your Garmin weekly goal divided by 7).
+Each card shows **one big figure, its status against your normal range and the last days**, in the style of The Outsiders app's metric cards:
+- **Colour only means status.** Green: within your normal range or goal met. Amber: worth a look. The arrow and the word give the direction; the colour, whether it matters (a low resting heart rate is green, a low HRV amber). Everything else is white and grey.
+- **Your normal range** is your last-28-day mean ± 1.5 standard deviations, with a minimum width per metric. HRV uses Garmin's own range, and sleep its rating (Excellent, Good, Fair, Poor).
+- **Activity:** steps and active calories against their goal, with bars for the last days (muted green on days you met it, grey otherwise, and today inside the goal-high slot). Intensity minutes are counted by week, as Garmin does.
+- The activity rings (steps, calories and weekly intensity) live on the Lock Screen.
 
 | Widget | Where | Shows |
 |---|---|---|
-| Circular | 🔒 Lock Screen | The three activity rings |
-| Rectangular | 🔒 Lock Screen | Progress bars for steps, active calories and intensity minutes |
-| Inline | 🔒 Above the clock | `👟7.6k 🔥320 ⏱27′` |
-| Small | 🏠 Home Screen | Rings, Body Battery and the three values against their goals |
-| Medium | 🏠 Home Screen | Rings and values against goal, plus Body Battery, sleep and HRV |
-| Large | 🏠 Home Screen | Everything: rings, today's Body Battery chart, sleep, HRV, resting heart rate, stress, floors, distance, total calories, SpO2 and respiration |
+| Circular | 🔒 Lock Screen | The three rings, with the steps % in the centre |
+| Rectangular | 🔒 Lock Screen | Rings, steps, their percentage and weekly intensity |
+| Inline | 🔒 Above the clock | `7,643 · 320 kcal · 27 min` (today's steps, active calories and intensity minutes) |
+| Small | 🏠 Home Screen | Today's steps, % of goal and the last 7 days |
+| Medium | 🏠 Home Screen | Steps with their chart, plus active calories and weekly intensity |
+| Large | 🏠 Home Screen | 14 days of steps with the days marked, active calories and weekly intensity |
+
+With the `health` parameter, the medium is the Body Battery card (figure, level, last night's charge against your normal nights and today's curve) and the large adds sleep, HRV, resting heart rate, stress, respiration and blood oxygen. Every card shows the last sync time: with **⚠︎** in amber when it shows saved data, and with no time and "Not synced today" when the watch has not synced yet.
 
 The widget text is shown in Spanish or English depending on your iPhone's language.
 
 ### Widget parameter (optional)
 
-Touch and hold the widget → *Edit Widget* → *Parameter*:
+Touch and hold the widget → *Edit Widget* → *Parameter*. Words work in English or Spanish:
 
 | Parameter | Effect |
 |---|---|
+| *(nothing)* | Activity: steps, active calories and weekly intensity |
+| `steps`, `calories` or `intensity` | Small card for that activity metric (`min` also works) |
+| `health` (or `salud`) | Body Battery; the large adds every body metric |
+| `metrics` | Several body metrics on one card |
+| `resting`, `hrv`, `sleep`, `battery`, `resp`, `spo2` or `stress` | Small card for one body metric |
 | `kcal=600` | Active-calorie goal. Garmin has none; default 500. |
-| `min=30` | Daily intensity-minutes goal. Default: your Garmin weekly goal ÷ 7. |
-| `health` (or `salud`) | Body Battery, sleep and HRV view instead of the rings |
 | `theme=white` or `theme=black` (or `tema=blanco\|negro`) | Fixed theme. Without it, the widget follows the iPhone's light or dark mode |
 
-You can combine them: `health, kcal=600, theme=white`.
+You can combine them: `health, kcal=600, theme=white`. Add several small cards, each with its own metric.
 
 ### Themes
 
-| Theme | Background | Steps | Calories | Intensity |
+| Theme | Background | Green (normal) | Amber (worth a look) | Bars: met / missed |
 |---|---|---|---|---|
-| `black` (the website's) | `#1B2029` → `#0D1016` | `#4A93FE` | `#F9762C` | `#27D271` |
-| `white` | `#FFFFFF` → `#EEF2F7` | `#1D5FD0` | `#C25400` | `#17804A` |
-| `color` | `#B4DDF6` → `#8CC5EA` | `#1A4FB0` | `#B84A00` | `#146E3F` |
+| `black` | `#272C35` → `#15181E` | `#27D271` | `#E6A400` | `#2F8A5A` / `#454C57` |
+| `white` | `#FFFFFF` → `#EEF1F5` | `#05773B` | `#875900` | `#4FA97A` / `#C9D0DA` |
 
-Without a fixed theme, the background and text follow the iPhone's mode (white or black), and the rings, which are images, always use the black theme's colours, the same as the website: `#4A93FE`, `#F9762C` and `#27D271`. The empty part of each ring is a neutral grey, never a dimmed copy of its colour.
+Without a fixed theme, the background, text and chips follow the iPhone's mode. Charts are images and cannot switch on their own, so they use a grey palette (`#8A94A6`) and mid-tone greens and ambers that read on both backgrounds.
 
 ## Requirements
 
@@ -135,13 +140,13 @@ The script's menu offers:
 
 1. The **Personal API Key** is exchanged for a **24-hour token** (`POST /personalapitoken-service/.../token` with `Authorization: ApiKey …`). The token is cached in the Keychain and renewed automatically.
 2. The widget makes four requests (`Authorization: Bearer …`):
-   - **Daily summaries since Monday:** steps, calories, daily and weekly intensity minutes, floors, Body Battery, stress, heart rate, SpO2 and respiration.
-   - **Sleep.**
-   - **HRV.**
-   - **Today's Body Battery series**, for the large widget's chart.
+   - **Daily summaries for the last 28 days:** steps, calories, intensity minutes, Body Battery, stress, resting heart rate, SpO2 and respiration. Your normal range and the charts come from them.
+   - **Sleep for the last 14 days** (score, rating and duration).
+   - **HRV for the last 14 days**, with Garmin's own range.
+   - **Today's Body Battery series**, for the curve.
 3. **Refresh:**
    - It asks iOS to refresh every 15 min, though iOS decides when.
-   - The **Sync HH:MM** footer is the time of the latest data Garmin has, which depends on when your watch syncs.
+   - The time at the top right of each card is the time of the latest data Garmin has, which depends on when your watch syncs.
 4. **Errors:**
    - If the API fails, it shows the last saved data with **⚠︎**.
    - On 5xx errors it retries up to 3 times.
@@ -212,11 +217,11 @@ Everything lives in [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.j
 |---|---|
 | Refresh interval | `REFRESH_MINUTES` |
 | Default active-calorie goal | `DEFAULT_KCAL_GOAL` (or the `kcal=` parameter) |
-| Theme and ring colours | `THEMES` (fixed themes) and `AUTO_DRAWN` (rings in the automatic theme) |
+| Theme and chart colours | `THEMES` (fixed themes) and `AUTO_DRAWN` (charts in the automatic theme) |
 | Metrics fetched | `fetchData()`. Add endpoints from the data table. |
-| Status colours | `STATUS`, `bbColor()`, `hrvColor()`, `scoreColor()` |
+| Normal range and status | `normalBand()`, `judge()`, `MIN_HALF` (minimum width) and `BAD_DIR` (which direction is bad) |
 | Text and languages | The `T` object (`es` and `en`) |
-| Layout of each size | `buildSmall()`, `buildMedium()`, `buildLarge()`, `buildCircular()`, `buildRectangular()`, `buildInline()` and their `buildHealth…()` versions |
+| Layout of each size | `build()` picks the card: `buildActivity…()`, `buildSingle()`, `buildBB…()`, `buildMetrics…()`, `buildHealthLarge()` and the Lock Screen ones |
 
 > If you modify the script, *Check for update* will overwrite it with the GitHub version.
 
@@ -239,7 +244,7 @@ Garmin has no active-calorie goal. Change it with the widget parameter: `kcal=60
 
 <details><summary><b>How are intensity minutes calculated?</b></summary>
 
-The ring shows today's minutes (vigorous minutes count double, as in Garmin) against your Garmin weekly goal divided by 7. You can set a custom daily goal with the `min=30` parameter. The medium and large widgets also show your weekly total.
+They are counted by week, as Garmin does: minutes from Monday to today (vigorous minutes count double) against your weekly goal. The chart adds them up day by day and the Lock Screen ring is weekly too. The medium and large also show today's minutes.
 </details>
 
 <details><summary><b>Why is Training Readiness missing?</b></summary>

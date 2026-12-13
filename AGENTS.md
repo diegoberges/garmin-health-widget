@@ -96,12 +96,19 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   `garmin_health_token`). Peticiones secuenciales a propósito (la primera obtiene el token). Reintenta 5xx hasta 3
   veces, renueva el token una vez ante 401 y, si el endpoint de tokens falla, reutiliza el anterior si le queda más de
   1 min. Si todo falla, pinta la caché (`garmin-health-cache.json`) marcada con ⚠︎.
-- `fetchData()` es el modelo de datos del widget: aquí se decide qué se muestra. Intensidad = moderados + 2 ×
-  vigorosos (como Garmin); la semana empieza el lunes; la serie de Body Battery se reduce a ≤ 96 puntos.
-- Parámetro del widget: `kcal=N` (objetivo de calorías activas, por defecto 500), `min=N` (objetivo diario de minutos
-  de intensidad, por defecto el objetivo semanal de Garmin ÷ 7), `salud`/`health` (vista de salud) y
-  `tema=`/`theme=` (`blanco|white`, `negro|black`). Sin tema, el texto y el fondo usan `Color.dynamic` para
-  seguir el modo claro u oscuro; los anillos y gráficas son imágenes y usan los colores del tema negro, los de la web (`AUTO_DRAWN`).
+- `fetchData()` es el modelo de datos del widget: aquí se decide qué se muestra. Pide 28 días de resúmenes diarios
+  y 14 de sueño y HRV, y guarda en `history` una serie por métrica (hoy al final, `null` donde no hay dato).
+  Intensidad = moderados + 2 × vigorosos (como Garmin) y se cuenta por semana, desde el lunes; la serie de Body
+  Battery se reduce a ≤ 96 puntos.
+- Estado: `normalBand()` (media de 28 días ± 1,5 desviaciones, ancho mínimo `MIN_HALF`) y `judge()`; el color dice si
+  importa (`BAD_DIR`: verde si está en rango o el desvío es bueno, ámbar si es malo), la flecha la dirección. La HRV
+  usa el rango de Garmin y el sueño su valoración. El color solo significa estado: nada de colores por métrica.
+- Parámetro del widget: palabras que eligen la vista (`PARAMS.view`, tabla `VIEWS`, con o sin tilde y en inglés:
+  `pasos`, `calorias`, `min`, `salud`, `metricas`, `reposo`, `hrv`, `sueno`, `battery`, `resp`, `spo2`, `estres`),
+  `kcal=N` (objetivo de calorías activas, por defecto 500) y `tema=`/`theme=` (`blanco|white`, `negro|black`). `build()`
+  elige la tarjeta según tamaño y vista. Sin tema, el texto, el fondo y las etiquetas usan `Color.dynamic`; las
+  gráficas son imágenes y usan una paleta gris que se lee en los dos fondos (`AUTO_DRAWN`).
+- Los anillos solo están en la pantalla de bloqueo (en blanco, iOS los tiñe).
 - Textos en el objeto `T` (`es`/`en`, según `Device.language()`), incluidos separadores decimales y de miles.
 
 ### Cómo se testea

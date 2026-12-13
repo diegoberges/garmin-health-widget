@@ -12,26 +12,50 @@ const nowSeconds = () => Math.floor(Date.now() / 1000);
 // Body Battery samples every 5 minutes: 200 points, so the series is downsampled.
 const bbValues = Array.from({ length: 200 }, (_, i) => [i * 300000, i === 5 ? null : 50 + (i % 30)]);
 
-const summaries = {
-  data: [
-    { calendarDate: "2026-12-07", intensityMinutes: { moderate: 20, vigorous: 10 } },
-    { calendarDate: "2026-12-08", intensityMinutes: { moderate: 30 }, bodyBattery: { latestValue: 40 } },
-    {
-      calendarDate: "2026-12-09",
-      movement: {
-        steps: { value: 7612, goal: 10000, distanceInMeters: 5800 },
-        floorsAscended: { value: 8, goal: 10 },
-      },
-      calories: { burnedActive: 320, burnedTotal: 2210 },
-      intensityMinutes: { moderate: 10, vigorous: 15, goal: 150 },
-      heartRate: { restingValue: 52 },
-      stress: { avgLevel: 31 },
-      pulseOx: { avgValue: 96 },
-      respiration: { avgValue: 14 },
-      bodyBattery: { latestValue: 68, minValue: 20, maxValue: 90, chargedValue: 60, drainedValue: 30 },
-      wellnessChronology: { endTimestampLocal: "2026-12-09T10:42:00.0" },
-    },
-  ],
+/** The 28 calendar days the widget asks for, 12 Nov → 9 Dec 2026. */
+const DATES = Array.from({ length: 28 }, (_, i) => {
+  const d = new Date(2026, 10, 12 + i);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+});
+const TODAY = DATES.at(-1);
+
+// Synthetic past days: steady values with a little variation; day 3 has no stress reading (Garmin sends -1).
+const pastDay = (calendarDate, i) => ({
+  calendarDate,
+  movement: { steps: { value: 8000 + (i % 4) * 1000, goal: 10000 } },
+  calories: { burnedActive: 400 + (i % 3) * 100 },
+  intensityMinutes: { moderate: 20, vigorous: i % 2 ? 10 : 0, goal: 150 },
+  heartRate: { restingValue: 51 + (i % 3) },
+  stress: { avgLevel: i === 3 ? -1 : 28 + (i % 5) },
+  pulseOx: { avgValue: 96 },
+  respiration: { avgValue: 14 },
+  bodyBattery: { latestValue: 40, chargedValue: 50 + (i % 5) },
+});
+const today = {
+  calendarDate: TODAY,
+  movement: { steps: { value: 7612, goal: 10000 } },
+  calories: { burnedActive: 320 },
+  intensityMinutes: { moderate: 10, vigorous: 15, goal: 150 },
+  heartRate: { restingValue: 52 },
+  stress: { avgLevel: 31 },
+  pulseOx: { avgValue: 96 },
+  respiration: { avgValue: 14 },
+  bodyBattery: { latestValue: 68, chargedValue: 60, drainedValue: 30 },
+  wellnessChronology: { endTimestampLocal: "2026-12-09T10:42:00.0" },
+};
+const summaries = { data: [...DATES.slice(0, -1).map(pastDay), today] };
+const sleeps = DATES.slice(-14).map((calendarDate, i) => ({
+  calendarDate,
+  sleepTimeSeconds: calendarDate === TODAY ? 27000 : 26000,
+  sleepScores: { overall: { value: calendarDate === TODAY ? 84 : 78 + (i % 5), qualifierKey: "GOOD" } },
+}));
+const hrvs = {
+  hrvSummaries: DATES.slice(-14).map((calendarDate, i) => ({
+    calendarDate,
+    lastNightAvg: calendarDate === TODAY ? 48 : 50 + (i % 4),
+    baseline: { balancedLow: 45, balancedUpper: 60 },
+    status: "BALANCED",
+  })),
 };
 
 /** A healthy Garmin API. `overrides` maps a path fragment to a response, replacing the default one. */
@@ -39,14 +63,8 @@ function garmin(overrides = {}) {
   const responses = {
     personalapitoken: () => ({ status: 200, body: fakeJwt(nowSeconds() + 86400) }),
     dailysummaries: () => ({ status: 200, body: JSON.stringify(summaries) }),
-    dailySleep: () => ({
-      status: 200,
-      body: JSON.stringify({ sleepScores: { overall: { value: 84, qualifierKey: "GOOD" } }, sleepTimeSeconds: 27000 }),
-    }),
-    "hrv-service": () => ({
-      status: 200,
-      body: JSON.stringify({ hrvSummary: { lastNightAvg: 48, weeklyAvg: 50, status: "BALANCED" } }),
-    }),
+    dailySleepSummaries: () => ({ status: 200, body: JSON.stringify(sleeps) }),
+    "hrv-service": () => ({ status: 200, body: JSON.stringify(hrvs) }),
     bodyBattery: () => ({ status: 200, body: JSON.stringify([{ bodyBatteryValuesArray: bbValues }]) }),
     ...overrides,
   };
@@ -77,22 +95,33 @@ afterEach(() => {
 describe("widget parameter", () => {
   it("defaults to the activity view with a 500 kcal goal", async () => {
     const { get } = await run();
-    expect(get("parseParams")(null)).toEqual({ kcalGoal: 500, minGoal: null, health: false, theme: "auto" });
+    expect(get("parseParams")(null)).toEqual({ kcalGoal: 500, view: "activity", theme: "auto" });
   });
 
-  it("reads the calorie and intensity goals and the health view in either language, combined", async () => {
+  it.each([
+    ["salud, kcal=600", { kcalGoal: 600, view: "health" }],
+    ["HEALTH;kcal=750", { kcalGoal: 750, view: "health" }],
+    ["métricas", { view: "metrics" }],
+    ["metricas", { view: "metrics" }],
+    ["sueño", { view: "sleep" }],
+    ["sueno", { view: "sleep" }],
+    ["Estres", { view: "stress" }],
+    ["resting", { view: "rhr" }],
+    ["battery", { view: "bb" }],
+    ["Calorias", { view: "kcal" }],
+    ["min", { view: "int" }],
+    ["pasos", { view: "steps" }],
+    ["min=30", { view: "activity" }],
+  ])("reads %s", async (raw, expected) => {
     const { get } = await run();
-    const parse = get("parseParams");
-    expect(parse("salud, kcal=600, min=30")).toEqual({ kcalGoal: 600, minGoal: 30, health: true, theme: "auto" });
-    expect(parse("HEALTH;kcal=750")).toEqual({ kcalGoal: 750, minGoal: null, health: true, theme: "auto" });
+    expect(get("parseParams")(raw)).toMatchObject(expected);
   });
 
-  it("keeps the goals positive and ignores unknown tokens", async () => {
+  it("keeps the goal positive and ignores unknown tokens", async () => {
     const { get } = await run();
-    expect(get("parseParams")("kcal=0 min=0 foo kcal=abc tema=rosa")).toEqual({
+    expect(get("parseParams")("kcal=0 foo kcal=abc tema=rosa")).toEqual({
       kcalGoal: 1,
-      minGoal: 1,
-      health: false,
+      view: "activity",
       theme: "auto",
     });
   });
@@ -108,39 +137,19 @@ describe("widget parameter", () => {
   });
 
   it("applies the parameter the widget was configured with", async () => {
-    const { get } = await run({ widgetParameter: "kcal=900, min=45" });
-    expect(get("PARAMS")).toEqual({ kcalGoal: 900, minGoal: 45, health: false, theme: "auto" });
-  });
-
-  it("computes the daily intensity goal from Garmin's weekly goal or the min= override", async () => {
-    const { get } = await run();
-    const goal = get("dailyIntensityGoal");
-    expect(goal({ intensityGoal: 150 })).toBe(21);
-    expect(goal({ intensityGoal: 500 })).toBe(71);
-    expect(goal({ intensityGoal: 1 })).toBe(1);
-    expect(goal({ intensityGoal: null })).toBeNull();
-
-    const { get: custom } = await run({ widgetParameter: "min=30" });
-    expect(custom("dailyIntensityGoal")({ intensityGoal: 150 })).toBe(30);
-    expect(custom("dailyIntensityGoal")({ intensityGoal: null })).toBe(30);
+    const { get } = await run({ widgetParameter: "kcal=900, battery" });
+    expect(get("PARAMS")).toEqual({ kcalGoal: 900, view: "bb", theme: "auto" });
   });
 });
 
 describe("number formatting", () => {
   it.each([
-    ["es", "12.345", "7,6k", "5,8 km"],
-    ["en-GB", "12,345", "7.6k", "5.8 km"],
-  ])("formats for the %s locale", async (language, int, k, km) => {
+    ["es", "12.345", "14,0"],
+    ["en-GB", "12,345", "14.0"],
+  ])("formats for the %s locale", async (language, int, dec) => {
     const { get } = await run({ language });
     expect(get("fmtInt")(12345)).toBe(int);
-    expect(get("fmtK")(7612)).toBe(k);
-    expect(get("fmtKm")(5800)).toBe(km);
-  });
-
-  it("drops a trailing .0 and keeps small numbers whole", async () => {
-    const { get } = await run();
-    expect(get("fmtK")(7000)).toBe("7k");
-    expect(get("fmtK")(842.4)).toBe("842");
+    expect(get("fmtDec")(14)).toBe(dec);
   });
 
   it("formats durations as hours and zero-padded minutes", async () => {
@@ -151,73 +160,109 @@ describe("number formatting", () => {
 
   it("shows a dash for missing values", async () => {
     const { get } = await run();
-    for (const name of ["fmtInt", "fmtK", "fmtKm", "fmtDuration", "fmt"]) expect(get(name)(null)).toBe("—");
+    for (const name of ["fmtInt", "fmtDec", "fmtDuration", "fmt", "bbLevel"]) expect(get(name)(null)).toBe("—");
     expect(get("ratio")(null, 100)).toBe(0);
     expect(get("ratio")(50, 0)).toBe(0);
     expect(get("ratio")(50, 200)).toBe(0.25);
   });
+
+  it("names the Body Battery level", async () => {
+    const { get } = await run();
+    expect([10, 30, 60, 100].map(get("bbLevel"))).toEqual(["Muy baja", "Baja", "Media", "Alta"]);
+  });
 });
 
-describe("status colors", () => {
-  it.each([
-    [90, "#05773B", "#27D271"],
-    [60, "#4D7800", "#94D53C"],
-    [30, "#875900", "#E6A400"],
-    [10, "#B02B27", "#FF655A"],
-  ])("Body Battery %s → %s on light, %s on dark", async (value, light, dark) => {
+describe("normal range and status", () => {
+  it("is the mean ± 1.5 standard deviations of the previous days, never narrower than the metric's minimum", async () => {
     const { get } = await run();
-    const color = get("bbColor")(value);
-    expect([color.hex, color.dark.hex]).toEqual([light, dark]);
-    expect(get("bbColor")(value, true).hex).toBe(dark);
+    const band = get("normalBand");
+    const [lo, hi] = band([50, 52, 51, 53, 52, 99], "rhr"); // sd ≈ 1.0 → ± 2 lpm minimum
+    expect(lo).toBeCloseTo(49.6);
+    expect(hi).toBeCloseTo(53.6);
+    const [wideLo, wideHi] = band([30, 50, 30, 50, 30, 50, 40], "stress"); // sd = 10 → ± 15
+    expect(wideLo).toBeCloseTo(25);
+    expect(wideHi).toBeCloseTo(55);
+  });
+
+  it("needs five previous days and ignores missing ones", async () => {
+    const { get } = await run();
+    expect(get("normalBand")([50, null, 52, 51, 53, 60], "rhr")).toBeNull();
+    expect(get("normalBand")(undefined, "rhr")).toBeNull();
   });
 
   it.each([
-    [85, "#27D271"],
-    [65, "#00C6E8"],
-    [45, "#E6A400"],
-    [20, "#FF655A"],
-  ])("sleep score %s → %s on a dark ground", async (value, hex) => {
+    [44, "rhr", "low", "good"], // a low resting pulse is good news
+    [56, "rhr", "high", "bad"],
+    [40, "hrv", "low", "bad"],
+    [65, "hrv", "high", "good"],
+    [50, "hrv", "normal", "good"],
+  ])("judges %s %s as %s and %s", async (value, key, st, tone) => {
     const { get } = await run();
-    expect(get("scoreColor")(value).dark.hex).toBe(hex);
+    expect(get("judge")(value, [45, 55], key)).toEqual({ st, tone });
   });
 
-  it("is gray when there is no value", async () => {
+  it("has no status without a value or a band", async () => {
     const { get } = await run();
-    expect(get("bbColor")(null).hex).toBe("#8E8E93");
-    expect(get("scoreColor")(null).hex).toBe("#8E8E93");
-    expect(get("hrvColor")(undefined).hex).toBe("#8E8E93");
+    expect(get("judge")(null, [1, 2], "rhr")).toBeNull();
+    expect(get("judge")(5, null, "rhr")).toBeNull();
   });
 
-  it("maps HRV status", async () => {
+  it("agrees the word with the metric in Spanish", async () => {
     const { get } = await run();
-    expect(get("hrvColor")("BALANCED").dark.hex).toBe("#27D271");
-    expect(get("hrvColor")("POOR").dark.hex).toBe("#FF655A");
+    expect(get("statusWord")("low", "rhr")).toBe("Bajo");
+    expect(get("statusWord")("low", "hrv")).toBe("Baja");
+    expect(get("statusWord")("high", "resp")).toBe("Alta");
+    expect(get("statusWord")("normal", "rhr")).toBe("Normal");
+    const { get: en } = await run({ language: "en" });
+    expect(en("statusWord")("low", "hrv")).toBe("Low");
   });
 
-  it("uses one fixed colour when the theme is chosen", async () => {
-    const { get: black } = await run({ widgetParameter: "tema=negro" });
-    expect(black("bbColor")(90)).toEqual({ hex: "#27D271", alpha: 1 });
-    const { get: white } = await run({ widgetParameter: "theme=white" });
-    expect(white("bbColor")(90)).toEqual({ hex: "#05773B", alpha: 1 });
+  it("rates sleep with Garmin's own qualifier", async () => {
+    const { get } = await run();
+    const d = { sleepQualifier: "FAIR", sleepSeconds: 3900, history: { sleep: [80, 82, 79, 81, 80, 90] } };
+    expect(get("metricOf")(d, "sleep")).toMatchObject({
+      v: 90,
+      st: "low",
+      tone: "bad",
+      word: "Aceptable",
+      unit: "1h05",
+    });
+    expect(get("metricOf")({ history: {} }, "sleep")).toMatchObject({ v: null, text: "—", word: null });
+  });
+
+  it("uses Garmin's HRV baseline as the normal range", async () => {
+    const { get } = await run();
+    const m = get("metricOf")({ hrvBand: [45, 60], history: { hrv: [50, 52, 51, 49, 50, 40] } }, "hrv");
+    expect(m).toMatchObject({ band: [45, 60], st: "low", tone: "bad", word: "Baja", unit: "ms" });
+  });
+
+  it("compares last night's Body Battery charge with your normal nights", async () => {
+    const { get } = await run();
+    const d = { bbCharged: 20, history: { bbCharged: [55, 56, 54, 57, 55, 20] } };
+    expect(get("chargeOf")(d)).toEqual({ st: "low", tone: "bad", word: "Carga +20" });
+    expect(get("chargeOf")({ bbCharged: 20 })).toBeNull();
   });
 });
 
 describe("themes", () => {
-  it("follows light and dark mode by default", async () => {
+  it("follows light and dark mode for text and draws charts in greys that read on both", async () => {
     const { get } = await run();
     const ink = get("ink")(0.5);
     expect([ink.hex, ink.alpha, ink.dark.hex]).toEqual(["#13294B", 0.5, "#FFFFFF"]);
-    expect(get("themed")("bg", 1, 1).dark.hex).toBe("#0D1016");
-    expect(get("drawn")("steps").hex).toBe("#4A93FE");
+    expect(get("themed")("bg", 1, 1).dark.hex).toBe("#15181E");
+    expect([get("muted")().alpha, get("muted")().dark.alpha]).toEqual([0.72, 0.55]);
+    expect(get("drawn")("line").hex).toBe("#8A94A6");
+    expect(get("drawn")("bar")).toEqual({ hex: "#8A94A6", alpha: 0.38 });
   });
 
   it.each([
-    ["theme=black", "#1B2029", "#4A93FE"],
-    ["tema=blanco", "#FFFFFF", "#1D5FD0"],
-  ])("draws %s in its own colours", async (widgetParameter, bg, steps) => {
+    ["theme=black", "#272C35", "#2F8A5A", 0.55],
+    ["tema=blanco", "#FFFFFF", "#4FA97A", 0.72],
+  ])("draws %s in its own colours", async (widgetParameter, bg, met, mutedAlpha) => {
     const { get } = await run({ widgetParameter });
     expect(get("themed")("bg", 1, 0)).toEqual({ hex: bg, alpha: 1 });
-    expect(get("drawn")("steps").hex).toBe(steps);
+    expect(get("drawn")("met").hex).toBe(met);
+    expect(get("muted")().alpha).toBe(mutedAlpha);
   });
 });
 
@@ -229,29 +274,17 @@ describe("Garmin data", () => {
     expect(data).toMatchObject({
       steps: 7612,
       stepGoal: 10000,
-      distance: 5800,
-      floors: 8,
-      floorGoal: 10,
       kcalActive: 320,
-      kcalTotal: 2210,
       intensityToday: 40, // 10 moderate + 2 × 15 vigorous
-      intensityWeek: 110, // Monday 40 + Tuesday 30 + today 40
+      intensityWeek: 100, // Monday 40 + Tuesday 20 + today 40
       intensityGoal: 150,
-      rhr: 52,
-      stress: 31,
-      spo2: 96,
-      respiration: 14,
       bb: 68,
-      bbMin: 20,
-      bbMax: 90,
       bbCharged: 60,
       bbDrained: 30,
       sleepScore: 84,
       sleepQualifier: "GOOD",
       sleepSeconds: 27000,
-      hrv: 48,
-      hrvWeekly: 50,
-      hrvStatus: "BALANCED",
+      hrvBand: [45, 60],
       syncedAt: "10:42",
       fetchedAt: NOW.getTime(),
     });
@@ -262,27 +295,46 @@ describe("Garmin data", () => {
     expect(JSON.parse(store.get(TOKEN_ID)).exp).toBe(nowSeconds() + 86400);
   });
 
-  it("asks Garmin for the week from Monday (or from yesterday on Mondays)", async () => {
+  it("keeps 28 days of history per metric, today last", async () => {
+    const { get } = await run({ keychain: withKey, route: garmin() });
+    const { history } = await get("fetchData")();
+    for (const series of Object.values(history)) expect(series).toHaveLength(28);
+    expect(history.rhr.at(-1)).toBe(52);
+    expect(history.steps.at(-1)).toBe(7612);
+    expect(history.intensity.at(-1)).toBe(40);
+    expect(history.stress[3]).toBeNull(); // Garmin's -1 means no reading
+    expect(history.sleep.slice(0, 14).every((v) => v == null)).toBe(true); // sleep and HRV: last 14 days
+    expect([history.sleep.at(-1), history.hrv.at(-1)]).toEqual([84, 48]);
+  });
+
+  it("asks for 28 days of summaries and 14 of sleep and HRV", async () => {
     const { get, requests } = await run({ keychain: withKey, route: garmin() });
     await get("fetchData")();
-    expect(requests.find((r) => r.url.includes("dailysummaries")).url).toContain(
-      "startDate=2026-12-07&endDate=2026-12-09",
+    const urls = requests.map((r) => r.url);
+    expect(urls).toContainEqual(expect.stringContaining("dailysummaries?startDate=2026-11-12&endDate=2026-12-09"));
+    expect(urls).toContainEqual(
+      expect.stringContaining("dailySleepSummariesByDate?startDate=2026-11-26&endDate=2026-12-09"),
     );
+    expect(urls).toContainEqual(expect.stringContaining("/hrv-service/hrv/daily/2026-11-26/2026-12-09"));
+  });
 
-    vi.setSystemTime(new Date(2026, 11, 7, 9, 0)); // a Monday
-    await get("fetchData")();
-    expect(requests.filter((r) => r.url.includes("dailysummaries")).at(-1).url).toContain(
-      "startDate=2026-12-06&endDate=2026-12-07",
-    );
+  it("counts calendar days from noon, so a clock change never repeats a date", async () => {
+    const { get } = await run();
+    expect(get("lastDays")(3, new Date(2026, 2, 30, 0, 30))).toEqual(["2026-03-28", "2026-03-29", "2026-03-30"]);
+    expect(get("lastDays")(2, new Date(2026, 9, 26, 23, 30))).toEqual(["2026-10-25", "2026-10-26"]);
   });
 
   it("falls back to yesterday's Body Battery and leaves optional metrics empty when they fail", async () => {
-    const today = { calendarDate: "2026-12-09" };
+    const yesterday = {
+      calendarDate: "2026-12-08",
+      intensityMinutes: { moderate: 30 },
+      bodyBattery: { latestValue: 40 },
+    };
     const { get } = await run({
       keychain: withKey,
       route: garmin({
-        dailysummaries: () => ({ status: 200, body: JSON.stringify({ data: [summaries.data[1], today] }) }),
-        dailySleep: () => ({ status: 500, body: "" }),
+        dailysummaries: () => ({ status: 200, body: JSON.stringify({ data: [yesterday, { calendarDate: TODAY }] }) }),
+        dailySleepSummaries: () => ({ status: 500, body: "" }),
         "hrv-service": () => ({ status: 404, body: "" }),
         bodyBattery: () => ({ status: 200, body: "" }),
       }),
@@ -294,10 +346,11 @@ describe("Garmin data", () => {
       intensityToday: null,
       intensityWeek: 30,
       sleepScore: null,
-      hrv: null,
+      hrvBand: null,
       syncedAt: null,
       bbSeries: [],
     });
+    expect(data.history.hrv.every((v) => v == null)).toBe(true);
   });
 
   it("copes with an empty summaries response", async () => {
@@ -409,6 +462,33 @@ describe("cache", () => {
 
 describe("widgets", () => {
   const families = ["small", "medium", "large", "accessoryCircular", "accessoryRectangular", "accessoryInline"];
+  const views = [
+    "activity",
+    "steps",
+    "kcal",
+    "int",
+    "health",
+    "metrics",
+    "bb",
+    "rhr",
+    "hrv",
+    "sleep",
+    "resp",
+    "spo2",
+    "stress",
+  ];
+  /** Texts of one widget built from `data`, or from the healthy API's data (each run installs fresh globals). */
+  async function textsOf(family, view, data = null, options = {}) {
+    let model = data;
+    if (!model) {
+      const fetched = await run({ keychain: withKey, route: garmin(), ...options });
+      model = await fetched.get("fetchData")();
+    }
+    const { get, texts } = await run({ keychain: withKey, ...options });
+    texts.length = 0;
+    get("build")(family, model, options.stale ?? false, view);
+    return texts;
+  }
 
   it("asks to open the app when there is no API key", async () => {
     const { script, texts } = await run({ language: "en" });
@@ -438,37 +518,15 @@ describe("widgets", () => {
     expect(texts).not.toContainEqual(expect.stringContaining("Error"));
   });
 
-  it("writes steps, active calories and daily intensity on the inline widget", async () => {
-    const { texts } = await run({ keychain: withKey, widgetFamily: "accessoryInline", route: garmin() });
-    expect(texts).toEqual(["👟7,6k 🔥320 ⏱40′"]);
-  });
-
-  it("shows daily intensity with the weekly total in the medium widget label", async () => {
-    const { texts } = await run({ keychain: withKey, widgetFamily: "medium", route: garmin() });
-    expect(texts).toContain("Intensidad (110/150 semana)");
-    expect(texts).toContain("40");
-    expect(texts).toContain("/21");
-
-    const { texts: enTexts } = await run({
-      language: "en",
-      keychain: withKey,
-      widgetFamily: "medium",
-      widgetParameter: "min=30",
-      route: garmin(),
-    });
-    expect(enTexts).toContain("Intensity (110/150 week)");
-    expect(enTexts).toContain("/30");
-  });
-
-  it("shows daily intensity against the daily goal on the rectangular Lock Screen widget", async () => {
-    const { texts } = await run({ keychain: withKey, widgetFamily: "accessoryRectangular", route: garmin() });
-    expect(texts).toContain("40/21′");
-  });
-
-  it.each([...families, "extraLarge"])("builds the %s health widget", async (widgetFamily) => {
-    const { script } = await run({ keychain: withKey, widgetFamily, widgetParameter: "salud", route: garmin() });
-    expect(script.setWidget).toHaveBeenCalledOnce();
-  });
+  it.each(["salud", "métricas", "reposo", "battery"])(
+    "builds every size with the %s parameter",
+    async (widgetParameter) => {
+      for (const widgetFamily of [...families, "extraLarge"]) {
+        const { script } = await run({ keychain: withKey, widgetFamily, widgetParameter, route: garmin() });
+        expect(script.setWidget).toHaveBeenCalledOnce();
+      }
+    },
+  );
 
   it.each([
     ["tema=blanco", "medium"],
@@ -480,21 +538,106 @@ describe("widgets", () => {
     expect(script.setWidget).toHaveBeenCalledOnce();
   });
 
-  it("writes Body Battery, sleep and HRV on the inline health widget", async () => {
-    const { texts } = await run({
-      keychain: withKey,
-      widgetFamily: "accessoryInline",
-      widgetParameter: "health",
-      route: garmin(),
-    });
-    expect(texts).toEqual(["⚡68  ☾84  HRV 48"]);
+  it("shows steps with the percentage of the goal and the sync time on the small card", async () => {
+    const texts = await textsOf("small", "activity");
+    expect(texts).toEqual(expect.arrayContaining(["Pasos", "10:42", "7", ".", "612", "76 % de 10.000"]));
+  });
+
+  it("shows active calories and this week's intensity next to the steps on the medium card", async () => {
+    const texts = await textsOf("medium", "activity");
+    expect(texts).toEqual(
+      expect.arrayContaining([
+        "Calorías",
+        "320",
+        "64 % de 500",
+        "Intensidad semana",
+        "100",
+        "67 % de 150",
+        "Hoy 40 min",
+      ]),
+    );
+  });
+
+  it("counts intensity by week on its own small card", async () => {
+    const texts = await textsOf("small", "int");
+    expect(texts).toEqual(expect.arrayContaining(["Intensidad", "100", "min", "67 % de 150 min/sem"]));
+  });
+
+  it("says Done once a goal is met", async () => {
+    const texts = await textsOf("small", "kcal", null, { widgetParameter: "kcal=300" });
+    expect(texts).toEqual(expect.arrayContaining(["Calorías", "320", "kcal", "Hecho"]));
+  });
+
+  it("weekday initials and the large card build from today's data", async () => {
+    const texts = await textsOf("large", "activity");
+    expect(texts).toEqual(
+      expect.arrayContaining(["76 % de 10.000", "64 % de 500", "67 % de 150 min/sem", "Hoy 40 min"]),
+    );
+  });
+
+  it("asks to open Garmin Connect when nothing has synced today, without a sync time", async () => {
+    const data = { syncedAt: "06:58", bbSeries: [], history: {} };
+    for (const family of ["small", "medium", "large"]) {
+      const texts = await textsOf(family, "activity", data);
+      expect(texts).toEqual(expect.arrayContaining(["Sin sincronizar hoy", "Abre Garmin Connect"]));
+      expect(texts).not.toContain("06:58");
+    }
+  });
+
+  it("marks the time with ⚠︎ when painting the cache", async () => {
+    const texts = await textsOf("small", "rhr", null, { stale: true });
+    expect(texts).toContain("⚠︎ 10:42");
+  });
+
+  it("shows a body metric with its unit and status", async () => {
+    const texts = await textsOf("small", "rhr");
+    expect(texts).toEqual(expect.arrayContaining(["Reposo", "52", "lpm", "Normal"]));
+    const sleep = await textsOf("small", "sleep");
+    expect(sleep).toEqual(expect.arrayContaining(["Sueño", "84", "7h30", "Bueno"]));
+  });
+
+  it("shows Body Battery with its level, last night's charge and what was drained", async () => {
+    const texts = await textsOf("medium", "health");
+    expect(texts).toEqual(expect.arrayContaining(["Body Battery", "68", "%", "Media", "Carga +60", "−30 gastada hoy"]));
+  });
+
+  it("names every body metric on the metrics and large health cards", async () => {
+    const medium = await textsOf("medium", "metrics");
+    expect(medium).toEqual(expect.arrayContaining(["Métricas", "Reposo", "HRV", "Resp.", "SpO2", "Estrés", "14,0"]));
+    const small = await textsOf("small", "metrics");
+    expect(small).toEqual(expect.arrayContaining(["HRV", "Reposo", "Sueño", "Estrés"]));
+    const large = await textsOf("large", "health");
+    expect(large).toEqual(
+      expect.arrayContaining(["Sueño", "HRV", "Reposo", "Estrés", "Respiración", "Oxígeno", "Bueno"]),
+    );
+  });
+
+  it("writes steps, active calories and today's intensity on the inline widget", async () => {
+    const { texts } = await run({ keychain: withKey, widgetFamily: "accessoryInline", route: garmin() });
+    expect(texts).toEqual(["7.612 · 320 kcal · 40 min"]);
+  });
+
+  it("writes Body Battery, HRV and resting pulse inline with the health parameter before any activity", async () => {
+    const data = { bb: 68, bbSeries: [], history: { hrv: [48], rhr: [52] } };
+    expect(await textsOf("accessoryInline", "health", data)).toEqual(["BB 68 · HRV 48 · 52 lpm"]);
+    expect(await textsOf("accessoryInline", "activity", data)).toEqual(["Sin sincronizar hoy"]);
+  });
+
+  it("shows steps, their percentage and the week's intensity on the rectangular Lock Screen widget", async () => {
+    const texts = await textsOf("accessoryRectangular", "activity");
+    expect(texts).toEqual(expect.arrayContaining(["Pasos", "7.612", "76 % de 10.000", "Semana 100/150 min"]));
+  });
+
+  it("shows resting pulse, HRV and sleep with their status on the rectangular health widget", async () => {
+    const texts = await textsOf("accessoryRectangular", "health");
+    expect(texts).toEqual(expect.arrayContaining(["52", "lpm", "48", "ms", "84", "✓ Normal", "✓ Bueno"]));
   });
 
   it("builds every widget with stale and missing data", async () => {
     const { get } = await run({ keychain: withKey });
     const empty = { bbSeries: [] };
     for (const family of [...families, "extraLarge"]) {
-      for (const health of [false, true]) expect(() => get("build")(family, empty, true, health)).not.toThrow();
+      for (const view of views) expect(() => get("build")(family, empty, true, view)).not.toThrow();
     }
   });
 });
@@ -563,6 +706,7 @@ describe("app menu", () => {
     const { presented } = await run({ runsInWidget: false, keychain: withKey, alerts: [viewData, 0], route: garmin() });
     expect(presented[1].title).toBe("Datos actuales");
     expect(presented[1].message).toContain('"bbSeries": "67 points"');
+    expect(presented[1].message).toContain('"history": "28 days"');
   });
 
   it("shows the cache error when data comes from the cache", async () => {
@@ -588,7 +732,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 2.4.1)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.0.0)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -596,7 +740,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("2.4.1") }),
+        route: () => ({ status: 200, body: source("3.0.0") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

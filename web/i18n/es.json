@@ -84,15 +84,15 @@
   "how": {
     "title": "Tus datos no pasan por nadie más",
     "lead": "El widget consulta directamente la <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API oficial de Garmin<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a> desde tu iPhone: sin servidor intermedio y con tu clave guardada solo en el llavero (Keychain) del iPhone.",
-    "watch": "Tu reloj",
-    "watchD": "Sincroniza con la app Garmin Connect",
-    "connectD": "Personal API oficial",
-    "iphone": "Tu iPhone",
-    "iphoneD": "Tu clave, solo en el llavero del iPhone",
     "more": "Lista completa de métricas en el <a href=\"https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>.",
-    "direct": "Directo · sin servidor intermedio",
-    "server": "Servidor",
-    "routeLabel": "Camino de tus datos"
+    "t1N": "0",
+    "t1D": "Servidores. El script corre entero en tu iPhone, dentro de Scriptable.",
+    "t2N": "API",
+    "t2D": "La Personal API oficial de Garmin, con tu propia clave, guardada solo en el llavero del iPhone.",
+    "t3N": "0 €",
+    "t3D": "Gratis y de código abierto. Sin cuenta de desarrollador.",
+    "t4N": "es/en",
+    "t4D": "Textos, números y fechas en tu idioma, con tema claro, oscuro o automático."
   },
   "install": {
     "title": "Instálalo en 5 pasos",

@@ -1050,172 +1050,27 @@ header.nav .lang-switch {
   font-size: 11px;
 }
 
-/* ---------- How it works: the route your data takes ---------- */
-.privacy-copy .aside a {
-  white-space: nowrap;
-}
-.route-tile {
-  padding-block: clamp(28px, 4vw, 48px);
-}
-.route {
+/* ---------- Privacy: four facts, each a big cobalt figure on a tile ---------- */
+.facts {
   display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--gap);
 }
-.stop {
+.facts .tile {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  column-gap: 18px;
-  align-items: center;
+  align-content: start;
+  gap: 10px;
+  padding: 30px;
 }
-.stop-tile {
-  grid-row: 1 / span 2;
-  display: grid;
-  place-items: center;
-  inline-size: 64px;
-  block-size: 64px;
-  border-radius: var(--r-sm);
-  background: var(--accent-soft);
+.facts b {
+  color: var(--accent);
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
-.stop-end .stop-tile {
-  background: var(--accent);
-}
-.stop-icon {
-  inline-size: 28px;
-  block-size: 28px;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.stop-end .stop-icon {
-  stroke: #ffffff;
-}
-.stop strong {
-  align-self: end;
-  font-size: 1.15rem;
-  font-weight: 750;
-  letter-spacing: -0.01em;
-}
-.stop strong:last-child {
-  grid-row: 1 / span 2;
-  align-self: center;
-}
-.stop > span:not(.stop-tile) {
-  align-self: start;
+.facts p {
   color: var(--muted);
-  font-size: 0.92rem;
-}
-.leg {
-  position: relative;
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  column-gap: 18px;
-  min-block-size: 76px;
-}
-/* The data travels along a dotted lane */
-.leg-lanes {
-  grid-area: 1 / 1;
-  justify-self: center;
-  inline-size: 4px;
-  margin-block: 8px;
-  border-radius: 2px;
-  background: radial-gradient(circle, var(--accent) 1.6px, transparent 2px) 0 0 / 4px 12px repeat-y;
-  opacity: 0.55;
-}
-.leg-label {
-  grid-area: 1 / 2;
-  align-self: center;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-.leg-direct .leg-label {
-  color: var(--ink);
-  font-weight: 650;
-}
-.leg-direct {
-  min-block-size: 140px;
-}
-.ghost {
-  grid-area: 1 / 1;
-  align-self: center;
-  justify-self: center;
-  position: relative;
-  inline-size: 48px;
-  block-size: 48px;
-  border: 2px dashed var(--line);
-  border-radius: 14px;
-  background: var(--tile);
-}
-.ghost svg {
-  position: absolute;
-  inset: 6px;
-  inline-size: calc(100% - 12px);
-  block-size: calc(100% - 12px);
-  overflow: visible;
-  fill: none;
-  stroke: var(--bad);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-.ghost-name {
-  position: absolute;
-  inset-block-end: calc(100% - 12px);
-  inset-inline-start: calc(100% + 18px);
-  color: var(--muted);
-  font-size: 0.8rem;
-  text-decoration-color: var(--bad);
-  text-decoration-thickness: 2px;
-}
-@media (min-width: 880px) {
-  .route {
-    grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
-    align-items: start;
-    column-gap: 20px;
-  }
-  .stop {
-    grid-template-columns: 64px;
-    row-gap: 6px;
-    inline-size: 11em;
-  }
-  .stop-tile {
-    grid-row: auto;
-  }
-  .stop strong:last-child {
-    grid-row: auto;
-  }
-  .leg,
-  .leg-direct {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 64px auto;
-    min-block-size: 0;
-  }
-  .leg-lanes {
-    grid-area: 1 / 1;
-    align-self: center;
-    justify-self: stretch;
-    inline-size: auto;
-    block-size: 4px;
-    margin: 0;
-    background-size: 12px 4px;
-    background-repeat: repeat-x;
-  }
-  .leg-label {
-    grid-area: 2 / 1;
-    align-self: start;
-    padding-block-start: 8px;
-    text-align: center;
-  }
-  .ghost {
-    grid-area: 1 / 1;
-  }
-  .ghost-name {
-    inset-block: auto calc(100% + 6px);
-    inset-inline-start: 50%;
-    transform: translateX(-50%);
-  }
 }
 
 /* ---------- Install ---------- */
@@ -1264,8 +1119,9 @@ header.nav .lang-switch {
 }
 .steps > li {
   counter-increment: step;
-  display: grid;
-  gap: 18px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   min-inline-size: 0;
 }
 .steps > li::before {
@@ -1274,6 +1130,7 @@ header.nav .lang-switch {
   place-items: center;
   inline-size: 44px;
   block-size: 44px;
+  margin-block-end: 6px;
   border-radius: 13px;
   background: var(--accent-soft);
   color: var(--accent);
@@ -1281,27 +1138,26 @@ header.nav .lang-switch {
   font-weight: 800;
 }
 .steps h3 {
-  font-size: clamp(1.3rem, 0.8vw + 1rem, 1.6rem);
+  font-size: clamp(1.25rem, 0.6vw + 1rem, 1.5rem);
 }
 .step-body {
   display: grid;
   gap: 14px;
   min-inline-size: 0;
-  font-size: 1.02rem;
+  color: var(--muted);
 }
-.step-body > :is(p, ul, ol, details) {
-  max-inline-size: 66ch;
+.step-body :is(strong, kbd, code) {
+  color: var(--ink);
 }
-@media (min-width: 880px) {
+@media (min-width: 960px) {
+  .steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
   .steps > li {
-    grid-template-columns: 44px minmax(0, 18rem) minmax(0, 1fr);
-    align-items: start;
+    grid-column: span 2;
   }
-  .steps h3 {
-    padding-block-start: 6px;
-  }
-  .step-body {
-    padding-block-start: 8px;
+  .steps > li:nth-child(n + 4) {
+    grid-column: span 3;
   }
 }
 .steps ul {

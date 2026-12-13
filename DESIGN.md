@@ -60,11 +60,6 @@ typography:
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.02em"
-  kicker:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "0.8rem"
-    fontWeight: 700
-    letterSpacing: "0.08em"
   body:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
     fontSize: "1rem"
@@ -176,7 +171,7 @@ decoration.
 ## Colors
 
 ### Accent
-- **Cobalt** (`accent`): primary button, copy button, the emphasised words of the headline, kickers, step markers, the
+- **Cobalt** (`accent`): primary button, copy button, the emphasised words of the headline, step markers, the
   "5 min" tile and the brand mark. **Cobalt Deep** on hover; **Cobalt Soft** behind step numbers and the data-route
   icons. Text on cobalt is white.
 
@@ -223,7 +218,7 @@ The system font stack, so the page reads like iOS: SF Pro Display on Apple devic
 font is downloaded. Figures inside the widget mockups use SF Mono, as the script does.
 
 - **Display** (h1): 800, line-height 0.98, tracking −0.045em; its key words in cobalt (`<em>`).
-- **Headline** (h2): 800, tracking −0.04em, after a small uppercase cobalt **kicker**.
+- **Headline** (h2): 800, tracking −0.04em. No eyebrow labels above headings: the heading carries the section.
 - **Title** (h3): 700. **Lead**: 1.15rem, muted, at most 52ch. **Body**: 1rem / 1.55.
 
 ## Layout
@@ -232,7 +227,7 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 - **Hero:** the headline tile on the left, a 2 × 3 grid of live widgets (two of them dark) on the right; below, the cobalt
   "5 min" tile and the tile with the mockup theme switch (Los dos / Blanco / Negro). Under 1180px the widgets go below
   the headline; on phones three of them stay.
-- **Widgets:** a section head (kicker and h2 on the left, lead on the right), then three columns: Activity, Health, and a
+- **Widgets:** a section head (h2 on the left, lead on the right), then three columns: Activity, Health, and a
   side column with the Lock Screen tile over the green and amber tiles. A full-width legend tile closes it.
 - **Privacy:** the data route in one wide tile: watch → Garmin Connect → iPhone, with a struck server on the direct leg.
 - **Install:** one tile per step (number, title and content side by side on desktop), then the "Listo" tile.
@@ -251,11 +246,11 @@ Everything respects `prefers-reduced-motion`, and nothing is hidden without Java
   straight.
 - **Theme switch:** the mockups and, in black, the hero tiles cross-fade (0.4s).
 - **Done:** the green check draws itself once.
-- Buttons lift 1px and their arrow nudges right on hover.
+- Buttons darken, lift 1px and nudge their arrow right on hover.
 
 ## Do's and Don'ts
 
 - Do build new blocks as tiles, and vary their size rather than repeating equal cards.
 - Do keep the widget mockups faithful to the script, and change both together.
-- Don't add a second accent, gradients outside the widget tiles, or shadows on tiles (only the primary button's hover).
+- Don't add a second accent, gradients outside the widget tiles, or shadows and coloured glows on tiles or buttons.
 - Don't colour a metric by its kind.

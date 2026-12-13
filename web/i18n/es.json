@@ -74,7 +74,6 @@
     "restSmallLabel": "Ejemplo de widget pequeño de pulso en reposo: 49 lpm, bajo frente a tu rango normal (bueno, en verde), con los últimos 14 días",
     "hrvSmallLabel": "Ejemplo de widget pequeño de HRV: 58 ms, normal, con los últimos 14 días sobre tu rango normal",
     "lockLabel": "Ejemplo de pantalla de bloqueo: en línea, 7.643 pasos, 320 kcal y 27 min; anillos de pasos, calorías e intensidad de la semana con el 76 % de los pasos; con salud, Body Battery 72, reposo 49 lpm bajo, HRV 58 ms normal y sueño 84 bueno",
-    "kicker": "Los widgets",
     "themeHint": "Los widgets siguen el modo claro u oscuro del iPhone",
     "themeBoth": "Los dos",
     "goodT": "Verde",
@@ -93,8 +92,7 @@
     "more": "Lista completa de métricas en el <a href=\"https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>.",
     "direct": "Directo · sin servidor intermedio",
     "server": "Servidor",
-    "routeLabel": "Camino de tus datos",
-    "kicker": "Privacidad"
+    "routeLabel": "Camino de tus datos"
   },
   "install": {
     "title": "Instálalo en 5 pasos",
@@ -154,8 +152,7 @@
     },
     "handoffT": "Ábrelo en tu iPhone",
     "handoffD": "Apunta la cámara al código o escribe <b>garmin-health-widget.vercel.app</b> en Safari. La clave del paso 3 puedes crearla en este ordenador.",
-    "handoffQr": "Código QR con la dirección de esta web",
-    "kicker": "Instalar"
+    "handoffQr": "Código QR con la dirección de esta web"
   },
   "faq": {
     "title": "Preguntas frecuentes",
@@ -168,8 +165,7 @@
     "q4": "¿Por qué falta Training Readiness?",
     "a4": "La Personal API todavía no ofrece Training Readiness, Training Status ni Endurance Score. Si Garmin los añade, se incorporarán al widget.",
     "q5": "¿Cómo se actualiza? ¿Funciona en Android?",
-    "a5": "Abre Garmin Health en Scriptable → <em>Buscar actualización</em>. En Android no funciona: Scriptable es solo para iOS y iPadOS.",
-    "kicker": "Ayuda"
+    "a5": "Abre Garmin Health en Scriptable → <em>Buscar actualización</em>. En Android no funciona: Scriptable es solo para iOS y iPadOS."
   },
   "trouble": {
     "title": "Solución de problemas",

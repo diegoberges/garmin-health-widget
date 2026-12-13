@@ -90,7 +90,7 @@ if (tiles.length && "IntersectionObserver" in window && !reduceMotion) {
   // Without this class every tile stays visible: hiding them is only safe when something will show them again.
   document.documentElement.classList.add("motion");
   // Neighbours in a row arrive one after another.
-  for (const group of document.querySelectorAll(".widget-grid, .w-side, .steps")) {
+  for (const group of document.querySelectorAll(".widget-grid, .w-side, .facts, .steps")) {
     const row = [...group.querySelectorAll(":scope > .reveal")];
     for (const [i, el] of row.entries()) el.style.setProperty("--d", String(i % 3));
   }

@@ -172,18 +172,17 @@ decoration.
 
 ### Accent
 - **Cobalt** (`accent`): primary button, copy button, the emphasised words of the headline, step markers, the
-  "5 min" tile and the brand mark. **Cobalt Deep** on hover; **Cobalt Soft** behind step numbers and the data-route
-  icons. Text on cobalt is white.
+  "5 min" tile and the brand mark. **Cobalt Deep** on hover; **Cobalt Soft** behind step numbers. Text on cobalt is white.
 
 ### Status
 - **Good** (`good`): in range or a good deviation; the "Listo" check, the copied state, the green explanation tile.
-- **Bad** (`bad`): worth a look; the copy-failed state, the struck server on the data route, the amber tile. The warning
+- **Bad** (`bad`): worth a look; the copy-failed state and the amber tile. The warning
   note uses its wash (`warn-wash`) with dark amber text (`warn-ink`).
 
 ### Neutral
 - **Ground** and **Tile**; **Tile 2** for the Lock Screen group, which is set apart.
 - **Ink** and **Muted**: text; muted for leads, captions and nav links at rest.
-- **Line**: table rules and the dashed ghost of the server.
+- **Line**: table rules.
 - **Night**: the closing tile, the installer, and the hero tiles while the mockups are switched to black.
 
 ### Widget palettes (contract with `scriptable/Garmin Health.js`)
@@ -229,8 +228,9 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
   the headline; on phones three of them stay.
 - **Widgets:** a section head (h2 on the left, lead on the right), then three columns: Activity, Health, and a
   side column with the Lock Screen tile over the green and amber tiles. A full-width legend tile closes it.
-- **Privacy:** the data route in one wide tile: watch → Garmin Connect → iPhone, with a struck server on the direct leg.
-- **Install:** one tile per step (number, title and content side by side on desktop), then the "Listo" tile.
+- **Privacy:** four fact tiles in a row, each a big cobalt figure over one line of text: 0 servers, API, 0 €, es/en.
+- **Install:** the steps as a grid of tiles, number on top: steps 1–3 in a row of three, 4 and 5 in a row of two
+  wider tiles; then the "Listo" tile.
 - **FAQ:** a sticky heading on the left, the questions as tiles on the right.
 - **Closing tile:** dark, with the call to action and two dark widgets.
 

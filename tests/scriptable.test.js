@@ -248,16 +248,16 @@ describe("themes", () => {
   it("follows light and dark mode for text and draws charts in greys that read on both", async () => {
     const { get } = await run();
     const ink = get("ink")(0.5);
-    expect([ink.hex, ink.alpha, ink.dark.hex]).toEqual(["#13294B", 0.5, "#FFFFFF"]);
-    expect(get("themed")("bg", 1, 1).dark.hex).toBe("#15181E");
-    expect([get("muted")().alpha, get("muted")().dark.alpha]).toEqual([0.72, 0.55]);
+    expect([ink.hex, ink.alpha, ink.dark.hex]).toEqual(["#12161D", 0.5, "#F3F5F8"]);
+    expect(get("themed")("bg", 1, 1).dark.hex).toBe("#161A22");
+    expect([get("muted")().alpha, get("muted")().dark.alpha]).toEqual([0.62, 0.6]);
     expect(get("drawn")("line").hex).toBe("#8A94A6");
     expect(get("drawn")("bar")).toEqual({ hex: "#8A94A6", alpha: 0.38 });
   });
 
   it.each([
-    ["theme=black", "#272C35", "#2F8A5A", 0.55],
-    ["tema=blanco", "#FFFFFF", "#4FA97A", 0.72],
+    ["theme=black", "#1C212B", "#6F8CFF", 0.6],
+    ["tema=blanco", "#FFFFFF", "#2F5BFF", 0.62],
   ])("draws %s in its own colours", async (widgetParameter, bg, met, mutedAlpha) => {
     const { get } = await run({ widgetParameter });
     expect(get("themed")("bg", 1, 0)).toEqual({ hex: bg, alpha: 1 });
@@ -732,7 +732,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.0.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.1.0)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -740,7 +740,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("3.0.0") }),
+        route: () => ({ status: 200, body: source("3.1.0") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

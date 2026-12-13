@@ -141,14 +141,20 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
   tests fallan si las claves de los dos idiomas no coinciden, si alguna está vacía, si el HTML usa una clave que no
   existe o si el texto del HTML no coincide con `es.json` (se comparan con los espacios colapsados).
 - Las maquetas de widget copian lo que dibuja el script con los datos de ejemplo de la propuesta: las gráficas son SVG
-  en línea con clases (`d-bar`, `d-met`, `d-line`…) que colorean los tokens `--d-*` de `site.css`, así el botón
-  Negro/Blanco las cambia. Si cambia el script (tamaños, textos, `THEMES`), cambia también las maquetas.
+  en línea con clases (`d-bar`, `d-met`, `d-line`…) que colorean los tokens `--w-*` y `--d-*` de `site.css`. Esos
+  tokens son los `THEMES` del script (blanco por defecto; negro en las maquetas con `is-dark`), así que **la web y los
+  widgets comparten paleta**: si cambias `THEMES`, cambia también `site.css`, y al revés. El selector Los dos / Blanco /
+  Negro pone `data-widget-theme` (`auto`, `white`, `black`) en `main.devices`. Si cambia el script (tamaños, textos),
+  cambia también las maquetas, también las del hero y las del cierre.
 - Botón de copiar: Invoker Commands (`command="--copy"`, `commandfor="installer"`) con alternativa por `click`. Al
   repetirse el mismo resultado añade un espacio duro (U+00A0) para que VoiceOver lo vuelva a anunciar.
 - Si cambias el instalador, cámbialo en los cuatro sitios: `scriptable/install.js`, el `<pre>` de `web/index.html`,
   `README.md` y `README.en.md`.
 - Las capturas `web/preview.png` y `web/preview-en.png` las usan los README y la imagen OG.
-- El sistema visual (fondo oscuro, retícula de 48 px, gráficas en gris donde el color solo es estado, la banda del rango normal, Archivo como única familia, animaciones) está en
+- Las tarjetas con `.reveal` aparecen al hacer scroll: `app.js` añade `motion` a `<html>` solo si puede mostrarlas
+  (IntersectionObserver y sin «reducir movimiento»), así que sin JS se ven todas.
+- El sistema visual (hecho de widgets: fondo gris claro, tarjetas blancas con el radio de los widgets, un único acento
+  cobalto compartido con los widgets, el color solo para el estado, fuente del sistema, animaciones) está en
   `DESIGN.md`: léelo antes de tocar `site.css`.
 
 ## SonarCloud

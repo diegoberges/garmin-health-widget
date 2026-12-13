@@ -7,14 +7,16 @@
   "nav": {
     "label": "Main",
     "install": "Install",
-    "faq": "Help"
+    "faq": "Help",
+    "widgets": "Widgets"
   },
   "hero": {
-    "title": "Your Garmin in iPhone widgets",
+    "title": "Your Garmin, <em>at a glance</em> on your iPhone",
     "lead": "Steps, Body Battery, sleep, HRV and more on your Home Screen and Lock Screen, compared with what is normal for you.",
     "cta": "Install in 5 steps",
     "trust": "Free · independent project, not affiliated with Garmin · your data goes from Garmin to your iPhone, nowhere else",
-    "chartLabel": "Example steps over the last 14 days: in green, the 5 days that met the 10,000 goal; today, 7,643"
+    "statN": "5 min",
+    "statD": "With Garmin’s official API. Your key stays in your iPhone’s keychain."
   },
   "mock": {
     "steps": "Steps",
@@ -49,7 +51,7 @@
     "themeLabel": "Widget mockup theme",
     "themeBlack": "Black",
     "themeWhite": "White",
-    "legend": "Colour says whether it matters: green when the value is within your normal range or leaves it on the good side (a low resting heart rate), amber when it is worth a look; the arrow gives the direction. The normal range is your 28-day mean ± 1.5 standard deviations (HRV uses Garmin's own) and is shaded in the charts. In the bars, days that met the goal are green; intensity is counted by week, Monday to today, as Garmin does.",
+    "legend": "Your normal range is your 28-day average ± 1.5 deviations (for HRV, Garmin’s own) and is shaded on the charts; the dot is today. In the bars, the days that met the goal are blue; intensity counts by week, Monday to today, as in Garmin.",
     "views": "The widget parameter picks the view (<a href=\"#params\">step 5</a>): none for activity; <code>health</code> or a metric's name for health.",
     "gActivity": "Activity (default)",
     "gHealth": "Health",
@@ -64,14 +66,35 @@
     "cHrv": "Small · <code>hrv</code>",
     "cLock": "Inline, circular and rectangular; below, with <code>health</code>",
     "actMediumLabel": "Example medium activity widget: 7,643 steps, 76% of 10,000, with the last 7 days; 320 of 500 active calories; 190 of 500 intensity minutes this week, 27 today",
-    "actLargeLabel": "Example large activity widget: 7,643 steps, 76% of 10,000, with the last 14 days and the 5 that met the goal in green; 320 of 500 active calories; 190 of 500 intensity minutes this week",
+    "actLargeLabel": "Example large activity widget: 7,643 steps, 76% of 10,000, with the last 14 days and in blue the 5 that met the goal; 320 of 500 active calories; 190 of 500 intensity minutes this week",
     "stepsSmallLabel": "Example small steps widget: 7,643, 76% of 10,000, with the last 7 days",
     "intSmallLabel": "Example small intensity widget: 190 minutes this week, 38% of 500, added up from Monday to today",
     "bbMediumLabel": "Example medium Body Battery widget: 72%, medium; it charged 54 last night, normal for you; 76 drained today, with the day's curve",
     "metricsLabel": "Example medium metrics widget: resting 49 bpm, low, in green; HRV 58 ms, respiration 14.0 br/min and SpO2 96%, normal; stress 45, high, in amber; each with its last 7 days",
     "restSmallLabel": "Example small resting heart rate widget: 49 bpm, low against your normal range (good, in green), with the last 14 days",
     "hrvSmallLabel": "Example small HRV widget: 58 ms, normal, with the last 14 days over your normal range",
-    "lockLabel": "Example Lock Screen: inline, 7,643 steps, 320 kcal and 27 min; rings for steps, calories and weekly intensity with 76% of the steps; with health, Body Battery 72, resting 49 bpm low, HRV 58 ms normal and sleep 84 good"
+    "lockLabel": "Example Lock Screen: inline, 7,643 steps, 320 kcal and 27 min; rings for steps, calories and weekly intensity with 76% of the steps; with health, Body Battery 72, resting 49 bpm low, HRV 58 ms normal and sleep 84 good",
+    "kicker": "The widgets",
+    "themeHint": "The widgets follow your iPhone’s light or dark mode",
+    "themeBoth": "Both",
+    "goodT": "Green",
+    "goodD": "Within your normal range, or outside it on the good side: a low resting heart rate, higher HRV, good sleep.",
+    "badT": "Amber",
+    "badD": "Outside it on the bad side: high stress, little sleep, low HRV. The arrow tells you which way."
+  },
+  "how": {
+    "title": "Your data goes through no one else",
+    "lead": "The widget calls Garmin's official <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API<span class=\"sr-only\"> (opens in a new tab)</span></a> directly from your iPhone: no server in between, and your key stays only in your Keychain.",
+    "watch": "Your watch",
+    "watchD": "Syncs through the Garmin Connect app",
+    "connectD": "Official Personal API",
+    "iphone": "Your iPhone",
+    "iphoneD": "Your key, only in the Keychain",
+    "more": "Full list of metrics in the <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/README.en.md#data-available-from-the-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (opens in a new tab)</span></a>.",
+    "direct": "Direct · no server in between",
+    "server": "Server",
+    "routeLabel": "The path your data takes",
+    "kicker": "Privacy"
   },
   "install": {
     "title": "Install it in 5 steps",
@@ -129,27 +152,13 @@
       "d": "Your widget is on your iPhone. iOS decides when it refreshes; the time at the top right is that of Garmin's latest data.",
       "help": "Something not working? <a href=\"#trouble\">See troubleshooting</a>."
     },
-    "step": "Step",
-    "of": "of 5",
     "handoffT": "Open it on your iPhone",
     "handoffD": "Point the camera at the code or type <b>garmin-health-widget.vercel.app</b> in Safari. You can create the key in step 3 on this computer.",
-    "handoffQr": "QR code with this site's address"
-  },
-  "how": {
-    "title": "Your data goes through no one else",
-    "lead": "The widget calls Garmin's official <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API<span class=\"sr-only\"> (opens in a new tab)</span></a> directly from your iPhone: no server in between, and your key stays only in your Keychain.",
-    "watch": "Your watch",
-    "watchD": "Syncs through the Garmin Connect app",
-    "connectD": "Official Personal API",
-    "iphone": "Your iPhone",
-    "iphoneD": "Your key, only in the Keychain",
-    "more": "Full list of metrics in the <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/README.en.md#data-available-from-the-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (opens in a new tab)</span></a>.",
-    "direct": "Direct · no server in between",
-    "server": "Server",
-    "routeLabel": "The path your data takes"
+    "handoffQr": "QR code with this site's address",
+    "kicker": "Install"
   },
   "faq": {
-    "title": "Help",
+    "title": "Frequently asked questions",
     "q1": "Does it cost anything or need a developer account?",
     "a1": "No. Scriptable and Garmin's Personal API are free, there is no server, and you don't need an Apple developer account or 7-day re-signing.",
     "q2": "Where is my key stored? Is it safe?",
@@ -159,7 +168,8 @@
     "q4": "Why is Training Readiness missing?",
     "a4": "The Personal API does not yet offer Training Readiness, Training Status or Endurance Score. If Garmin adds them, they will be added to the widget.",
     "q5": "How do I update it? Does it work on Android?",
-    "a5": "Open Garmin Health in Scriptable → <em>Check for update</em>. It does not work on Android: Scriptable is iOS and iPadOS only."
+    "a5": "Open Garmin Health in Scriptable → <em>Check for update</em>. It does not work on Android: Scriptable is iOS and iPadOS only.",
+    "kicker": "Help"
   },
   "trouble": {
     "title": "Troubleshooting",
@@ -179,6 +189,11 @@
     "r5": "No key saved yet. Run Garmin Health in Scriptable and paste it.",
     "r6s": "The installer shows an error or “Installed ✅” never appears",
     "r6": "Copy it again with the <strong>Copy installer</strong> button (by hand it's easy to miss a piece), check you are online and run it again."
+  },
+  "end": {
+    "title": "Your Garmin data, always at hand",
+    "lead": "Five minutes, and you no longer open the app to check your Body Battery.",
+    "cta": "Install now"
   },
   "copy": {
     "label": "Copy installer",

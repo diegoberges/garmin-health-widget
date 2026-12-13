@@ -13,7 +13,7 @@
     "title": "Your Garmin in iPhone widgets",
     "lead": "Steps, calories, Body Battery, sleep and HRV on your Home Screen and Lock Screen.",
     "cta": "Install in 5 steps",
-    "trust": "Free · independent project, not affiliated with Garmin · uses Garmin's official API, no server",
+    "trust": "Free · independent project, not affiliated with Garmin · your data goes from Garmin to your iPhone, nowhere else",
     "ringsLabel": "Example activity rings: 7,643 of 10,000 steps, 320 of 500 active calories and 27 of 71 intensity minutes today",
     "mockLabel": "Example Lock Screen with activity rings and progress bars for steps, active calories and intensity minutes"
   },
@@ -51,8 +51,8 @@
     "mediumLabel": "Example medium widget: activity rings, 7,643 of 10,000 steps, 320 of 500 active calories and 27 of 71 intensity minutes today",
     "healthLabel": "Example health view: Body Battery 72, sleep 84 over 7 h 32 min, HRV 58 ms balanced, resting 52 bpm and stress 31",
     "largeLabel": "Example large widget: activity rings, today's Body Battery chart (now 72), sleep 84, HRV 58 ms, resting 52 bpm, stress 31, 8 of 10 floors, 5.8 km, 2,140 total kcal, SpO2 96% and 14 breaths per minute",
-    "legend": "In order: medium, medium with the health view, large, small and the Lock Screen (inline, circular and rectangular). The health view is turned on with the <code>health</code> parameter (<a href=\"#params\">step 5</a>). The daily intensity goal is your weekly Garmin goal ÷ 7 (500 ÷ 7 ≈ 71 min), and +54 / −76 is what your Body Battery has charged and drained today.",
-    "themeAuto": "By default, automatic with your iPhone"
+    "legend": "The daily intensity goal is your weekly Garmin goal ÷ 7 (500 ÷ 7 ≈ 71 min), and +54 / −76 is what your Body Battery has charged and drained today.",
+    "order": "In order: medium, medium with the health view (<code>health</code> parameter, <a href=\"#params\">step 5</a>), large, small and the Lock Screen (inline, circular and rectangular)."
   },
   "install": {
     "title": "Install it in 5 steps",
@@ -62,12 +62,14 @@
     },
     "s2": {
       "t": "Paste the installer into Scriptable",
-      "d": "First, copy the installer:",
+      "d": "Copy the installer:",
       "view": "View installer code",
-      "next": "When you see <strong>Installed ✅</strong>, continue to step 3 to create your key.",
       "manual": "Prefer doing it by hand? Copy <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\" target=\"_blank\" rel=\"noopener noreferrer\">the full script<span class=\"sr-only\"> (opens in a new tab)</span></a> into a new script, or save it to <code>iCloud Drive/Scriptable/</code>.",
-      "paste": "Then open Scriptable, tap <kbd class=\"k k-plus\"><span>+</span></kbd>, paste the code and tap <kbd class=\"k k-run\"><span>run</span></kbd>.",
-      "safe": "It only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>: it asks for no data or permissions. You can delete the installer afterwards."
+      "safe": "It only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>: it asks for no data or permissions. You can delete the installer afterwards.",
+      "a1": "Open Scriptable and tap <kbd class=\"k k-plus\"><span>+</span></kbd>.",
+      "a2": "Paste the code and tap <kbd class=\"k k-run\"><span>run</span></kbd>.",
+      "a3": "When you see <strong>Installed ✅</strong>, continue to step 3 to create your key.",
+      "help": "Not showing up? See <a href=\"#trouble\">troubleshooting</a>."
     },
     "s3": {
       "t": "Create your Garmin key (Personal API Key)",
@@ -123,7 +125,7 @@
     "routeLabel": "The path your data takes"
   },
   "faq": {
-    "title": "Frequently asked questions",
+    "title": "Help",
     "q1": "Does it cost anything or need a developer account?",
     "a1": "No. Scriptable and Garmin's Personal API are free, there is no server, and you don't need an Apple developer account or 7-day re-signing.",
     "q2": "Where is my key stored? Is it safe?",
@@ -150,10 +152,11 @@
     "r4s": "Values show <code>—</code>",
     "r4": "There is no data for today yet (for example, HRV and sleep need you to sleep with the watch).",
     "r5s": "The widget says “Open the script…”",
-    "r5": "No key saved yet. Run Garmin Health in Scriptable and paste it."
+    "r5": "No key saved yet. Run Garmin Health in Scriptable and paste it.",
+    "r6s": "The installer shows an error or “Installed ✅” never appears",
+    "r6": "Copy it again with the <strong>Copy installer</strong> button (by hand it's easy to miss a piece), check you are online and run it again."
   },
   "copy": {
-    "file": "Installer",
     "label": "Copy installer",
     "aria": "Copy the installer code",
     "ok": "Copied",

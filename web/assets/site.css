@@ -393,6 +393,7 @@ header.nav a.lang-switch {
 .trust {
   color: var(--muted);
   font-size: 0.92rem;
+  text-wrap: balance;
 }
 .hero-figure {
   container-type: inline-size;
@@ -494,17 +495,28 @@ header.nav a.lang-switch {
   justify-content: space-between;
   gap: 20px var(--half);
 }
-.theme-hint {
-  grid-column: 1 / -1;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
 .theme-nav {
   display: inline-grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   max-inline-size: 240px;
   inline-size: 100%;
+}
+@media (max-width: 879px) {
+  /* The head dissolves so the toggle can stick for the whole tile stack, not just the heading */
+  .widgets-head {
+    display: contents;
+  }
+  .theme-nav {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    margin-block-start: 20px;
+    grid-template-columns: repeat(2, 116px);
+    max-inline-size: none;
+    padding-block: 8px;
+    background: var(--bg);
+  }
 }
 .theme-tab {
   display: inline-flex;
@@ -553,11 +565,17 @@ header.nav a.lang-switch {
   background: #ffffff;
   border-color: rgb(19 41 75 / 0.35);
 }
+.grid-order {
+  margin-block-start: var(--half);
+  max-inline-size: 62ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
 .widget-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--half);
-  margin-block-start: var(--module);
+  margin-block-start: var(--half);
   align-items: start;
 }
 .w-col {
@@ -1103,6 +1121,22 @@ header.nav a.lang-switch {
 .steps ul li::marker {
   color: var(--muted);
 }
+.substeps {
+  max-inline-size: 62ch;
+  margin: 0;
+  padding-inline-start: 1.4em;
+  display: grid;
+  gap: 8px;
+}
+.substeps li::marker {
+  color: var(--action);
+  font-weight: 800;
+}
+.code-details .aside {
+  padding: 14px 18px;
+  border-block-start: 1px solid rgb(255 255 255 / 0.08);
+  font-family: var(--font);
+}
 .note {
   padding: 14px 18px;
   background: var(--warn-bg);
@@ -1123,7 +1157,7 @@ header.nav a.lang-switch {
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
-  padding: 8px 8px 8px 18px;
+  padding: 8px;
   border-block-end: 1px solid rgb(255 255 255 / 0.1);
   color: rgb(255 255 255 / 0.62);
   font-family: var(--mono);
@@ -1133,7 +1167,7 @@ header.nav a.lang-switch {
   display: inline-flex;
   flex: 1 1 auto;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
   gap: 8px 10px;
 }
@@ -1451,8 +1485,15 @@ pre code {
   stroke-width: 3;
   stroke-linecap: square;
 }
+/* Phones: the name sits in the text column, just above the leg's label */
 .ghost-name {
-  display: none;
+  position: absolute;
+  inset-block-end: calc(100% - 14px);
+  inset-inline-start: calc(100% + 16px);
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-decoration-color: var(--kcal);
+  text-decoration-thickness: 2px;
 }
 .grid-legend {
   margin-block-start: var(--half);
@@ -1460,6 +1501,7 @@ pre code {
   color: var(--muted);
   font-size: 0.95rem;
 }
+.grid-order code,
 .grid-legend code {
   font-family: var(--mono);
   font-size: 0.9em;
@@ -1531,15 +1573,10 @@ pre code {
     translate: -50% -50%;
   }
   .ghost-name {
-    display: block;
-    position: absolute;
-    inset-block-start: calc(100% + 8px);
+    inset-block: calc(100% + 8px) auto;
     inset-inline-start: 50%;
     translate: -50% 0;
-    color: var(--muted);
     font-size: 0.85rem;
-    text-decoration-color: var(--kcal);
-    text-decoration-thickness: 2px;
   }
   .leg-direct .leg-label {
     inset-block-end: calc(50% + 40px);

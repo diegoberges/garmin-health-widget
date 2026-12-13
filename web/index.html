@@ -61,7 +61,8 @@
             </p>
             <a class="btn" href="#install" data-i18n="hero.cta">Instalar en 5 pasos</a>
             <p class="trust" data-i18n="hero.trust">
-              Gratis · proyecto independiente, no afiliado a Garmin · usa la API oficial de Garmin, sin servidor
+              Gratis · proyecto independiente, no afiliado a Garmin · tus datos van de Garmin a tu iPhone, sin pasar por
+              nadie
             </p>
           </div>
           <figure
@@ -226,9 +227,13 @@
               <button type="button" class="theme-tab" data-theme="white" aria-pressed="false">
                 <i class="swatch swatch-white" aria-hidden="true"></i><span data-i18n="widgets.themeWhite">Blanco</span>
               </button>
-              <p class="theme-hint" data-i18n="widgets.themeAuto">Por defecto, automático según tu iPhone</p>
             </div>
           </div>
+
+          <p class="grid-order" data-i18n-html="widgets.order">
+            En orden: mediano, mediano con la vista de salud (parámetro <code>salud</code>,
+            <a href="#params">paso 5</a>), grande, pequeño y la pantalla de bloqueo (en línea, circular y rectangular).
+          </p>
 
           <div class="devices widget-grid">
             <div class="w-col">
@@ -524,11 +529,8 @@
             </div>
           </div>
           <p class="grid-legend" data-i18n-html="widgets.legend">
-            En orden: mediano, mediano con la vista de salud, grande, pequeño y la pantalla de bloqueo (en línea,
-            circular y rectangular). La vista de salud se activa con el parámetro <code>salud</code> (<a href="#params"
-              >paso 5</a
-            >). El objetivo diario de intensidad es tu objetivo semanal de Garmin ÷ 7 (500 ÷ 7 ≈ 71 min), y +54 / −76 es
-            lo que tu Body Battery ha cargado y gastado hoy.
+            El objetivo diario de intensidad es tu objetivo semanal de Garmin ÷ 7 (500 ÷ 7 ≈ 71 min), y +54 / −76 es lo
+            que tu Body Battery ha cargado y gastado hoy.
           </p>
         </div>
       </section>
@@ -668,10 +670,9 @@
               </li>
               <li>
                 <h3 data-i18n="install.s2.t">Pega el instalador en Scriptable</h3>
-                <p data-i18n-html="install.s2.d">Primero copia el instalador:</p>
+                <p data-i18n-html="install.s2.d">Copia el instalador:</p>
                 <div class="code">
                   <div class="code-bar">
-                    <span data-i18n="copy.file">Instalador</span>
                     <span class="copy">
                       <button
                         type="button"
@@ -703,28 +704,35 @@ a.message = es
   : <span class="t-s">"Create your key in Garmin Connect (step 3), then open “Garmin Health” and tap ▶️."</span>;
 a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
 <span class="t-k">await</span> a.<span class="t-f">present</span>();</code></pre>
+                    <p class="aside" data-i18n-html="install.s2.manual">
+                      ¿Prefieres hacerlo a mano? Copia
+                      <a
+                        href="https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >el script completo<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+                      >
+                      en un script nuevo, o guárdalo en <code>iCloud Drive/Scriptable/</code>.
+                    </p>
                   </details>
                 </div>
-                <p data-i18n-html="install.s2.paste">
-                  Luego abre Scriptable, pulsa <kbd class="k k-plus"><span>+</span></kbd>, pega el código y pulsa
-                  <kbd class="k k-run"><span>ejecutar</span></kbd>.
-                </p>
                 <p class="aside" data-i18n-html="install.s2.safe">
                   Solo descarga el widget de este proyecto desde GitHub y lo guarda como <strong>Garmin Health</strong>:
                   no pide datos ni permisos. Después puedes borrar el instalador.
                 </p>
-                <p data-i18n-html="install.s2.next">
-                  Cuando veas <strong>Instalado ✅</strong>, sigue al paso 3 para crear tu clave.
-                </p>
-                <p class="aside" data-i18n-html="install.s2.manual">
-                  ¿Prefieres hacerlo a mano? Copia
-                  <a
-                    href="https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >el script completo<span class="sr-only"> (se abre en una pestaña nueva)</span></a
-                  >
-                  en un script nuevo, o guárdalo en <code>iCloud Drive/Scriptable/</code>.
+                <ol class="substeps">
+                  <li data-i18n-html="install.s2.a1">
+                    Abre Scriptable y pulsa <kbd class="k k-plus"><span>+</span></kbd>.
+                  </li>
+                  <li data-i18n-html="install.s2.a2">
+                    Pega el código y pulsa <kbd class="k k-run"><span>ejecutar</span></kbd>.
+                  </li>
+                  <li data-i18n-html="install.s2.a3">
+                    Cuando veas <strong>Instalado ✅</strong>, sigue al paso 3 para crear tu clave.
+                  </li>
+                </ol>
+                <p class="aside" data-i18n-html="install.s2.help">
+                  ¿No aparece? Mira la <a href="#trouble">solución de problemas</a>.
                 </p>
               </li>
               <li>
@@ -886,7 +894,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
 
       <section id="faq">
         <div class="wrap faq-grid">
-          <h2 id="faq-heading" data-i18n="faq.title">Preguntas frecuentes</h2>
+          <h2 id="faq-heading" data-i18n="faq.title">Ayuda</h2>
           <div class="accordion" role="group" aria-labelledby="faq-heading">
             <details>
               <summary data-i18n="faq.q1">¿Cuesta algo o hace falta cuenta de desarrollador?</summary>
@@ -935,6 +943,13 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     </tr>
                   </thead>
                   <tbody>
+                    <tr>
+                      <td data-i18n-html="trouble.r6s">El instalador da un error o no aparece «Instalado ✅»</td>
+                      <td data-i18n-html="trouble.r6">
+                        Vuelve a copiarlo con el botón <strong>Copiar instalador</strong> (a mano es fácil dejarse un
+                        trozo), comprueba que tienes conexión y ejecútalo otra vez.
+                      </td>
+                    </tr>
                     <tr>
                       <td data-i18n-html="trouble.r0s">El widget está vacío o te pide elegir un script</td>
                       <td data-i18n-html="trouble.r0">

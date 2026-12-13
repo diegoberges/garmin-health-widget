@@ -140,14 +140,15 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - **Al añadir o cambiar un texto:** clave en `es.json` y en `en.json`, **y el mismo texto en español en el HTML**. Los
   tests fallan si las claves de los dos idiomas no coinciden, si alguna está vacía, si el HTML usa una clave que no
   existe o si el texto del HTML no coincide con `es.json` (se comparan con los espacios colapsados).
-- Las partes que comparten dos maquetas de widget se escriben una vez y se copian con `data-copy-of="id"` (`app.js`),
-  para que Sonar no las cuente como código duplicado.
+- Las maquetas de widget copian lo que dibuja el script con los datos de ejemplo de la propuesta: las gráficas son SVG
+  en línea con clases (`d-bar`, `d-met`, `d-line`…) que colorean los tokens `--d-*` de `site.css`, así el botón
+  Negro/Blanco las cambia. Si cambia el script (tamaños, textos, `THEMES`), cambia también las maquetas.
 - Botón de copiar: Invoker Commands (`command="--copy"`, `commandfor="installer"`) con alternativa por `click`. Al
   repetirse el mismo resultado añade un espacio duro (U+00A0) para que VoiceOver lo vuelva a anunciar.
 - Si cambias el instalador, cámbialo en los cuatro sitios: `scriptable/install.js`, el `<pre>` de `web/index.html`,
   `README.md` y `README.en.md`.
 - Las capturas `web/preview.png` y `web/preview-en.png` las usan los README y la imagen OG.
-- El sistema visual (fondo oscuro, retícula de 48 px, tres líneas con los colores de los anillos, Archivo como única familia, animaciones) está en
+- El sistema visual (fondo oscuro, retícula de 48 px, gráficas en gris donde el color solo es estado, la banda del rango normal, Archivo como única familia, animaciones) está en
   `DESIGN.md`: léelo antes de tocar `site.css`.
 
 ## SonarCloud

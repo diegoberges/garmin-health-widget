@@ -14,8 +14,6 @@ colors:
   accent-soft: "#e5ebff"
   good: "#1f9d55"
   bad: "#d98a00"
-  warn-wash: "#fff3d6"
-  warn-ink: "#7a4d00"
   night: "#161a22"
   night-ink: "#f3f5f8"
   night-muted: "#a3abb9"
@@ -119,8 +117,8 @@ components:
     rounded: "{rounded.tile}"
     padding: "{spacing.tile-padding}"
   stat-tile:
-    backgroundColor: "{colors.accent}"
-    textColor: "#ffffff"
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent}"
   closing-tile:
     backgroundColor: "{colors.night}"
     textColor: "{colors.night-ink}"
@@ -134,10 +132,10 @@ components:
     backgroundColor: "{colors.code-bg}"
     textColor: "{colors.code-ink}"
     rounded: "{rounded.inner}"
-  note:
-    backgroundColor: "{colors.warn-wash}"
-    textColor: "{colors.warn-ink}"
-    rounded: "14px"
+  screen-mockup:
+    backgroundColor: "{colors.tile-2}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.widget}"
   widget-tile:
     backgroundColor: "{colors.widget-white-tile-top}"
     textColor: "{colors.widget-white-ink}"
@@ -162,7 +160,7 @@ decoration.
 
 **Key Characteristics:**
 - A light grey ground with white tiles of radius 28px; widgets keep the iOS radius of 22px.
-- One accent, **cobalt**, for actions, the headline's emphasis, the "5 min" tile and step markers, and, in the widget,
+- One accent, **cobalt**, for actions, the headline's emphasis, the "5 min" figure, step markers and the highlighted row of the screen mockups, and, in the widget,
   the bars of the days that met the goal. It is the only colour that is not status.
 - Otherwise colour means status: green in range, amber worth a look.
 - The system font (SF Pro on Apple devices), heavy and tightly tracked in headings: the iOS look, no web font.
@@ -172,12 +170,12 @@ decoration.
 
 ### Accent
 - **Cobalt** (`accent`): primary button, copy button, the emphasised words of the headline, step markers, the
-  "5 min" tile and the brand mark. **Cobalt Deep** on hover; **Cobalt Soft** behind step numbers. Text on cobalt is white.
+  brand mark. **Cobalt Deep** on hover; **Cobalt Soft** behind step numbers and the "5 min" tile. Text on cobalt is white.
 
 ### Status
 - **Good** (`good`): in range or a good deviation; the "Listo" check, the copied state, the green explanation tile.
-- **Bad** (`bad`): worth a look; the copy-failed state and the amber tile. The warning
-  note uses its wash (`warn-wash`) with dark amber text (`warn-ink`).
+- **Bad** (`bad`): worth a look; the copy-failed state and the amber tile. No warning boxes: the "shown only once"
+  line of step 3 is a bold instruction with a reassuring follow-up, not an alarm.
 
 ### Neutral
 - **Ground** and **Tile**; **Tile 2** for the Lock Screen group, which is set apart.
@@ -198,7 +196,7 @@ chips) and `--d-*` (charts).
 - Without `tema=`, the widget follows iOS light/dark (`Color.dynamic`). Charts are images and cannot switch, so
   `AUTO_DRAWN` draws them in a grey that reads on both (#8a94a6), cobalt #4a72ff for met days, green #22a95c and amber
   #d48a00.
-- The Lock Screen widget is drawn white and tinted by iOS; its mockup uses the black tile (`is-dark`).
+- The Lock Screen widget is drawn white and tinted by iOS; its mockup is always the dark one, whatever the theme switch says.
 - On the page, `main.devices[data-widget-theme]` is `auto` (white, with the `is-dark` mockups in black), `white` or
   `black`.
 
@@ -223,16 +221,22 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 ## Layout
 
 - Container 1320px with a fluid gutter; tiles 20px apart; sections start `clamp(72px, 9vw, 120px)` apart.
-- **Hero:** the headline tile on the left, a 2 × 3 grid of live widgets (two of them dark) on the right; below, the cobalt
-  "5 min" tile and the tile with the mockup theme switch (Los dos / Blanco / Negro). Under 1180px the widgets go below
-  the headline; on phones three of them stay.
-- **Widgets:** a section head (h2 on the left, lead on the right), then three columns: Activity, Health, and a
+- **Hero:** the headline tile (button and three check chips: free, not affiliated, no servers) on the left, a 2 × 3 grid
+  of live widgets (two of them dark) on the right; below the headline, the pale cobalt "5 min" tile. Under 1180px the
+  widgets go below the headline; on phones three of them stay.
+- **Section heads:** h2 on the left, lead on the right, both from the top.
+- **Widgets:** the head carries the mockup theme switch (Auto / Blanco / Negro), which changes the widgets only; then
+  three columns: Activity, Health, and a
   side column with the Lock Screen tile over the green and amber tiles. A full-width legend tile closes it.
-- **Privacy:** four fact tiles in a row, each a big cobalt figure over one line of text: 0 servers, API, 0 €, es/en.
+- **Privacy:** three fact tiles in a row, each a big cobalt figure that the line under it completes: 0 servers, 1 place
+  for the key, 0 €.
 - **Install:** the steps as a grid of tiles, number on top: steps 1–3 in a row of three, 4 and 5 in a row of two
-  wider tiles; then the "Listo" tile.
+  wider tiles, each as tall as its content; steps 3 and 5 carry a brandless mockup of the screen people get lost in
+  (the key page, the Edit Widget sheet). Every step has an anchor (`#step-1`…). Then the "Listo" tile and the
+  troubleshooting tile, always open.
 - **FAQ:** a sticky heading on the left, the questions as tiles on the right.
-- **Closing tile:** dark, with the call to action and two dark widgets.
+- **Closing tile:** dark, with the call to action, a line for people who already have it, and two dark widgets.
+- **Phone nav:** brand (always "Garmin Health Widget", never cut to "Garmin Health"), a cobalt Instalar and EN.
 
 ## Motion
 

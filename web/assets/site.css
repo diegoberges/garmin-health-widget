@@ -16,8 +16,6 @@
   --on-accent: #ffffff;
   --good: #1f9d55;
   --bad: #d98a00;
-  --warn-bg: #fff3d6;
-  --warn-ink: #7a4d00;
   --night: #161a22;
   --night-2: #1f242e;
   --night-ink: #f3f5f8;
@@ -58,7 +56,8 @@
 
 /* The script's "black" theme: a dark widget in the mix, or every widget when the switch says so */
 [data-widget-theme="auto"] .is-dark,
-[data-widget-theme="black"] :is(.widget, .lock-card),
+[data-widget-theme="black"] .widget,
+.lock-card,
 .end .widget {
   --w-bg: linear-gradient(#1c212b, #161a22);
   --w-edge: rgb(255 255 255 / 0.07);
@@ -73,7 +72,7 @@
   --d-met: #6f8cff;
   --d-dot: #161a22;
 }
-[data-widget-theme="white"] .is-dark {
+[data-widget-theme="white"] .widget.is-dark {
   --w-bg: linear-gradient(#ffffff, #f4f6f9);
 }
 
@@ -254,12 +253,12 @@ section {
 .head > div:last-child {
   display: grid;
   gap: 14px;
-  align-content: end;
+  align-content: start;
 }
 @media (min-width: 880px) {
   .head {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: end;
+    align-items: start;
   }
 }
 .btn {
@@ -380,10 +379,36 @@ header.nav .lang-switch {
   padding-block-start: 12px;
 }
 .trust {
-  max-inline-size: 40ch;
-  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
   font-size: 0.88rem;
-  transition: color 0.4s;
+  font-weight: 600;
+}
+.trust svg {
+  inline-size: 16px;
+  block-size: 16px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--good);
+  color: #ffffff;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .hero-widgets {
   display: grid;
@@ -397,10 +422,11 @@ header.nav .lang-switch {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 28px;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--accent-soft);
+  color: var(--ink);
 }
 .stat b {
+  color: var(--accent);
   font-size: 3rem;
   font-weight: 800;
   letter-spacing: -0.045em;
@@ -409,7 +435,7 @@ header.nav .lang-switch {
 }
 .stat span {
   max-inline-size: 42ch;
-  opacity: 0.92;
+  color: var(--muted);
 }
 .theme {
   display: flex;
@@ -417,13 +443,11 @@ header.nav .lang-switch {
   align-items: center;
   justify-content: space-between;
   gap: 12px 20px;
-  padding: 16px 16px 16px 26px;
+  padding: 12px 12px 12px 22px;
+  border-radius: 20px;
   color: var(--muted);
   font-size: 0.95rem;
   font-weight: 600;
-  transition:
-    background-color 0.4s,
-    color 0.4s;
 }
 .theme-nav {
   display: inline-flex;
@@ -433,7 +457,7 @@ header.nav .lang-switch {
   transition: background-color 0.4s;
 }
 .theme-tab {
-  min-block-size: 40px;
+  min-block-size: 44px;
   padding: 0 14px;
   border: 0;
   border-radius: 10px;
@@ -453,25 +477,6 @@ header.nav .lang-switch {
   color: var(--ink);
   box-shadow: 0 1px 3px rgb(18 22 29 / 0.12);
 }
-/* With every widget in black, the hero goes dark with them */
-[data-widget-theme="black"] :is(.hero-main, .theme) {
-  background: var(--night);
-  color: var(--night-ink);
-}
-[data-widget-theme="black"] :is(.hero-main .lead, .trust, .theme) {
-  color: var(--night-muted);
-}
-[data-widget-theme="black"] .theme-nav {
-  background: #0f131b;
-}
-[data-widget-theme="black"] .theme-tab[aria-pressed="true"] {
-  background: #2a303c;
-  color: var(--night-ink);
-}
-[data-widget-theme="black"] .theme-tab:hover {
-  color: var(--night-ink);
-}
-
 @media (min-width: 1180px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr) 364px 170px;
@@ -481,9 +486,7 @@ header.nav .lang-switch {
   }
   .hero-widgets {
     grid-column: 2 / 4;
-  }
-  .theme {
-    grid-column: 2 / 4;
+    grid-row: 1 / 3;
   }
 }
 @media (max-width: 1179px) and (min-width: 700px) {
@@ -593,7 +596,7 @@ header.nav .lang-switch {
   padding-block: 24px;
 }
 .legend {
-  max-inline-size: 90ch;
+  max-inline-size: 72ch;
   color: var(--muted);
 }
 .legend code,
@@ -1146,12 +1149,15 @@ header.nav .lang-switch {
   min-inline-size: 0;
   color: var(--muted);
 }
-.step-body :is(strong, kbd, code) {
+.step-body :is(strong, kbd, :not(pre) > code) {
   color: var(--ink);
 }
 @media (min-width: 960px) {
   .steps {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .steps {
+    align-items: start;
   }
   .steps > li {
     grid-column: span 2;
@@ -1179,11 +1185,97 @@ header.nav .lang-switch {
   color: var(--accent);
   font-weight: 800;
 }
-.note {
-  padding: 14px 18px;
-  border-radius: 14px;
-  background: var(--warn-bg);
-  color: var(--warn-ink);
+.keep strong {
+  display: block;
+  margin-block-end: 4px;
+}
+
+/* ---------- Mockups of the two screens people get lost in: drawn like the widgets, no brand ---------- */
+.mock {
+  display: grid;
+  gap: 8px;
+  max-inline-size: 300px;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--tile-2);
+  color: var(--ink);
+  font-size: 0.85rem;
+}
+.mock p {
+  margin: 0;
+}
+.mock-title {
+  padding-block-end: 4px;
+  font-size: 0.95rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+.mock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--tile);
+}
+.mock-row b {
+  font-weight: 650;
+}
+.mock-check {
+  justify-content: flex-start;
+}
+.mock-check i {
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 5px;
+  background:
+    var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.5 2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.mock-btn {
+  justify-self: start;
+  padding: 7px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--tile);
+  font-weight: 700;
+}
+.mock-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  background: var(--tile);
+  font-family: var(--mono);
+}
+.mock-key small {
+  display: block;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.75rem;
+}
+.mock-key b {
+  color: var(--accent);
+  font-family: var(--font);
+}
+.mock-sheet .mock-row b {
+  color: var(--accent);
+}
+.mock-sheet .mock-on {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.mock-sheet .mock-dim {
+  color: var(--muted);
+}
+.mock-hint {
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .code {
@@ -1295,6 +1387,10 @@ header.nav .lang-switch {
   color: rgb(255 255 255 / 0.7);
 }
 .code-details .aside a {
+  color: #ffffff;
+}
+.step-body .code-details .aside code {
+  background: rgb(255 255 255 / 0.1);
   color: #ffffff;
 }
 .param-details {
@@ -1443,6 +1539,16 @@ tbody tr:last-child td {
   padding-block-end: 22px;
   color: var(--muted);
 }
+.trouble {
+  display: grid;
+  gap: 14px;
+  margin-block-start: var(--gap);
+  color: var(--muted);
+}
+.trouble h3 {
+  color: var(--ink);
+  font-size: clamp(1.25rem, 0.6vw + 1rem, 1.5rem);
+}
 .trouble-wrap td:first-child {
   color: var(--ink);
   font-weight: 600;
@@ -1477,6 +1583,15 @@ tbody tr:last-child td {
   color: var(--night-muted);
   font-size: 1.1rem;
 }
+.end .end-have {
+  margin-block: 18px 0;
+  font-size: 0.95rem;
+}
+.end-have em {
+  color: var(--night-ink);
+  font-style: normal;
+  font-weight: 700;
+}
 .end-widgets {
   display: none;
   gap: 20px;
@@ -1509,10 +1624,24 @@ footer p {
   header.nav .hide-sm {
     display: none;
   }
+  /* On the phone the guide is a long way down: Instalar stays one tap away */
+  header.nav .nav-install {
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+  }
 }
 @media (max-width: 420px) {
-  .brand-tail {
-    display: none;
+  header.nav .brand {
+    gap: 8px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  header.nav .brand-mark {
+    inline-size: 24px;
+    block-size: 24px;
   }
 }
 

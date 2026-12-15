@@ -323,28 +323,35 @@ describe("copy button", () => {
   });
 });
 
-describe("troubleshooting hash", () => {
-  const trouble = () => document.getElementById("trouble");
+describe("links to a collapsed section", () => {
+  const params = () => document.getElementById("params");
 
-  it("opens #trouble automatically when linked directly", async () => {
-    await loadSite({ path: "/es#trouble" });
-    expect(trouble().hasAttribute("open")).toBe(true);
+  it("opens #params automatically when linked directly", async () => {
+    await loadSite({ path: "/es#params" });
+    expect(params().hasAttribute("open")).toBe(true);
   });
 
-  it("opens it again from the link after it was closed, even with #trouble already in the address", async () => {
-    await loadSite({ path: "/es#trouble" });
-    trouble().open = false;
-    document.querySelector('.done a[href="#trouble"]').click();
-    expect(trouble().open).toBe(true);
+  it("opens it again from the link after it was closed, even with #params already in the address", async () => {
+    await loadSite({ path: "/es#params" });
+    params().open = false;
+    document.querySelector('.views a[href="#params"]').click();
+    expect(params().open).toBe(true);
   });
 
-  it("opens it when the address changes to #trouble and leaves other links alone", async () => {
+  it("opens it when the address changes to #params and leaves other targets alone", async () => {
     await loadSite({ path: "/es" });
-    document.querySelector('a[href="#install"]').click();
-    expect(trouble().open).toBe(false);
-    window.happyDOM.setURL("https://garmin-health-widget.vercel.app/es#trouble");
+    document.querySelector('a[href="#trouble"]').click();
+    expect(params().open).toBe(false);
+    window.happyDOM.setURL("https://garmin-health-widget.vercel.app/es#params");
     window.dispatchEvent(new HashChangeEvent("hashchange"));
-    expect(trouble().open).toBe(true);
+    expect(params().open).toBe(true);
+  });
+
+  it("keeps troubleshooting always visible, outside the FAQ", async () => {
+    await loadSite({ path: "/es#trouble" });
+    const trouble = document.getElementById("trouble");
+    expect(trouble.tagName).toBe("DIV");
+    expect(trouble.closest("#install")).not.toBeNull();
   });
 });
 

@@ -194,8 +194,8 @@ chips) and `--d-*` (charts).
   `AUTO_DRAWN` draws them in a grey that reads on both (#8a94a6), cobalt #4a72ff for met days, green #22a95c and amber
   #d48a00.
 - The Lock Screen widget is drawn white and tinted by iOS; its mockup is always the dark one, whatever the theme switch says.
-- On the page, `main.devices[data-widget-theme]` is `auto` (white, with the `is-dark` mockups in black), `white` or
-  `black`.
+- On the page, `main.devices[data-widget-theme]` is `white` or `black`: it starts in the visitor's light or dark mode
+  and follows it until a tab is chosen.
 
 ### Named Rules
 **The One-Accent Rule.** Cobalt is the only colour that is not status, on the page and in the widget. No per-metric hues.
@@ -219,11 +219,11 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 
 - Container 1320px with a fluid gutter; tiles 20px apart; sections start `clamp(72px, 9vw, 120px)` apart.
 - **Hero:** the headline tile (button and three check chips: free, not affiliated, no servers) on the left, a 2 × 3 grid
-  of live widgets (two of them dark) on the right. Under 1180px the widgets go below the headline; on phones three of
+  of live widgets on the right, in the switch's theme. Under 1180px the widgets go below the headline; on phones three of
   them stay.
 - **Section heads:** h2 on the left, lead on the right, both from the top.
-- **Widgets:** the head carries the mockup theme switch (Auto / Blanco / Negro), which changes the widgets only. Auto
-  follows the visitor's light or dark mode, as iOS does (light mode keeps two dark widgets in the hero for the mix).
+- **Widgets:** the head carries the mockup theme switch (Blanco / Negro), which changes the widgets only and starts in
+  the visitor's light or dark mode, as iOS does.
   Then three columns: Activity, Health, and a
   side column with the Lock Screen tile over the green and amber tiles. A full-width legend tile closes it.
 - **Privacy:** three fact tiles in a row, each a big cobalt figure that the line under it completes: 0 servers, 1 place

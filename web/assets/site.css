@@ -54,10 +54,8 @@
   accent-color: var(--accent);
 }
 
-/* The script's "black" theme: a dark widget in the mix, or every widget when the switch says so */
-[data-widget-theme="auto"] .is-dark,
+/* The script's "black" theme: every widget when the switch says so, plus the Lock Screen and closing mockups */
 [data-widget-theme="black"] .widget,
-[data-widget-theme="auto"].system-dark .widget,
 .lock-card,
 .end .widget {
   --w-bg: linear-gradient(#1c212b, #161a22);
@@ -72,9 +70,6 @@
   --d-bar: #363d4a;
   --d-met: #6f8cff;
   --d-dot: #161a22;
-}
-[data-widget-theme="white"] .widget.is-dark {
-  --w-bg: linear-gradient(#ffffff, #f4f6f9);
 }
 
 * {

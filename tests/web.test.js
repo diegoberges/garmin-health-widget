@@ -357,39 +357,40 @@ describe("links to a collapsed section", () => {
 });
 
 describe("widget mockup theme switcher", () => {
-  it("shows both themes by default and switches every mockup to white or black", async () => {
+  it("starts in white on a light device and switches every mockup to black or white", async () => {
     await loadSite({ path: "/es" });
     const rail = document.querySelector(".devices");
     const tabs = [...document.querySelectorAll(".theme-tab")];
     const pressed = () => tabs.map((t) => t.getAttribute("aria-pressed"));
-    expect(rail.dataset.widgetTheme).toBe("auto");
-    expect(pressed()).toEqual(["true", "false", "false"]);
+    expect(tabs.map((t) => t.dataset.theme)).toEqual(["white", "black"]);
+    expect(rail.dataset.widgetTheme).toBe("white");
+    expect(pressed()).toEqual(["true", "false"]);
     // The rail holds every mockup on the page, the hero's included.
     expect(rail.querySelector(".hero-widgets")).not.toBeNull();
 
     tabs[1].click();
-    expect(rail.dataset.widgetTheme).toBe("white");
-    expect(pressed()).toEqual(["false", "true", "false"]);
-
-    tabs[2].click();
     expect(rail.dataset.widgetTheme).toBe("black");
-    expect(pressed()).toEqual(["false", "false", "true"]);
+    expect(pressed()).toEqual(["false", "true"]);
 
     tabs[0].click();
-    expect(rail.dataset.widgetTheme).toBe("auto");
+    expect(rail.dataset.widgetTheme).toBe("white");
   });
 
-  it("follows the device's dark mode in Auto, and its changes", async () => {
+  it("starts in black on a dark device and follows its changes until a theme is chosen", async () => {
     let onChange;
     const scheme = { matches: true, addEventListener: (_type, fn) => (onChange = fn) };
     const media = vi.spyOn(window, "matchMedia").mockReturnValue(scheme);
     try {
       await loadSite({ path: "/es" });
       const rail = document.querySelector(".devices");
-      expect(rail.classList.contains("system-dark")).toBe(true);
+      expect(rail.dataset.widgetTheme).toBe("black");
       scheme.matches = false;
       onChange();
-      expect(rail.classList.contains("system-dark")).toBe(false);
+      expect(rail.dataset.widgetTheme).toBe("white");
+      document.querySelector('.theme-tab[data-theme="black"]').click();
+      scheme.matches = false;
+      onChange();
+      expect(rail.dataset.widgetTheme).toBe("black");
     } finally {
       media.mockRestore();
     }

@@ -58,19 +58,22 @@ const devicesRail = document.querySelector(".devices");
 const themeTabs = [...document.querySelectorAll(".theme-tab")];
 
 if (devicesRail && themeTabs.length) {
-  // "Auto" shows the widgets as this device's light or dark mode would draw them, as iOS does.
+  const show = (theme) => {
+    devicesRail.dataset.widgetTheme = theme;
+    for (const btn of themeTabs) btn.setAttribute("aria-pressed", String(btn.dataset.theme === theme));
+  };
+  // The widgets start in this device's light or dark mode, as iOS draws them, and follow it until a tab is chosen.
   const darkMode = window.matchMedia?.("(prefers-color-scheme: dark)");
-  const followMode = () => devicesRail.classList.toggle("system-dark", Boolean(darkMode?.matches));
+  let chosen = false;
+  const followMode = () => chosen || show(darkMode?.matches ? "black" : "white");
   followMode();
   darkMode?.addEventListener?.("change", followMode);
 
   document.addEventListener("click", (event) => {
-    const tab = event.target.closest(".theme-tab");
-    if (!tab) return;
-    const theme = tab.dataset.theme;
+    const theme = event.target.closest(".theme-tab")?.dataset.theme;
     if (!theme) return;
-    devicesRail.dataset.widgetTheme = theme;
-    for (const btn of themeTabs) btn.setAttribute("aria-pressed", String(btn === tab));
+    chosen = true;
+    show(theme);
   });
 }
 

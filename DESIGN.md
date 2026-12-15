@@ -225,18 +225,23 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
   of live widgets (two of them dark) on the right; below the headline, the pale cobalt "5 min" tile. Under 1180px the
   widgets go below the headline; on phones three of them stay.
 - **Section heads:** h2 on the left, lead on the right, both from the top.
-- **Widgets:** the head carries the mockup theme switch (Auto / Blanco / Negro), which changes the widgets only; then
-  three columns: Activity, Health, and a
+- **Widgets:** the head carries the mockup theme switch (Auto / Blanco / Negro), which changes the widgets only. Auto
+  follows the visitor's light or dark mode, as iOS does (light mode keeps two dark widgets in the hero for the mix).
+  Then three columns: Activity, Health, and a
   side column with the Lock Screen tile over the green and amber tiles. A full-width legend tile closes it.
 - **Privacy:** three fact tiles in a row, each a big cobalt figure that the line under it completes: 0 servers, 1 place
-  for the key, 0 €.
+  for the key, 0 € to pay.
 - **Install:** the steps as a grid of tiles, number on top: steps 1–3 in a row of three, 4 and 5 in a row of two
-  wider tiles, each as tall as its content; steps 3 and 5 carry a brandless mockup of the screen people get lost in
-  (the key page, the Edit Widget sheet). Every step has an anchor (`#step-1`…). Then the "Listo" tile and the
-  troubleshooting tile, always open.
+  wider tiles, each as tall as its content. Every step carries a small brandless mockup of the screen it sends you to
+  (the App Store listing, the key page, the script's key alert, the Edit Widget sheet), drawn on Tile 2 with white rows.
+  Every step has an anchor (`#step-1`…) and steps 2 and 3 end with "come back here: step N". Then the "Listo" tile,
+  with three shortcuts (empty widget, parameters, troubleshooting), and the troubleshooting tile, always open; on
+  phones its rows stack (symptom over fix).
 - **FAQ:** a sticky heading on the left, the questions as tiles on the right.
 - **Closing tile:** dark, with the call to action, a line for people who already have it, and two dark widgets.
-- **Phone nav:** brand (always "Garmin Health Widget", never cut to "Garmin Health"), a cobalt Instalar and EN.
+- **Phones (under 700px):** each widget group is one row you swipe (scroll snap), so trust and install come up within a
+  few screens. Nav: the brand (its mark alone under 420px, never cut to "Garmin Health"), a cobalt Instalar, Ayuda
+  (to troubleshooting) and EN, all 44px tall.
 
 ## Motion
 

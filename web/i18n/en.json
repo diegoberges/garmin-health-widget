@@ -8,7 +8,8 @@
     "label": "Main",
     "install": "Install",
     "faq": "Help",
-    "widgets": "Widgets"
+    "widgets": "Widgets",
+    "langOther": "Español"
   },
   "hero": {
     "title": "Your Garmin, <em>at a glance</em> on your iPhone",
@@ -54,7 +55,7 @@
     "themeBlack": "Black",
     "themeWhite": "White",
     "legend": "What is normal for you comes from your last 4 weeks (for HRV, from Garmin’s own range) and is shaded on the charts; the dot is today. In the bars, the days that met the goal are blue; intensity counts by week, Monday to today, as in Garmin.",
-    "views": "The widget parameter picks the view (<a href=\"#params\">step 5</a>): none for activity; <code>health</code> or a metric's name for health.",
+    "views": "With no setting, the widget shows your activity; with one, your health or a single metric (<a href=\"#params\">step 5</a>).",
     "gActivity": "Activity (default)",
     "gHealth": "Health",
     "gLock": "Lock Screen",
@@ -76,7 +77,7 @@
     "restSmallLabel": "Example small resting heart rate widget: 49 bpm, low against your normal range (good, in green), with the last 14 days",
     "hrvSmallLabel": "Example small HRV widget: 58 ms, normal, with the last 14 days over your normal range",
     "lockLabel": "Example Lock Screen: inline, 7,643 steps, 320 kcal and 27 min; rings for steps, calories and weekly intensity with 76% of the steps; with health, Body Battery 72, resting 49 bpm low, HRV 58 ms normal and sleep 84 good",
-    "themeHint": "Auto: as on your iPhone, light or dark with the mode",
+    "themeHint": "Auto: they follow this device’s light or dark mode, as on your iPhone",
     "themeBoth": "Auto",
     "goodT": "Green",
     "goodD": "Within your normal range, or outside it on the good side: a low resting heart rate, higher HRV, good sleep.",
@@ -92,13 +93,14 @@
     "t2N": "1",
     "t2D": "place where your key lives: your iPhone’s Keychain. Not in the script, not on any server.",
     "t3N": "€0",
-    "t3D": "Free and open source (MIT). No developer account."
+    "t3D": "to pay: free, open source (MIT), no developer account."
   },
   "install": {
     "title": "Install it in 5 steps",
     "s1": {
       "t": "Install Scriptable",
-      "d": "Get it free from the <a href=\"https://apps.apple.com/app/scriptable/id1405459188\" target=\"_blank\" rel=\"noopener noreferrer\">App Store<span class=\"sr-only\"> (opens in a new tab)</span></a>."
+      "d": "Get it free from the <a href=\"https://apps.apple.com/app/scriptable/id1405459188\" target=\"_blank\" rel=\"noopener noreferrer\">App Store<span class=\"sr-only\"> (opens in a new tab)</span></a>.",
+      "mGet": "Get"
     },
     "s2": {
       "t": "Paste the installer into Scriptable",
@@ -108,26 +110,32 @@
       "safe": "It only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>: it asks for no data or permissions. You can delete the installer afterwards.",
       "a1": "Open Scriptable and tap <kbd class=\"k k-plus\"><span>+</span></kbd>.",
       "a2": "Paste the code and tap <kbd class=\"k k-run\"><span>run</span></kbd>.",
-      "a3": "When you see <strong>Installed ✅</strong>, continue to step 3 to create your key.",
+      "a3": "When you see <strong>Installed ✅</strong>, come back here and go on to <a href=\"#step-3\">step 3</a>.",
       "help": "Not showing up? See <a href=\"#trouble\">troubleshooting</a>."
     },
     "s3": {
       "t": "Create your Garmin key (Personal API Key)",
-      "d": "Open <a href=\"https://connect.garmin.com/app/settings/personalApiToken\" target=\"_blank\" rel=\"noopener noreferrer\">Garmin Connect → Settings → Personal API Key<span class=\"sr-only\"> (opens in a new tab)</span></a> in Safari on your iPhone or in a browser on your computer. Accept the terms, choose an expiration (<strong>1 year</strong> recommended) and tap <kbd>Create</kbd>.",
+      "d": "Open <a href=\"https://connect.garmin.com/app/settings/personalApiToken\" target=\"_blank\" rel=\"noopener noreferrer\">Garmin Connect → Settings → Personal API Key<span class=\"sr-only\"> (opens in a new tab)</span></a> in Safari on your iPhone or in a browser on your computer. Accept the terms, choose an expiration (<strong>1 year</strong> recommended) and tap <kbd>Create</kbd>. <strong>Copy it right away: it is shown only once.</strong>",
       "what": "The key works like a password that lets the widget read your Garmin data. You can delete it in Garmin Connect at any time.",
-      "warn": "<strong>Copy it as soon as you create it: Garmin shows it only once.</strong> If you create it on your computer, send it to your iPhone by AirDrop, Notes or the Passwords app. Lost it? You create another one in a minute.",
+      "warn": "If you create it on your computer, send it to your iPhone by AirDrop, Notes or the Passwords app. Lost it? You create another one in a minute.",
       "mTitle": "Personal API Key",
       "mExpiry": "Expiration",
       "mYear": "1 year",
       "mTerms": "I accept the terms",
       "mCreate": "Create",
       "mKey": "Your key",
-      "mCopy": "Copy"
+      "mCopy": "Copy",
+      "account": "Sign in with the same account you use in the Garmin Connect app. If the link opens the app instead of the website, create the key in a browser on your computer.",
+      "next": "With the key copied, come back here and go on to <a href=\"#step-4\">step 4</a>."
     },
     "s4": {
       "t": "Add your key",
       "d": "Open <strong>Garmin Health</strong> in Scriptable and tap <kbd class=\"k k-run\"><span>run</span></kbd>. Paste your key (if you created it on your computer, from Notes, AirDrop or Passwords): it is stored in the <strong>iPhone Keychain</strong>, not in the script.",
-      "menu": "The menu lets you preview each size, see all the data it receives, change the key or check for updates."
+      "menu": "The menu lets you preview each size, see all the data it receives, change the key or check for updates.",
+      "mTitle": "Garmin key",
+      "mMsg": "Paste your Personal API Key. It is stored in the iPhone Keychain.",
+      "mCancel": "Cancel",
+      "mSave": "Save"
     },
     "s5": {
       "t": "Add the widget",
@@ -157,7 +165,9 @@
     "done": {
       "t": "Done",
       "d": "Your widget is on your iPhone. iOS decides when it refreshes; the time at the top right is that of Garmin's latest data.",
-      "help": "Something not working? <a href=\"#trouble\">See troubleshooting</a>."
+      "l1": "Empty widget? <a href=\"#step-5\">Pick the script (step 5)</a>",
+      "l2": "Another view or theme? <a href=\"#params\">Parameters</a>",
+      "l3": "Something else? <a href=\"#trouble\">Troubleshooting</a>"
     },
     "handoffT": "Open it on your iPhone",
     "handoffD": "Point the camera at the code or type <b>garmin-health-widget.vercel.app</b> in Safari. You can create the key in step 3 on this computer.",
@@ -169,11 +179,11 @@
     "a1": "No. Scriptable and Garmin's Personal API are free, there is no server, and you don't need an Apple developer account or 7-day re-signing.",
     "q2": "Where is my key stored? Is it safe?",
     "a2": "In the iPhone Keychain, through Scriptable. It is never in the code and never leaves your iPhone except to Garmin. If it expires or leaks, delete it in Garmin Connect and add a new one via <em>Change key</em>.",
-    "q3": "How often does it update?",
+    "q3": "How often does the data refresh?",
     "a3": "The widget asks to refresh every 15 minutes, but iOS decides when it actually does. Garmin only has new data when your watch syncs with the Garmin Connect app: the time at the widget's top right is that of the sync.",
     "q4": "Why is Training Readiness missing?",
     "a4": "The Personal API does not yet offer Training Readiness, Training Status or Endurance Score. If Garmin adds them, they will be added to the widget.",
-    "q5": "How do I update it? Does it work on Android?",
+    "q5": "How do I get the latest version? Does it work on Android?",
     "a5": "Open Garmin Health in Scriptable → <em>Check for update</em>. It does not work on Android: Scriptable is iOS and iPadOS only."
   },
   "trouble": {
@@ -182,7 +192,7 @@
     "fix": "Fix",
     "r0s": "The widget is empty or asks you to choose a script",
     "r0": "The script isn't chosen yet. Touch and hold the widget → <kbd>Edit Widget</kbd> → under <strong>Script</strong> choose <strong>Garmin Health</strong>.",
-    "r1s": "Key error (<code>Token HTTP 401</code>)",
+    "r1s": "Key error (<code>401</code>)",
     "r1": "The key expired or was deleted. Create a new one and use <em>Change key</em>.",
     "r2s": "Warning ⚠︎ or temporary error (<code>HTTP 5xx</code> / <code>504</code>)",
     "r2": "A temporary Garmin failure (its token server is sometimes slow). The widget retries and meanwhile shows the last saved data, with ⚠︎ and the time in amber.",
@@ -193,11 +203,13 @@
     "r5s": "The widget says “Open the script…”",
     "r5": "No key saved yet. Run Garmin Health in Scriptable and paste it.",
     "r6s": "The installer shows an error or “Installed ✅” never appears",
-    "r6": "Copy it again with the <strong>Copy installer</strong> button (by hand it's easy to miss a piece), check you are online and run it again."
+    "r6": "Copy it again with the <strong>Copy installer</strong> button (by hand it's easy to miss a piece), check you are online and run it again.",
+    "r7s": "I can’t sign in to Garmin Connect on the web",
+    "r7": "Use the same account and the same way of signing in as in the app. If you don’t remember the password, reset it from that same screen, or create the key on your computer."
   },
   "end": {
     "title": "Your Garmin data, always at hand",
-    "lead": "Five minutes, and you no longer open the app to check your Body Battery.",
+    "lead": "Five minutes, and you no longer open the app to check your HRV or your steps.",
     "cta": "Install now",
     "have": "Already have it? Open it in Scriptable → <em>Check for update</em>."
   },

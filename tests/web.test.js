@@ -145,6 +145,7 @@ describe("language", () => {
     expect(sw.getAttribute("href")).toBe("/en");
     expect(sw.textContent).toBe("EN");
     expect(sw.lang).toBe("en");
+    expect(sw.getAttribute("aria-label")).toBe("English");
   });
 
   it("remembers the language chosen with the switch", async () => {
@@ -376,6 +377,22 @@ describe("widget mockup theme switcher", () => {
 
     tabs[0].click();
     expect(rail.dataset.widgetTheme).toBe("auto");
+  });
+
+  it("follows the device's dark mode in Auto, and its changes", async () => {
+    let onChange;
+    const scheme = { matches: true, addEventListener: (_type, fn) => (onChange = fn) };
+    const media = vi.spyOn(window, "matchMedia").mockReturnValue(scheme);
+    try {
+      await loadSite({ path: "/es" });
+      const rail = document.querySelector(".devices");
+      expect(rail.classList.contains("system-dark")).toBe(true);
+      scheme.matches = false;
+      onChange();
+      expect(rail.classList.contains("system-dark")).toBe(false);
+    } finally {
+      media.mockRestore();
+    }
   });
 });
 

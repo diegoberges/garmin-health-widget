@@ -31,6 +31,7 @@ function apply(lang) {
   sw.hreflang = other;
   sw.lang = other;
   sw.textContent = other.toUpperCase();
+  sw.setAttribute("aria-label", t("nav.langOther"));
   document.documentElement.classList.add("i18n-ready");
 }
 
@@ -57,6 +58,12 @@ const devicesRail = document.querySelector(".devices");
 const themeTabs = [...document.querySelectorAll(".theme-tab")];
 
 if (devicesRail && themeTabs.length) {
+  // "Auto" shows the widgets as this device's light or dark mode would draw them, as iOS does.
+  const darkMode = window.matchMedia?.("(prefers-color-scheme: dark)");
+  const followMode = () => devicesRail.classList.toggle("system-dark", Boolean(darkMode?.matches));
+  followMode();
+  darkMode?.addEventListener?.("change", followMode);
+
   document.addEventListener("click", (event) => {
     const tab = event.target.closest(".theme-tab");
     if (!tab) return;

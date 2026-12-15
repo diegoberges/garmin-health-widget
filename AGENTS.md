@@ -108,9 +108,10 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   `kcal=N` (objetivo de calorías activas, por defecto 500) y `tema=`/`theme=` (`blanco|white`, `negro|black`). `build()`
   elige la tarjeta según tamaño y vista. Sin tema, el texto, el fondo y las etiquetas usan `Color.dynamic`; las
   gráficas son imágenes y usan una paleta gris que se lee en los dos fondos (`AUTO_DRAWN`).
-- Pantalla de bloqueo (en blanco, iOS lo tiñe): el circular es un solo indicador de 270° (`lockGaugeImage`) con la cifra
-  y su símbolo; el rectangular, filas con nombre (barras en actividad, estado como símbolo en salud). Un dato por
-  indicador: nada de anillos sin nombre.
+- Pantalla de bloqueo (en blanco, iOS lo tiñe): cuatro anillos concéntricos (`lockRingsImage`, `lockRings`), cada uno
+  con su símbolo donde empieza. El rectangular añade una leyenda que nombra cada anillo y da su cifra: nunca anillos
+  sin nombre ni cifra. En salud, el anillo de una métrica no se llena: su rango normal es el tercio central y el
+  punto, hoy (`metricRing`).
 - Sin huecos: las gráficas crecen hasta llenar la tarjeta en vez de dejar un `addSpacer()` vacío encima.
 - Textos en el objeto `T` (`es`/`en`, según `Device.language()`), incluidos separadores decimales y de miles.
 

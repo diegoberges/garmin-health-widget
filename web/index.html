@@ -55,6 +55,9 @@
         <symbol id="s-bolt" viewBox="0 0 24 24">
           <path fill="currentColor" d="M13.5 2 4 14h7l-1.5 8L19 10h-7z" />
         </symbol>
+        <symbol id="s-timer" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M9 1h6v2H9zm3 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm1 9.4V7h-2v7.2l4.3 2.6 1-1.7z" />
+        </symbol>
         <symbol id="s-moon" viewBox="0 0 24 24">
           <path fill="currentColor" d="M20 14.6A8.6 8.6 0 0 1 9.4 4 8.6 8.6 0 1 0 20 14.6z" />
         </symbol>
@@ -836,105 +839,303 @@
                 <div class="w-cards">
                   <figure class="w-card">
                     <p class="sr-only" data-i18n="widgets.lockLabel">
-                      Ejemplo de pantalla de bloqueo: en línea, 7.643 pasos, 320 kcal y 27 min; un indicador con el 76 %
-                      de los pasos y, al lado, pasos, calorías e intensidad de la semana, cada uno con su barra; con
-                      salud, un indicador de Body Battery 72 y, al lado, reposo 49 lpm bajo, HRV 58 ms normal y sueño 84
-                      de 100, bueno
+                      Ejemplo de pantalla de bloqueo: en línea, 7.643 pasos, 320 kcal y 27 min. Rectangular de
+                      actividad: cuatro anillos, de fuera a dentro pasos 7.643, kcal 320, semana 190 min y Body Battery
+                      72, con su leyenda. Con salud: Body Battery 72 y, sobre su rango normal, sueño 84, HRV 58 y reposo
+                      49, bajo. Debajo, los mismos anillos en circulares
                     </p>
                     <div class="lock-card" aria-hidden="true">
                       <div class="ls-inline" data-i18n="mock.inline">7.643 · 320 kcal · 27 min</div>
                       <div class="ls-clock">18:32</div>
                       <div class="ls-row">
-                        <div class="ls-circ">
-                          <svg class="ls-gauge" viewBox="0 0 62 62" width="62" height="62" aria-hidden="true">
-                            <circle
-                              class="ls-track"
-                              cx="31"
-                              cy="31"
-                              r="27.5"
-                              pathLength="100"
-                              stroke-dasharray="75 100"
-                              transform="rotate(135 31 31)"
-                            />
+                        <div class="ls-rect">
+                          <svg class="ls-rings" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                            <circle class="ls-track" cx="32" cy="32" r="28.5" stroke-width="6" />
                             <circle
                               class="ls-arc"
-                              cx="31"
-                              cy="31"
-                              r="27.5"
+                              cx="32"
+                              cy="32"
+                              r="28.5"
+                              stroke-width="6"
                               pathLength="100"
-                              stroke-dasharray="57.3 100"
-                              transform="rotate(135 31 31)"
+                              stroke-dasharray="76.4 200"
+                              transform="rotate(-90 32 32)"
                             />
-                          </svg><b class="big">76%</b><svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg>
+                            <use class="ls-ico" href="#s-walk" x="29.3" y="0.8" width="5.4" height="5.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="21.2" stroke-width="6" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="21.2"
+                              stroke-width="6"
+                              pathLength="100"
+                              stroke-dasharray="64 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-flame" x="29.3" y="8.1" width="5.4" height="5.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="13.9" stroke-width="6" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="13.9"
+                              stroke-width="6"
+                              pathLength="100"
+                              stroke-dasharray="38 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-timer" x="29.3" y="15.4" width="5.4" height="5.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="6.6" stroke-width="6" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="6.6"
+                              stroke-width="6"
+                              pathLength="100"
+                              stroke-dasharray="72 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-bolt" x="29.3" y="22.7" width="5.4" height="5.4" />
+                          </svg>
+                          <div class="ls-legend">
+                            <span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="on" />
+                                <circle cx="6" cy="6" r="3.8" class="" />
+                                <circle cx="6" cy="6" r="2.2" class="" />
+                                <circle cx="6" cy="6" r="0.7" class="" />
+                              </svg><span data-i18n="mock.steps">Pasos</span
+                              ><b
+                                ><span data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</span></b
+                              ></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.8" class="on" />
+                                <circle cx="6" cy="6" r="2.2" class="" />
+                                <circle cx="6" cy="6" r="0.7" class="" />
+                              </svg><span>kcal</span><b>320</b></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.8" class="" />
+                                <circle cx="6" cy="6" r="2.2" class="on" />
+                                <circle cx="6" cy="6" r="0.7" class="" />
+                              </svg><span data-i18n="mock.week">Semana</span><b>190</b></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.8" class="" />
+                                <circle cx="6" cy="6" r="2.2" class="" />
+                                <circle cx="6" cy="6" r="0.7" class="on" />
+                              </svg><span>Battery</span><b>72</b></span
+                            >
+                          </div>
                         </div>
                         <div class="ls-rect">
-                          <span
-                            ><svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
-                            ><b data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b
-                            ><span data-i18n="mock.stepsWord">pasos</span
-                            ><i class="ls-bar"><i style="inline-size: 76%;"></i></i></span
-                          >
-                          <span
-                            ><svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg><b>320</b><span>kcal</span
-                            ><i class="ls-bar"><i style="inline-size: 64%;"></i></i></span
-                          >
-                          <span
-                            ><svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg><b>190</b
-                            ><span data-i18n="mock.perWeek">min/sem</span
-                            ><i class="ls-bar"><i style="inline-size: 38%;"></i></i></span
-                          >
+                          <svg class="ls-rings" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                            <circle class="ls-track" cx="32" cy="32" r="28.5" stroke-width="6" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="28.5"
+                              stroke-width="6"
+                              pathLength="100"
+                              stroke-dasharray="72 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-bolt" x="29.3" y="0.8" width="5.4" height="5.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="21.2" stroke-width="6" />
+                            <circle
+                              class="ls-band"
+                              cx="32"
+                              cy="32"
+                              r="21.2"
+                              stroke-width="6"
+                              stroke-dasharray="0 44.4 44.4 133.2"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <circle class="ls-dot" cx="24.7" cy="51.9" r="4.2" />
+                            <use class="ls-ico" href="#s-moon" x="29.3" y="8.1" width="5.4" height="5.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="13.9" stroke-width="6" />
+                            <circle
+                              class="ls-band"
+                              cx="32"
+                              cy="32"
+                              r="13.9"
+                              stroke-width="6"
+                              stroke-dasharray="0 29.1 29.1 87.3"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <circle class="ls-dot" cx="32" cy="45.9" r="4.2" />
+                            <use class="ls-ico" href="#s-wave" x="29.3" y="15.4" width="5.4" height="5.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="6.6" stroke-width="6" />
+                            <circle
+                              class="ls-band"
+                              cx="32"
+                              cy="32"
+                              r="6.6"
+                              stroke-width="6"
+                              stroke-dasharray="0 13.8 13.8 41.5"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <circle class="ls-dot" cx="38.5" cy="33.2" r="4.2" />
+                            <use class="ls-ico" href="#s-heart" x="29.3" y="22.7" width="5.4" height="5.4" />
+                          </svg>
+                          <div class="ls-legend ls-health">
+                            <span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="on" />
+                                <circle cx="6" cy="6" r="3.8" class="" />
+                                <circle cx="6" cy="6" r="2.2" class="" />
+                                <circle cx="6" cy="6" r="0.7" class="" />
+                              </svg><span>Battery</span><b>72</b><i></i></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.8" class="on" />
+                                <circle cx="6" cy="6" r="2.2" class="" />
+                                <circle cx="6" cy="6" r="0.7" class="" />
+                              </svg><span data-i18n="mock.sleep">Sueño</span><b>84</b
+                              ><i class="ls-st"
+                                ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                              ></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.8" class="" />
+                                <circle cx="6" cy="6" r="2.2" class="on" />
+                                <circle cx="6" cy="6" r="0.7" class="" />
+                              </svg><span>HRV</span><b>58</b
+                              ><i class="ls-st"
+                                ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                              ></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.8" class="" />
+                                <circle cx="6" cy="6" r="2.2" class="" />
+                                <circle cx="6" cy="6" r="0.7" class="on" />
+                              </svg><span data-i18n="mock.rest">Reposo</span><b>49</b
+                              ><i class="ls-st"
+                                ><svg aria-hidden="true"><use href="#m-down" /></svg></i
+                              ></span
+                            >
+                          </div>
                         </div>
                       </div>
                       <div class="ls-row">
                         <div class="ls-circ">
-                          <svg class="ls-gauge" viewBox="0 0 62 62" width="62" height="62" aria-hidden="true">
-                            <circle
-                              class="ls-track"
-                              cx="31"
-                              cy="31"
-                              r="27.5"
-                              pathLength="100"
-                              stroke-dasharray="75 100"
-                              transform="rotate(135 31 31)"
-                            />
+                          <svg class="ls-rings" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                            <circle class="ls-track" cx="32" cy="32" r="28.2" stroke-width="6.5" />
                             <circle
                               class="ls-arc"
-                              cx="31"
-                              cy="31"
-                              r="27.5"
+                              cx="32"
+                              cy="32"
+                              r="28.2"
+                              stroke-width="6.5"
                               pathLength="100"
-                              stroke-dasharray="54 100"
-                              transform="rotate(135 31 31)"
+                              stroke-dasharray="76.4 200"
+                              transform="rotate(-90 32 32)"
                             />
-                          </svg><b class="big">72</b><svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg>
+                            <use class="ls-ico" href="#s-walk" x="29.1" y="0.8" width="5.9" height="5.9" />
+                            <circle class="ls-track" cx="32" cy="32" r="20.6" stroke-width="6.5" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="20.6"
+                              stroke-width="6.5"
+                              pathLength="100"
+                              stroke-dasharray="64 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-flame" x="29.1" y="8.5" width="5.9" height="5.9" />
+                            <circle class="ls-track" cx="32" cy="32" r="12.8" stroke-width="6.5" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="12.8"
+                              stroke-width="6.5"
+                              pathLength="100"
+                              stroke-dasharray="38 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-timer" x="29.1" y="16.2" width="5.9" height="5.9" />
+                            <circle class="ls-track" cx="32" cy="32" r="5.1" stroke-width="6.5" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="5.1"
+                              stroke-width="6.5"
+                              pathLength="100"
+                              stroke-dasharray="72 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-bolt" x="29.1" y="23.9" width="5.9" height="5.9" />
+                          </svg>
                         </div>
-                        <div class="ls-rect ls-health">
-                          <span
-                            ><svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
-                            ><span data-i18n="mock.rest">Reposo</span><b>49</b><small data-i18n="mock.bpm">lpm</small
-                            ><i class="ls-st"
-                              ><svg aria-hidden="true"><use href="#m-down" /></svg></i
-                            ></span
-                          >
-                          <span
-                            ><svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg><span>HRV</span><b>58</b
-                            ><small>ms</small
-                            ><i class="ls-st"
-                              ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                            ></span
-                          >
-                          <span
-                            ><svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg
-                            ><span data-i18n="mock.sleep">Sueño</span><b>84</b><small>/100</small
-                            ><i class="ls-st"
-                              ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                            ></span
-                          >
+                        <div class="ls-circ">
+                          <svg class="ls-rings" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                            <circle class="ls-track" cx="32" cy="32" r="28.2" stroke-width="6.5" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="28.2"
+                              stroke-width="6.5"
+                              pathLength="100"
+                              stroke-dasharray="72 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-bolt" x="29.1" y="0.8" width="5.9" height="5.9" />
+                            <circle class="ls-track" cx="32" cy="32" r="20.6" stroke-width="6.5" />
+                            <circle
+                              class="ls-band"
+                              cx="32"
+                              cy="32"
+                              r="20.6"
+                              stroke-width="6.5"
+                              stroke-dasharray="0 43 43 129.1"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <circle class="ls-dot" cx="24.9" cy="51.3" r="4.5" />
+                            <use class="ls-ico" href="#s-moon" x="29.1" y="8.5" width="5.9" height="5.9" />
+                            <circle class="ls-track" cx="32" cy="32" r="12.8" stroke-width="6.5" />
+                            <circle
+                              class="ls-band"
+                              cx="32"
+                              cy="32"
+                              r="12.8"
+                              stroke-width="6.5"
+                              stroke-dasharray="0 26.9 26.9 80.7"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <circle class="ls-dot" cx="32" cy="44.9" r="4.5" />
+                            <use class="ls-ico" href="#s-wave" x="29.1" y="16.2" width="5.9" height="5.9" />
+                            <circle class="ls-track" cx="32" cy="32" r="5.1" stroke-width="6.5" />
+                            <circle
+                              class="ls-band"
+                              cx="32"
+                              cy="32"
+                              r="5.1"
+                              stroke-width="6.5"
+                              stroke-dasharray="0 10.8 10.8 32.4"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <circle class="ls-dot" cx="37.1" cy="32.9" r="4.5" />
+                            <use class="ls-ico" href="#s-heart" x="29.1" y="23.9" width="5.9" height="5.9" />
+                          </svg>
                         </div>
                       </div>
                     </div>
                     <figcaption data-i18n-html="widgets.cLock">
-                      En línea, circular y rectangular; abajo, con <code>salud</code>
+                      Arriba, los rectangulares de actividad y de <code>salud</code>; abajo, los circulares
                     </figcaption>
                   </figure>
                 </div>

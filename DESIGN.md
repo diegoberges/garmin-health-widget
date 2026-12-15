@@ -194,8 +194,8 @@ chips) and `--d-*` (charts).
   `AUTO_DRAWN` draws them in a grey that reads on both (#8a94a6), cobalt #4a72ff for met days, green #22a95c and amber
   #d48a00.
 - The Lock Screen widget is drawn white and tinted by iOS; its mockup is always the dark one, whatever the theme switch says.
-- One figure per gauge: the circular Lock Screen widget is a single 270° arc with its figure and symbol, and every row of
-  the rectangular one is named. Charts grow to fill a card; a card never keeps an empty band above its chart.
+- Lock Screen: four concentric rings, each with its symbol where it starts; the rectangular one names every ring in a
+  legend with its figure. A body metric's ring shows the normal range as a band and today as a dot. Charts grow to fill a card; a card never keeps an empty band above its chart.
 - On the page, `main.devices[data-widget-theme]` is `white` or `black`: it starts in the visitor's light or dark mode
   and follows it until a tab is chosen.
 

@@ -43,9 +43,8 @@
     "inline": "7,643 · 320 kcal · 27 min",
     "restRange": "Low · normal 50–56",
     "hrvRange": "Normal 52–64",
-    "stepsWord": "steps",
-    "perWeek": "min/wk",
-    "sleep": "Sleep"
+    "sleep": "Sleep",
+    "week": "Week"
   },
   "widgets": {
     "title": "How it looks on your iPhone",
@@ -66,7 +65,7 @@
     "cMetrics": "Medium · <code>metrics</code>",
     "cRest": "Small · <code>resting</code>",
     "cHrv": "Small · <code>hrv</code>",
-    "cLock": "Inline, circular and rectangular; below, with <code>health</code>",
+    "cLock": "Top, the activity and <code>health</code> rectangulars; below, the circulars",
     "actMediumLabel": "Example medium activity widget: 7,643 steps, 76% of 10,000, with the last 7 days; 320 of 500 active calories; 190 of 500 intensity minutes this week, 27 today",
     "actLargeLabel": "Example large activity widget: 7,643 steps, 76% of 10,000, with the last 14 days and in blue the 5 that met the goal; 320 of 500 active calories; 190 of 500 intensity minutes this week",
     "stepsSmallLabel": "Example small steps widget: 7,643, 76% of 10,000, with the last 7 days",
@@ -75,7 +74,7 @@
     "metricsLabel": "Example medium metrics widget: resting 49 bpm, low, in green; HRV 58 ms, respiration 14.0 br/min and SpO2 96%, normal; stress 45, high, in amber; each with its last 7 days",
     "restSmallLabel": "Example small resting heart rate widget: 49 bpm, low against your normal range of 50 to 56 (good, in green), with the last 14 days",
     "hrvSmallLabel": "Example small HRV widget: 58 ms, normal (your range, 52 to 64), with the last 14 days over your normal range",
-    "lockLabel": "Example Lock Screen: inline, 7,643 steps, 320 kcal and 27 min; a gauge with 76% of the steps and, beside it, steps, calories and weekly intensity, each with its bar; with health, a Body Battery gauge at 72 and, beside it, resting 49 bpm low, HRV 58 ms normal and sleep 84 of 100, good",
+    "lockLabel": "Example Lock Screen: inline, 7,643 steps, 320 kcal and 27 min. Activity rectangular: four rings, outer to inner steps 7,643, kcal 320, week 190 min and Body Battery 72, with their legend. With health: Body Battery 72 and, on their normal range, sleep 84, HRV 58 and resting 49, low. Below, the same rings as circulars",
     "themeHint": "The widgets follow your iPhone’s light or dark mode; here they start in this device’s",
     "goodT": "Green",
     "goodD": "Within your normal range, or outside it on the good side: a low resting heart rate, higher HRV, good sleep.",

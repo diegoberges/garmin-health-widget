@@ -805,21 +805,38 @@ function strokeArc(ctx, cx, cy, r, fromDeg, toDeg, color, width) {
   ctx.strokePath();
 }
 
-/** Lock Screen gauge in white (iOS tints it): a 270° arc open at the bottom, filled up to `value` (0–1). */
-function lockGaugeImage(value, size, width) {
+/**
+ * Lock Screen rings in white (iOS tints them), one inside the other, outer first; each with its symbol where it starts.
+ * A ring with a goal fills up to `value` (0–1); a body metric shows its normal range as a band and today as a dot.
+ */
+function lockRingsImage(items, size, width, gap) {
   const ctx = newCtx(size, size);
   const c = size / 2;
-  const r = c - width / 2 - 1;
-  strokeArc(ctx, c, c, r, -135, 135, new Color("#FFFFFF", 0.22), width);
-  if (value > 0.005) strokeArc(ctx, c, c, r, -135, -135 + Math.max(4, 270 * Math.min(value, 1)), Color.white(), width);
+  items.forEach((it, i) => {
+    const r = c - width / 2 - 0.5 - i * (width + gap);
+    strokeArc(ctx, c, c, r, 0, 360, new Color("#FFFFFF", 0.22), width);
+    if (it.band) {
+      strokeArc(ctx, c, c, r, it.band[0] * 360, it.band[1] * 360, new Color("#FFFFFF", 0.6), width);
+      const a = ((it.at * 360 - 90) * Math.PI) / 180;
+      const dot = width / 2 + 1.2;
+      ctx.setFillColor(Color.white());
+      ctx.fillEllipse(new Rect(c + r * Math.cos(a) - dot, c + r * Math.sin(a) - dot, 2 * dot, 2 * dot));
+    } else if (it.value > 0.005) {
+      strokeArc(ctx, c, c, r, 0, Math.max(4, 360 * Math.min(it.value, 1)), Color.white(), width);
+    }
+    const s = width - 0.6;
+    ctx.drawImageInRect(symbolImage(it.symbol), new Rect(c - s / 2, c - r - s / 2, s, s));
+  });
   return ctx.getImage();
 }
 
-/** Lock Screen progress bar in white: the track, filled up to `value` (0–1). */
-function lockBarImage(value, w) {
-  const ctx = newCtx(w, 5);
-  fillRound(ctx, 0, 0, w, 5, new Color("#FFFFFF", 0.22), 2.5);
-  if (value > 0.005) fillRound(ctx, 0, 0, Math.max(5, w * Math.min(value, 1)), 5, Color.white(), 2.5);
+/** Legend key: the same rings in miniature, with ring `index` solid and the rest faint. */
+function ringKeyImage(index, count) {
+  const ctx = newCtx(12, 12);
+  for (let i = 0; i < count; i++) {
+    const r = 6 - 0.65 - i * 1.55;
+    strokeArc(ctx, 6, 6, r, 0, 360, i === index ? Color.white() : new Color("#FFFFFF", 0.3), 1.3);
+  }
   return ctx.getImage();
 }
 
@@ -834,10 +851,11 @@ function dayInitials(n) {
   return Array.from({ length: n }, (_, i) => T.days[(((dow - (n - 1 - i)) % 7) + 7) % 7]);
 }
 
+// Fallback in case a symbol does not exist on this iOS version
+const symbolImage = (name) => (SFSymbol.named(name) || SFSymbol.named("circle.fill")).image;
+
 function addSymbol(stack, name, size, color) {
-  // Fallback in case a symbol does not exist on this iOS version
-  const sym = SFSymbol.named(name) || SFSymbol.named("circle.fill");
-  const img = stack.addImage(sym.image);
+  const img = stack.addImage(symbolImage(name));
   img.imageSize = new Size(size, size);
   if (color) img.tintColor = color;
   return img;
@@ -1257,86 +1275,76 @@ function buildInline(d, health) {
 
 const dim = () => new Color("#FFFFFF", 0.75);
 
-/** Circular Lock Screen widget: one gauge, its figure in the middle and its symbol in the gap below. */
-function buildGauge(value, figure, symbol) {
+const bbRing = (d) => ({ symbol: "bolt.fill", label: "Battery", text: fmt(d.bb), value: (d.bb ?? 0) / 100 });
+
+/** A body metric as a ring: its normal range is the middle third, and the dot is today on that scale. */
+function metricRing(m) {
+  const ring = { symbol: m.symbol, label: T.short[m.key], text: m.text, st: m.st };
+  if (!m.band || m.v == null) return { ...ring, value: 0 };
+  const span = m.band[1] - m.band[0] || 1;
+  const at = (m.v - (m.band[0] - span)) / (3 * span);
+  return { ...ring, band: [1 / 3, 2 / 3], at: Math.max(0, Math.min(1, at)) };
+}
+
+/** The Lock Screen rings, outer first: the three goals and Body Battery, or with health Body Battery and three metrics. */
+function lockRings(d, health) {
+  if (health) return [bbRing(d), ...["sleep", "hrv", "rhr"].map((key) => metricRing(metricOf(d, key)))];
+  return [
+    { symbol: "figure.walk", label: T.steps, text: fmtInt(d.steps), value: ratio(d.steps, d.stepGoal) },
+    { symbol: "flame.fill", label: "kcal", text: fmt(d.kcalActive), value: ratio(d.kcalActive, PARAMS.kcalGoal) },
+    {
+      symbol: "stopwatch.fill",
+      label: T.week,
+      text: fmt(d.intensityWeek),
+      value: ratio(d.intensityWeek, d.intensityGoal),
+    },
+    bbRing(d),
+  ];
+}
+
+/** Circular Lock Screen widget: the four rings, each with its symbol. */
+function buildLockCircle(d, health) {
   const w = new ListWidget();
   w.addAccessoryWidgetBackground = true;
   const row = w.addStack();
   row.addSpacer();
-  const g = row.addStack();
-  g.size = new Size(62, 62);
-  g.backgroundImage = lockGaugeImage(value, 62, 5);
-  g.layoutVertically();
-  const centred = (add) => {
-    const s = g.addStack();
-    s.addSpacer();
-    add(s);
-    s.addSpacer();
-  };
-  g.addSpacer(19);
-  centred((s) => addText(s, figure, Font.boldMonospacedSystemFont(17)));
-  g.addSpacer();
-  centred((s) => addSymbol(s, symbol, 10));
-  g.addSpacer(4);
+  row.addImage(lockRingsImage(lockRings(d, health), 64, 6.5, 1.2));
   row.addSpacer();
-  return w;
-}
-
-const buildCircular = (d) =>
-  buildGauge(ratio(d.steps, d.stepGoal), activitySynced(d) ? `${pct(d.steps, d.stepGoal || 1)}%` : dash, "figure.walk");
-
-const buildHealthCircular = (d) => buildGauge((d.bb ?? 0) / 100, fmt(d.bb), "bolt.fill");
-
-/** Rectangular Lock Screen widget: the three goals in rows of symbol, figure, name and bar. */
-function buildRectangular(d) {
-  const w = new ListWidget();
-  if (!activitySynced(d)) {
-    addSymbol(w, "figure.walk", 12);
-    addText(w, T.noSync, Font.semiboldSystemFont(13));
-    addText(w, T.openGC, Font.systemFont(12), dim());
-    return w;
-  }
-  const rows = [
-    ["figure.walk", fmtInt(d.steps), T.stepsWord, ratio(d.steps, d.stepGoal)],
-    ["flame.fill", fmt(d.kcalActive), "kcal", ratio(d.kcalActive, PARAMS.kcalGoal)],
-    ["bolt.fill", fmt(d.intensityWeek), T.perWeek, ratio(d.intensityWeek, d.intensityGoal)],
-  ];
-  w.spacing = 4;
-  for (const [symbol, figure, name, value] of rows) {
-    const r = w.addStack();
-    r.centerAlignContent();
-    addSymbol(r, symbol, 11);
-    r.addSpacer(5);
-    addText(r, figure, Font.boldMonospacedSystemFont(14));
-    r.addSpacer(4);
-    addText(r, name, Font.systemFont(12), dim());
-    r.addSpacer();
-    r.addImage(lockBarImage(value, 44));
-  }
   return w;
 }
 
 const STATUS_SYMBOLS = { normal: "checkmark.square.fill", low: "arrow.down.square.fill", high: "arrow.up.square.fill" };
 
-/** Rectangular health widget: resting pulse, HRV and sleep, each named, with its unit and its status as a symbol. */
-function buildHealthRectangular(d) {
+/** Rectangular Lock Screen widget: the rings and, beside them, a legend that names each ring and gives its figure. */
+function buildLockLegend(d, health) {
   const w = new ListWidget();
-  w.spacing = 3;
-  for (const key of ["rhr", "hrv", "sleep"]) {
-    const m = metricOf(d, key);
-    const r = w.addStack();
-    r.centerAlignContent();
-    addSymbol(r, m.symbol, 11);
-    r.addSpacer(5);
-    addText(r, T.short[key], Font.systemFont(12.5), dim());
-    r.addSpacer();
-    addText(r, m.text, Font.boldMonospacedSystemFont(14));
-    r.addSpacer(3);
-    addText(r, key === "sleep" ? "/100" : m.unit, Font.systemFont(11), dim());
-    r.addSpacer(5);
-    if (m.st) addSymbol(r, STATUS_SYMBOLS[m.st], 12);
-    else r.addSpacer(12);
+  if (!health && !activitySynced(d)) {
+    addSymbol(w, "figure.walk", 12);
+    addText(w, T.noSync, Font.semiboldSystemFont(13));
+    addText(w, T.openGC, Font.systemFont(12), dim());
+    return w;
   }
+  const rings = lockRings(d, health);
+  const row = w.addStack();
+  row.centerAlignContent();
+  row.addImage(lockRingsImage(rings, 64, 6, 1.3));
+  row.addSpacer(8);
+  const legend = row.addStack();
+  legend.layoutVertically();
+  legend.spacing = 2;
+  rings.forEach((ring, i) => {
+    const r = legend.addStack();
+    r.centerAlignContent();
+    r.addImage(ringKeyImage(i, rings.length)).imageSize = new Size(11, 11);
+    r.addSpacer(5);
+    addText(r, ring.label, Font.systemFont(11.5), dim());
+    r.addSpacer();
+    addText(r, ring.text, Font.boldMonospacedSystemFont(12.5));
+    if (!health) return;
+    r.addSpacer(4);
+    if (ring.st) addSymbol(r, STATUS_SYMBOLS[ring.st], 11);
+    else r.addSpacer(11);
+  });
   return w;
 }
 
@@ -1363,8 +1371,8 @@ function buildHealthCard(family, d, stale, view) {
 // Activity cards and Lock Screen widgets, by family: [activity view, health view].
 const BUILDERS = {
   accessoryInline: [(d) => buildInline(d, false), (d) => buildInline(d, true)],
-  accessoryCircular: [buildCircular, buildHealthCircular],
-  accessoryRectangular: [buildRectangular, buildHealthRectangular],
+  accessoryCircular: [(d) => buildLockCircle(d, false), (d) => buildLockCircle(d, true)],
+  accessoryRectangular: [(d) => buildLockLegend(d, false), (d) => buildLockLegend(d, true)],
   large: [buildActivityLarge, buildHealthLarge],
   extraLarge: [buildActivityLarge, buildHealthLarge],
 };

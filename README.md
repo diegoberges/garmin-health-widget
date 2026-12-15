@@ -30,8 +30,8 @@ Cada tarjeta enseña **una cifra grande, su estado frente a tu rango normal y lo
 
 | Widget | Dónde | Contenido |
 |---|---|---|
-| Circular | 🔒 Pantalla de bloqueo | Un indicador con el % de pasos (con `salud`, Body Battery) |
-| Rectangular | 🔒 Pantalla de bloqueo | Pasos, calorías activas e intensidad de la semana, cada uno con su barra (con `salud`: reposo, HRV y sueño, con su estado) |
+| Circular | 🔒 Pantalla de bloqueo | Cuatro anillos, cada uno con su icono: pasos, calorías activas, intensidad de la semana y Body Battery (con `salud`: Body Battery, sueño, HRV y reposo) |
+| Rectangular | 🔒 Pantalla de bloqueo | Los mismos anillos con una leyenda que nombra cada uno y da su cifra; en salud, el anillo marca tu rango normal y un punto, hoy |
 | En línea | 🔒 Encima de la hora | `7.643 · 320 kcal · 27 min` (pasos, calorías activas y minutos de intensidad de hoy) |
 | Pequeño | 🏠 Inicio | Pasos de hoy, % del objetivo y los últimos 7 días |
 | Mediano | 🏠 Inicio | Pasos con su gráfica, más calorías activas e intensidad de la semana |
@@ -244,7 +244,7 @@ Garmin no tiene objetivo de calorías activas. Cámbialo con el parámetro del w
 
 <details><summary><b>¿Cómo se calculan los minutos de intensidad?</b></summary>
 
-Se cuentan por semana, como en Garmin: los minutos de lunes a hoy (los vigorosos valen doble) frente a tu objetivo semanal. La gráfica los va sumando día a día y la barra de la pantalla de bloqueo también es semanal. El mediano y el grande enseñan además los minutos de hoy.
+Se cuentan por semana, como en Garmin: los minutos de lunes a hoy (los vigorosos valen doble) frente a tu objetivo semanal. La gráfica los va sumando día a día y el anillo de la pantalla de bloqueo también es semanal. El mediano y el grande enseñan además los minutos de hoy.
 </details>
 
 <details><summary><b>¿Por qué no aparece Training Readiness?</b></summary>

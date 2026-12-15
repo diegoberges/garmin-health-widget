@@ -632,9 +632,9 @@ describe("widgets", () => {
     expect(await textsOf("accessoryInline", "activity", data)).toEqual(["Sin sincronizar hoy"]);
   });
 
-  it("names each goal in its own row on the rectangular Lock Screen widget", async () => {
+  it("names each ring and gives its figure in the rectangular Lock Screen widget's legend", async () => {
     const texts = await textsOf("accessoryRectangular", "activity");
-    expect(texts).toEqual(["7.612", "pasos", "320", "kcal", "100", "min/sem"]);
+    expect(texts).toEqual(["Pasos", "7.612", "kcal", "320", "Semana", "100", "Battery", "68"]);
   });
 
   it("asks to open Garmin Connect on the rectangular Lock Screen widget before any sync", async () => {
@@ -642,15 +642,25 @@ describe("widgets", () => {
     expect(texts).toEqual(["Sin sincronizar hoy", "Abre Garmin Connect"]);
   });
 
-  it("puts one figure in the circular Lock Screen widgets: steps, or Body Battery with the health parameter", async () => {
-    expect(await textsOf("accessoryCircular", "activity")).toEqual(["76%"]);
-    expect(await textsOf("accessoryCircular", "health")).toEqual(["68"]);
-    expect(await textsOf("accessoryCircular", "activity", { bbSeries: [], history: {} })).toEqual(["—"]);
+  it("names Body Battery, sleep, HRV and resting pulse in the rectangular health legend", async () => {
+    const texts = await textsOf("accessoryRectangular", "health");
+    expect(texts).toEqual(["Battery", "68", "Sueño", "84", "HRV", "48", "Reposo", "52"]);
   });
 
-  it("names resting pulse, HRV and sleep with their units on the rectangular health widget", async () => {
-    const texts = await textsOf("accessoryRectangular", "health");
-    expect(texts).toEqual(["Reposo", "52", "lpm", "HRV", "48", "ms", "Sueño", "84", "/100"]);
+  it("draws only rings on the circular Lock Screen widgets", async () => {
+    expect(await textsOf("accessoryCircular", "activity")).toEqual([]);
+    expect(await textsOf("accessoryCircular", "health")).toEqual([]);
+  });
+
+  it("puts a body metric's normal range in the middle third of its ring and today on that scale", async () => {
+    const { get } = await run({ runsInWidget: false });
+    const metricRing = get("metricRing");
+    const ring = metricRing({ key: "rhr", symbol: "heart.fill", text: "49", v: 49, st: "low", band: [50, 56] });
+    expect(ring).toMatchObject({ label: "Reposo", band: [1 / 3, 2 / 3], st: "low" });
+    expect(ring.at).toBeCloseTo(5 / 18);
+    expect(metricRing({ key: "rhr", v: 90, band: [50, 56] }).at).toBe(1);
+    expect(metricRing({ key: "hrv", v: null, band: null })).toMatchObject({ value: 0 });
+    expect(metricRing({ key: "hrv", v: 50, band: [50, 50] }).at).toBeCloseTo(1 / 3);
   });
 
   it("builds every widget with stale and missing data", async () => {

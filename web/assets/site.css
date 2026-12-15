@@ -654,22 +654,24 @@ header.nav .lang-switch {
   align-items: center;
   gap: 12px;
 }
+/* Circular: one gauge open at the bottom, its figure in the middle and its symbol in the gap */
 .ls-circ {
+  position: relative;
   display: grid;
   place-items: center;
-  align-content: center;
   inline-size: 76px;
   block-size: 76px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--w-ink) 12%, transparent);
   flex: none;
 }
-.ls-rings {
-  display: block;
-  flex: none;
+.ls-gauge {
+  position: absolute;
 }
-.ls-rings circle {
+.ls-gauge circle {
   fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
 }
 .ls-track {
   stroke: color-mix(in srgb, var(--w-ink) 22%, transparent);
@@ -677,61 +679,72 @@ header.nav .lang-switch {
 .ls-arc {
   stroke: var(--w-ink);
 }
-.ls-rings text {
-  fill: var(--w-ink);
-  font: 700 10px var(--mono);
-  text-anchor: middle;
+.ls-circ .big {
+  margin-block-start: -6px;
+  font-size: 17px;
 }
-.ls-bb .sym {
+.ls-circ .sym {
+  position: absolute;
+  inset-block-end: 12px;
   font-size: 10px;
-  opacity: 0.75;
 }
 .lock-card .big {
   color: var(--w-ink);
   font-size: 22px;
 }
+/* Rectangular: one row per figure, named; activity ends in a bar, health in its status mark */
 .ls-rect {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
   inline-size: 172px;
   block-size: 76px;
-}
-.ls-lines {
-  display: grid;
-  gap: 1px;
   font-size: 12px;
   white-space: nowrap;
 }
-.ls-lines > span {
-  opacity: 0.85;
-}
-.ls-label {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.ls-metrics {
+.ls-rect > span {
   display: grid;
-  align-content: center;
-  gap: 2px;
-}
-.ls-metrics > span {
-  display: grid;
-  grid-template-columns: 12px auto auto 1fr;
+  grid-template-columns: 11px auto 1fr 44px;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: 5px;
 }
-.ls-metrics .big {
-  font-size: 15px;
+.ls-rect b {
+  font: 700 14px var(--mono);
 }
-.ls-metrics span span {
-  opacity: 0.75;
+.ls-rect > span > span,
+.ls-rect small {
+  color: color-mix(in srgb, var(--w-ink) 75%, transparent);
 }
-.ls-metrics span span:last-child {
-  justify-self: end;
-  opacity: 0.9;
+.ls-health > span {
+  grid-template-columns: 11px 1fr auto auto 12px;
+}
+.ls-health small {
+  font-size: 11px;
+}
+.ls-bar {
+  display: block;
+  block-size: 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--w-ink) 22%, transparent);
+  overflow: hidden;
+}
+.ls-bar i {
+  display: block;
+  block-size: 100%;
+  border-radius: 3px;
+  background: var(--w-ink);
+}
+.ls-st {
+  display: grid;
+  place-items: center;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 3px;
+  background: var(--w-ink);
+}
+.ls-st svg {
+  inline-size: 9px;
+  block-size: 9px;
 }
 .widget {
   display: flex;
@@ -975,21 +988,32 @@ header.nav .lang-switch {
 }
 
 /* Health: Body Battery and the metrics, in the same grey; only the chips carry colour */
-.bb-hero {
+/* Body Battery: the figures on the left, the day's curve on the right with its hours */
+.bb-body {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 14px;
-  margin-block-start: 4px;
+  margin-block-start: 6px;
 }
-.bb-hero .big {
-  font-size: 44px;
-}
-.bb-hero .big .u {
-  font-size: 18px;
-}
-.bb-hero div {
+.bb-side {
   display: grid;
-  gap: 3px;
+  gap: 4px;
+  inline-size: 126px;
+  flex: none;
+}
+.bb-side .big {
+  font-size: 40px;
+}
+.bb-side .big .u {
+  font-size: 17px;
+}
+.bb-body .chart {
+  margin: 0;
+}
+.d-hour {
+  fill: var(--d-line);
+  fill-opacity: 0.8;
+  font: 500 10px var(--sys);
 }
 .bb-level {
   font-size: 13px;

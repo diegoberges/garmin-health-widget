@@ -26,18 +26,18 @@ Each card shows **one big figure, its status against your normal range and the l
 - **Colour means status.** Green: within your normal range. Amber: worth a look. The arrow and the word give the direction; the colour, whether it matters (a low resting heart rate is green, a low HRV amber). The one accent, cobalt blue, marks the days that met the goal; everything else is white and grey.
 - **Your normal range** is your last-28-day mean ± 1.5 standard deviations, with a minimum width per metric. HRV uses Garmin's own range, and sleep its rating (Excellent, Good, Fair, Poor).
 - **Activity:** steps and active calories against their goal, with bars for the last days (cobalt on days you met it, grey otherwise, and today inside the goal-high slot). Intensity minutes are counted by week, as Garmin does.
-- The activity rings (steps, calories and weekly intensity) live on the Lock Screen.
+- **Your range in figures:** the single-metric small cards give the status with your normal range, e.g. "Low · normal 50–56".
 
 | Widget | Where | Shows |
 |---|---|---|
-| Circular | 🔒 Lock Screen | The three rings, with the steps % in the centre |
-| Rectangular | 🔒 Lock Screen | Rings, steps, their percentage and weekly intensity |
+| Circular | 🔒 Lock Screen | One gauge with the steps % (with `health`, Body Battery) |
+| Rectangular | 🔒 Lock Screen | Steps, active calories and weekly intensity, each with its bar (with `health`: resting HR, HRV and sleep, with their status) |
 | Inline | 🔒 Above the clock | `7,643 · 320 kcal · 27 min` (today's steps, active calories and intensity minutes) |
 | Small | 🏠 Home Screen | Today's steps, % of goal and the last 7 days |
 | Medium | 🏠 Home Screen | Steps with their chart, plus active calories and weekly intensity |
 | Large | 🏠 Home Screen | 14 days of steps with the days marked, active calories and weekly intensity |
 
-With the `health` parameter, the medium is the Body Battery card (figure, level, last night's charge against your normal nights and today's curve) and the large adds sleep, HRV, resting heart rate, stress, respiration and blood oxygen. Every card shows the last sync time: with **⚠︎** in amber when it shows saved data, and with no time and "Not synced today" when the watch has not synced yet.
+With the `health` parameter, the medium is the Body Battery card (figure, level, last night's charge against your normal nights and, beside them, today's curve by the hour) and the large adds sleep, HRV, resting heart rate, stress, respiration and blood oxygen. Every card shows the last sync time: with **⚠︎** in amber when it shows saved data, and with no time and "Not synced today" when the watch has not synced yet.
 
 The widget text is shown in Spanish or English depending on your iPhone's language.
 
@@ -244,7 +244,7 @@ Garmin has no active-calorie goal. Change it with the widget parameter: `kcal=60
 
 <details><summary><b>How are intensity minutes calculated?</b></summary>
 
-They are counted by week, as Garmin does: minutes from Monday to today (vigorous minutes count double) against your weekly goal. The chart adds them up day by day and the Lock Screen ring is weekly too. The medium and large also show today's minutes.
+They are counted by week, as Garmin does: minutes from Monday to today (vigorous minutes count double) against your weekly goal. The chart adds them up day by day and the Lock Screen bar is weekly too. The medium and large also show today's minutes.
 </details>
 
 <details><summary><b>Why is Training Readiness missing?</b></summary>

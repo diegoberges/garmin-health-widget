@@ -27,7 +27,7 @@ const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
 const HISTORY_DAYS = 28; // days of daily summaries: the normal range comes from them
 const CHART_DAYS = 14; // days drawn in the charts (and asked for sleep and HRV)
-const VERSION = "3.1.0";
+const VERSION = "3.2.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
@@ -105,6 +105,8 @@ const T = {
     intWeek: "Intensidad semana",
     week: "Semana",
     perWeek: "min/sem",
+    stepsWord: "pasos",
+    usual: "normal",
     today: "Hoy",
     metrics: "Métricas",
     bb: "Body Battery",
@@ -165,6 +167,8 @@ const T = {
     intWeek: "Weekly intensity",
     week: "Week",
     perWeek: "min/wk",
+    stepsWord: "steps",
+    usual: "normal",
     today: "Today",
     metrics: "Body Metrics",
     bb: "Body Battery",
@@ -740,20 +744,32 @@ function progressImage(value, goal, w) {
   return ctx.getImage();
 }
 
-/** Body Battery through the day (00:00 → 24:00), in neutral ink like every other line. */
-function bbCurveImage(series, w, h) {
+/** Body Battery through the day (00:00 → 24:00), in neutral ink like every other line; `hours` adds the hour axis. */
+function bbCurveImage(series, w, h, hours = false) {
   const ctx = newCtx(w, h);
-  fillRound(ctx, 0, 0, w, h, drawn("plot"), 5);
+  const plotH = hours ? h - 14 : h;
+  fillRound(ctx, 0, 0, w, plotH, drawn("plot"), 5);
+  if (hours) {
+    ctx.setFont(Font.mediumSystemFont(10));
+    ctx.setTextColor(withAlpha(drawn("line"), 0.8));
+    ["0 h", "6", "12", "18", "24"].forEach((label, i) => {
+      if (i === 0) ctx.setTextAlignedLeft();
+      else if (i === 4) ctx.setTextAlignedRight();
+      else ctx.setTextAlignedCenter();
+      const x = Math.max(0, Math.min(w - 24, (i / 4) * w - 12));
+      ctx.drawTextInRect(label, new Rect(x, h - 13, 24, 13));
+    });
+  }
   if (!series || series.length < 2) return ctx.getImage();
   const midnight = new Date();
   midnight.setHours(0, 0, 0, 0);
   const x = (ts) => Math.max(0, Math.min(w, ((ts - midnight.getTime()) / 86400000) * w));
-  const y = (lvl) => h - 2 - (lvl / 100) * (h - 4);
+  const y = (lvl) => plotH - 2 - (lvl / 100) * (plotH - 4);
   const pts = series.map(([ts, lvl]) => new Point(x(ts), y(lvl)));
   const area = new Path();
-  area.move(new Point(pts[0].x, h));
+  area.move(new Point(pts[0].x, plotH));
   area.addLines(pts);
-  area.addLine(new Point(pts.at(-1).x, h));
+  area.addLine(new Point(pts.at(-1).x, plotH));
   area.closeSubpath();
   ctx.addPath(area);
   ctx.setFillColor(withAlpha(drawn("line"), 0.12));
@@ -789,26 +805,21 @@ function strokeArc(ctx, cx, cy, r, fromDeg, toDeg, color, width) {
   ctx.strokePath();
 }
 
-/** Lock Screen rings in white (iOS tints them): steps, active calories and this week's intensity. */
-function lockRingsImage(d, size, width, gap, center = null) {
+/** Lock Screen gauge in white (iOS tints it): a 270° arc open at the bottom, filled up to `value` (0–1). */
+function lockGaugeImage(value, size, width) {
   const ctx = newCtx(size, size);
   const c = size / 2;
-  const values = [
-    ratio(d.steps, d.stepGoal),
-    ratio(d.kcalActive, PARAMS.kcalGoal),
-    ratio(d.intensityWeek, d.intensityGoal),
-  ];
-  values.forEach((v, i) => {
-    const r = c - width / 2 - 1 - i * (width + gap);
-    strokeArc(ctx, c, c, r, 0, 360, new Color("#FFFFFF", 0.22), width);
-    if (v > 0.005) strokeArc(ctx, c, c, r, 0, Math.max(3, 360 * Math.min(v, 1)), Color.white(), width);
-  });
-  if (center) {
-    ctx.setTextAlignedCenter();
-    ctx.setTextColor(Color.white());
-    ctx.setFont(Font.boldMonospacedSystemFont(10));
-    ctx.drawTextInRect(center, new Rect(0, c - 7, size, 14));
-  }
+  const r = c - width / 2 - 1;
+  strokeArc(ctx, c, c, r, -135, 135, new Color("#FFFFFF", 0.22), width);
+  if (value > 0.005) strokeArc(ctx, c, c, r, -135, -135 + Math.max(4, 270 * Math.min(value, 1)), Color.white(), width);
+  return ctx.getImage();
+}
+
+/** Lock Screen progress bar in white: the track, filled up to `value` (0–1). */
+function lockBarImage(value, w) {
+  const ctx = newCtx(w, 5);
+  fillRound(ctx, 0, 0, w, 5, new Color("#FFFFFF", 0.22), 2.5);
+  if (value > 0.005) fillRound(ctx, 0, 0, Math.max(5, w * Math.min(value, 1)), 5, Color.white(), 2.5);
   return ctx.getImage();
 }
 
@@ -926,6 +937,14 @@ function addProgress(parent, value, goal, of = fmtInt(goal), size = 12) {
 
 // ---------- Body metric widgets ----------
 
+/** The status word with your normal range in figures: "Bajo · normal 47–53", or "Normal 47–53". Sleep keeps Garmin's word. */
+function statusWithRange(m) {
+  if (!m.band || m.key === "sleep") return m.word;
+  const f = METRICS[m.key].format;
+  const range = `${f(m.band[0])}–${f(m.band[1])}`;
+  return m.st === "normal" ? `${m.word} ${range}` : `${m.word} · ${T.usual} ${range}`;
+}
+
 function buildSingle(d, stale, key) {
   const m = metricOf(d, key);
   const w = newCard();
@@ -933,9 +952,9 @@ function buildSingle(d, stale, key) {
   w.addSpacer(4);
   addFigure(w, m.text === dash ? null : m.text, m.unit, 30);
   w.addSpacer(4);
-  if (m.st) addChip(w, m.st, m.tone, m.word);
+  if (m.st) addChip(w, m.st, m.tone, statusWithRange(m));
   w.addSpacer();
-  w.addImage(sparkImage(m.series, m.band, 144, 44, m.tone));
+  w.addImage(sparkImage(m.series, m.band, 144, 56, m.tone));
   return w;
 }
 
@@ -948,7 +967,7 @@ function buildBBSmall(d, stale) {
   const charge = chargeOf(d);
   if (charge) addChip(w, charge.st, charge.tone, charge.word);
   w.addSpacer();
-  w.addImage(bbCurveImage(d.bbSeries, 144, 44));
+  w.addImage(bbCurveImage(d.bbSeries, 144, 56));
   return w;
 }
 
@@ -971,10 +990,21 @@ function addBBHero(w, d) {
 function buildBBMedium(d, stale) {
   const w = newCard([13, 14, 12, 14]);
   addHeader(w, "bolt.fill", T.bb, d, stale);
-  w.addSpacer(4);
-  addBBHero(w, d);
-  w.addSpacer();
-  w.addImage(bbCurveImage(d.bbSeries, 336, 52));
+  w.addSpacer(6);
+  const body = w.addStack();
+  body.topAlignContent();
+  const side = body.addStack();
+  side.layoutVertically();
+  side.size = new Size(126, 0);
+  side.spacing = 4;
+  addFigure(side, d.bb, "%", 40);
+  addText(side, bbLevel(d.bb), Font.semiboldSystemFont(13), ink());
+  const charge = chargeOf(d);
+  if (charge) addChip(side, charge.st, charge.tone, charge.word);
+  if (d.bbDrained != null) addText(side, T.drainedToday(d.bbDrained), Font.systemFont(12), muted());
+  side.addSpacer();
+  body.addSpacer(14);
+  body.addImage(bbCurveImage(d.bbSeries, 196, 110, true));
   return w;
 }
 
@@ -1033,7 +1063,7 @@ function buildMetricsMedium(d, stale) {
     }
     addText(col, m.unit || " ", Font.systemFont(11), muted());
     col.addSpacer();
-    col.addImage(sparkImage(m.series.slice(-7), m.band, 58, 34, m.tone));
+    col.addImage(sparkImage(m.series.slice(-7), m.band, 58, 64, m.tone));
   }
   return w;
 }
@@ -1099,7 +1129,7 @@ function buildActivitySmall(d, stale, kind = "steps") {
       );
     } else addProgress(w, d.intensityWeek, d.intensityGoal);
     w.addSpacer();
-    w.addImage(weekImage(d, 144, 44));
+    w.addImage(weekImage(d, 144, 56));
     return w;
   }
   const a = ACTIVITY[kind](d);
@@ -1109,7 +1139,7 @@ function buildActivitySmall(d, stale, kind = "steps") {
   w.addSpacer(4);
   addProgress(w, a.value, a.goal);
   w.addSpacer();
-  w.addImage(barsImage(lastN(a.series, 7), a.goal, 144, 44, a.value));
+  w.addImage(barsImage(lastN(a.series, 7), a.goal, 144, 56, a.value));
   return w;
 }
 
@@ -1181,7 +1211,7 @@ function buildActivityMedium(d, stale) {
   left.addSpacer(3);
   addProgress(left, d.steps, d.stepGoal);
   left.addSpacer();
-  left.addImage(barsImage(lastN(d.history?.steps, 7), d.stepGoal, 172, 50, d.steps));
+  left.addImage(barsImage(lastN(d.history?.steps, 7), d.stepGoal, 172, 66, d.steps));
   const right = row.addStack();
   right.layoutVertically();
   right.spacing = 10;
@@ -1200,7 +1230,7 @@ function buildActivityLarge(d, stale) {
   hero.addSpacer(10);
   addProgress(hero, d.steps, d.stepGoal);
   w.addSpacer(8);
-  w.addImage(barsImage(lastN(d.history?.steps, CHART_DAYS), d.stepGoal, 336, 142, d.steps, dayInitials(CHART_DAYS)));
+  w.addImage(barsImage(lastN(d.history?.steps, CHART_DAYS), d.stepGoal, 336, 178, d.steps, dayInitials(CHART_DAYS)));
   w.addSpacer();
   const halves = w.addStack();
   halves.spacing = 14;
@@ -1225,72 +1255,87 @@ function buildInline(d, health) {
   return w;
 }
 
-function buildCircular(d) {
+const dim = () => new Color("#FFFFFF", 0.75);
+
+/** Circular Lock Screen widget: one gauge, its figure in the middle and its symbol in the gap below. */
+function buildGauge(value, figure, symbol) {
   const w = new ListWidget();
   w.addAccessoryWidgetBackground = true;
-  const s = w.addStack();
-  s.addSpacer();
-  s.addImage(lockRingsImage(d, 62, 5, 2, activitySynced(d) ? `${pct(d.steps, d.stepGoal || 1)}%` : dash));
-  s.addSpacer();
-  return w;
-}
-
-function buildRectangular(d) {
-  const w = new ListWidget();
   const row = w.addStack();
-  row.centerAlignContent();
-  row.addImage(lockRingsImage(d, 56, 6, 2));
-  row.addSpacer(10);
-  const col = row.addStack();
-  col.layoutVertically();
-  const label = col.addStack();
-  label.centerAlignContent();
-  addSymbol(label, "figure.walk", 11);
-  label.addSpacer(4);
-  addText(label, T.steps, Font.systemFont(12));
-  addText(col, fmtInt(d.steps), Font.boldMonospacedSystemFont(22));
-  let status = T.noSync;
-  if (activitySynced(d))
-    status =
-      d.stepGoal && d.steps >= d.stepGoal ? `✓ ${T.done}` : T.pctOf(pct(d.steps, d.stepGoal || 1), fmtInt(d.stepGoal));
-  addText(col, status, Font.systemFont(12));
-  addText(col, `${T.week} ${fmt(d.intensityWeek)}/${fmt(d.intensityGoal)} ${T.min}`, Font.systemFont(12));
   row.addSpacer();
-  return w;
-}
-
-function buildHealthCircular(d) {
-  const w = new ListWidget();
-  w.addAccessoryWidgetBackground = true;
+  const g = row.addStack();
+  g.size = new Size(62, 62);
+  g.backgroundImage = lockGaugeImage(value, 62, 5);
+  g.layoutVertically();
   const centred = (add) => {
-    const s = w.addStack();
+    const s = g.addStack();
     s.addSpacer();
     add(s);
     s.addSpacer();
   };
-  w.addSpacer();
-  centred((s) => addSymbol(s, "bolt.fill", 10));
-  centred((s) => addText(s, fmt(d.bb), Font.boldMonospacedSystemFont(22)));
-  w.addSpacer();
+  g.addSpacer(19);
+  centred((s) => addText(s, figure, Font.boldMonospacedSystemFont(17)));
+  g.addSpacer();
+  centred((s) => addSymbol(s, symbol, 10));
+  g.addSpacer(4);
+  row.addSpacer();
   return w;
 }
 
+const buildCircular = (d) =>
+  buildGauge(ratio(d.steps, d.stepGoal), activitySynced(d) ? `${pct(d.steps, d.stepGoal || 1)}%` : dash, "figure.walk");
+
+const buildHealthCircular = (d) => buildGauge((d.bb ?? 0) / 100, fmt(d.bb), "bolt.fill");
+
+/** Rectangular Lock Screen widget: the three goals in rows of symbol, figure, name and bar. */
+function buildRectangular(d) {
+  const w = new ListWidget();
+  if (!activitySynced(d)) {
+    addSymbol(w, "figure.walk", 12);
+    addText(w, T.noSync, Font.semiboldSystemFont(13));
+    addText(w, T.openGC, Font.systemFont(12), dim());
+    return w;
+  }
+  const rows = [
+    ["figure.walk", fmtInt(d.steps), T.stepsWord, ratio(d.steps, d.stepGoal)],
+    ["flame.fill", fmt(d.kcalActive), "kcal", ratio(d.kcalActive, PARAMS.kcalGoal)],
+    ["bolt.fill", fmt(d.intensityWeek), T.perWeek, ratio(d.intensityWeek, d.intensityGoal)],
+  ];
+  w.spacing = 4;
+  for (const [symbol, figure, name, value] of rows) {
+    const r = w.addStack();
+    r.centerAlignContent();
+    addSymbol(r, symbol, 11);
+    r.addSpacer(5);
+    addText(r, figure, Font.boldMonospacedSystemFont(14));
+    r.addSpacer(4);
+    addText(r, name, Font.systemFont(12), dim());
+    r.addSpacer();
+    r.addImage(lockBarImage(value, 44));
+  }
+  return w;
+}
+
+const STATUS_SYMBOLS = { normal: "checkmark.square.fill", low: "arrow.down.square.fill", high: "arrow.up.square.fill" };
+
+/** Rectangular health widget: resting pulse, HRV and sleep, each named, with its unit and its status as a symbol. */
 function buildHealthRectangular(d) {
   const w = new ListWidget();
-  const arrows = { normal: "✓", low: "↓", high: "↑" };
+  w.spacing = 3;
   for (const key of ["rhr", "hrv", "sleep"]) {
     const m = metricOf(d, key);
     const r = w.addStack();
     r.centerAlignContent();
-    addSymbol(r, m.symbol, 12);
-    r.addSpacer(6);
-    addText(r, m.text, Font.boldMonospacedSystemFont(15));
-    if (key !== "sleep" && m.unit) {
-      r.addSpacer(4);
-      addText(r, m.unit, Font.systemFont(13));
-    }
+    addSymbol(r, m.symbol, 11);
+    r.addSpacer(5);
+    addText(r, T.short[key], Font.systemFont(12.5), dim());
     r.addSpacer();
-    if (m.st) addText(r, `${arrows[m.st]} ${m.word}`, Font.systemFont(13));
+    addText(r, m.text, Font.boldMonospacedSystemFont(14));
+    r.addSpacer(3);
+    addText(r, key === "sleep" ? "/100" : m.unit, Font.systemFont(11), dim());
+    r.addSpacer(5);
+    if (m.st) addSymbol(r, STATUS_SYMBOLS[m.st], 12);
+    else r.addSpacer(12);
   }
   return w;
 }

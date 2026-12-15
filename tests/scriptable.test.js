@@ -591,9 +591,18 @@ describe("widgets", () => {
 
   it("shows a body metric with its unit and status", async () => {
     const texts = await textsOf("small", "rhr");
-    expect(texts).toEqual(expect.arrayContaining(["Reposo", "52", "lpm", "Normal"]));
+    expect(texts).toEqual(expect.arrayContaining(["Reposo", "52", "lpm", "Normal 50–54"]));
     const sleep = await textsOf("small", "sleep");
     expect(sleep).toEqual(expect.arrayContaining(["Sueño", "84", "7h30", "Bueno"]));
+  });
+
+  it("adds your normal range in figures to the status, but not to sleep, which keeps Garmin's word", async () => {
+    const { get } = await run({ runsInWidget: false });
+    const statusWithRange = get("statusWithRange");
+    expect(statusWithRange({ key: "rhr", st: "low", word: "Bajo", band: [47.2, 53.4] })).toBe("Bajo · normal 47–53");
+    expect(statusWithRange({ key: "resp", st: "normal", word: "Normal", band: [13.5, 15] })).toBe("Normal 13,5–15,0");
+    expect(statusWithRange({ key: "sleep", st: "normal", word: "Bueno", band: [70, 90] })).toBe("Bueno");
+    expect(statusWithRange({ key: "rhr", st: "normal", word: "Normal", band: null })).toBe("Normal");
   });
 
   it("shows Body Battery with its level, last night's charge and what was drained", async () => {
@@ -623,14 +632,25 @@ describe("widgets", () => {
     expect(await textsOf("accessoryInline", "activity", data)).toEqual(["Sin sincronizar hoy"]);
   });
 
-  it("shows steps, their percentage and the week's intensity on the rectangular Lock Screen widget", async () => {
+  it("names each goal in its own row on the rectangular Lock Screen widget", async () => {
     const texts = await textsOf("accessoryRectangular", "activity");
-    expect(texts).toEqual(expect.arrayContaining(["Pasos", "7.612", "76 % de 10.000", "Semana 100/150 min"]));
+    expect(texts).toEqual(["7.612", "pasos", "320", "kcal", "100", "min/sem"]);
   });
 
-  it("shows resting pulse, HRV and sleep with their status on the rectangular health widget", async () => {
+  it("asks to open Garmin Connect on the rectangular Lock Screen widget before any sync", async () => {
+    const texts = await textsOf("accessoryRectangular", "activity", { bbSeries: [], history: {} });
+    expect(texts).toEqual(["Sin sincronizar hoy", "Abre Garmin Connect"]);
+  });
+
+  it("puts one figure in the circular Lock Screen widgets: steps, or Body Battery with the health parameter", async () => {
+    expect(await textsOf("accessoryCircular", "activity")).toEqual(["76%"]);
+    expect(await textsOf("accessoryCircular", "health")).toEqual(["68"]);
+    expect(await textsOf("accessoryCircular", "activity", { bbSeries: [], history: {} })).toEqual(["—"]);
+  });
+
+  it("names resting pulse, HRV and sleep with their units on the rectangular health widget", async () => {
     const texts = await textsOf("accessoryRectangular", "health");
-    expect(texts).toEqual(expect.arrayContaining(["52", "lpm", "48", "ms", "84", "✓ Normal", "✓ Bueno"]));
+    expect(texts).toEqual(["Reposo", "52", "lpm", "HRV", "48", "ms", "Sueño", "84", "/100"]);
   });
 
   it("builds every widget with stale and missing data", async () => {
@@ -732,7 +752,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.1.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.2.0)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -740,7 +760,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("3.1.0") }),
+        route: () => ({ status: 200, body: source("3.2.0") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

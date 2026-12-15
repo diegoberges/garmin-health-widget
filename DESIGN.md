@@ -116,9 +116,6 @@ components:
     backgroundColor: "{colors.tile}"
     rounded: "{rounded.tile}"
     padding: "{spacing.tile-padding}"
-  stat-tile:
-    backgroundColor: "{colors.accent-soft}"
-    textColor: "{colors.accent}"
   closing-tile:
     backgroundColor: "{colors.night}"
     textColor: "{colors.night-ink}"
@@ -160,7 +157,7 @@ decoration.
 
 **Key Characteristics:**
 - A light grey ground with white tiles of radius 28px; widgets keep the iOS radius of 22px.
-- One accent, **cobalt**, for actions, the headline's emphasis, the "5 min" figure, step markers and the highlighted row of the screen mockups, and, in the widget,
+- One accent, **cobalt**, for actions, the headline's emphasis, step markers and the highlighted row of the screen mockups, and, in the widget,
   the bars of the days that met the goal. It is the only colour that is not status.
 - Otherwise colour means status: green in range, amber worth a look.
 - The system font (SF Pro on Apple devices), heavy and tightly tracked in headings: the iOS look, no web font.
@@ -170,7 +167,7 @@ decoration.
 
 ### Accent
 - **Cobalt** (`accent`): primary button, copy button, the emphasised words of the headline, step markers, the
-  brand mark. **Cobalt Deep** on hover; **Cobalt Soft** behind step numbers and the "5 min" tile. Text on cobalt is white.
+  brand mark. **Cobalt Deep** on hover; **Cobalt Soft** behind step numbers. Text on cobalt is white.
 
 ### Status
 - **Good** (`good`): in range or a good deviation; the "Listo" check, the copied state, the green explanation tile.
@@ -222,8 +219,8 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 
 - Container 1320px with a fluid gutter; tiles 20px apart; sections start `clamp(72px, 9vw, 120px)` apart.
 - **Hero:** the headline tile (button and three check chips: free, not affiliated, no servers) on the left, a 2 × 3 grid
-  of live widgets (two of them dark) on the right; below the headline, the pale cobalt "5 min" tile. Under 1180px the
-  widgets go below the headline; on phones three of them stay.
+  of live widgets (two of them dark) on the right. Under 1180px the widgets go below the headline; on phones three of
+  them stay.
 - **Section heads:** h2 on the left, lead on the right, both from the top.
 - **Widgets:** the head carries the mockup theme switch (Auto / Blanco / Negro), which changes the widgets only. Auto
   follows the visitor's light or dark mode, as iOS does (light mode keeps two dark widgets in the hero for the mix).

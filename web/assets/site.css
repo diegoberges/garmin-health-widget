@@ -418,26 +418,6 @@ header.nav .lang-switch {
   gap: var(--gap);
   justify-content: center;
 }
-.stat {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 28px;
-  background: var(--accent-soft);
-  color: var(--ink);
-}
-.stat b {
-  color: var(--accent);
-  font-size: 3rem;
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  white-space: nowrap;
-}
-.stat span {
-  max-inline-size: 42ch;
-  color: var(--muted);
-}
 .theme {
   display: flex;
   flex-wrap: wrap;
@@ -487,7 +467,6 @@ header.nav .lang-switch {
   }
   .hero-widgets {
     grid-column: 2 / 4;
-    grid-row: 1 / 3;
   }
 }
 @media (max-width: 1179px) and (min-width: 700px) {

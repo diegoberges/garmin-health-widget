@@ -161,7 +161,8 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 ## SonarCloud
 
 - `sonar-project.properties`: fuentes `web`, `scriptable`, `explore`; tests en `tests`. Sin cobertura exigida para
-  `install.js`, `explore/**` ni HTML/CSS/JSON.
+  `install.js`, `explore/**` ni HTML/CSS/JSON. El HTML no cuenta para duplicación: las maquetas de la cabecera y del
+  cierre son copias a propósito de las de la galería.
 - El análisis es desde la CI (`SONAR_TOKEN` en los secretos del repo). El *Automatic Analysis* de SonarCloud tiene
   que estar desactivado o el scanner falla.
 - El quality gate mide el **código nuevo** del PR: cobertura ≥ 80 %, duplicación ≤ 3 % y rating A en fiabilidad,

@@ -1155,8 +1155,6 @@ header.nav .lang-switch {
 @media (min-width: 960px) {
   .steps {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .steps {
     align-items: start;
   }
   .steps > li {
@@ -1390,7 +1388,7 @@ header.nav .lang-switch {
   color: #ffffff;
 }
 .step-body .code-details .aside code {
-  background: rgb(255 255 255 / 0.1);
+  background: #2a303c;
   color: #ffffff;
 }
 .param-details {

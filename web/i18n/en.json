@@ -42,6 +42,7 @@
     "restRange": "Low · normal 50–56",
     "hrvRange": "Normal 52–64",
     "sleep": "Sleep",
+    "sleepGood": "Good",
     "floors": "Floors",
     "minutes": "Minutes"
   },
@@ -90,7 +91,7 @@
     },
     "s2": {
       "t": "Paste the installer into Scriptable",
-      "d": "Copy the installer:",
+      "d": "Copy the installer with the <strong>Copy installer</strong> button.",
       "view": "View installer code",
       "manual": "Prefer doing it by hand? Copy <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\" target=\"_blank\" rel=\"noopener noreferrer\">the full script<span class=\"sr-only\"> (opens in a new tab)</span></a> into a new script, or save it to <code>iCloud Drive/Scriptable/</code>.",
       "safe": "It only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>, without asking for data or permissions. You can delete the installer afterwards.",
@@ -130,7 +131,7 @@
     },
     "s5": {
       "t": "Add the widget",
-      "lead": "First you add a Scriptable widget, then you choose the script in it.",
+      "add": "Add a Scriptable widget:",
       "home": "<strong>Home Screen:</strong> touch and hold an empty area → <kbd>Edit</kbd> → <kbd>Add Widget</kbd> (or <kbd>+</kbd> on iOS 16–17) → Scriptable → pick a size.",
       "lock": "<strong>Lock Screen:</strong> touch and hold the Lock Screen → <kbd>Customize</kbd> → <kbd>Lock Screen</kbd> → tap the widget area → Scriptable.",
       "pick": "Then tap the widget in edit mode (or touch and hold the widget → <kbd>Edit Widget</kbd>) and under <strong>Script</strong> choose <strong>Garmin Health</strong>. <strong>Skip this and the widget stays empty.</strong>",
@@ -155,6 +156,7 @@
     },
     "req": "You need a Garmin watch that syncs with Garmin Connect and an iPhone on iOS 16 or later.",
     "privacy": "Your data goes from Garmin to your iPhone through the <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">official Personal API<span class=\"sr-only\"> (opens in a new tab)</span></a>, with no server in between. <strong>This project stores nothing</strong>: your key stays in your iPhone's Keychain.",
+    "quick": "Already use Scriptable? <a href=\"#step-2\">Copy the installer</a> and run it, <a href=\"#step-3\">create your Garmin key</a>, paste it when you open Garmin Health and <a href=\"#step-5\">add the widget</a>.",
     "handoffT": "Open it on your iPhone",
     "handoffD": "Point the camera at the code or type <b>garmin-health-widget.vercel.app</b> in Safari. You can create the key in step 3 on this computer.",
     "handoffQr": "QR code with this site's address"

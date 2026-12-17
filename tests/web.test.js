@@ -374,13 +374,45 @@ describe("install external links", () => {
   it("open in a new tab with noopener and an accessible hint in both languages", async () => {
     for (const path of ["/es", "/en"]) {
       await loadSite({ path });
-      const links = [...document.querySelectorAll('#install a[href^="https://"]')];
+      const links = [...document.querySelectorAll(':is(#install, #help) a[href^="https://"]')];
       expect(links.length).toBeGreaterThanOrEqual(3);
       for (const link of links) {
         expect(link.getAttribute("target")).toBe("_blank");
         expect(link.getAttribute("rel")).toBe("noopener noreferrer");
         expect(link.querySelector(".sr-only")?.textContent.trim()).toBeTruthy();
       }
+    }
+  });
+});
+
+describe("checking the key in step 4", () => {
+  const script = readFileSync(resolve(import.meta.dirname, "../scriptable/Garmin Health.js"), "utf8");
+  /** The script's text for a key of T, in the language block that starts with `lang: {`. */
+  const scriptText = (lang, key) => {
+    const block = script.slice(script.indexOf(`${lang}: {`));
+    return block.match(new RegExp(`\\b${key}: "([^"]+)"`))[1];
+  };
+
+  it("draws the menu with the labels the script really shows, in both languages", () => {
+    const labels = {
+      mMedium: "pMedium",
+      mSmall: "pSmall",
+      mChange: "changeKey",
+      mUpdate: "checkUpdate",
+      mClose: "close",
+    };
+    for (const lang of ["es", "en"]) {
+      for (const [web, t] of Object.entries(labels)) expect(dicts[lang].install.s4[web]).toBe(scriptText(lang, t));
+      expect(dicts[lang].install.s4.check).toContain(scriptText(lang, "pMedium"));
+      expect(dicts[lang].install.s4.fail).toContain(scriptText(lang, "keyRejectedShort"));
+      expect(dicts[lang].install.s4.check).toContain('href="#step-5"');
+    }
+  });
+
+  it("says what happens when the key expires and how to remove everything", () => {
+    for (const lang of ["es", "en"]) {
+      expect(dicts[lang].install.s3.a2).toContain(scriptText(lang, "changeKey"));
+      expect(dicts[lang].faq.a6).toContain("personalApiToken");
     }
   });
 });

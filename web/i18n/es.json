@@ -102,7 +102,7 @@
     "s3": {
       "t": "Crea tu clave de Garmin (Personal API Key)",
       "a1": "Abre <a href=\"https://connect.garmin.com/app/settings/personalApiToken\" target=\"_blank\" rel=\"noopener noreferrer\">Garmin Connect → Configuración → Personal API Key<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a> en Safari y entra con la misma cuenta que usas en la app Garmin Connect.",
-      "a2": "Acepta las condiciones, elige caducidad (<strong>1 año</strong> recomendado) y pulsa <kbd>Crear</kbd>.",
+      "a2": "Acepta las condiciones, elige caducidad (<strong>1 año</strong> recomendado) y pulsa <kbd>Crear</kbd>. Cuando caduque, el widget te avisa: creas otra y la pones con <em>Cambiar clave</em>.",
       "a3": "<strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Si la pierdes, crea otra.",
       "what": "La clave es como una contraseña para que el widget lea tus datos de Garmin. Puedes borrarla en Garmin Connect cuando quieras.",
       "warn": "También puedes crearla en el navegador del ordenador y pasarla al iPhone por AirDrop o con la app Contraseñas.",
@@ -118,12 +118,15 @@
     },
     "s4": {
       "t": "Pega tu clave",
-      "d": "Abre <strong>Garmin Health</strong> en Scriptable y pulsa <kbd class=\"k k-run\"><span>ejecutar</span></kbd>. Pega la clave. Se guarda en el <strong>llavero (Keychain) del iPhone</strong>, no en el script.",
-      "menu": "En el menú puedes ver la vista previa de cada tamaño, ver todos los datos que recibe, cambiar la clave o buscar actualizaciones.",
-      "mTitle": "Clave de Garmin",
-      "mMsg": "Pega tu Personal API Key. Se guarda en el Keychain del iPhone.",
-      "mCancel": "Cancelar",
-      "mSave": "Guardar"
+      "d": "Abre <strong>Garmin Health</strong> en Scriptable y pulsa <kbd class=\"k k-run\"><span>ejecutar</span></kbd>. Pega la clave y pulsa <kbd>Guardar</kbd>. Se guarda en el <strong>llavero (Keychain) del iPhone</strong>, no en el script.",
+      "check": "Al guardar sale el menú del script. Toca <strong>Vista previa: mediano</strong>: si ves tus datos de hoy, la clave funciona. Sigue en el <a href=\"#step-5\">paso 5</a>.",
+      "fail": "¿Sale <em>Clave caducada</em>? La clave no se pegó entera: toca <em>Cambiar clave</em> y pégala otra vez.",
+      "menu": "El menú sale cada vez que abres el script: tiene la vista previa de cada tamaño, los datos que recibe, <em>Cambiar clave</em> y <em>Buscar actualización</em>.",
+      "mMedium": "Vista previa: mediano",
+      "mSmall": "Vista previa: pequeño",
+      "mChange": "Cambiar clave",
+      "mUpdate": "Buscar actualización",
+      "mClose": "Cerrar"
     },
     "s5": {
       "t": "Añade el widget",
@@ -131,7 +134,7 @@
       "home": "<strong>Pantalla de inicio:</strong> mantén pulsado un hueco → <kbd>Editar</kbd> → <kbd>Añadir widget</kbd> (o <kbd>+</kbd> en iOS 16–17) → Scriptable → elige el tamaño.",
       "lock": "<strong>Pantalla de bloqueo:</strong> mantén pulsada la pantalla de bloqueo → <kbd>Personalizar</kbd> → <kbd>Pantalla de bloqueo</kbd> → toca la zona de widgets → Scriptable.",
       "pick": "Después toca el widget en modo edición (o mantén pulsado el widget → <kbd>Editar widget</kbd>) y en <strong>Script</strong> elige <strong>Garmin Health</strong>. <strong>Si te saltas esto, el widget se queda vacío.</strong>",
-      "done": "Listo. En unos minutos verás tus datos en el widget. ¿Sigue vacío? Mira la <a href=\"#trouble\">solución de problemas</a>.",
+      "done": "Listo: al salir del modo edición, el widget muestra tu actividad de hoy. Si sigue vacío pasados unos minutos, mira la <a href=\"#trouble\">solución de problemas</a>.",
       "paramTitle": "Opcional: elegir la vista, el objetivo de calorías o el tema",
       "paramIntro": "En el campo <strong>Parameter</strong> del widget (Scriptable lo muestra en inglés) puedes combinar varios valores separados por comas, por ejemplo <code>salud, tema=blanco</code>.",
       "paramCol": "Parámetro",
@@ -170,7 +173,9 @@
     "q4": "¿Por qué falta Training Readiness?",
     "a4": "La Personal API todavía no ofrece Training Readiness, Training Status ni Endurance Score. Si Garmin los añade, se incorporarán al widget.",
     "q5": "¿Cómo consigo la última versión? ¿Funciona en Android?",
-    "a5": "Abre Garmin Health en Scriptable → <em>Buscar actualización</em>. En Android no funciona: Scriptable es solo para iOS y iPadOS."
+    "a5": "Abre Garmin Health en Scriptable → <em>Buscar actualización</em>. En Android no funciona: Scriptable es solo para iOS y iPadOS.",
+    "q6": "¿Cómo lo quito?",
+    "a6": "Mantén pulsado cada widget → <em>Eliminar widget</em>, borra el script Garmin Health en Scriptable y borra la clave en <a href=\"https://connect.garmin.com/app/settings/personalApiToken\" target=\"_blank\" rel=\"noopener noreferrer\">Garmin Connect → Configuración → Personal API Key<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>. Sin la clave, nadie puede volver a leer tus datos con ella."
   },
   "trouble": {
     "title": "Solución de problemas",

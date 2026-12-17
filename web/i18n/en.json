@@ -102,7 +102,7 @@
     "s3": {
       "t": "Create your Garmin key (Personal API Key)",
       "a1": "Open <a href=\"https://connect.garmin.com/app/settings/personalApiToken\" target=\"_blank\" rel=\"noopener noreferrer\">Garmin Connect → Settings → Personal API Key<span class=\"sr-only\"> (opens in a new tab)</span></a> in Safari and sign in with the same account you use in the Garmin Connect app.",
-      "a2": "Accept the terms, choose an expiration (<strong>1 year</strong> recommended) and tap <kbd>Create</kbd>.",
+      "a2": "Accept the terms, choose an expiration (<strong>1 year</strong> recommended) and tap <kbd>Create</kbd>. When it expires, the widget tells you: create another and add it with <em>Change key</em>.",
       "a3": "<strong>Copy the key right away, because it is shown only once.</strong> If you lose it, create another one.",
       "what": "The key works like a password that lets the widget read your Garmin data. You can delete it in Garmin Connect at any time.",
       "warn": "You can also create it in a browser on your computer and send it to your iPhone by AirDrop or with the Passwords app.",
@@ -118,12 +118,15 @@
     },
     "s4": {
       "t": "Paste your key",
-      "d": "Open <strong>Garmin Health</strong> in Scriptable and tap <kbd class=\"k k-run\"><span>run</span></kbd>. Paste your key. It is stored in the <strong>iPhone Keychain</strong>, not in the script.",
-      "menu": "The menu lets you preview each size, see all the data it receives, change the key or check for updates.",
-      "mTitle": "Garmin key",
-      "mMsg": "Paste your Personal API Key. It is stored in the iPhone Keychain.",
-      "mCancel": "Cancel",
-      "mSave": "Save"
+      "d": "Open <strong>Garmin Health</strong> in Scriptable and tap <kbd class=\"k k-run\"><span>run</span></kbd>. Paste your key and tap <kbd>Save</kbd>. It is stored in the <strong>iPhone Keychain</strong>, not in the script.",
+      "check": "Once saved, the script's menu appears. Tap <strong>Preview: medium</strong>: if you see today's data, the key works. Go on to <a href=\"#step-5\">step 5</a>.",
+      "fail": "Does it say <em>Key expired</em>? The key wasn't pasted whole: tap <em>Change key</em> and paste it again.",
+      "menu": "The menu appears every time you open the script: it has a preview of each size, the data it receives, <em>Change key</em> and <em>Check for update</em>.",
+      "mMedium": "Preview: medium",
+      "mSmall": "Preview: small",
+      "mChange": "Change key",
+      "mUpdate": "Check for update",
+      "mClose": "Close"
     },
     "s5": {
       "t": "Add the widget",
@@ -131,7 +134,7 @@
       "home": "<strong>Home Screen:</strong> touch and hold an empty area → <kbd>Edit</kbd> → <kbd>Add Widget</kbd> (or <kbd>+</kbd> on iOS 16–17) → Scriptable → pick a size.",
       "lock": "<strong>Lock Screen:</strong> touch and hold the Lock Screen → <kbd>Customize</kbd> → <kbd>Lock Screen</kbd> → tap the widget area → Scriptable.",
       "pick": "Then tap the widget in edit mode (or touch and hold the widget → <kbd>Edit Widget</kbd>) and under <strong>Script</strong> choose <strong>Garmin Health</strong>. <strong>Skip this and the widget stays empty.</strong>",
-      "done": "Done. In a few minutes you will see your data in the widget. Still empty? See <a href=\"#trouble\">Troubleshooting</a>.",
+      "done": "Done: once you leave edit mode, the widget shows today's activity. If it is still empty after a few minutes, see <a href=\"#trouble\">troubleshooting</a>.",
       "paramTitle": "Optional: choose the view, the calorie goal or the theme",
       "paramIntro": "In the widget's <strong>Parameter</strong> field you can combine several values separated by commas, for example <code>health, theme=white</code>.",
       "paramCol": "Parameter",
@@ -170,7 +173,9 @@
     "q4": "Why is Training Readiness missing?",
     "a4": "The Personal API does not yet offer Training Readiness, Training Status or Endurance Score. If Garmin adds them, they will be added to the widget.",
     "q5": "How do I get the latest version? Does it work on Android?",
-    "a5": "Open Garmin Health in Scriptable → <em>Check for update</em>. It does not work on Android: Scriptable is iOS and iPadOS only."
+    "a5": "Open Garmin Health in Scriptable → <em>Check for update</em>. It does not work on Android: Scriptable is iOS and iPadOS only.",
+    "q6": "How do I remove it?",
+    "a6": "Touch and hold each widget → <em>Remove Widget</em>, delete the Garmin Health script in Scriptable and delete the key in <a href=\"https://connect.garmin.com/app/settings/personalApiToken\" target=\"_blank\" rel=\"noopener noreferrer\">Garmin Connect → Settings → Personal API Key<span class=\"sr-only\"> (opens in a new tab)</span></a>. Without the key, no one can read your data with it again."
   },
   "trouble": {
     "title": "Troubleshooting",

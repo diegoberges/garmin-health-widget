@@ -118,7 +118,9 @@ Open [Garmin Connect → Settings → Personal API Key](https://connect.garmin.c
 
 ### 4. Add your key
 
-Open **Garmin Health** in Scriptable and tap **▶︎**. Paste your key: it is stored in the **iPhone Keychain**, not in the script.
+Open **Garmin Health** in Scriptable and tap **▶︎**. Paste your key and tap *Save*: it is stored in the **iPhone Keychain**, not in the script.
+
+Once saved, the script's menu appears. Tap **Preview: medium**: if you see today's data, the key works. If it says *Key expired*, the key wasn't pasted whole: tap *Change key* and paste it again.
 
 The script's menu offers:
 - A preview of each size
@@ -254,7 +256,7 @@ The Personal API does not offer Training Readiness, Training Status or Endurance
 
 <details><summary><b>What happens when the key expires?</b></summary>
 
-Garmin emails you a week before. Create a new one and use *Change key* in the script's menu.
+Garmin emails you a week before, and the widget says it has expired. Create a new one and use *Change key* in the script's menu.
 </details>
 
 <details><summary><b>How do I update the widget?</b></summary>
@@ -265,6 +267,11 @@ Open Garmin Health in Scriptable and tap *Check for update*.
 <details><summary><b>Does it work on Android?</b></summary>
 
 No. Scriptable is iOS and iPadOS only.
+</details>
+
+<details><summary><b>How do I remove it?</b></summary>
+
+Touch and hold each widget → *Remove Widget*, delete the Garmin Health script in Scriptable and delete the key in [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken). Without the key, no one can read your data with it again.
 </details>
 
 ## Troubleshooting

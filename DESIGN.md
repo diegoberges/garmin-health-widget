@@ -209,8 +209,11 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
   of live widgets on the right, in the switch's theme. Under 1180px the widgets go below the headline; on phones three of
   them stay.
 - **Section heads:** one column, the h2 straight above its lead and its content.
-- **Widgets:** the head carries the mockup theme switch (Blanco / Negro), which changes the widgets only and starts in
-  the visitor's light or dark mode, as iOS does.
+- **Widgets:** the head carries the mockup theme switch, labelled "Tema" (Automático / Blanco / Negro, the script's
+  own choices), which changes the widgets only. Automático is the default: it draws the visitor's light or dark mode,
+  as iOS does, and follows it.
+- **Keys:** on-screen buttons named in the steps are white chips on the ground; an arrow and a no-break space travel
+  with the key after it, so a path never leaves an arrow at the end of a line.
   Then three columns on the ground: Activity, Health and the Lock Screen. Under them, the colour key (the widget's
   own green and amber chips, each with its meaning) and how the charts read, as plain text.
 - **Install:** under the requirements, one privacy note with a cobalt rule on its left (data goes straight from Garmin

@@ -48,7 +48,8 @@
   "widgets": {
     "title": "Así queda en tu iPhone",
     "lead": "Seis tamaños con un solo script. Siguen el modo claro u oscuro de tu iPhone.",
-    "themeLabel": "Tema de las maquetas",
+    "themeLabel": "Tema",
+    "themeAuto": "Automático",
     "themeBlack": "Negro",
     "themeWhite": "Blanco",
     "legend": "La franja sombreada es lo normal para ti, sacado de tus últimas 4 semanas (en la HRV, el rango que da Garmin). El punto es hoy. Las barras azules son los días con el objetivo cumplido. La intensidad se cuenta por semanas, de lunes a hoy, como en Garmin.",
@@ -127,9 +128,9 @@
     "s5": {
       "t": "Añade el widget",
       "lead": "Primero añades un widget de Scriptable y luego eliges en él el script.",
-      "home": "<strong>Pantalla de inicio:</strong> mantén pulsado un hueco → <kbd>Editar</kbd> → <kbd>Añadir widget</kbd> (o <kbd>+</kbd> en iOS 16–17) → Scriptable → elige el tamaño.",
-      "lock": "<strong>Pantalla de bloqueo:</strong> mantén pulsada la pantalla de bloqueo → <kbd>Personalizar</kbd> → <kbd>Pantalla de bloqueo</kbd> → toca la zona de widgets → Scriptable.",
-      "pick": "Después toca el widget en modo edición (o mantén pulsado el widget → <kbd>Editar widget</kbd>) y en <strong>Script</strong> elige <strong>Garmin Health</strong>. <strong>Si te saltas esto, el widget se queda vacío.</strong>",
+      "home": "<strong>Pantalla de inicio:</strong> mantén pulsado un hueco → <kbd>Editar</kbd> → <kbd>Añadir widget</kbd> (o <kbd>+</kbd> en iOS 16–17) → Scriptable → elige el tamaño.",
+      "lock": "<strong>Pantalla de bloqueo:</strong> mantén pulsada la pantalla de bloqueo → <kbd>Personalizar</kbd> → <kbd>Pantalla de bloqueo</kbd> → toca la zona de widgets → Scriptable.",
+      "pick": "Después toca el widget en modo edición (o mantén pulsado el widget → <kbd>Editar widget</kbd>) y en <strong>Script</strong> elige <strong>Garmin Health</strong>. <strong>Si te saltas esto, el widget se queda vacío.</strong>",
       "done": "Listo. En unos minutos verás tus datos en el widget. ¿Sigue vacío? Mira la <a href=\"#trouble\">solución de problemas</a>.",
       "paramTitle": "Opcional: elegir la vista, el objetivo de calorías o el tema",
       "paramIntro": "En el campo <strong>Parameter</strong> del widget (Scriptable lo muestra en inglés) puedes combinar varios valores separados por comas, por ejemplo <code>salud, tema=blanco</code>.",

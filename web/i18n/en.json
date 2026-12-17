@@ -48,7 +48,8 @@
   "widgets": {
     "title": "How it looks on your iPhone",
     "lead": "Six sizes from one script. They follow your iPhone's light or dark mode.",
-    "themeLabel": "Widget mockup theme",
+    "themeLabel": "Theme",
+    "themeAuto": "Automatic",
     "themeBlack": "Black",
     "themeWhite": "White",
     "legend": "The shaded band is what is normal for you, taken from your last 4 weeks (for HRV, Garmin's own range). The dot is today. Blue bars are the days that met the goal. Intensity counts by week, Monday to today, as in Garmin.",
@@ -127,9 +128,9 @@
     "s5": {
       "t": "Add the widget",
       "lead": "First you add a Scriptable widget, then you choose the script in it.",
-      "home": "<strong>Home Screen:</strong> touch and hold an empty area → <kbd>Edit</kbd> → <kbd>Add Widget</kbd> (or <kbd>+</kbd> on iOS 16–17) → Scriptable → pick a size.",
-      "lock": "<strong>Lock Screen:</strong> touch and hold the Lock Screen → <kbd>Customize</kbd> → <kbd>Lock Screen</kbd> → tap the widget area → Scriptable.",
-      "pick": "Then tap the widget in edit mode (or touch and hold the widget → <kbd>Edit Widget</kbd>) and under <strong>Script</strong> choose <strong>Garmin Health</strong>. <strong>Skip this and the widget stays empty.</strong>",
+      "home": "<strong>Home Screen:</strong> touch and hold an empty area → <kbd>Edit</kbd> → <kbd>Add Widget</kbd> (or <kbd>+</kbd> on iOS 16–17) → Scriptable → pick a size.",
+      "lock": "<strong>Lock Screen:</strong> touch and hold the Lock Screen → <kbd>Customize</kbd> → <kbd>Lock Screen</kbd> → tap the widget area → Scriptable.",
+      "pick": "Then tap the widget in edit mode (or touch and hold the widget → <kbd>Edit Widget</kbd>) and under <strong>Script</strong> choose <strong>Garmin Health</strong>. <strong>Skip this and the widget stays empty.</strong>",
       "done": "Done. In a few minutes you will see your data in the widget. Still empty? See <a href=\"#trouble\">Troubleshooting</a>.",
       "paramTitle": "Optional: choose the view, the calorie goal or the theme",
       "paramIntro": "In the widget's <strong>Parameter</strong> field you can combine several values separated by commas, for example <code>health, theme=white</code>.",

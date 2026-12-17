@@ -151,10 +151,10 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - Las maquetas de widget copian lo que dibuja el script con los datos de ejemplo de la propuesta: las gráficas son SVG
   en línea con clases (`d-bar`, `d-met`, `d-line`…) que colorean los tokens `--w-*` y `--d-*` de `site.css`. Esos
   tokens son los `THEMES` del script (blanco por defecto), así que **la web y los
-  widgets comparten paleta**: si cambias `THEMES`, cambia también `site.css`, y al revés. El selector Blanco /
-  Negro, en la cabecera de la sección de widgets, solo cambia los widgets: pone `data-widget-theme` (`white` o `black`)
-  en `main.devices`. Al cargar, `app.js` elige el del modo claro u oscuro del dispositivo y lo sigue hasta que se pulsa
-  un botón. La maqueta de la pantalla de bloqueo es siempre la oscura. Si cambia el script (tamaños,
+  widgets comparten paleta**: si cambias `THEMES`, cambia también `site.css`, y al revés. El selector de tema
+  (Automático / Blanco / Negro, como el script), en la cabecera de la sección de widgets, solo cambia los widgets: pone
+  `data-widget-theme` (`white` o `black`) en `main.devices`. Automático, el de partida, pinta el modo claro u oscuro del
+  dispositivo y lo sigue; Blanco y Negro lo fijan hasta que se vuelve a Automático. La maqueta de la pantalla de bloqueo es siempre la oscura. Si cambia el script (tamaños,
   textos), cambia también las maquetas, también las del hero.
 - Botón de copiar: Invoker Commands (`command="--copy"`, `commandfor="installer"`) con alternativa por `click`. Al
   repetirse el mismo resultado añade un espacio duro (U+00A0) para que VoiceOver lo vuelva a anunciar.

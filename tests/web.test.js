@@ -318,38 +318,50 @@ describe("links to a collapsed section", () => {
 });
 
 describe("widget mockup theme switcher", () => {
-  it("starts in white on a light device and switches every mockup to black or white", async () => {
+  it("starts on Automatic, drawn white on a light device, and switches every mockup to black or white", async () => {
     await loadSite({ path: "/es" });
     const rail = document.querySelector(".devices");
     const tabs = [...document.querySelectorAll(".theme-tab")];
     const pressed = () => tabs.map((t) => t.getAttribute("aria-pressed"));
-    expect(tabs.map((t) => t.dataset.theme)).toEqual(["white", "black"]);
+    expect(tabs.map((t) => t.dataset.theme)).toEqual(["auto", "white", "black"]);
     expect(rail.dataset.widgetTheme).toBe("white");
-    expect(pressed()).toEqual(["true", "false"]);
+    expect(pressed()).toEqual(["true", "false", "false"]);
+    // The group is named by the visible label.
+    const group = document.querySelector(".theme-nav");
+    expect(document.getElementById(group.getAttribute("aria-labelledby")).textContent).toBe("Tema");
     // The rail holds every mockup on the page, the hero's included.
     expect(rail.querySelector(".hero-widgets")).not.toBeNull();
 
-    tabs[1].click();
+    tabs[2].click();
     expect(rail.dataset.widgetTheme).toBe("black");
-    expect(pressed()).toEqual(["false", "true"]);
+    expect(pressed()).toEqual(["false", "false", "true"]);
 
-    tabs[0].click();
+    tabs[1].click();
     expect(rail.dataset.widgetTheme).toBe("white");
+    expect(pressed()).toEqual(["false", "true", "false"]);
   });
 
-  it("starts in black on a dark device and follows its changes until a theme is chosen", async () => {
+  it("follows a dark device on Automatic, holds a chosen theme, and follows again when Automatic is chosen", async () => {
     let onChange;
     const scheme = { matches: true, addEventListener: (_type, fn) => (onChange = fn) };
     const media = vi.spyOn(window, "matchMedia").mockReturnValue(scheme);
     try {
       await loadSite({ path: "/es" });
       const rail = document.querySelector(".devices");
+      const tab = (theme) => document.querySelector(`.theme-tab[data-theme="${theme}"]`);
       expect(rail.dataset.widgetTheme).toBe("black");
       scheme.matches = false;
       onChange();
       expect(rail.dataset.widgetTheme).toBe("white");
-      document.querySelector('.theme-tab[data-theme="black"]').click();
-      scheme.matches = false;
+
+      tab("black").click();
+      onChange();
+      expect(rail.dataset.widgetTheme).toBe("black");
+
+      tab("auto").click();
+      expect(rail.dataset.widgetTheme).toBe("white");
+      expect(tab("auto").getAttribute("aria-pressed")).toBe("true");
+      scheme.matches = true;
       onChange();
       expect(rail.dataset.widgetTheme).toBe("black");
     } finally {

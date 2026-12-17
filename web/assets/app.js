@@ -52,28 +52,28 @@ document.addEventListener("click", (event) => {
 
 load(pickLang()).catch(() => document.documentElement.classList.add("i18n-ready"));
 
-// ---------- Widgets: mockup theme preview (both, white or black) ----------
+// ---------- Widgets: mockup theme preview (automatic, white or black) ----------
 
 const devicesRail = document.querySelector(".devices");
 const themeTabs = [...document.querySelectorAll(".theme-tab")];
 
 if (devicesRail && themeTabs.length) {
-  const show = (theme) => {
-    devicesRail.dataset.widgetTheme = theme;
-    for (const btn of themeTabs) btn.setAttribute("aria-pressed", String(btn.dataset.theme === theme));
-  };
-  // The widgets start in this device's light or dark mode, as iOS draws them, and follow it until a tab is chosen.
+  // Automatic (the default, as in the script without tema=) draws this device's light or dark mode and follows it;
+  // White or Black fix the theme until Automatic is chosen again.
   const darkMode = window.matchMedia?.("(prefers-color-scheme: dark)");
-  let chosen = false;
-  const followMode = () => chosen || show(darkMode?.matches ? "black" : "white");
-  followMode();
-  darkMode?.addEventListener?.("change", followMode);
+  let mode = "auto";
+  const render = () => {
+    devicesRail.dataset.widgetTheme = mode === "auto" ? (darkMode?.matches ? "black" : "white") : mode;
+    for (const btn of themeTabs) btn.setAttribute("aria-pressed", String(btn.dataset.theme === mode));
+  };
+  render();
+  darkMode?.addEventListener?.("change", render);
 
   document.addEventListener("click", (event) => {
     const theme = event.target.closest(".theme-tab")?.dataset.theme;
     if (!theme) return;
-    chosen = true;
-    show(theme);
+    mode = theme;
+    render();
   });
 }
 

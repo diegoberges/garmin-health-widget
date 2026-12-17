@@ -22,6 +22,7 @@
     <link rel="alternate" hreflang="en" href="https://garmin-health-widget.vercel.app/en">
     <link rel="alternate" hreflang="x-default" href="https://garmin-health-widget.vercel.app/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/site.css">
     <script src="/assets/app.js" defer></script>
     <noscript
@@ -401,17 +402,22 @@
                 >.
               </p>
               <div class="theme">
-                <div
-                  class="theme-nav"
-                  role="group"
-                  aria-label="Tema de las maquetas"
-                  data-i18n-attr="aria-label: widgets.themeLabel"
-                >
+                <span class="theme-label" id="theme-label" data-i18n="widgets.themeLabel">Tema</span>
+                <div class="theme-nav" role="group" aria-labelledby="theme-label">
+                  <button
+                    type="button"
+                    class="theme-tab"
+                    data-theme="auto"
+                    aria-pressed="true"
+                    data-i18n="widgets.themeAuto"
+                  >
+                    Automático
+                  </button>
                   <button
                     type="button"
                     class="theme-tab"
                     data-theme="white"
-                    aria-pressed="true"
+                    aria-pressed="false"
                     data-i18n="widgets.themeWhite"
                   >
                     Blanco
@@ -1186,7 +1192,7 @@
               <div class="handoff">
                 <img
                   class="handoff-qr"
-                  src="assets/qr.svg"
+                  src="/assets/qr.svg"
                   width="104"
                   height="104"
                   alt="Código QR con la dirección de esta web"
@@ -1375,15 +1381,19 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 </p>
                 <ul>
                   <li data-i18n-html="install.s5.home">
-                    <strong>Pantalla de inicio:</strong> mantén pulsado un hueco → <kbd>Editar</kbd> →
-                    <kbd>Añadir widget</kbd> (o <kbd>+</kbd> en iOS 16–17) → Scriptable → elige el tamaño.
+                    <strong>Pantalla de inicio:</strong> mantén pulsado un hueco → <kbd>Editar</kbd> → <kbd
+                      >Añadir widget</kbd
+                    >
+                    (o <kbd>+</kbd> en iOS 16–17) → Scriptable → elige el tamaño.
                   </li>
                   <li data-i18n-html="install.s5.lock">
-                    <strong>Pantalla de bloqueo:</strong> mantén pulsada la pantalla de bloqueo →
-                    <kbd>Personalizar</kbd> → <kbd>Pantalla de bloqueo</kbd> → toca la zona de widgets → Scriptable.
+                    <strong>Pantalla de bloqueo:</strong> mantén pulsada la pantalla de bloqueo → <kbd
+                      >Personalizar</kbd
+                    >
+                    → <kbd>Pantalla de bloqueo</kbd> → toca la zona de widgets → Scriptable.
                   </li>
                   <li data-i18n-html="install.s5.pick">
-                    Después toca el widget en modo edición (o mantén pulsado el widget → <kbd>Editar widget</kbd>) y en
+                    Después toca el widget en modo edición (o mantén pulsado el widget → <kbd>Editar widget</kbd>) y en
                     <strong>Script</strong> elige <strong>Garmin Health</strong>.
                     <strong>Si te saltas esto, el widget se queda vacío.</strong>
                   </li>

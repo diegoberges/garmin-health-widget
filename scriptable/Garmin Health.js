@@ -874,7 +874,7 @@ function addText(stack, text, font, color) {
 
 /**
  * Medium widget width in points for this iPhone (Apple's widget sizes by screen). The cards are laid out for the
- * largest phones (364 pt); on smaller ones every fixed width shrinks with it, so nothing eats into the padding.
+ * iPhone 15 Pro (medium 338 x 158 pt); on other phones every fixed size scales with it, so nothing eats into the padding.
  */
 function mediumWidth(screen) {
   if (!screen) return 364;
@@ -886,8 +886,8 @@ function mediumWidth(screen) {
   if (w >= 375) return h >= 812 ? 329 : 321;
   return w >= 360 ? 329 : 292;
 }
-const FIT = (mediumWidth(Device.screenSize?.()) - 28) / 336;
-/** A width or height from the 364 pt layout, scaled to this phone. */
+const FIT = (mediumWidth(Device.screenSize?.()) - 28) / 310;
+/** A width or height from the iPhone 15 Pro layout, scaled to this phone. */
 const pt = (n) => Math.round(n * FIT);
 
 function newCard(padding = [13, 13, 12, 13]) {
@@ -992,7 +992,7 @@ function buildSingle(d, stale, key) {
   w.addSpacer(4);
   if (m.st) addChip(w, m.st, m.tone, statusWithRange(m));
   w.addSpacer();
-  w.addImage(sparkImage(m.series, m.band, pt(144), pt(56), m.tone));
+  w.addImage(sparkImage(m.series, m.band, pt(132), pt(51), m.tone));
   return w;
 }
 
@@ -1005,7 +1005,7 @@ function buildBBSmall(d, stale) {
   const charge = chargeOf(d);
   if (charge) addChip(w, charge.st, charge.tone, charge.word);
   w.addSpacer();
-  w.addImage(bbCurveImage(d.bbSeries, pt(144), pt(56)));
+  w.addImage(bbCurveImage(d.bbSeries, pt(132), pt(51)));
   return w;
 }
 
@@ -1033,7 +1033,7 @@ function buildBBMedium(d, stale) {
   body.topAlignContent();
   const side = body.addStack();
   side.layoutVertically();
-  side.size = new Size(pt(126), 0);
+  side.size = new Size(pt(116), 0);
   side.spacing = 4;
   addFigure(side, d.bb, "%", 40);
   addText(side, bbLevel(d.bb), Font.semiboldSystemFont(13), ink());
@@ -1041,8 +1041,8 @@ function buildBBMedium(d, stale) {
   if (charge) addChip(side, charge.st, charge.tone, charge.word);
   if (d.bbDrained != null) addText(side, T.drainedToday(d.bbDrained), Font.systemFont(12), muted());
   side.addSpacer();
-  body.addSpacer(pt(14));
-  body.addImage(bbCurveImage(d.bbSeries, pt(196), pt(110), true));
+  body.addSpacer(pt(13));
+  body.addImage(bbCurveImage(d.bbSeries, pt(181), pt(101), true));
   return w;
 }
 
@@ -1052,12 +1052,12 @@ function buildHealthLarge(d, stale) {
   w.addSpacer(4);
   addBBHero(w, d);
   w.addSpacer(8);
-  w.addImage(bbCurveImage(d.bbSeries, pt(336), 40));
+  w.addImage(bbCurveImage(d.bbSeries, pt(310), 40));
   w.addSpacer();
   for (const key of ["sleep", "hrv", "rhr", "stress", "resp", "spo2"]) {
     const m = metricOf(d, key);
     const r = w.addStack();
-    r.size = new Size(pt(336), 32);
+    r.size = new Size(pt(310), 32);
     r.centerAlignContent();
     addSymbol(r, m.symbol, 12, muted());
     r.addSpacer(8);
@@ -1066,10 +1066,10 @@ function buildHealthLarge(d, stale) {
     addText(r, m.text, Font.boldMonospacedSystemFont(16), ink());
     r.addSpacer(8);
     const chip = r.addStack();
-    chip.size = new Size(pt(86), 0);
+    chip.size = new Size(pt(79), 0);
     if (m.st) addChip(chip, m.st, m.tone, m.word);
     chip.addSpacer();
-    r.addImage(sparkImage(m.series.slice(-7), m.band, pt(62), 24, m.tone));
+    r.addImage(sparkImage(m.series.slice(-7), m.band, pt(57), 24, m.tone));
   }
   return w;
 }
@@ -1079,13 +1079,13 @@ function buildMetricsMedium(d, stale) {
   addHeader(w, null, T.metrics, d, stale);
   w.addSpacer(6);
   const row = w.addStack();
-  row.spacing = pt(8);
+  row.spacing = pt(7);
   for (const key of ["rhr", "hrv", "resp", "spo2", "stress"]) {
     const m = metricOf(d, key);
     const col = row.addStack();
     col.layoutVertically();
     col.centerAlignContent();
-    col.size = new Size(pt(60), 0);
+    col.size = new Size(pt(55), 0);
     const name = col.addStack();
     name.centerAlignContent();
     addSymbol(name, m.symbol, 11, muted());
@@ -1101,7 +1101,7 @@ function buildMetricsMedium(d, stale) {
     }
     addText(col, m.unit || " ", Font.systemFont(11), muted());
     col.addSpacer();
-    col.addImage(sparkImage(m.series.slice(-7), m.band, pt(58), pt(64), m.tone));
+    col.addImage(sparkImage(m.series.slice(-7), m.band, pt(54), pt(59), m.tone));
   }
   return w;
 }
@@ -1113,7 +1113,7 @@ function buildMetricsSmall(d, stale) {
   for (const key of ["hrv", "rhr", "sleep", "stress"]) {
     const m = metricOf(d, key);
     const r = w.addStack();
-    r.size = new Size(pt(144), 28);
+    r.size = new Size(pt(132), 28);
     r.centerAlignContent();
     addSymbol(r, m.symbol, 12, muted());
     r.addSpacer(6);
@@ -1167,7 +1167,7 @@ function buildActivitySmall(d, stale, kind = "steps") {
       );
     } else addProgress(w, d.intensityWeek, d.intensityGoal);
     w.addSpacer();
-    w.addImage(weekImage(d, pt(144), pt(56)));
+    w.addImage(weekImage(d, pt(132), pt(51)));
     return w;
   }
   const a = ACTIVITY[kind](d);
@@ -1177,7 +1177,7 @@ function buildActivitySmall(d, stale, kind = "steps") {
   w.addSpacer(4);
   addProgress(w, a.value, a.goal);
   w.addSpacer();
-  w.addImage(barsImage(lastN(a.series, 7), a.goal, pt(144), pt(56), a.value));
+  w.addImage(barsImage(lastN(a.series, 7), a.goal, pt(132), pt(51), a.value));
   return w;
 }
 
@@ -1219,7 +1219,7 @@ function addActivityRow(parent, item, { d, stale, sync }) {
   const { value, goal } = item;
   if (value != null && goal && value >= goal) addChip(line, "normal", "good", T.done);
   else if (value != null && goal) addText(line, T.pctOf(pct(value, goal), fmtInt(goal)), Font.systemFont(11), muted());
-  s.addImage(progressImage(value, goal, pt(148)));
+  s.addImage(progressImage(value, goal, pt(137)));
   if (item.extra) addText(s, item.extra, Font.systemFont(11), muted());
 }
 
@@ -1228,28 +1228,28 @@ function addActivityHalf(parent, item, d, stale) {
   const s = parent.addStack();
   s.layoutVertically();
   s.spacing = 4;
-  s.size = new Size(pt(161), 0);
+  s.size = new Size(pt(149), 0);
   addHeader(s, item.symbol, item.label, d, stale, { sync: false, size: 11.5 });
   addFigure(s, item.value, item.unit, 24);
   addProgress(s, item.value, item.goal, item.of);
-  s.addImage(progressImage(item.value, item.goal, pt(161)));
+  s.addImage(progressImage(item.value, item.goal, pt(149)));
   addText(s, item.extra || " ", Font.systemFont(11), muted());
 }
 
 function buildActivityMedium(d, stale) {
   const w = newCard([13, 14, 12, 14]);
   const row = w.addStack();
-  row.spacing = pt(16);
+  row.spacing = pt(15);
   const left = row.addStack();
   left.layoutVertically();
-  left.size = new Size(pt(172), 0);
+  left.size = new Size(pt(158), 0);
   addHeader(left, "figure.walk", T.steps, d, stale, { sync: false });
   left.addSpacer(3);
   addFigure(left, d.steps, "", 30);
   left.addSpacer(3);
   addProgress(left, d.steps, d.stepGoal);
   left.addSpacer();
-  left.addImage(barsImage(lastN(d.history?.steps, 7), d.stepGoal, pt(172), pt(66), d.steps));
+  left.addImage(barsImage(lastN(d.history?.steps, 7), d.stepGoal, pt(158), pt(61), d.steps));
   const right = row.addStack();
   right.layoutVertically();
   right.spacing = 10;
@@ -1267,13 +1267,13 @@ function buildActivityLarge(d, stale) {
   addFigure(hero, d.steps, "", 40);
   hero.addSpacer(10);
   addProgress(hero, d.steps, d.stepGoal);
-  w.addSpacer(8);
+  w.addSpacer(6);
   w.addImage(
-    barsImage(lastN(d.history?.steps, CHART_DAYS), d.stepGoal, pt(336), pt(178), d.steps, dayInitials(CHART_DAYS)),
+    barsImage(lastN(d.history?.steps, CHART_DAYS), d.stepGoal, pt(310), pt(150), d.steps, dayInitials(CHART_DAYS)),
   );
   w.addSpacer();
   const halves = w.addStack();
-  halves.spacing = pt(14);
+  halves.spacing = pt(12);
   addActivityHalf(halves, kcalItem(d), d, stale);
   addActivityHalf(halves, weekItem(d), d, stale);
   return w;

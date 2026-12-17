@@ -148,7 +148,7 @@ El menú del script ofrece:
    - Pide a iOS actualizar cada 15 min, aunque es iOS quien decide cuándo.
    - La hora arriba a la derecha de cada tarjeta es la del último dato que tiene Garmin, que depende de cuándo sincroniza el reloj.
 4. **Errores:**
-   - Si la API falla, muestra los últimos datos guardados con **⚠︎**.
+   - Si la API falla, muestra los últimos datos guardados con **⚠︎**. Si Garmin rechaza la clave (caducada o borrada), no: lo dice y te manda a *Cambiar clave*.
    - Ante errores 5xx reintenta hasta 3 veces.
    - Si el servidor de tokens de Garmin falla (le pasa a veces), reutiliza el token anterior mientras siga siendo válido.
 
@@ -271,7 +271,7 @@ No. Scriptable es solo para iOS y iPadOS.
 
 | Síntoma | Solución |
 |---|---|
-| `Token HTTP 401` | La clave ha caducado o se ha borrado. Crea una nueva y usa *Cambiar clave*. |
+| «Tu clave de Garmin ha caducado…» (*Clave caducada* en la pantalla de bloqueo) | La clave ha caducado o se ha borrado. Crea una nueva y usa *Cambiar clave*. |
 | `HTTP 5xx` / `504` | Fallo temporal de Garmin. El widget reintenta y muestra los datos guardados con ⚠︎. |
 | Una hora antigua arriba a la derecha, o *Sin sincronizar hoy* | El reloj no ha sincronizado hoy. Abre la app Garmin Connect. |
 | Valores con `—` | Todavía no hay datos de hoy. Por ejemplo, HRV y sueño necesitan que duermas con el reloj. |

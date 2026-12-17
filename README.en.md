@@ -48,7 +48,7 @@ Touch and hold the widget → *Edit Widget* → *Parameter*. Words work in Engli
 | Parameter | Effect |
 |---|---|
 | *(nothing)* | Activity: steps, active calories and weekly intensity |
-| `steps`, `calories` or `intensity` | Small card for that activity metric (`min` also works) |
+| `steps`, `calories` or `intensity` | Small card for that activity metric (`min` also works). On the Lock Screen, `min` switches the rings to calories, today's active minutes and steps |
 | `health` (or `salud`) | Body Battery; the large adds every body metric |
 | `metrics` | Several body metrics on one card |
 | `resting`, `hrv`, `sleep`, `battery`, `resp`, `spo2` or `stress` | Small card for one body metric |

@@ -841,8 +841,8 @@
                     <p class="sr-only" data-i18n="widgets.lockLabel">
                       Ejemplo de pantalla de bloqueo: en línea, 7.643 pasos, 320 kcal y 27 min. Rectangular de
                       actividad: tres anillos, de fuera a dentro pasos 7.643, kcal 320 y pisos 6, con su leyenda. Con
-                      salud: sobre su rango normal, sueño 84, HRV 58 y reposo 49, bajo. Debajo, los mismos anillos en
-                      circulares
+                      salud: sobre su rango normal, sueño 84, HRV 58 y reposo 49, bajo. Debajo, con min: kcal 320, 27
+                      minutos activos hoy y pasos 7.643; y los circulares de actividad y de salud
                     </p>
                     <div class="lock-card" aria-hidden="true">
                       <div class="ls-inline" data-i18n="mock.inline">7.643 · 320 kcal · 27 min</div>
@@ -984,6 +984,70 @@
                         </div>
                       </div>
                       <div class="ls-row">
+                        <div class="ls-rect">
+                          <svg class="ls-rings" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                            <circle class="ls-track" cx="32" cy="32" r="27.5" stroke-width="8" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="27.5"
+                              stroke-width="8"
+                              pathLength="100"
+                              stroke-dasharray="64 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-flame" x="28.3" y="0.8" width="7.4" height="7.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="17.9" stroke-width="8" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="17.9"
+                              stroke-width="8"
+                              pathLength="100"
+                              stroke-dasharray="100 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-bolt" x="28.3" y="10.4" width="7.4" height="7.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="8.3" stroke-width="8" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="8.3"
+                              stroke-width="8"
+                              pathLength="100"
+                              stroke-dasharray="76.4 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-walk" x="28.3" y="20" width="7.4" height="7.4" />
+                          </svg>
+                          <div class="ls-legend">
+                            <span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="on" />
+                                <circle cx="6" cy="6" r="3.4" class="" />
+                                <circle cx="6" cy="6" r="1.5" class="" />
+                              </svg><span>kcal</span><b>320</b></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.4" class="on" />
+                                <circle cx="6" cy="6" r="1.5" class="" />
+                              </svg><span data-i18n="mock.minutes">Minutos</span><b>27</b></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.4" class="" />
+                                <circle cx="6" cy="6" r="1.5" class="on" />
+                              </svg><span data-i18n="mock.steps">Pasos</span
+                              ><b
+                                ><span data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</span></b
+                              ></span
+                            >
+                          </div>
+                        </div>
                         <div class="ls-circ">
                           <svg class="ls-rings" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
                             <circle class="ls-track" cx="32" cy="32" r="27.2" stroke-width="8.5" />
@@ -1067,7 +1131,8 @@
                       </div>
                     </div>
                     <figcaption data-i18n-html="widgets.cLock">
-                      Arriba, los rectangulares de actividad y de <code>salud</code>; abajo, los circulares
+                      Arriba, los rectangulares de actividad y de <code>salud</code>; abajo, el de <code>min</code> y
+                      los circulares
                     </figcaption>
                   </figure>
                 </div>

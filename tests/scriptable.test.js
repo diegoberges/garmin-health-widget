@@ -33,7 +33,7 @@ const pastDay = (calendarDate, i) => ({
 });
 const today = {
   calendarDate: TODAY,
-  movement: { steps: { value: 7612, goal: 10000 } },
+  movement: { steps: { value: 7612, goal: 10000 }, floorsAscended: { value: 6, goal: 10 } },
   calories: { burnedActive: 320 },
   intensityMinutes: { moderate: 10, vigorous: 15, goal: 150 },
   heartRate: { restingValue: 52 },
@@ -596,6 +596,20 @@ describe("widgets", () => {
     expect(sleep).toEqual(expect.arrayContaining(["Sueño", "84", "7h30", "Bueno"]));
   });
 
+  it("sizes the cards for the phone's medium widget width", async () => {
+    const { get } = await run({ runsInWidget: false });
+    const mediumWidth = get("mediumWidth");
+    expect(mediumWidth(undefined)).toBe(364);
+    expect(mediumWidth({ width: 430, height: 932 })).toBe(364);
+    expect(mediumWidth({ width: 896, height: 414 })).toBe(360);
+    expect(mediumWidth({ width: 414, height: 736 })).toBe(348);
+    expect(mediumWidth({ width: 393, height: 852 })).toBe(338);
+    expect(mediumWidth({ width: 375, height: 812 })).toBe(329);
+    expect(mediumWidth({ width: 375, height: 667 })).toBe(321);
+    expect(mediumWidth({ width: 360, height: 780 })).toBe(329);
+    expect(mediumWidth({ width: 320, height: 568 })).toBe(292);
+  });
+
   it("adds your normal range in figures to the status, but not to sleep, which keeps Garmin's word", async () => {
     const { get } = await run({ runsInWidget: false });
     const statusWithRange = get("statusWithRange");
@@ -634,7 +648,7 @@ describe("widgets", () => {
 
   it("names each ring and gives its figure in the rectangular Lock Screen widget's legend", async () => {
     const texts = await textsOf("accessoryRectangular", "activity");
-    expect(texts).toEqual(["Pasos", "7.612", "kcal", "320", "Semana", "100", "Battery", "68"]);
+    expect(texts).toEqual(["Pasos", "7.612", "kcal", "320", "Pisos", "6"]);
   });
 
   it("asks to open Garmin Connect on the rectangular Lock Screen widget before any sync", async () => {
@@ -642,9 +656,9 @@ describe("widgets", () => {
     expect(texts).toEqual(["Sin sincronizar hoy", "Abre Garmin Connect"]);
   });
 
-  it("names Body Battery, sleep, HRV and resting pulse in the rectangular health legend", async () => {
+  it("names sleep, HRV and resting pulse in the rectangular health legend", async () => {
     const texts = await textsOf("accessoryRectangular", "health");
-    expect(texts).toEqual(["Battery", "68", "Sueño", "84", "HRV", "48", "Reposo", "52"]);
+    expect(texts).toEqual(["Sueño", "84", "HRV", "48", "Reposo", "52"]);
   });
 
   it("draws only rings on the circular Lock Screen widgets", async () => {
@@ -762,7 +776,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.2.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.3.0)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -770,7 +784,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("3.2.0") }),
+        route: () => ({ status: 200, body: source("3.3.0") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

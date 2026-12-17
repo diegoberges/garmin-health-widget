@@ -30,7 +30,7 @@ Each card shows **one big figure, its status against your normal range and the l
 
 | Widget | Where | Shows |
 |---|---|---|
-| Circular | 🔒 Lock Screen | Four rings, each with its symbol: steps, active calories, weekly intensity and Body Battery (with `health`: Body Battery, sleep, HRV and resting HR) |
+| Circular | 🔒 Lock Screen | Three rings, each with its symbol: steps, active calories and floors climbed today (with `health`: sleep, HRV and resting HR) |
 | Rectangular | 🔒 Lock Screen | The same rings with a legend that names each one and gives its figure; in health, the ring shows your normal range and a dot, today |
 | Inline | 🔒 Above the clock | `7,643 · 320 kcal · 27 min` (today's steps, active calories and intensity minutes) |
 | Small | 🏠 Home Screen | Today's steps, % of goal and the last 7 days |
@@ -244,7 +244,7 @@ Garmin has no active-calorie goal. Change it with the widget parameter: `kcal=60
 
 <details><summary><b>How are intensity minutes calculated?</b></summary>
 
-They are counted by week, as Garmin does: minutes from Monday to today (vigorous minutes count double) against your weekly goal. The chart adds them up day by day and the Lock Screen ring is weekly too. The medium and large also show today's minutes.
+They are counted by week, as Garmin does: minutes from Monday to today (vigorous minutes count double) against your weekly goal. The chart adds them up day by day. The medium and large also show today's minutes.
 </details>
 
 <details><summary><b>Why is Training Readiness missing?</b></summary>

@@ -37,7 +37,6 @@
   --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --r: 28px;
   --r-sm: 18px;
   --gap: 20px;
   --max: 1320px;
@@ -216,11 +215,6 @@ kbd.k-run {
 }
 section {
   padding-block-start: var(--section);
-}
-.tile {
-  background: var(--tile);
-  border-radius: var(--r);
-  padding: clamp(24px, 3vw, 40px);
 }
 .lead {
   color: var(--muted);
@@ -992,6 +986,10 @@ header.nav .lang-switch {
   align-items: center;
   gap: 3px;
   margin-block-start: 2px;
+}
+/* As in the script, the chip is centred on the figure beside it */
+.col-value .chip {
+  align-self: center;
 }
 .cols .big {
   font-size: 18px;

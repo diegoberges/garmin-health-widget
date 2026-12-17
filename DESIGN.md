@@ -78,7 +78,6 @@ typography:
     fontSize: "12px"
     fontWeight: 600
 rounded:
-  tile: "28px"
   widget: "22px"
   inner: "18px"
   control: "16px"
@@ -86,7 +85,6 @@ rounded:
 spacing:
   gap: "20px"
   section: "clamp(72px, 9vw, 120px)"
-  tile-padding: "clamp(24px, 3vw, 40px)"
   gutter: "clamp(16px, 3.5vw, 40px)"
   container: "1320px"
 components:
@@ -108,10 +106,6 @@ components:
   copy-button-failed:
     backgroundColor: "{colors.bad}"
     textColor: "{colors.ink}"
-  tile:
-    backgroundColor: "{colors.tile}"
-    rounded: "{rounded.tile}"
-    padding: "{spacing.tile-padding}"
   step-marker:
     textColor: "{colors.accent}"
     typography: "{typography.widget-figure}"

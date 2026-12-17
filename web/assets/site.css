@@ -353,8 +353,10 @@ header.nav .lang-switch {
   padding-block-start: 6px;
 }
 .hero-note {
+  max-inline-size: 44ch;
   color: var(--muted);
   font-size: 0.95rem;
+  text-wrap: pretty;
 }
 .hero-widgets {
   display: grid;

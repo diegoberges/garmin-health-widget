@@ -386,11 +386,13 @@
                 Seis tamaños con un solo script. Siguen el modo claro u oscuro de tu iPhone.
               </p>
               <p class="views" data-i18n-html="widgets.views">
-                Sin parámetro muestran tu actividad. Con uno, tu salud o una sola métrica (<a href="#params">paso 5</a
-                >).
+                Por defecto muestran tu actividad. Con una palabra en los ajustes del widget (<a href="#params"
+                  >paso 5</a
+                >) muestran tu salud o una sola métrica.
               </p>
               <p class="views" data-i18n-html="widgets.more">
-                Lista completa de métricas en el
+                Qué métricas ves depende de tu reloj: si no mide alguna (la SpO2, por ejemplo), el widget pone «—» en su
+                lugar. Lista completa en el
                 <a
                   href="https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api"
                   target="_blank"
@@ -606,7 +608,7 @@
                         <rect class="d-today" x="45.6" y="36.4" width="13.4" height="16.6" />
                       </svg>
                     </div>
-                    <figcaption data-i18n-html="widgets.cSmallMin">Pequeño · <code>min</code></figcaption>
+                    <figcaption data-i18n-html="widgets.cSmallMin">Pequeño · vista <code>min</code></figcaption>
                   </figure>
                 </div>
               </div>
@@ -655,7 +657,7 @@
                       </svg>
                     </div>
                   </div>
-                  <figcaption data-i18n-html="widgets.cHealth">Mediano · <code>salud</code></figcaption>
+                  <figcaption data-i18n-html="widgets.cHealth">Mediano · vista <code>salud</code></figcaption>
                 </figure>
 
                 <figure class="w-card">
@@ -760,7 +762,7 @@
                       </div>
                     </div>
                   </div>
-                  <figcaption data-i18n-html="widgets.cMetrics">Mediano · <code>metricas</code></figcaption>
+                  <figcaption data-i18n-html="widgets.cMetrics">Mediano · vista <code>metricas</code></figcaption>
                 </figure>
 
                 <div class="w-pair">
@@ -790,7 +792,7 @@
                         <circle class="d-dot good" cx="138" cy="41.2" r="3.6" />
                       </svg>
                     </div>
-                    <figcaption data-i18n-html="widgets.cRest">Pequeño · <code>reposo</code></figcaption>
+                    <figcaption data-i18n-html="widgets.cRest">Pequeño · vista <code>reposo</code></figcaption>
                   </figure>
                   <figure class="w-card">
                     <p class="sr-only" data-i18n="widgets.hrvSmallLabel">
@@ -819,7 +821,7 @@
                         <circle class="d-dot good" cx="138" cy="31.3" r="3.6" />
                       </svg>
                     </div>
-                    <figcaption data-i18n-html="widgets.cHrv">Pequeño · <code>hrv</code></figcaption>
+                    <figcaption data-i18n-html="widgets.cHrv">Pequeño · vista <code>hrv</code></figcaption>
                   </figure>
                 </div>
               </div>
@@ -831,7 +833,7 @@
                   <figure class="w-card">
                     <p class="sr-only" data-i18n="widgets.lockLabel">
                       Ejemplo de pantalla de bloqueo: anillos de pasos, calorías y pisos; de sueño, HRV y reposo; y de
-                      calorías, minutos y pasos, en rectangulares con su leyenda y en circulares
+                      calorías, minutos y pasos, en widgets rectangulares con su leyenda y en redondos
                     </p>
                     <div class="lock-card" aria-hidden="true">
                       <div class="ls-inline" data-i18n="mock.inline">7.643 · 320 kcal · 27 min</div>
@@ -1120,7 +1122,7 @@
                       </div>
                     </div>
                     <figcaption data-i18n-html="widgets.cLock">
-                      Rectangulares de actividad, de <code>salud</code> y de <code>min</code>, y los circulares
+                      Widgets rectangulares (actividad, vista <code>salud</code> y vista <code>min</code>) y redondos
                     </figcaption>
                   </figure>
                 </div>
@@ -1229,8 +1231,6 @@
                         command="--copy"
                         commandfor="installer"
                         data-i18n="copy.label"
-                        aria-label="Copiar el código del instalador"
-                        data-i18n-attr="aria-label: copy.aria"
                       >
                         Copiar instalador
                       </button>
@@ -1342,7 +1342,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
               </div>
             </li>
             <li id="step-4">
-              <h3 data-i18n="install.s4.t">Pon tu clave</h3>
+              <h3 data-i18n="install.s4.t">Pega tu clave</h3>
               <div class="step-body">
                 <p data-i18n-html="install.s4.d">
                   Abre <strong>Garmin Health</strong> en Scriptable y pulsa
@@ -1369,8 +1369,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
               <h3 data-i18n="install.s5.t">Añade el widget</h3>
               <div class="step-body">
                 <p data-i18n-html="install.s5.lead">
-                  No te saltes el último punto. Si no eliges el script, el widget se queda vacío. ¿Sigue vacío?
-                  <a href="#trouble">Solución de problemas</a>.
+                  Primero añades un widget de Scriptable y luego eliges en él el script.
                 </p>
                 <ul>
                   <li data-i18n-html="install.s5.home">
@@ -1384,6 +1383,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   <li data-i18n-html="install.s5.pick">
                     Después toca el widget en modo edición (o mantén pulsado el widget → <kbd>Editar widget</kbd>) y en
                     <strong>Script</strong> elige <strong>Garmin Health</strong>.
+                    <strong>Si te saltas esto, el widget se queda vacío.</strong>
                   </li>
                 </ul>
                 <div class="mock mock-sheet" aria-hidden="true">
@@ -1393,7 +1393,10 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   <p class="mock-row"><span>Parameter</span><b class="mock-dim">salud</b></p>
                   <p class="mock-hint" data-i18n="install.s5.mPick">Elige el script</p>
                 </div>
-                <p class="next" data-i18n="install.s5.done">Listo. En unos minutos verás tus datos en el widget.</p>
+                <p class="next" data-i18n-html="install.s5.done">
+                  Listo. En unos minutos verás tus datos en el widget. ¿Sigue vacío? Mira la
+                  <a href="#trouble">solución de problemas</a>.
+                </p>
                 <details class="param-details" id="params">
                   <summary data-i18n="install.s5.paramTitle">
                     Opcional: elegir la vista, el objetivo de calorías o el tema
@@ -1547,7 +1550,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   <dt data-i18n="faq.q1">¿Cuesta algo o hace falta cuenta de desarrollador?</dt>
                   <dd data-i18n-html="faq.a1">
                     No. Scriptable y la Personal API de Garmin son gratis, y no necesitas cuenta de desarrollador de
-                    Apple ni volver a firmar nada cada 7 días.
+                    Apple.
                   </dd>
                 </div>
                 <div>

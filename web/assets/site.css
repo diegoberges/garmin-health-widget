@@ -12,7 +12,6 @@
   --line: #dde1e8;
   --accent: #2f5bff;
   --accent-deep: #1f45e0;
-  --accent-soft: #e5ebff;
   --on-accent: #ffffff;
   --good: #1f9d55;
   --bad: #d98a00;
@@ -232,21 +231,17 @@ section {
   color: var(--muted);
   font-size: 0.95rem;
 }
+/* Section heads: one column, the heading straight above what it introduces */
 .head {
   display: grid;
-  gap: 20px 48px;
-  margin-block-end: 36px;
+  gap: 14px;
+  max-inline-size: 64ch;
+  margin-block-end: 40px;
 }
 .head > div:last-child {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   align-content: start;
-}
-@media (min-width: 880px) {
-  .head {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-  }
 }
 .btn {
   display: inline-flex;
@@ -1089,18 +1084,14 @@ header.nav .lang-switch {
   padding-block-start: 18px;
   border-block-start: 1px solid var(--line);
 }
+/* The step number, set like a widget figure */
 .steps > li::before {
   content: counter(step);
-  display: grid;
-  place-items: center;
-  inline-size: 44px;
-  block-size: 44px;
-  margin-block-end: 6px;
-  border-radius: 13px;
-  background: var(--accent-soft);
   color: var(--accent);
-  font-size: 1.2rem;
-  font-weight: 800;
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
 }
 .steps h3 {
   font-size: clamp(1.25rem, 0.6vw + 1rem, 1.5rem);
@@ -1380,8 +1371,7 @@ header.nav .lang-switch {
 :is(.code-details, .param-details) summary::-webkit-details-marker {
   display: none;
 }
-:is(.code-details, .param-details) summary::after,
-.accordion summary::after {
+:is(.code-details, .param-details) summary::after {
   content: "";
   position: absolute;
   inset-inline-end: 18px;
@@ -1392,7 +1382,7 @@ header.nav .lang-switch {
     linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
   transition: transform 0.3s var(--ease-out);
 }
-:is(.code-details, .param-details, .accordion details)[open] summary::after {
+:is(.code-details, .param-details)[open] summary::after {
   transform: rotate(135deg);
 }
 .code-details[open] summary {
@@ -1505,68 +1495,47 @@ tbody tr:last-child td {
   list-style: none;
 }
 
-/* ---------- FAQ ---------- */
-.faq-grid {
+/* ---------- Help: what to do when it fails, then the questions, all visible ---------- */
+.help {
   display: grid;
-  gap: 24px var(--gap);
+  gap: 56px;
 }
-.accordion {
-  display: grid;
-  gap: 12px;
-  min-inline-size: 0;
-}
-.accordion details {
-  padding: 0 clamp(20px, 2.4vw, 28px);
-  border-radius: 22px;
-}
-.accordion summary {
-  position: relative;
-  padding: 22px 40px 22px 0;
-  font-size: 1.08rem;
-  font-weight: 700;
-  cursor: pointer;
-  list-style: none;
-}
-.accordion summary::-webkit-details-marker {
-  display: none;
-}
-.accordion summary::after {
-  inset-block-start: calc(50% - 7px);
-  inset-inline-end: 0;
-  color: var(--accent);
-}
-.accordion details > :not(summary) {
-  padding-block-end: 22px;
-  color: var(--muted);
-}
-.trouble {
-  display: grid;
-  gap: 14px;
-  margin-block-start: var(--gap);
-  color: var(--muted);
-}
-.trouble h3 {
+.help h3 {
+  margin-block-end: 14px;
   color: var(--ink);
   font-size: clamp(1.25rem, 0.6vw + 1rem, 1.5rem);
+}
+.trouble {
+  color: var(--muted);
 }
 .trouble-wrap td:first-child {
   color: var(--ink);
   font-weight: 600;
 }
-@media (min-width: 960px) {
-  .faq-grid {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    align-items: start;
-  }
-  .faq-head {
-    position: sticky;
-    inset-block-start: 100px;
+.qa {
+  display: grid;
+  gap: 28px var(--gap);
+  margin: 0;
+}
+.qa dt {
+  color: var(--ink);
+  font-weight: 700;
+}
+.qa dd {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+@media (min-width: 880px) {
+  .qa {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* ---------- Footer ---------- */
 footer {
-  padding-block: 40px 56px;
+  margin-block-start: var(--section);
+  padding-block: 32px 56px;
+  border-block-start: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.9rem;
 }

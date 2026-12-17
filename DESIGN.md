@@ -11,7 +11,6 @@ colors:
   line: "#dde1e8"
   accent: "#2f5bff"
   accent-deep: "#1f45e0"
-  accent-soft: "#e5ebff"
   good: "#1f9d55"
   bad: "#d98a00"
   code-bg: "#12161d"
@@ -114,10 +113,8 @@ components:
     rounded: "{rounded.tile}"
     padding: "{spacing.tile-padding}"
   step-marker:
-    backgroundColor: "{colors.accent-soft}"
     textColor: "{colors.accent}"
-    rounded: "13px"
-    size: "44px"
+    typography: "{typography.widget-figure}"
   code-block:
     backgroundColor: "{colors.code-bg}"
     textColor: "{colors.code-ink}"
@@ -160,7 +157,7 @@ themselves (in the hero their bars rise and their lines draw; light and dark sid
 
 ### Accent
 - **Cobalt** (`accent`): primary button, copy button, step markers, the
-  brand mark. **Cobalt Deep** on hover; **Cobalt Soft** behind step numbers. Text on cobalt is white.
+  brand mark. **Cobalt Deep** on hover. Text on cobalt is white.
 
 ### Status
 - **Good** (`good`): in range or a good deviation; the copied state, the green chip of the colour key.
@@ -217,19 +214,20 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 - **Hero:** the headline on the ground (button and one plain line: free and open source, not an app by Garmin) on the left, a 2 × 3 grid
   of live widgets on the right, in the switch's theme. Under 1180px the widgets go below the headline; on phones three of
   them stay.
-- **Section heads:** h2 on the left, lead on the right, both from the top.
+- **Section heads:** one column, the h2 straight above its lead and its content.
 - **Widgets:** the head carries the mockup theme switch (Blanco / Negro), which changes the widgets only and starts in
   the visitor's light or dark mode, as iOS does.
   Then three columns on the ground: Activity, Health and the Lock Screen. Under them, the colour key (the widget's
   own green and amber chips, each with its meaning) and how the charts read, as plain text.
 - **Privacy:** the path the data takes, in three steps under a dark rule: your watch → Garmin Connect → your iPhone.
-- **Install:** the steps on the ground, each under a hairline rule, number on top: steps 1–3 in a row of three, 4 and 5
+- **Install:** the steps on the ground, each under a hairline rule, its number on top in SF Mono and cobalt (no badge): steps 1–3 in a row of three, 4 and 5
   in a row of two. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, the
   key page, the script's key alert, the Edit Widget sheet), drawn white. Every step has an anchor (`#step-1`…) and steps
   2 and 3 end with "come back here: step N". Then "¿Ya lo ves en tu iPhone?" with three shortcuts (empty widget,
-  parameters, troubleshooting), and the troubleshooting table, always open; on phones its rows stack.
-- **FAQ:** a sticky heading on the left, the questions as tiles on the right.
-- **Footer:** the disclaimer, GitHub, report an issue, and how to update if you already have it.
+  parameters, troubleshooting).
+- **Help:** one section, everything visible: the troubleshooting table, ordered by how often each case happens (empty
+  widget first), then the questions as a two-column list of question and answer. On phones the table rows stack.
+- **Footer:** under a hairline, the disclaimer, GitHub and report an issue.
 - **Phones (under 700px):** each widget group is one row you swipe (scroll snap), so privacy and install come up within a
   few screens. Nav: the brand (its mark alone under 420px, never cut to "Garmin Health"), a cobalt Instalar, Ayuda
   (to troubleshooting) and EN, all 44px tall.

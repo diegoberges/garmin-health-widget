@@ -44,7 +44,7 @@
         >
         <a class="hide-sm" href="#widgets" data-i18n="nav.widgets">Widgets</a>
         <a class="nav-install" href="#install" data-i18n="nav.install">Instalar</a>
-        <a class="nav-help" href="#trouble" data-i18n="nav.faq">Ayuda</a>
+        <a class="nav-help" href="#help" data-i18n="nav.faq">Ayuda</a>
         <a class="hide-sm" href="https://github.com/diegoberges/garmin-health-widget">GitHub</a>
         <a class="lang-switch" href="/en" aria-label="English">EN</a>
       </nav>
@@ -1496,121 +1496,126 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
               </ul>
             </div>
           </div>
-          <div class="tile trouble" id="trouble">
-            <h3 data-i18n="trouble.title">Solución de problemas</h3>
-            <div class="table-wrap trouble-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col" data-i18n="trouble.symptom">Síntoma</th>
-                    <th scope="col" data-i18n="trouble.fix">Solución</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-i18n-html="trouble.r6s">El instalador da un error o no aparece «Instalado ✅»</td>
-                    <td data-i18n-html="trouble.r6">
-                      Vuelve a copiarlo con el botón <strong>Copiar instalador</strong> (a mano es fácil dejarse un
-                      trozo), comprueba que tienes conexión y ejecútalo otra vez.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-i18n-html="trouble.r0s">El widget está vacío o te pide elegir un script</td>
-                    <td data-i18n-html="trouble.r0">
-                      Falta elegir el script. Mantén pulsado el widget → <kbd>Editar widget</kbd> → en
-                      <strong>Script</strong> elige <strong>Garmin Health</strong>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-i18n-html="trouble.r7s">No puedo entrar en Garmin Connect en la web</td>
-                    <td data-i18n-html="trouble.r7">
-                      Usa la misma cuenta y la misma forma de entrar que en la app. Si no recuerdas la contraseña,
-                      restablécela desde esa misma pantalla, o crea la clave en el ordenador.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-i18n-html="trouble.r1s">La clave no funciona (el widget muestra <code>HTTP 401</code>)</td>
-                    <td data-i18n-html="trouble.r1">
-                      La clave ha caducado o se ha borrado. Crea una nueva y usa <em>Cambiar clave</em>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-i18n-html="trouble.r2s">Sale ⚠︎ junto a la hora, o un error <code>HTTP 5xx</code></td>
-                    <td data-i18n-html="trouble.r2">
-                      Fallo temporal de Garmin (su servidor de tokens a veces tarda). El widget reintenta y, mientras
-                      tanto, muestra los últimos datos guardados con ⚠︎ y la hora en ámbar.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-i18n-html="trouble.r3s">
-                      Una hora antigua arriba a la derecha, o <em>Sin sincronizar hoy</em>
-                    </td>
-                    <td data-i18n-html="trouble.r3">
-                      El reloj no ha sincronizado hoy. Abre la app Garmin Connect para forzar la sincronización.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-i18n-html="trouble.r4s">Valores con <code>—</code></td>
-                    <td data-i18n-html="trouble.r4">
-                      Todavía no hay datos de hoy (por ejemplo, HRV y sueño necesitan que duermas con el reloj).
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-i18n-html="trouble.r5s">El widget dice «Abre el script…»</td>
-                    <td data-i18n-html="trouble.r5">
-                      No hay clave guardada. Ejecuta Garmin Health en Scriptable y pégala.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
         </div>
       </section>
 
-      <section id="faq">
-        <div class="wrap faq-grid">
-          <div class="faq-head">
-            <h2 id="faq-heading" data-i18n="faq.title">Preguntas frecuentes</h2>
-          </div>
-          <div class="accordion" role="group" aria-labelledby="faq-heading">
-            <details class="tile">
-              <summary data-i18n="faq.q1">¿Cuesta algo o hace falta cuenta de desarrollador?</summary>
-              <p data-i18n-html="faq.a1">
-                No. Scriptable y la Personal API de Garmin son gratis, y no necesitas cuenta de desarrollador de Apple
-                ni volver a firmar nada cada 7 días.
-              </p>
-            </details>
-            <details class="tile">
-              <summary data-i18n="faq.q2">¿Dónde se guarda mi clave? ¿Es seguro?</summary>
-              <p data-i18n-html="faq.a2">
-                En el llavero (Keychain) del iPhone, a través de Scriptable. Nunca está en el código ni sale de tu
-                iPhone salvo hacia Garmin. Si caduca o quieres revocarla, bórrala en Garmin Connect y pon una nueva
-                desde <em>Cambiar clave</em>.
-              </p>
-            </details>
-            <details class="tile">
-              <summary data-i18n="faq.q3">¿Cada cuánto se refrescan los datos?</summary>
-              <p data-i18n-html="faq.a3">
-                El widget pide refrescarse cada 15 minutos, pero iOS decide el momento real. Garmin solo tiene datos
-                nuevos cuando el reloj sincroniza con la app Garmin Connect, y la hora de arriba a la derecha del widget
-                es la de esa sincronización.
-              </p>
-            </details>
-            <details class="tile">
-              <summary data-i18n="faq.q4">¿Por qué falta Training Readiness?</summary>
-              <p data-i18n-html="faq.a4">
-                La Personal API todavía no ofrece Training Readiness, Training Status ni Endurance Score. Si Garmin los
-                añade, se incorporarán al widget.
-              </p>
-            </details>
-            <details class="tile">
-              <summary data-i18n="faq.q5">¿Cómo consigo la última versión? ¿Funciona en Android?</summary>
-              <p data-i18n-html="faq.a5">
-                Abre Garmin Health en Scriptable → <em>Buscar actualización</em>. En Android no funciona: Scriptable es
-                solo para iOS y iPadOS.
-              </p>
-            </details>
+      <section id="help" aria-labelledby="help-heading">
+        <div class="wrap">
+          <div class="head"><h2 id="help-heading" data-i18n="help.title">Ayuda</h2></div>
+          <div class="help">
+            <div class="trouble" id="trouble">
+              <h3 data-i18n="trouble.title">Solución de problemas</h3>
+              <div class="table-wrap trouble-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="trouble.symptom">Síntoma</th>
+                      <th scope="col" data-i18n="trouble.fix">Solución</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-i18n-html="trouble.r0s">El widget está vacío o te pide elegir un script</td>
+                      <td data-i18n-html="trouble.r0">
+                        Falta elegir el script. Mantén pulsado el widget → <kbd>Editar widget</kbd> → en
+                        <strong>Script</strong> elige <strong>Garmin Health</strong>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td data-i18n-html="trouble.r6s">El instalador da un error o no aparece «Instalado ✅»</td>
+                      <td data-i18n-html="trouble.r6">
+                        Vuelve a copiarlo con el botón <strong>Copiar instalador</strong> (a mano es fácil dejarse un
+                        trozo), comprueba que tienes conexión y ejecútalo otra vez.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td data-i18n-html="trouble.r5s">El widget dice «Abre el script…»</td>
+                      <td data-i18n-html="trouble.r5">
+                        No hay clave guardada. Ejecuta Garmin Health en Scriptable y pégala.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td data-i18n-html="trouble.r3s">
+                        Una hora antigua arriba a la derecha, o <em>Sin sincronizar hoy</em>
+                      </td>
+                      <td data-i18n-html="trouble.r3">
+                        El reloj no ha sincronizado hoy. Abre la app Garmin Connect para forzar la sincronización.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td data-i18n-html="trouble.r4s">Valores con <code>—</code></td>
+                      <td data-i18n-html="trouble.r4">
+                        Todavía no hay datos de hoy (por ejemplo, HRV y sueño necesitan que duermas con el reloj).
+                      </td>
+                    </tr>
+                    <tr>
+                      <td data-i18n-html="trouble.r1s">
+                        La clave no funciona (el widget muestra <code>HTTP 401</code>)
+                      </td>
+                      <td data-i18n-html="trouble.r1">
+                        La clave ha caducado o se ha borrado. Crea una nueva y usa <em>Cambiar clave</em>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td data-i18n-html="trouble.r2s">Sale ⚠︎ junto a la hora, o un error <code>HTTP 5xx</code></td>
+                      <td data-i18n-html="trouble.r2">
+                        Fallo temporal de Garmin (su servidor de tokens a veces tarda). El widget reintenta y, mientras
+                        tanto, muestra los últimos datos guardados con ⚠︎ y la hora en ámbar.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td data-i18n-html="trouble.r7s">No puedo entrar en Garmin Connect en la web</td>
+                      <td data-i18n-html="trouble.r7">
+                        Usa la misma cuenta y la misma forma de entrar que en la app. Si no recuerdas la contraseña,
+                        restablécela desde esa misma pantalla, o crea la clave en el ordenador.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="faq" id="faq">
+              <h3 data-i18n="faq.title">Preguntas frecuentes</h3>
+              <dl class="qa">
+                <div>
+                  <dt data-i18n="faq.q1">¿Cuesta algo o hace falta cuenta de desarrollador?</dt>
+                  <dd data-i18n-html="faq.a1">
+                    No. Scriptable y la Personal API de Garmin son gratis, y no necesitas cuenta de desarrollador de
+                    Apple ni volver a firmar nada cada 7 días.
+                  </dd>
+                </div>
+                <div>
+                  <dt data-i18n="faq.q2">¿Dónde se guarda mi clave? ¿Es seguro?</dt>
+                  <dd data-i18n-html="faq.a2">
+                    En el llavero (Keychain) del iPhone, a través de Scriptable. Nunca está en el código ni sale de tu
+                    iPhone salvo hacia Garmin. Si caduca o quieres revocarla, bórrala en Garmin Connect y pon una nueva
+                    desde <em>Cambiar clave</em>.
+                  </dd>
+                </div>
+                <div>
+                  <dt data-i18n="faq.q3">¿Cada cuánto se refrescan los datos?</dt>
+                  <dd data-i18n-html="faq.a3">
+                    El widget pide refrescarse cada 15 minutos, pero iOS decide el momento real. Garmin solo tiene datos
+                    nuevos cuando el reloj sincroniza con la app Garmin Connect, y la hora de arriba a la derecha del
+                    widget es la de esa sincronización.
+                  </dd>
+                </div>
+                <div>
+                  <dt data-i18n="faq.q4">¿Por qué falta Training Readiness?</dt>
+                  <dd data-i18n-html="faq.a4">
+                    La Personal API todavía no ofrece Training Readiness, Training Status ni Endurance Score. Si Garmin
+                    los añade, se incorporarán al widget.
+                  </dd>
+                </div>
+                <div>
+                  <dt data-i18n="faq.q5">¿Cómo consigo la última versión? ¿Funciona en Android?</dt>
+                  <dd data-i18n-html="faq.a5">
+                    Abre Garmin Health en Scriptable → <em>Buscar actualización</em>. En Android no funciona: Scriptable
+                    es solo para iOS y iPadOS.
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
       </section>
@@ -1631,7 +1636,6 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
             >Reportar un problema</a
           >
         </p>
-        <p data-i18n-html="footer.update">¿Ya lo tienes? Ábrelo en Scriptable → <em>Buscar actualización</em>.</p>
       </div>
     </footer>
   </body>

@@ -168,6 +168,9 @@
     "handoffD": "Point the camera at the code or type <b>garmin-health-widget.vercel.app</b> in Safari. You can create the key in step 3 on this computer.",
     "handoffQr": "QR code with this site's address"
   },
+  "help": {
+    "title": "Help"
+  },
   "faq": {
     "title": "Frequently asked questions",
     "q1": "Does it cost anything or need a developer account?",
@@ -211,7 +214,6 @@
   },
   "footer": {
     "disclaimer": "Independent open-source project (<a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/LICENSE\">MIT</a>). <strong>Not affiliated with or endorsed by Garmin.</strong> Garmin, Garmin Connect and Body Battery are trademarks of Garmin Ltd. or its subsidiaries.",
-    "issue": "Report an issue",
-    "update": "Already have it? Open it in Scriptable → <em>Check for update</em>."
+    "issue": "Report an issue"
   }
 }

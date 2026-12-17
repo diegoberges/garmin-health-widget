@@ -295,11 +295,13 @@ describe("links to a collapsed section", () => {
     expect(params().open).toBe(true);
   });
 
-  it("keeps troubleshooting always visible, outside the FAQ", async () => {
+  it("keeps troubleshooting and the questions visible, together in the help section", async () => {
     await loadSite({ path: "/es#trouble" });
-    const trouble = document.getElementById("trouble");
-    expect(trouble.tagName).toBe("DIV");
-    expect(trouble.closest("#install")).not.toBeNull();
+    const help = document.getElementById("help");
+    expect(document.getElementById("trouble").closest("#help")).toBe(help);
+    expect(document.getElementById("faq").closest("#help")).toBe(help);
+    expect(help.querySelector("details")).toBeNull();
+    expect(document.querySelector(".nav-help").getAttribute("href")).toBe("#help");
   });
 });
 

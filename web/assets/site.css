@@ -348,8 +348,7 @@ header.nav .lang-switch {
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 20px;
-  margin-block-start: auto;
-  padding-block-start: 12px;
+  padding-block-start: 6px;
 }
 .hero-note {
   color: var(--muted);
@@ -403,6 +402,7 @@ header.nav .lang-switch {
   }
   .hero-main {
     grid-row: 1;
+    justify-content: center;
   }
   .hero-widgets {
     grid-column: 2 / 4;
@@ -1084,16 +1084,25 @@ header.nav .lang-switch {
 .step-body :is(strong, kbd, :not(pre) > code) {
   color: var(--ink);
 }
+/* Wide screens: one step per row, the instructions on the left and what you will see on the right.
+   Explicit rows: the text fills them in order, the figure spans them all, and the last (1fr) row takes the slack,
+   so a tall figure never spreads the text apart. */
 @media (min-width: 960px) {
-  .steps {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  .step-body {
+    grid-template-columns: minmax(0, 60ch) minmax(0, 1fr);
+    grid-template-rows: repeat(7, auto) 1fr;
+    gap: 0 clamp(40px, 5vw, 80px);
     align-items: start;
   }
-  .steps > li {
-    grid-column: span 2;
+  .step-body > * {
+    grid-column: 1;
   }
-  .steps > li:nth-child(n + 4) {
-    grid-column: span 3;
+  .step-body > :not(:first-child, .mock, .code) {
+    margin-block-start: 14px;
+  }
+  .step-body > :is(.mock, .code) {
+    grid-column: 2;
+    grid-row: 1 / -1;
   }
 }
 .steps ul {
@@ -1518,8 +1527,8 @@ footer p {
   .w-cards {
     position: relative;
     display: flex;
-    gap: 16px;
-    align-items: center;
+    gap: 12px;
+    align-items: start;
     justify-self: stretch;
     min-inline-size: 0;
     margin-inline: -20px;
@@ -1583,7 +1592,26 @@ footer p {
   }
 }
 @media (max-width: 420px) {
-  /* No room for the name beside Instalar, Ayuda and EN: the mark alone, the full name still read aloud */
+  /* Short name beside Instalar, Ayuda and EN: "Widget" goes, still read aloud */
+  header.nav nav {
+    gap: 6px;
+  }
+  header.nav .brand {
+    gap: 8px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  header.nav .brand-tail {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 379px) {
+  /* Narrower still: the mark alone, the full name still read aloud */
   header.nav .brand > span {
     position: absolute;
     inline-size: 1px;

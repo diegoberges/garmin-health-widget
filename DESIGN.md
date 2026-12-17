@@ -214,16 +214,18 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
   Then three columns on the ground: Activity, Health and the Lock Screen. Under them, the colour key (the widget's
   own green and amber chips, each with its meaning) and how the charts read, as plain text.
 - **Install:** under the requirements, one privacy note with a cobalt rule on its left (data goes straight from Garmin
-  to the iPhone; the project stores nothing; the key stays in the Keychain). No privacy section of its own. Then the steps on the ground, each under a hairline rule, its number on top in SF Mono and cobalt (no badge): steps 1–3 in a row of three, 4 and 5
-  in a row of two. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, the
+  to the iPhone; the project stores nothing; the key stays in the Keychain). No privacy section of its own. Then the steps on the ground, each under a hairline rule, its number on top in SF Mono and cobalt (no badge), one step per row. From 960px the
+  instructions take the left column (60ch) and the mockup or the installer code the right one, top-aligned, so a long
+  step never leaves a hole beside a short one. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, the
   key page, the script's key alert, the Edit Widget sheet), drawn white. Every step has an anchor (`#step-1`…) and steps
   2 and 3 end with "come back here: step N".
 - **Help:** one section, everything visible: the troubleshooting table, ordered by how often each case happens (empty
   widget first), then the questions as a two-column list of question and answer. On phones the table rows stack.
 - **Footer:** under a hairline, the disclaimer, GitHub and report an issue.
-- **Phones (under 700px):** each widget group is one row you swipe (scroll snap), so install comes up within a
-  few screens. Nav: the brand (its mark alone under 420px, never cut to "Garmin Health"), a cobalt Instalar, Ayuda
-  (to troubleshooting) and EN, all 44px tall.
+- **Hero:** the button follows the lead, and on wide screens the text column is centred against the widgets.
+- **Phones (under 700px):** each widget group is one row you swipe (scroll snap), its cards top-aligned with the
+  edge of the next one showing, so install comes up within a few screens. Nav: the brand ("Garmin Health" under
+  420px, the mark alone under 380px), a cobalt Instalar, Ayuda (to the help) and EN, all 44px tall.
 
 ## Motion
 

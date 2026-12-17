@@ -217,8 +217,7 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
   to the iPhone; the project stores nothing; the key stays in the Keychain). No privacy section of its own. Then the steps on the ground, each under a hairline rule, its number on top in SF Mono and cobalt (no badge): steps 1–3 in a row of three, 4 and 5
   in a row of two. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, the
   key page, the script's key alert, the Edit Widget sheet), drawn white. Every step has an anchor (`#step-1`…) and steps
-  2 and 3 end with "come back here: step N". Then "¿Ya lo ves en tu iPhone?" with three shortcuts (empty widget,
-  parameters, troubleshooting).
+  2 and 3 end with "come back here: step N".
 - **Help:** one section, everything visible: the troubleshooting table, ordered by how often each case happens (empty
   widget first), then the questions as a two-column list of question and answer. On phones the table rows stack.
 - **Footer:** under a hairline, the disclaimer, GitHub and report an issue.

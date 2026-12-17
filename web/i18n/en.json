@@ -148,13 +148,6 @@
     },
     "req": "You need a Garmin watch that syncs with Garmin Connect and an iPhone on iOS 16 or later.",
     "privacy": "Your data goes from Garmin to your iPhone through the <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">official Personal API<span class=\"sr-only\"> (opens in a new tab)</span></a>, without passing through any server. <strong>This project stores nothing</strong>: your key stays in your iPhone's Keychain.",
-    "done": {
-      "t": "Is it on your iPhone?",
-      "d": "iOS decides when it refreshes; the time at the top right is that of Garmin's latest data.",
-      "l1": "Empty widget? <a href=\"#step-5\">Pick the script (step 5)</a>",
-      "l2": "Another view or theme? <a href=\"#params\">Parameters</a>",
-      "l3": "Something else? <a href=\"#trouble\">Troubleshooting</a>"
-    },
     "handoffT": "Open it on your iPhone",
     "handoffD": "Point the camera at the code or type <b>garmin-health-widget.vercel.app</b> in Safari. You can create the key in step 3 on this computer.",
     "handoffQr": "QR code with this site's address"

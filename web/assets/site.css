@@ -1450,30 +1450,6 @@ tbody tr:last-child td {
   border-block-end: 0;
 }
 
-.done {
-  margin-block-start: 48px;
-}
-.done h3 {
-  font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-.done p {
-  margin-block-start: 8px;
-  max-inline-size: 60ch;
-  color: var(--muted);
-}
-.done-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  margin: 12px 0 0;
-  padding: 0;
-  color: var(--muted);
-  font-size: 0.93rem;
-  list-style: none;
-}
-
 /* ---------- Help: what to do when it fails, then the questions, all visible ---------- */
 .help {
   display: grid;

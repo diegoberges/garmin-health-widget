@@ -175,6 +175,18 @@ describe("widget mockups", () => {
     expect(captions).toContain(lang === "es" ? "salud" : "health");
   });
 
+  it("let keyboard and screen-reader users reach the rows you swipe on phones, named by their group", () => {
+    document.documentElement.innerHTML = html;
+    const rows = [...document.querySelectorAll('.w-cards[role="region"]')];
+    expect(rows).toHaveLength(2);
+    for (const row of rows) {
+      expect(row.getAttribute("tabindex")).toBe("0");
+      const heading = document.getElementById(row.getAttribute("aria-labelledby"));
+      expect(heading.className).toBe("w-group");
+      expect(heading.parentElement).toBe(row.parentElement);
+    }
+  });
+
   it("use colour only for status: no metric colours are left in the page", () => {
     expect(html).not.toMatch(/data-c="(steps|kcal|int)"/);
     expect(read("assets/site.css")).not.toMatch(/--(steps|kcal|int):/);

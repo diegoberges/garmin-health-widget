@@ -431,8 +431,9 @@
           </div>
           <div class="widget-grid">
             <div class="w-col">
-              <h3 class="w-group" data-i18n="widgets.gActivity">Actividad (por defecto)</h3>
-              <div class="w-cards">
+              <h3 class="w-group" id="g-activity" data-i18n="widgets.gActivity">Actividad (por defecto)</h3>
+              <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll container must be focusable for keyboard users (Safari does not do it on its own) -->
+              <div class="w-cards" role="region" aria-labelledby="g-activity" tabindex="0">
                 <figure class="w-card">
                   <p class="sr-only" data-i18n="widgets.actMediumLabel">
                     Ejemplo de widget mediano de actividad: 7.643 pasos, el 76 % de 10.000, con los últimos 7 días; 320
@@ -614,8 +615,9 @@
               </div>
             </div>
             <div class="w-col">
-              <h3 class="w-group" data-i18n="widgets.gHealth">Salud</h3>
-              <div class="w-cards">
+              <h3 class="w-group" id="g-health" data-i18n="widgets.gHealth">Salud</h3>
+              <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll container must be focusable for keyboard users (Safari does not do it on its own) -->
+              <div class="w-cards" role="region" aria-labelledby="g-health" tabindex="0">
                 <figure class="w-card">
                   <p class="sr-only" data-i18n="widgets.bbMediumLabel">
                     Ejemplo de widget mediano de Body Battery: 72 %, media; esta noche cargó 54, lo normal para ti; 76

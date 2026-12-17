@@ -1539,6 +1539,11 @@ footer p {
     scroll-padding-inline: 20px;
     scrollbar-width: thin;
   }
+  /* Focusable for the keyboard (arrow keys scroll it); the ring goes inside, as the row touches the screen edges */
+  .w-cards:focus-visible {
+    outline-offset: -3px;
+    border-radius: 24px;
+  }
   .w-cards > * {
     flex: none;
     scroll-snap-align: start;

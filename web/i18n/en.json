@@ -15,7 +15,7 @@
     "title": "Your Garmin, at a glance on your iPhone",
     "lead": "Steps, Body Battery, sleep, HRV and more on your Home Screen and Lock Screen, compared with what is normal for you.",
     "cta": "Install in 5 steps",
-    "note": "Free and open source. Not an app by Garmin."
+    "note": "Free, open source and independent of Garmin."
   },
   "mock": {
     "steps": "Steps",
@@ -81,7 +81,7 @@
   },
   "how": {
     "title": "Your data goes through no one else",
-    "lead": "The widget asks Garmin's official <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API<span class=\"sr-only\"> (opens in a new tab)</span></a> for your data directly from your iPhone. There is no server in between, and your key stays in your iPhone's Keychain.",
+    "lead": "The widget asks Garmin's official <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API<span class=\"sr-only\"> (opens in a new tab)</span></a> for your data directly from your iPhone, with no servers in between. Your key stays in your iPhone's Keychain.",
     "more": "Full list of metrics in the <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/README.en.md#data-available-from-the-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (opens in a new tab)</span></a>.",
     "p1T": "Your watch",
     "p1D": "Syncs with Garmin Connect, as always.",
@@ -102,7 +102,7 @@
       "d": "Copy the installer:",
       "view": "View installer code",
       "manual": "Prefer doing it by hand? Copy <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\" target=\"_blank\" rel=\"noopener noreferrer\">the full script<span class=\"sr-only\"> (opens in a new tab)</span></a> into a new script, or save it to <code>iCloud Drive/Scriptable/</code>.",
-      "safe": "It only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>. It asks for no data or permissions. You can delete the installer afterwards.",
+      "safe": "It only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>, without asking for data or permissions. You can delete the installer afterwards.",
       "a1": "Open Scriptable and tap <kbd class=\"k k-plus\"><span>+</span></kbd>.",
       "a2": "Paste the code and tap <kbd class=\"k k-run\"><span>run</span></kbd>.",
       "a3": "When you see <strong>Installed ✅</strong>, come back here and go on to <a href=\"#step-3\">step 3</a>.",

@@ -15,7 +15,7 @@
     "title": "Tu Garmin, de un vistazo en el iPhone",
     "lead": "Pasos, Body Battery, sueño, HRV y más en tu pantalla de inicio y de bloqueo, comparados con lo normal para ti.",
     "cta": "Instalar en 5 pasos",
-    "note": "Gratis y de código abierto. No es una app de Garmin."
+    "note": "Gratis, de código abierto e independiente de Garmin."
   },
   "mock": {
     "steps": "Pasos",
@@ -81,7 +81,7 @@
   },
   "how": {
     "title": "Tus datos no pasan por nadie más",
-    "lead": "El widget pide tus datos a la <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API oficial de Garmin<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a> directamente desde tu iPhone. No hay ningún servidor en medio, y tu clave se queda en el llavero (Keychain) del iPhone.",
+    "lead": "El widget pide tus datos a la <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API oficial de Garmin<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a> directamente desde tu iPhone, sin servidores en medio. Tu clave se queda en el llavero (Keychain) del iPhone.",
     "more": "Lista completa de métricas en el <a href=\"https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>.",
     "p1T": "Tu reloj",
     "p1D": "Sincroniza con Garmin Connect, como siempre.",
@@ -102,7 +102,7 @@
       "d": "Copia el instalador:",
       "view": "Ver código del instalador",
       "manual": "¿Prefieres hacerlo a mano? Copia <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\" target=\"_blank\" rel=\"noopener noreferrer\">el script completo<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a> en un script nuevo, o guárdalo en <code>iCloud Drive/Scriptable/</code>.",
-      "safe": "Solo descarga el widget de este proyecto desde GitHub y lo guarda como <strong>Garmin Health</strong>. No pide datos ni permisos. Después puedes borrar el instalador.",
+      "safe": "Solo descarga el widget de este proyecto desde GitHub y lo guarda como <strong>Garmin Health</strong>, sin pedir datos ni permisos. Después puedes borrar el instalador.",
       "a1": "Abre Scriptable y pulsa <kbd class=\"k k-plus\"><span>+</span></kbd>.",
       "a2": "Pega el código y pulsa <kbd class=\"k k-run\"><span>ejecutar</span></kbd>.",
       "a3": "Cuando veas <strong>Instalado ✅</strong>, vuelve aquí y sigue en el <a href=\"#step-3\">paso 3</a>.",

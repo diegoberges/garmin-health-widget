@@ -39,16 +39,16 @@ colors:
 typography:
   display:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.75rem, 4.6vw + 1rem, 5rem)"
-    fontWeight: 800
-    lineHeight: 0.98
-    letterSpacing: "-0.045em"
-  headline:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.1rem, 2.6vw + 1.2rem, 3.4rem)"
+    fontSize: "clamp(2.4rem, 2.6vw + 1.3rem, 3.6rem)"
     fontWeight: 800
     lineHeight: 1.02
-    letterSpacing: "-0.04em"
+    letterSpacing: "-0.035em"
+  headline:
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(1.9rem, 1.2vw + 1.4rem, 2.5rem)"
+    fontWeight: 800
+    lineHeight: 1.08
+    letterSpacing: "-0.03em"
   title:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.3rem"
@@ -150,7 +150,7 @@ themselves (in the hero their bars rise and their lines draw; light and dark sid
 **Key Characteristics:**
 - A light grey ground; widgets keep the iOS radius of 22px and the step mockups are white with the same radius. Text
   sections are not cards: rules separate them.
-- One accent, **cobalt**, for actions, the headline's emphasis, step markers and the highlighted row of the screen mockups, and, in the widget,
+- One accent, **cobalt**, for actions, step markers and the highlighted row of the screen mockups, and, in the widget,
   the bars of the days that met the goal. It is the only colour that is not status.
 - Otherwise colour means status: green in range, amber worth a look.
 - The system font (SF Pro on Apple devices), heavy and tightly tracked in headings: the iOS look, no web font.
@@ -159,7 +159,7 @@ themselves (in the hero their bars rise and their lines draw; light and dark sid
 ## Colors
 
 ### Accent
-- **Cobalt** (`accent`): primary button, copy button, the emphasised words of the headline, step markers, the
+- **Cobalt** (`accent`): primary button, copy button, step markers, the
   brand mark. **Cobalt Deep** on hover; **Cobalt Soft** behind step numbers. Text on cobalt is white.
 
 ### Status
@@ -205,8 +205,8 @@ direction; the colour says whether it matters.
 The system font stack, so the page reads like iOS: SF Pro Display on Apple devices, Segoe UI or Roboto elsewhere. No web
 font is downloaded. Figures inside the widget mockups use SF Mono, as the script does.
 
-- **Display** (h1): 800, line-height 0.98, tracking −0.045em; its key words in cobalt (`<em>`).
-- **Headline** (h2): 800, tracking −0.04em. No eyebrow labels above headings: the heading carries the section.
+- **Display** (h1): 800, up to 3.6rem, line-height 1.02, tracking −0.035em, all in ink: the widgets beside it are the loudest thing.
+- **Headline** (h2): 800, up to 2.5rem, tracking −0.03em. No eyebrow labels above headings: the heading carries the section.
 - **Title** (h3): 700. **Lead**: 1.15rem, muted, at most 52ch. **Body**: 1rem / 1.55.
 
 ## Layout

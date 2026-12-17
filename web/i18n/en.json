@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "Garmin Health Widget: your Garmin data in iPhone widgets",
-    "description": "Free iPhone Home Screen and Lock Screen widgets with your Garmin data: steps, calories, intensity, Body Battery, sleep, HRV and resting heart rate, compared with what is normal for you. No developer account, no server, set up in 5 minutes.",
-    "ogDescription": "Your Garmin data in iPhone widgets. Free, no server, set up in 5 minutes."
+    "description": "Free iPhone Home Screen and Lock Screen widgets with your Garmin data (steps, calories, intensity, Body Battery, sleep, HRV and resting heart rate), compared with what is normal for you. They use Garmin's official Personal API, with no server in between.",
+    "ogDescription": "Your Garmin data in iPhone widgets, through Garmin's official Personal API. Free and open source."
   },
   "nav": {
     "label": "Main",
@@ -12,7 +12,7 @@
     "langOther": "Español"
   },
   "hero": {
-    "title": "Your Garmin, <em>at a glance</em> on your iPhone",
+    "title": "Your Garmin, at a glance on your iPhone",
     "lead": "Steps, Body Battery, sleep, HRV and more on your Home Screen and Lock Screen, compared with what is normal for you.",
     "cta": "Install in 5 steps",
     "note": "Free and open source. Not an app by Garmin."
@@ -47,12 +47,12 @@
   },
   "widgets": {
     "title": "How it looks on your iPhone",
-    "lead": "Six sizes in one script. By default it follows your iPhone's light or dark mode; preview both themes here.",
+    "lead": "Six sizes from one script. They follow your iPhone's light or dark mode.",
     "themeLabel": "Widget mockup theme",
     "themeBlack": "Black",
     "themeWhite": "White",
-    "legend": "What is normal for you comes from your last 4 weeks (for HRV, from Garmin’s own range) and is shaded on the charts; the dot is today. In the bars, the days that met the goal are blue; intensity counts by week, Monday to today, as in Garmin.",
-    "views": "With no setting, the widget shows your activity; with one, your health or a single metric (<a href=\"#params\">step 5</a>).",
+    "legend": "The shaded band is what is normal for you, taken from your last 4 weeks (for HRV, Garmin's own range). The dot is today. Blue bars are the days that met the goal. Intensity counts by week, Monday to today, as in Garmin.",
+    "views": "With no parameter they show your activity. With one, your health or a single metric (<a href=\"#params\">step 5</a>).",
     "gActivity": "Activity (default)",
     "gHealth": "Health",
     "gLock": "Lock Screen",
@@ -64,7 +64,7 @@
     "cMetrics": "Medium · <code>metrics</code>",
     "cRest": "Small · <code>resting</code>",
     "cHrv": "Small · <code>hrv</code>",
-    "cLock": "Top, the activity and <code>health</code> rectangulars; below, the <code>min</code> one and the circulars",
+    "cLock": "Activity, <code>health</code> and <code>min</code> rectangulars, and the circulars",
     "actMediumLabel": "Example medium activity widget: 7,643 steps, 76% of 10,000, with the last 7 days; 320 of 500 active calories; 190 of 500 intensity minutes this week, 27 today",
     "actLargeLabel": "Example large activity widget: 7,643 steps, 76% of 10,000, with the last 14 days and in blue the 5 that met the goal; 320 of 500 active calories; 190 of 500 intensity minutes this week",
     "stepsSmallLabel": "Example small steps widget: 7,643, 76% of 10,000, with the last 7 days",
@@ -73,22 +73,22 @@
     "metricsLabel": "Example medium metrics widget: resting 49 bpm, low, in green; HRV 58 ms, respiration 14.0 br/min and SpO2 96%, normal; stress 45, high, in amber; each with its last 7 days",
     "restSmallLabel": "Example small resting heart rate widget: 49 bpm, low against your normal range of 50 to 56 (good, in green), with the last 14 days",
     "hrvSmallLabel": "Example small HRV widget: 58 ms, normal (your range, 52 to 64), with the last 14 days over your normal range",
-    "lockLabel": "Example Lock Screen: inline, 7,643 steps, 320 kcal and 27 min. Activity rectangular: three rings, outer to inner steps 7,643, kcal 320 and floors 6, with their legend. With health: on their normal range, sleep 84, HRV 58 and resting 49, low. Below, with min: kcal 320, 27 active minutes today and steps 7,643; and the activity and health circulars",
+    "lockLabel": "Example Lock Screen: rings for steps, calories and floors; for sleep, HRV and resting heart rate; and for calories, minutes and steps, as rectangulars with their legend and as circulars",
     "goodT": "Green",
-    "goodD": "Within your normal range, or outside it on the good side: a low resting heart rate, higher HRV, good sleep.",
+    "goodD": "Within your normal range, or outside it on the good side, such as a lower resting heart rate.",
     "badT": "Amber",
-    "badD": "Outside it on the bad side: high stress, little sleep, low HRV. The arrow tells you which way."
+    "badD": "Outside it on the bad side, such as high stress or low HRV. The arrow tells you which way."
   },
   "how": {
     "title": "Your data goes through no one else",
-    "lead": "The widget calls Garmin's official <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API<span class=\"sr-only\"> (opens in a new tab)</span></a> directly from your iPhone: no server in between, and your key stays only in your Keychain.",
+    "lead": "The widget asks Garmin's official <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API<span class=\"sr-only\"> (opens in a new tab)</span></a> for your data directly from your iPhone. There is no server in between, and your key stays in your iPhone's Keychain.",
     "more": "Full list of metrics in the <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/README.en.md#data-available-from-the-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (opens in a new tab)</span></a>.",
     "p1T": "Your watch",
     "p1D": "Syncs with Garmin Connect, as always.",
     "p2T": "Garmin Connect",
     "p2D": "Hands your data over through its official Personal API.",
     "p3T": "Your iPhone",
-    "p3D": "Scriptable asks for it with your key, kept in the Keychain."
+    "p3D": "Scriptable asks for it with your key and draws it in the widget."
   },
   "install": {
     "title": "Install it in 5 steps",
@@ -102,7 +102,7 @@
       "d": "Copy the installer:",
       "view": "View installer code",
       "manual": "Prefer doing it by hand? Copy <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\" target=\"_blank\" rel=\"noopener noreferrer\">the full script<span class=\"sr-only\"> (opens in a new tab)</span></a> into a new script, or save it to <code>iCloud Drive/Scriptable/</code>.",
-      "safe": "It only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>: it asks for no data or permissions. You can delete the installer afterwards.",
+      "safe": "It only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>. It asks for no data or permissions. You can delete the installer afterwards.",
       "a1": "Open Scriptable and tap <kbd class=\"k k-plus\"><span>+</span></kbd>.",
       "a2": "Paste the code and tap <kbd class=\"k k-run\"><span>run</span></kbd>.",
       "a3": "When you see <strong>Installed ✅</strong>, come back here and go on to <a href=\"#step-3\">step 3</a>.",
@@ -110,9 +110,9 @@
     },
     "s3": {
       "t": "Create your Garmin key (Personal API Key)",
-      "d": "Open <a href=\"https://connect.garmin.com/app/settings/personalApiToken\" target=\"_blank\" rel=\"noopener noreferrer\">Garmin Connect → Settings → Personal API Key<span class=\"sr-only\"> (opens in a new tab)</span></a> in Safari on your iPhone or in a browser on your computer. Accept the terms, choose an expiration (<strong>1 year</strong> recommended) and tap <kbd>Create</kbd>. <strong>Copy it right away: it is shown only once.</strong>",
+      "d": "Open <a href=\"https://connect.garmin.com/app/settings/personalApiToken\" target=\"_blank\" rel=\"noopener noreferrer\">Garmin Connect → Settings → Personal API Key<span class=\"sr-only\"> (opens in a new tab)</span></a> in Safari on your iPhone or in a browser on your computer. Accept the terms, choose an expiration (<strong>1 year</strong> recommended) and tap <kbd>Create</kbd>. <strong>Copy it right away, because it is shown only once.</strong>",
       "what": "The key works like a password that lets the widget read your Garmin data. You can delete it in Garmin Connect at any time.",
-      "warn": "If you create it on your computer, send it to your iPhone by AirDrop, Notes or the Passwords app. Lost it? You create another one in a minute.",
+      "warn": "If you create it on your computer, send it to your iPhone by AirDrop, Notes or the Passwords app. If you lose it, create another one.",
       "mTitle": "Personal API Key",
       "mExpiry": "Expiration",
       "mYear": "1 year",
@@ -125,7 +125,7 @@
     },
     "s4": {
       "t": "Add your key",
-      "d": "Open <strong>Garmin Health</strong> in Scriptable and tap <kbd class=\"k k-run\"><span>run</span></kbd>. Paste your key (if you created it on your computer, from Notes, AirDrop or Passwords): it is stored in the <strong>iPhone Keychain</strong>, not in the script.",
+      "d": "Open <strong>Garmin Health</strong> in Scriptable and tap <kbd class=\"k k-run\"><span>run</span></kbd>. Paste your key (if you created it on your computer, from Notes, AirDrop or Passwords). It is stored in the <strong>iPhone Keychain</strong>, not in the script.",
       "menu": "The menu lets you preview each size, see all the data it receives, change the key or check for updates.",
       "mTitle": "Garmin key",
       "mMsg": "Paste your Personal API Key. It is stored in the iPhone Keychain.",
@@ -134,19 +134,19 @@
     },
     "s5": {
       "t": "Add the widget",
-      "lead": "Don't skip the last point: if you don't choose the script, the widget stays empty. Still empty? <a href=\"#trouble\">Troubleshooting</a>.",
+      "lead": "Don't skip the last point. If you don't choose the script, the widget stays empty. Still empty? <a href=\"#trouble\">Troubleshooting</a>.",
       "home": "<strong>Home Screen:</strong> touch and hold an empty area → <kbd>Edit</kbd> → <kbd>Add Widget</kbd> (or <kbd>+</kbd> on iOS 16–17) → Scriptable → pick a size.",
       "lock": "<strong>Lock Screen:</strong> touch and hold the Lock Screen → <kbd>Customize</kbd> → <kbd>Lock Screen</kbd> → tap the widget area → Scriptable.",
       "pick": "Then tap the widget in edit mode (or touch and hold the widget → <kbd>Edit Widget</kbd>) and under <strong>Script</strong> choose <strong>Garmin Health</strong>.",
       "paramTitle": "Optional: choose the view, the calorie goal or the theme",
-      "paramIntro": "In the widget's <strong>Parameter</strong> field you can combine several values separated by commas, for example <code>health, theme=white</code>:",
+      "paramIntro": "In the widget's <strong>Parameter</strong> field you can combine several values separated by commas, for example <code>health, theme=white</code>.",
       "paramCol": "Parameter",
       "paramDesc": "What it changes",
       "pKcal": "Daily active-calorie goal (defaults to 500).",
       "pActCode": "steps, calories, min",
-      "pAct": "Activity view, the default. On the small widget they choose what it shows: steps, active calories or this week's intensity minutes.",
+      "pAct": "Activity view, the default. On the small widget they choose what it shows: steps, active calories or this week's intensity minutes. On the Lock Screen, “min” shows rings for calories, today's minutes and steps.",
       "pHealthCode": "health",
-      "pHealth": "Health view: Body Battery on the small and medium widgets; battery and six metrics on the large; Body Battery and metrics on the Lock Screen.",
+      "pHealth": "Health view: Body Battery on the small and medium widgets, battery and six metrics on the large, and sleep, HRV and resting heart rate on the Lock Screen.",
       "pMetricsCode": "metrics",
       "pMetrics": "Several metrics with their status: five on the medium widget, four on the small.",
       "pOneCode": "resting, hrv, sleep, battery, resp, spo2, stress",
@@ -156,7 +156,7 @@
       "mTitle": "Edit Widget",
       "mPick": "Pick the script"
     },
-    "req": "You need a Garmin watch that syncs with Garmin Connect and an iPhone on iOS 16 or later. Everything else is free and covered in these steps.",
+    "req": "You need a Garmin watch that syncs with Garmin Connect and an iPhone on iOS 16 or later.",
     "done": {
       "t": "Is it on your iPhone?",
       "d": "iOS decides when it refreshes; the time at the top right is that of Garmin's latest data.",
@@ -171,11 +171,11 @@
   "faq": {
     "title": "Frequently asked questions",
     "q1": "Does it cost anything or need a developer account?",
-    "a1": "No. Scriptable and Garmin's Personal API are free, there is no server, and you don't need an Apple developer account or 7-day re-signing.",
+    "a1": "No. Scriptable and Garmin's Personal API are free, and you don't need an Apple developer account or 7-day re-signing.",
     "q2": "Where is my key stored? Is it safe?",
     "a2": "In the iPhone Keychain, through Scriptable. It is never in the code and never leaves your iPhone except to Garmin. If it expires or leaks, delete it in Garmin Connect and add a new one via <em>Change key</em>.",
     "q3": "How often does the data refresh?",
-    "a3": "The widget asks to refresh every 15 minutes, but iOS decides when it actually does. Garmin only has new data when your watch syncs with the Garmin Connect app: the time at the widget's top right is that of the sync.",
+    "a3": "The widget asks to refresh every 15 minutes, but iOS decides when it actually does. Garmin only has new data when your watch syncs with the Garmin Connect app, and the time at the widget's top right is that of the sync.",
     "q4": "Why is Training Readiness missing?",
     "a4": "The Personal API does not yet offer Training Readiness, Training Status or Endurance Score. If Garmin adds them, they will be added to the widget.",
     "q5": "How do I get the latest version? Does it work on Android?",
@@ -187,9 +187,9 @@
     "fix": "Fix",
     "r0s": "The widget is empty or asks you to choose a script",
     "r0": "The script isn't chosen yet. Touch and hold the widget → <kbd>Edit Widget</kbd> → under <strong>Script</strong> choose <strong>Garmin Health</strong>.",
-    "r1s": "Key error (<code>401</code>)",
+    "r1s": "The key doesn't work (the widget shows <code>HTTP 401</code>)",
     "r1": "The key expired or was deleted. Create a new one and use <em>Change key</em>.",
-    "r2s": "Warning ⚠︎ or temporary error (<code>HTTP 5xx</code> / <code>504</code>)",
+    "r2s": "⚠︎ next to the time, or an <code>HTTP 5xx</code> error",
     "r2": "A temporary Garmin failure (its token server is sometimes slow). The widget retries and meanwhile shows the last saved data, with ⚠︎ and the time in amber.",
     "r3s": "An old time at the top right, or <em>Not synced today</em>",
     "r3": "Your watch has not synced today. Open the Garmin Connect app to force a sync.",
@@ -206,7 +206,7 @@
     "label": "Copy installer",
     "aria": "Copy the installer code",
     "ok": "Copied",
-    "fail": "Couldn't copy: touch and hold the selected code and choose Copy",
+    "fail": "Couldn't copy. Touch and hold the selected code and choose Copy",
     "done": "Copied"
   },
   "footer": {

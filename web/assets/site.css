@@ -16,10 +16,6 @@
   --on-accent: #ffffff;
   --good: #1f9d55;
   --bad: #d98a00;
-  --night: #161a22;
-  --night-2: #1f242e;
-  --night-ink: #f3f5f8;
-  --night-muted: #a3abb9;
   --code-bg: #12161d;
   --code-ink: #dfe4ee;
   --selection: rgb(47 91 255 / 0.22);
@@ -54,10 +50,9 @@
   accent-color: var(--accent);
 }
 
-/* The script's "black" theme: every widget when the switch says so, plus the Lock Screen and closing mockups */
+/* The script's "black" theme: every widget when the switch says so, plus the Lock Screen mockup */
 [data-widget-theme="black"] .widget,
-.lock-card,
-.end .widget {
+.lock-card {
   --w-bg: linear-gradient(#1c212b, #161a22);
   --w-edge: rgb(255 255 255 / 0.07);
   --w-ink: #f3f5f8;
@@ -356,10 +351,7 @@ header.nav .lang-switch {
   display: flex;
   flex-direction: column;
   gap: 22px;
-  padding: clamp(28px, 4vw, 52px);
-  transition:
-    background-color 0.4s,
-    color 0.4s;
+  padding-block: clamp(12px, 3vw, 40px);
 }
 .hero-main .lead {
   max-inline-size: 30ch;
@@ -374,37 +366,9 @@ header.nav .lang-switch {
   margin-block-start: auto;
   padding-block-start: 12px;
 }
-.trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.trust li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px 6px 8px;
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-.trust svg {
-  inline-size: 16px;
-  block-size: 16px;
-  padding: 3px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #ffffff;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.hero-note {
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 .hero-widgets {
   display: grid;
@@ -417,13 +381,8 @@ header.nav .lang-switch {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 12px 20px;
-  padding: 12px 12px 12px 22px;
-  border-radius: 20px;
-  color: var(--muted);
-  font-size: 0.95rem;
-  font-weight: 600;
+  margin-block-start: 16px;
 }
 .theme-nav {
   display: inline-flex;
@@ -502,7 +461,7 @@ header.nav .lang-switch {
   gap: 22px;
   justify-items: center;
   min-inline-size: 0;
-  padding: 26px 20px 30px;
+  padding-block: 8px;
 }
 .w-group {
   justify-self: stretch;
@@ -527,52 +486,50 @@ header.nav .lang-switch {
   display: flex;
   gap: 22px;
 }
-.w-lock {
-  background: var(--tile-2);
-}
 .w-side {
   display: grid;
   gap: var(--gap);
   align-content: start;
 }
-.tone {
+/* The colour key and how the charts read, under the gallery, on the ground */
+.legend {
+  display: grid;
+  gap: 14px;
+  max-inline-size: 72ch;
+  margin-block-start: 28px;
+  color: var(--muted);
+}
+.legend p {
+  max-inline-size: 58ch;
+}
+.key {
   display: grid;
   gap: 8px;
-  padding: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.tone p {
-  color: var(--muted);
-  font-size: 0.98rem;
-}
-.tone-mark {
+.key li {
   display: grid;
-  place-items: center;
-  inline-size: 36px;
-  block-size: 36px;
-  margin-block-end: 8px;
-  border-radius: 10px;
-  background: var(--tone);
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
 }
-.tone-mark svg {
-  inline-size: 20px;
-  block-size: 20px;
+/* The widget's own chip, at text size */
+.key .chip {
+  gap: 6px;
+  color: var(--ink);
+  font-size: 1rem;
 }
-.tone-mark .mark {
-  stroke: #ffffff;
+.key .chip i {
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 4px;
+  translate: 0 2px;
 }
-.tone.good {
-  --tone: var(--good);
-}
-.tone.bad {
-  --tone: var(--bad);
-}
-.legend-tile {
-  margin-block-start: var(--gap);
-  padding-block: 24px;
-}
-.legend {
-  max-inline-size: 65ch;
-  color: var(--muted);
+.key .chip svg {
+  inline-size: 11px;
+  block-size: 11px;
 }
 .legend code,
 .views code {
@@ -1052,27 +1009,35 @@ header.nav .lang-switch {
   font-size: 11px;
 }
 
-/* ---------- Privacy: four facts, each a big cobalt figure on a tile ---------- */
-.facts {
+/* ---------- Privacy: the path your data takes, watch to iPhone, with nothing in between ---------- */
+.path {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: var(--gap);
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: path;
 }
-.facts .tile {
+.path li {
   display: grid;
-  align-content: start;
-  gap: 10px;
-  padding: 30px;
-}
-.facts b {
-  color: var(--accent);
-  font-size: 2.6rem;
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1;
-}
-.facts p {
+  gap: 4px;
+  padding-block-start: 14px;
+  border-block-start: 2px solid var(--ink);
   color: var(--muted);
+}
+.path b {
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+@media (min-width: 760px) {
+  .path {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .path li:not(:last-child) b::after {
+    content: " →";
+    color: var(--muted);
+    font-weight: 400;
+  }
 }
 
 /* ---------- Install ---------- */
@@ -1125,6 +1090,8 @@ header.nav .lang-switch {
   flex-direction: column;
   gap: 14px;
   min-inline-size: 0;
+  padding-block-start: 18px;
+  border-block-start: 1px solid var(--line);
 }
 .steps > li::before {
   content: counter(step);
@@ -1194,7 +1161,7 @@ header.nav .lang-switch {
   max-inline-size: 300px;
   padding: 16px;
   border-radius: 22px;
-  background: var(--tile-2);
+  background: var(--tile);
   color: var(--ink);
   font-size: 0.85rem;
 }
@@ -1519,31 +1486,12 @@ tbody tr:last-child td {
 }
 
 .done {
-  display: grid;
-  gap: 24px 40px;
-  align-items: center;
-  margin-block-start: var(--gap);
-}
-/* The widget's "done" chip, drawn big: a green square with the check cut out */
-.done-check {
-  inline-size: 96px;
-  aspect-ratio: 1;
-}
-.done-check rect {
-  fill: var(--good);
-}
-.done-check path {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 12;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 101 200;
+  margin-block-start: 48px;
 }
 .done h3 {
-  font-size: clamp(2rem, 2vw + 1.2rem, 2.8rem);
+  font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
 }
 .done p {
   margin-block-start: 8px;
@@ -1559,11 +1507,6 @@ tbody tr:last-child td {
   color: var(--muted);
   font-size: 0.93rem;
   list-style: none;
-}
-@media (min-width: 880px) {
-  .done {
-    grid-template-columns: 96px minmax(0, 1fr);
-  }
 }
 
 /* ---------- FAQ ---------- */
@@ -1622,47 +1565,6 @@ tbody tr:last-child td {
   .faq-head {
     position: sticky;
     inset-block-start: 100px;
-  }
-}
-
-/* ---------- Closing call ---------- */
-.end {
-  display: grid;
-  gap: 40px;
-  align-items: center;
-  margin-block-start: var(--section);
-  padding: clamp(36px, 5vw, 64px);
-  border-radius: 36px;
-  background: var(--night);
-  color: var(--night-ink);
-}
-.end h2 {
-  max-inline-size: 16ch;
-}
-.end p {
-  margin-block: 14px 28px;
-  color: var(--night-muted);
-  font-size: 1.1rem;
-}
-.end .end-have {
-  margin-block: 18px 0;
-  font-size: 0.95rem;
-}
-.end-have em {
-  color: var(--night-ink);
-  font-style: normal;
-  font-weight: 700;
-}
-.end-widgets {
-  display: none;
-  gap: 20px;
-}
-@media (min-width: 880px) {
-  .end {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .end-widgets {
-    display: flex;
   }
 }
 
@@ -1789,54 +1691,14 @@ html:not(.i18n-ready) body {
       color 0.4s,
       box-shadow 0.4s;
   }
-  /* Tiles rise into place as they arrive; app.js adds .motion only when it can reveal them */
-  .motion .reveal {
-    transition:
-      opacity 0.7s var(--ease-out),
-      transform 0.7s var(--ease-out);
-    transition-delay: calc(var(--d, 0) * 90ms);
-  }
-  .motion .reveal:not(.in) {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  /* The hero's widgets sit slightly askew, like cards on a table, and square up under the pointer */
-  .hero-widgets > * {
-    transition: transform 0.5s var(--ease-out);
-  }
-  .hero-widgets > :nth-child(odd) {
-    transform: rotate(-1.5deg) translateY(4px);
-  }
-  .hero-widgets > :nth-child(even) {
-    transform: rotate(1.5deg) translateY(-3px);
-  }
-  .hero-widgets:hover > * {
-    transform: none;
-  }
-  /* Inside the widgets, the bars rise and the lines draw once they are in view */
-  :is(.hero-widgets, .reveal.in, .end.in) :is(.d-bar, .d-met, .d-today) {
+  /* In the hero widgets, the bars rise and the lines draw as the page opens */
+  .hero-widgets :is(.d-bar, .d-met, .d-today) {
     transform-box: fill-box;
     transform-origin: 50% 100%;
     animation: rise 0.9s var(--ease-out) 0.15s both;
   }
-  :is(.hero-widgets, .reveal.in, .end.in) :is(.d-line, .d-area) {
+  .hero-widgets :is(.d-line, .d-area) {
     animation: wipe 1.2s var(--ease-out) 0.25s both;
-  }
-  .done[data-draw]:not(.is-drawn) .done-check path {
-    stroke-dashoffset: 101;
-  }
-  .done.is-drawn .done-check path {
-    animation: draw 0.7s var(--ease-out) 0.1s both;
-  }
-}
-@media (prefers-reduced-motion: no-preference) and (max-width: 1179px) {
-  .hero-widgets > :nth-child(n) {
-    transform: none;
-  }
-}
-@keyframes draw {
-  from {
-    stroke-dashoffset: 101;
   }
 }
 @keyframes rise {

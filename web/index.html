@@ -117,7 +117,7 @@
       </svg>
       <section class="hero">
         <div class="wrap hero-grid">
-          <div class="tile hero-main">
+          <div class="hero-main">
             <h1 data-i18n-html="hero.title">Tu Garmin, <em>de un vistazo</em> en el iPhone</h1>
             <p class="lead" data-i18n="hero.lead">
               Pasos, Body Battery, sueño, HRV y más en tu pantalla de inicio y de bloqueo, comparados con lo normal para
@@ -125,19 +125,7 @@
             </p>
             <div class="cta">
               <a class="btn" href="#install" data-i18n="hero.cta">Instalar en 5 pasos</a>
-              <ul class="trust">
-                <li>
-                  <svg aria-hidden="true"><use href="#m-check" /></svg><span data-i18n="hero.trust1">Gratis</span>
-                </li>
-                <li>
-                  <svg aria-hidden="true"><use href="#m-check" /></svg
-                  ><span data-i18n="hero.trust2">No afiliado a Garmin</span>
-                </li>
-                <li>
-                  <svg aria-hidden="true"><use href="#m-check" /></svg
-                  ><span data-i18n="hero.trust3">Sin servidores</span>
-                </li>
-              </ul>
+              <p class="hero-note" data-i18n="hero.note">Gratis y de código abierto. No es una app de Garmin.</p>
             </div>
           </div>
           <div class="hero-widgets" aria-hidden="true">
@@ -389,7 +377,7 @@
 
       <section id="widgets">
         <div class="wrap">
-          <div class="head reveal">
+          <div class="head">
             <div>
               <h2 data-i18n="widgets.title">Así queda en tu iPhone</h2>
             </div>
@@ -404,10 +392,7 @@
                   >paso 5</a
                 >).
               </p>
-              <div class="tile theme">
-                <p data-i18n="widgets.themeHint">
-                  Los widgets siguen el modo claro u oscuro del iPhone; aquí empiezan en el de este dispositivo
-                </p>
+              <div class="theme">
                 <div
                   class="theme-nav"
                   role="group"
@@ -437,7 +422,7 @@
             </div>
           </div>
           <div class="widget-grid">
-            <div class="tile w-col reveal">
+            <div class="w-col">
               <h3 class="w-group" data-i18n="widgets.gActivity">Actividad (por defecto)</h3>
               <div class="w-cards">
                 <figure class="w-card">
@@ -620,7 +605,7 @@
                 </div>
               </div>
             </div>
-            <div class="tile w-col reveal">
+            <div class="w-col">
               <h3 class="w-group" data-i18n="widgets.gHealth">Salud</h3>
               <div class="w-cards">
                 <figure class="w-card">
@@ -834,7 +819,7 @@
               </div>
             </div>
             <div class="w-side">
-              <div class="tile w-col w-lock reveal">
+              <div class="w-col w-lock">
                 <h3 class="w-group" data-i18n="widgets.gLock">Pantalla de bloqueo</h3>
                 <div class="w-cards">
                   <figure class="w-card">
@@ -891,22 +876,22 @@
                             <span
                               ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
                                 <circle cx="6" cy="6" r="5.3" class="on" />
-                                <circle cx="6" cy="6" r="3.4" class="" />
-                                <circle cx="6" cy="6" r="1.5" class="" />
+                                <circle cx="6" cy="6" r="3.4" />
+                                <circle cx="6" cy="6" r="1.5" />
                               </svg><span data-i18n="mock.steps">Pasos</span
                               ><b
                                 ><span data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</span></b
                               ></span
                             ><span
                               ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
-                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="5.3" />
                                 <circle cx="6" cy="6" r="3.4" class="on" />
-                                <circle cx="6" cy="6" r="1.5" class="" />
+                                <circle cx="6" cy="6" r="1.5" />
                               </svg><span>kcal</span><b>320</b></span
                             ><span
                               ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
-                                <circle cx="6" cy="6" r="5.3" class="" />
-                                <circle cx="6" cy="6" r="3.4" class="" />
+                                <circle cx="6" cy="6" r="5.3" />
+                                <circle cx="6" cy="6" r="3.4" />
                                 <circle cx="6" cy="6" r="1.5" class="on" />
                               </svg><span data-i18n="mock.floors">Pisos</span><b>6</b></span
                             >
@@ -955,25 +940,25 @@
                             <span
                               ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
                                 <circle cx="6" cy="6" r="5.3" class="on" />
-                                <circle cx="6" cy="6" r="3.4" class="" />
-                                <circle cx="6" cy="6" r="1.5" class="" />
+                                <circle cx="6" cy="6" r="3.4" />
+                                <circle cx="6" cy="6" r="1.5" />
                               </svg><span data-i18n="mock.sleep">Sueño</span><b>84</b
                               ><i class="ls-st"
                                 ><svg aria-hidden="true"><use href="#m-check" /></svg></i
                               ></span
                             ><span
                               ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
-                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="5.3" />
                                 <circle cx="6" cy="6" r="3.4" class="on" />
-                                <circle cx="6" cy="6" r="1.5" class="" />
+                                <circle cx="6" cy="6" r="1.5" />
                               </svg><span>HRV</span><b>58</b
                               ><i class="ls-st"
                                 ><svg aria-hidden="true"><use href="#m-check" /></svg></i
                               ></span
                             ><span
                               ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
-                                <circle cx="6" cy="6" r="5.3" class="" />
-                                <circle cx="6" cy="6" r="3.4" class="" />
+                                <circle cx="6" cy="6" r="5.3" />
+                                <circle cx="6" cy="6" r="3.4" />
                                 <circle cx="6" cy="6" r="1.5" class="on" />
                               </svg><span data-i18n="mock.rest">Reposo</span><b>49</b
                               ><i class="ls-st"
@@ -1027,19 +1012,19 @@
                             <span
                               ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
                                 <circle cx="6" cy="6" r="5.3" class="on" />
-                                <circle cx="6" cy="6" r="3.4" class="" />
-                                <circle cx="6" cy="6" r="1.5" class="" />
+                                <circle cx="6" cy="6" r="3.4" />
+                                <circle cx="6" cy="6" r="1.5" />
                               </svg><span>kcal</span><b>320</b></span
                             ><span
                               ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
-                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="5.3" />
                                 <circle cx="6" cy="6" r="3.4" class="on" />
-                                <circle cx="6" cy="6" r="1.5" class="" />
+                                <circle cx="6" cy="6" r="1.5" />
                               </svg><span data-i18n="mock.minutes">Minutos</span><b>27</b></span
                             ><span
                               ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
-                                <circle cx="6" cy="6" r="5.3" class="" />
-                                <circle cx="6" cy="6" r="3.4" class="" />
+                                <circle cx="6" cy="6" r="5.3" />
+                                <circle cx="6" cy="6" r="3.4" />
                                 <circle cx="6" cy="6" r="1.5" class="on" />
                               </svg><span data-i18n="mock.steps">Pasos</span
                               ><b
@@ -1137,28 +1122,32 @@
                   </figure>
                 </div>
               </div>
-              <div class="tile tone good reveal">
-                <span class="tone-mark" aria-hidden="true"
-                  ><svg aria-hidden="true"><use href="#m-check" /></svg></span
-                >
-                <h3 data-i18n="widgets.goodT">Verde</h3>
-                <p data-i18n="widgets.goodD">
-                  En tu rango normal, o fuera por el lado bueno: un pulso en reposo bajo, más HRV, buen sueño.
-                </p>
-              </div>
-              <div class="tile tone bad reveal">
-                <span class="tone-mark" aria-hidden="true"
-                  ><svg aria-hidden="true"><use href="#m-up" /></svg></span
-                >
-                <h3 data-i18n="widgets.badT">Ámbar</h3>
-                <p data-i18n="widgets.badD">
-                  Fuera por el lado malo: estrés alto, poco sueño, HRV baja. La flecha dice hacia dónde.
-                </p>
-              </div>
             </div>
           </div>
-          <div class="tile legend-tile reveal">
-            <p class="legend" data-i18n-html="widgets.legend">
+          <div class="legend">
+            <ul class="key">
+              <li>
+                <span class="chip good"
+                  ><i
+                    ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                  ><span data-i18n="widgets.goodT">Verde</span></span
+                >
+                <span data-i18n="widgets.goodD"
+                  >En tu rango normal, o fuera por el lado bueno: un pulso en reposo bajo, más HRV, buen sueño.</span
+                >
+              </li>
+              <li>
+                <span class="chip bad"
+                  ><i
+                    ><svg aria-hidden="true"><use href="#m-up" /></svg></i
+                  ><span data-i18n="widgets.badT">Ámbar</span></span
+                >
+                <span data-i18n="widgets.badD"
+                  >Fuera por el lado malo: estrés alto, poco sueño, HRV baja. La flecha dice hacia dónde.</span
+                >
+              </li>
+            </ul>
+            <p data-i18n-html="widgets.legend">
               Lo normal para ti sale de tus últimas 4 semanas (en la HRV, del rango de Garmin) y va sombreado en las
               gráficas; el punto es hoy. En las barras, en azul los días con el objetivo cumplido; la intensidad se
               cuenta por semana, de lunes a hoy, como en Garmin.
@@ -1169,7 +1158,7 @@
 
       <section id="how">
         <div class="wrap">
-          <div class="head reveal">
+          <div class="head">
             <div>
               <h2 data-i18n="how.title">Tus datos no pasan por nadie más</h2>
             </div>
@@ -1196,30 +1185,26 @@
               </p>
             </div>
           </div>
-          <div class="facts">
-            <div class="tile reveal">
-              <b data-i18n="how.t1N">0</b>
-              <p data-i18n="how.t1D">
-                servidores entre Garmin y tu iPhone: el script corre entero dentro de Scriptable.
-              </p>
-            </div>
-            <div class="tile reveal">
-              <b data-i18n="how.t2N">1</b>
-              <p data-i18n="how.t2D">
-                sitio donde vive tu clave: el llavero (Keychain) del iPhone. Ni en el script ni en ningún servidor.
-              </p>
-            </div>
-            <div class="tile reveal">
-              <b data-i18n="how.t3N">0 €</b>
-              <p data-i18n="how.t3D">de coste: gratis, de código abierto (MIT) y sin cuenta de desarrollador.</p>
-            </div>
-          </div>
+          <ol class="path">
+            <li>
+              <b data-i18n="how.p1T">Tu reloj</b
+              ><span data-i18n="how.p1D">Sincroniza con Garmin Connect, como siempre.</span>
+            </li>
+            <li>
+              <b data-i18n="how.p2T">Garmin Connect</b
+              ><span data-i18n="how.p2D">Entrega tus datos por su Personal API oficial.</span>
+            </li>
+            <li>
+              <b data-i18n="how.p3T">Tu iPhone</b
+              ><span data-i18n="how.p3D">Scriptable los pide con tu clave, guardada en el llavero.</span>
+            </li>
+          </ol>
         </div>
       </section>
 
       <section id="install">
         <div class="wrap">
-          <div class="head reveal">
+          <div class="head">
             <div>
               <h2 data-i18n="install.title">Instálalo en 5 pasos</h2>
             </div>
@@ -1248,7 +1233,7 @@
             </div>
           </div>
           <ol class="steps">
-            <li class="tile reveal" id="step-1">
+            <li id="step-1">
               <h3 data-i18n="install.s1.t">Instala Scriptable</h3>
               <div class="step-body">
                 <p data-i18n-html="install.s1.d">
@@ -1265,7 +1250,7 @@
                 </div>
               </div>
             </li>
-            <li class="tile reveal" id="step-2">
+            <li id="step-2">
               <h3 data-i18n="install.s2.t">Pega el instalador en Scriptable</h3>
               <div class="step-body">
                 <p data-i18n-html="install.s2.d">Copia el instalador:</p>
@@ -1334,7 +1319,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 </p>
               </div>
             </li>
-            <li class="tile reveal" id="step-3">
+            <li id="step-3">
               <h3 data-i18n="install.s3.t">Crea tu clave de Garmin (Personal API Key)</h3>
               <div class="step-body">
                 <p data-i18n="install.s3.what">
@@ -1384,7 +1369,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 </p>
               </div>
             </li>
-            <li class="tile reveal" id="step-4">
+            <li id="step-4">
               <h3 data-i18n="install.s4.t">Pon tu clave</h3>
               <div class="step-body">
                 <p data-i18n-html="install.s4.d">
@@ -1409,7 +1394,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 </p>
               </div>
             </li>
-            <li class="tile reveal" id="step-5">
+            <li id="step-5">
               <h3 data-i18n="install.s5.t">Añade el widget</h3>
               <div class="step-body">
                 <p data-i18n-html="install.s5.lead">
@@ -1504,16 +1489,11 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
               </div>
             </li>
           </ol>
-          <div class="tile done">
-            <svg class="done-check" viewBox="0 0 120 120" aria-hidden="true">
-              <rect width="120" height="120" rx="30" />
-              <path pathLength="100" d="m30 62 20 19 41-44" />
-            </svg>
+          <div class="done">
             <div>
-              <h3 data-i18n="install.done.t">Listo</h3>
+              <h3 data-i18n="install.done.t">¿Ya lo ves en tu iPhone?</h3>
               <p data-i18n-html="install.done.d">
-                Tu widget ya está en el iPhone. iOS decide cuándo lo refresca; la hora de arriba a la derecha es la del
-                último dato de Garmin.
+                iOS decide cuándo lo refresca; la hora de arriba a la derecha es la del último dato de Garmin.
               </p>
               <ul class="done-links">
                 <li data-i18n-html="install.done.l1">¿Widget vacío? <a href="#step-5">Elige el script (paso 5)</a></li>
@@ -1598,7 +1578,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
 
       <section id="faq">
         <div class="wrap faq-grid">
-          <div class="faq-head reveal">
+          <div class="faq-head">
             <h2 id="faq-heading" data-i18n="faq.title">Preguntas frecuentes</h2>
           </div>
           <div class="accordion" role="group" aria-labelledby="faq-heading">
@@ -1642,60 +1622,6 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
           </div>
         </div>
       </section>
-
-      <div class="wrap">
-        <div class="end reveal">
-          <div>
-            <h2 data-i18n="end.title">Tus datos de Garmin, siempre a mano</h2>
-            <p data-i18n="end.lead">Cinco minutos y ya no abres la app para mirar tu HRV o tus pasos.</p>
-            <a class="btn" href="#install" data-i18n="end.cta">Instalar ahora</a>
-            <p class="end-have" data-i18n-html="end.have">
-              ¿Ya lo tienes? Ábrelo en Scriptable → <em>Buscar actualización</em>.
-            </p>
-          </div>
-          <div class="end-widgets" aria-hidden="true">
-            <div class="widget small" aria-hidden="true">
-              <div class="w-head">
-                <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg>HRV<span class="w-time">18:32</span>
-              </div>
-              <b class="big">58<span class="u">ms</span></b>
-              <span class="chip good"
-                ><i
-                  ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                ><span data-i18n="mock.hrvRange">Normal 52–64</span></span
-              >
-              <svg class="chart" viewBox="0 0 144 56" width="132" height="51" aria-hidden="true">
-                <rect class="d-plot" width="144" height="56" rx="5" />
-                <rect class="d-band" y="14.8" width="144" height="26.3" />
-                <polyline
-                  class="d-line"
-                  points="3,29.6 13.4,26.3 23.8,32.9 34.2,28 44.5,23 54.9,31.3 65.3,34.6 75.7,26.3 86.1,24.7 96.5,28 106.8,31.3 117.2,29.6 127.6,26.3 138,31.3"
-                />
-                <circle class="d-dot good" cx="138" cy="31.3" r="3.6" />
-              </svg>
-            </div>
-            <div class="widget small" aria-hidden="true">
-              <div class="w-head">
-                <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg><span data-i18n="mock.steps">Pasos</span
-                ><span class="w-time">18:32</span>
-              </div>
-              <b class="big" data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b>
-              <span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
-              <svg class="chart" viewBox="0 0 144 56" width="132" height="51" aria-hidden="true">
-                <rect class="d-plot" width="144" height="56" rx="5" />
-                <path class="d-goal" d="M3 11.3H141" />
-                <path
-                  class="d-bar"
-                  d="M6.2 11.8h13.4v41.3h-13.4zM25.9 29.7h13.4v23.3h-13.4zM65.3 16.3h13.4v36.7h-13.4zM85 13h13.4v40h-13.4z"
-                />
-                <path class="d-met" d="M45.6 10.5h13.4v42.5h-13.4zM104.7 7.6h13.4v45.4h-13.4z" />
-                <rect class="d-slot" x="124.9" y="11.9" width="12.4" height="40.4" />
-                <rect class="d-today" x="124.4" y="21.2" width="13.4" height="31.8" />
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
     </main>
 
     <footer>
@@ -1713,6 +1639,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
             >Reportar un problema</a
           >
         </p>
+        <p data-i18n-html="footer.update">¿Ya lo tienes? Ábrelo en Scriptable → <em>Buscar actualización</em>.</p>
       </div>
     </footer>
   </body>

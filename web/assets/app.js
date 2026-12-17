@@ -1,4 +1,4 @@
-// Garmin Health Widget website: i18n, mockup theme, reveal on scroll and copy button. One HTML, one script, texts in /i18n/<lang>.json.
+// Garmin Health Widget website: i18n, mockup theme and copy button. One HTML, one script, texts in /i18n/<lang>.json.
 const LANGS = ["es", "en"];
 let dict = {};
 
@@ -90,47 +90,6 @@ document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href^="#"]');
   if (link) openDetails(link.hash);
 });
-
-// ---------- Motion: tiles rise into place as they arrive ----------
-
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const tiles = [...document.querySelectorAll(".reveal")];
-
-if (tiles.length && "IntersectionObserver" in window && !reduceMotion) {
-  // Without this class every tile stays visible: hiding them is only safe when something will show them again.
-  document.documentElement.classList.add("motion");
-  // Neighbours in a row arrive one after another.
-  for (const group of document.querySelectorAll(".widget-grid, .w-side, .facts, .steps")) {
-    const row = [...group.querySelectorAll(":scope > .reveal")];
-    for (const [i, el] of row.entries()) el.style.setProperty("--d", String(i % 3));
-  }
-  const tileObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("in");
-        tileObserver.unobserve(entry.target);
-      }
-    },
-    { threshold: 0.12 },
-  );
-  for (const el of tiles) tileObserver.observe(el);
-}
-
-const doneBlock = document.querySelector(".done");
-if (doneBlock && "IntersectionObserver" in window && !reduceMotion) {
-  // The check waits undrawn (CSS) so it draws once instead of showing complete first.
-  doneBlock.dataset.draw = "";
-  const doneObserver = new IntersectionObserver(
-    (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      doneObserver.disconnect();
-      doneBlock.classList.add("is-drawn");
-    },
-    { threshold: 0.2 },
-  );
-  doneObserver.observe(doneBlock);
-}
 
 // ---------- Copy button (Invoker Commands with a click fallback) ----------
 

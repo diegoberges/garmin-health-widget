@@ -1,6 +1,6 @@
 ---
 name: Garmin Health Widget
-description: Garmin data on the iPhone's Home and Lock Screen widgets as metric cards; the website is made of widgets (white tiles with the widgets' radius on a light grey ground) and shares one palette with the widget, whose only accent is cobalt and whose colour otherwise means status.
+description: Garmin data on the iPhone's Home and Lock Screen widgets as metric cards; the website sets the widgets on a light grey ground as the only objects on the page and shares one palette with the widget, whose only accent is cobalt and whose colour otherwise means status.
 colors:
   # Website (:root in web/assets/site.css)
   ground: "#eef0f4"
@@ -14,9 +14,6 @@ colors:
   accent-soft: "#e5ebff"
   good: "#1f9d55"
   bad: "#d98a00"
-  night: "#161a22"
-  night-ink: "#f3f5f8"
-  night-muted: "#a3abb9"
   code-bg: "#12161d"
   code-ink: "#dfe4ee"
   selection: "rgb(47 91 255 / 0.22)"
@@ -116,10 +113,6 @@ components:
     backgroundColor: "{colors.tile}"
     rounded: "{rounded.tile}"
     padding: "{spacing.tile-padding}"
-  closing-tile:
-    backgroundColor: "{colors.night}"
-    textColor: "{colors.night-ink}"
-    rounded: "36px"
   step-marker:
     backgroundColor: "{colors.accent-soft}"
     textColor: "{colors.accent}"
@@ -146,22 +139,22 @@ components:
 
 **Creative North Star: "Made of widgets"**
 
-The website is built from the thing it sells. Every block of the page is a tile with the widgets' rounded corners, set
-on the light grey of an iPhone Home Screen: the headline sits in a white tile beside live widget mockups, the install
-steps are tiles, the questions are tiles, the call to action is a dark tile with two dark widgets in it. The page and the
-widget share **one palette**, so a widget seen on a phone looks at home on the page.
+The website is built from the thing it sells. On the light grey of an iPhone Home Screen, the widgets and the
+screens of the install are the only objects with a shape: everything else (headline, privacy, steps, help) is text on
+the ground, separated by rules, never wrapped in a card. The page and the widget share **one palette**, so a widget
+seen on a phone looks at home on the page.
 
-It is simple on purpose: one grey ground, white tiles, one accent, the system font. The visual interest comes from the
-widgets themselves (bars rise, lines draw, light and dark side by side) and from tiles of different sizes, not from
-decoration.
+It is simple on purpose: one grey ground, one accent, the system font. The visual interest comes from the widgets
+themselves (in the hero their bars rise and their lines draw; light and dark side by side), not from decoration.
 
 **Key Characteristics:**
-- A light grey ground with white tiles of radius 28px; widgets keep the iOS radius of 22px.
+- A light grey ground; widgets keep the iOS radius of 22px and the step mockups are white with the same radius. Text
+  sections are not cards: rules separate them.
 - One accent, **cobalt**, for actions, the headline's emphasis, step markers and the highlighted row of the screen mockups, and, in the widget,
   the bars of the days that met the goal. It is the only colour that is not status.
 - Otherwise colour means status: green in range, amber worth a look.
 - The system font (SF Pro on Apple devices), heavy and tightly tracked in headings: the iOS look, no web font.
-- Bento composition: tiles of different sizes in a grid, never a row of equal cards.
+- No template blocks: no stat rows, no check-pill rows, no icon tiles, no closing banner, no scroll reveal.
 
 ## Colors
 
@@ -170,15 +163,14 @@ decoration.
   brand mark. **Cobalt Deep** on hover; **Cobalt Soft** behind step numbers. Text on cobalt is white.
 
 ### Status
-- **Good** (`good`): in range or a good deviation; the "Listo" check, the copied state, the green explanation tile.
-- **Bad** (`bad`): worth a look; the copy-failed state and the amber tile. No warning boxes: the "shown only once"
+- **Good** (`good`): in range or a good deviation; the copied state, the green chip of the colour key.
+- **Bad** (`bad`): worth a look; the copy-failed state and the amber chip of the colour key. No warning boxes: the "shown only once"
   line of step 3 is a bold instruction with a reassuring follow-up, not an alarm.
 
 ### Neutral
-- **Ground** and **Tile**; **Tile 2** for the Lock Screen group, which is set apart.
+- **Ground**; **Tile** for the step mockups and the troubleshooting table.
 - **Ink** and **Muted**: text; muted for leads, captions and nav links at rest.
-- **Line**: table rules.
-- **Night**: the closing tile, the installer, and the hero tiles while the mockups are switched to black.
+- **Line**: table rules and the rule above each step.
 
 ### Widget palettes (contract with `scriptable/Garmin Health.js`)
 `THEMES` in the script defines `bg` (two gradient stops), `ink`, `muted` (ink alpha), `good`, `bad`, `glyph` (the mark
@@ -219,48 +211,41 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 
 ## Layout
 
-- Container 1320px with a fluid gutter; tiles 20px apart; sections start `clamp(72px, 9vw, 120px)` apart.
+- Container 1320px with a fluid gutter; blocks 20px apart; sections start `clamp(72px, 9vw, 120px)` apart.
 - **Widget mockups** are iPhone 15 Pro size, the size the script is laid out for: small 158px, medium 338 × 158, large
   338 × 354, with 22px between widgets as on the Home Screen. Under 386px they shrink as a whole with `zoom`.
-- **Hero:** the headline tile (button and three check chips: free, not affiliated, no servers) on the left, a 2 × 3 grid
+- **Hero:** the headline on the ground (button and one plain line: free and open source, not an app by Garmin) on the left, a 2 × 3 grid
   of live widgets on the right, in the switch's theme. Under 1180px the widgets go below the headline; on phones three of
   them stay.
 - **Section heads:** h2 on the left, lead on the right, both from the top.
 - **Widgets:** the head carries the mockup theme switch (Blanco / Negro), which changes the widgets only and starts in
   the visitor's light or dark mode, as iOS does.
-  Then three columns: Activity, Health, and a
-  side column with the Lock Screen tile over the green and amber tiles. A full-width legend tile closes it.
-- **Privacy:** three fact tiles in a row, each a big cobalt figure that the line under it completes: 0 servers, 1 place
-  for the key, 0 € to pay.
-- **Install:** the steps as a grid of tiles, number on top: steps 1–3 in a row of three, 4 and 5 in a row of two
-  wider tiles, each as tall as its content. Every step carries a small brandless mockup of the screen it sends you to
-  (the App Store listing, the key page, the script's key alert, the Edit Widget sheet), drawn on Tile 2 with white rows.
-  Every step has an anchor (`#step-1`…) and steps 2 and 3 end with "come back here: step N". Then the "Listo" tile,
-  with three shortcuts (empty widget, parameters, troubleshooting), and the troubleshooting tile, always open; on
-  phones its rows stack (symptom over fix).
+  Then three columns on the ground: Activity, Health and the Lock Screen. Under them, the colour key (the widget's
+  own green and amber chips, each with its meaning) and how the charts read, as plain text.
+- **Privacy:** the path the data takes, in three steps under a dark rule: your watch → Garmin Connect → your iPhone.
+- **Install:** the steps on the ground, each under a hairline rule, number on top: steps 1–3 in a row of three, 4 and 5
+  in a row of two. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, the
+  key page, the script's key alert, the Edit Widget sheet), drawn white. Every step has an anchor (`#step-1`…) and steps
+  2 and 3 end with "come back here: step N". Then "¿Ya lo ves en tu iPhone?" with three shortcuts (empty widget,
+  parameters, troubleshooting), and the troubleshooting table, always open; on phones its rows stack.
 - **FAQ:** a sticky heading on the left, the questions as tiles on the right.
-- **Closing tile:** dark, with the call to action, a line for people who already have it, and two dark widgets.
-- **Phones (under 700px):** each widget group is one row you swipe (scroll snap), so trust and install come up within a
+- **Footer:** the disclaimer, GitHub, report an issue, and how to update if you already have it.
+- **Phones (under 700px):** each widget group is one row you swipe (scroll snap), so privacy and install come up within a
   few screens. Nav: the brand (its mark alone under 420px, never cut to "Garmin Health"), a cobalt Instalar, Ayuda
   (to troubleshooting) and EN, all 44px tall.
 
 ## Motion
 
-Everything respects `prefers-reduced-motion`, and nothing is hidden without JavaScript: `app.js` adds `motion` to
-`<html>` only when it can reveal the tiles.
+One authored moment, and it respects `prefers-reduced-motion`: nothing on the page is hidden waiting to appear.
 
-- **Reveal:** tiles with `.reveal` rise 28px and fade in as they enter the viewport (0.7s, ease-out), neighbours in a row
-  90ms apart.
-- **Widgets come alive:** in view, their bars grow from the baseline and their lines and areas wipe in from the left.
-- **Hero tilt:** the hero widgets sit slightly askew (±1.5°) and square up under the pointer; on narrow screens they are
-  straight.
-- **Theme switch:** the mockups and, in black, the hero tiles cross-fade (0.4s).
-- **Done:** the green check draws itself once.
+- **Hero widgets come alive:** as the page opens, their bars grow from the baseline and their lines and areas wipe in
+  from the left. The widgets sit straight, as on an iPhone.
+- **Theme switch:** the mockups cross-fade (0.4s).
 - Buttons darken, lift 1px and nudge their arrow right on hover.
 
 ## Do's and Don'ts
 
-- Do build new blocks as tiles, and vary their size rather than repeating equal cards.
+- Do put new text on the ground, separated by rules; only widgets and screen mockups get a shape.
 - Do keep the widget mockups faithful to the script, and change both together.
-- Don't add a second accent, gradients outside the widget tiles, or shadows and coloured glows on tiles or buttons.
+- Don't add a second accent, gradients outside the widgets, or shadows and coloured glows on tiles or buttons.
 - Don't colour a metric by its kind.

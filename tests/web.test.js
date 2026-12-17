@@ -181,59 +181,6 @@ describe("widget mockups", () => {
   });
 });
 
-describe("reveal on scroll", () => {
-  let observed;
-  const stubObserver = () =>
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor(callback, opts) {
-          if (opts?.threshold === 0.12) observed = { callback, targets: [], observer: this };
-        }
-        observe(el) {
-          if (el.matches(".reveal")) observed.targets.push(el);
-        }
-        unobserve(el) {
-          observed.targets.splice(observed.targets.indexOf(el), 1);
-        }
-        disconnect() {}
-      },
-    );
-  afterEach(() => vi.unstubAllGlobals());
-
-  it("hides the tiles until they arrive, then shows each one once", async () => {
-    stubObserver();
-    await loadSite();
-    expect(document.documentElement.classList.contains("motion")).toBe(true);
-    const tiles = [...document.querySelectorAll(".reveal")];
-    expect(tiles.length).toBeGreaterThan(10);
-    expect(observed.targets).toEqual(tiles);
-    // Neighbours in a row arrive one after another.
-    const steps = [...document.querySelectorAll(".steps > .reveal")];
-    expect(steps.map((el) => el.style.getPropertyValue("--d"))).toEqual(["0", "1", "2", "0", "1"]);
-
-    observed.callback([
-      { target: tiles[0], isIntersecting: true },
-      { target: tiles[1], isIntersecting: false },
-    ]);
-    expect(tiles[0].classList.contains("in")).toBe(true);
-    expect(tiles[1].classList.contains("in")).toBe(false);
-    expect(observed.targets).not.toContain(tiles[0]);
-  });
-
-  it("leaves every tile visible when the visitor prefers less motion", async () => {
-    stubObserver();
-    const media = vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true });
-    try {
-      await loadSite();
-      expect(document.documentElement.classList.contains("motion")).toBe(false);
-      expect(document.querySelector(".done").hasAttribute("data-draw")).toBe(false);
-    } finally {
-      media.mockRestore();
-    }
-  });
-});
-
 describe("copy button", () => {
   let writeText;
   const button = () => document.querySelector('button[command="--copy"]');
@@ -408,36 +355,6 @@ describe("install external links", () => {
         expect(link.getAttribute("rel")).toBe("noopener noreferrer");
         expect(link.querySelector(".sr-only")?.textContent.trim()).toBeTruthy();
       }
-    }
-  });
-});
-
-describe("done check", () => {
-  it("draws the check once once when entering the viewport", async () => {
-    let doneCb;
-    const RealIO = globalThis.IntersectionObserver;
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor(cb, opts) {
-          if (opts?.threshold === 0.2) doneCb = cb;
-        }
-        observe() {}
-        disconnect() {}
-      },
-    );
-    try {
-      await loadSite({ path: "/es" });
-      const done = document.querySelector(".done");
-      // The check waits undrawn until it draws, instead of showing complete first.
-      expect(done.hasAttribute("data-draw")).toBe(true);
-      expect(done.classList.contains("is-drawn")).toBe(false);
-      doneCb([{ isIntersecting: false }]);
-      expect(done.classList.contains("is-drawn")).toBe(false);
-      doneCb([{ isIntersecting: true }]);
-      expect(done.classList.contains("is-drawn")).toBe(true);
-    } finally {
-      vi.stubGlobal("IntersectionObserver", RealIO);
     }
   });
 });

@@ -15,9 +15,7 @@
     "title": "Tu Garmin, <em>de un vistazo</em> en el iPhone",
     "lead": "Pasos, Body Battery, sueño, HRV y más en tu pantalla de inicio y de bloqueo, comparados con lo normal para ti.",
     "cta": "Instalar en 5 pasos",
-    "trust1": "Gratis",
-    "trust2": "No afiliado a Garmin",
-    "trust3": "Sin servidores"
+    "note": "Gratis y de código abierto. No es una app de Garmin."
   },
   "mock": {
     "steps": "Pasos",
@@ -76,7 +74,6 @@
     "restSmallLabel": "Ejemplo de widget pequeño de pulso en reposo: 49 lpm, bajo frente a tu rango normal de 50 a 56 (bueno, en verde), con los últimos 14 días",
     "hrvSmallLabel": "Ejemplo de widget pequeño de HRV: 58 ms, normal (tu rango, de 52 a 64), con los últimos 14 días sobre tu rango normal",
     "lockLabel": "Ejemplo de pantalla de bloqueo: en línea, 7.643 pasos, 320 kcal y 27 min. Rectangular de actividad: tres anillos, de fuera a dentro pasos 7.643, kcal 320 y pisos 6, con su leyenda. Con salud: sobre su rango normal, sueño 84, HRV 58 y reposo 49, bajo. Debajo, con min: kcal 320, 27 minutos activos hoy y pasos 7.643; y los circulares de actividad y de salud",
-    "themeHint": "Los widgets siguen el modo claro u oscuro del iPhone; aquí empiezan en el de este dispositivo",
     "goodT": "Verde",
     "goodD": "En tu rango normal, o fuera por el lado bueno: un pulso en reposo bajo, más HRV, buen sueño.",
     "badT": "Ámbar",
@@ -86,12 +83,12 @@
     "title": "Tus datos no pasan por nadie más",
     "lead": "El widget consulta directamente la <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API oficial de Garmin<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a> desde tu iPhone: sin servidor intermedio y con tu clave guardada solo en el llavero (Keychain) del iPhone.",
     "more": "Lista completa de métricas en el <a href=\"https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>.",
-    "t1N": "0",
-    "t1D": "servidores entre Garmin y tu iPhone: el script corre entero dentro de Scriptable.",
-    "t2N": "1",
-    "t2D": "sitio donde vive tu clave: el llavero (Keychain) del iPhone. Ni en el script ni en ningún servidor.",
-    "t3N": "0 €",
-    "t3D": "de coste: gratis, de código abierto (MIT) y sin cuenta de desarrollador."
+    "p1T": "Tu reloj",
+    "p1D": "Sincroniza con Garmin Connect, como siempre.",
+    "p2T": "Garmin Connect",
+    "p2D": "Entrega tus datos por su Personal API oficial.",
+    "p3T": "Tu iPhone",
+    "p3D": "Scriptable los pide con tu clave, guardada en el llavero."
   },
   "install": {
     "title": "Instálalo en 5 pasos",
@@ -161,8 +158,8 @@
     },
     "req": "Necesitas un reloj Garmin que sincronice con Garmin Connect y un iPhone con iOS 16 o superior. Lo demás es gratis y lo instalas en estos pasos.",
     "done": {
-      "t": "Listo",
-      "d": "Tu widget ya está en el iPhone. iOS decide cuándo lo refresca; la hora de arriba a la derecha es la del último dato de Garmin.",
+      "t": "¿Ya lo ves en tu iPhone?",
+      "d": "iOS decide cuándo lo refresca; la hora de arriba a la derecha es la del último dato de Garmin.",
       "l1": "¿Widget vacío? <a href=\"#step-5\">Elige el script (paso 5)</a>",
       "l2": "¿Otra vista u otro tema? <a href=\"#params\">Parámetros</a>",
       "l3": "¿Otra cosa? <a href=\"#trouble\">Solución de problemas</a>"
@@ -205,12 +202,6 @@
     "r7s": "No puedo entrar en Garmin Connect en la web",
     "r7": "Usa la misma cuenta y la misma forma de entrar que en la app. Si no recuerdas la contraseña, restablécela desde esa misma pantalla, o crea la clave en el ordenador."
   },
-  "end": {
-    "title": "Tus datos de Garmin, siempre a mano",
-    "lead": "Cinco minutos y ya no abres la app para mirar tu HRV o tus pasos.",
-    "cta": "Instalar ahora",
-    "have": "¿Ya lo tienes? Ábrelo en Scriptable → <em>Buscar actualización</em>."
-  },
   "copy": {
     "label": "Copiar instalador",
     "aria": "Copiar el código del instalador",
@@ -220,6 +211,7 @@
   },
   "footer": {
     "disclaimer": "Proyecto independiente de código abierto (<a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/LICENSE\">MIT</a>). <strong>No está afiliado ni respaldado por Garmin.</strong> Garmin, Garmin Connect y Body Battery son marcas de Garmin Ltd. o sus filiales.",
-    "issue": "Reportar un problema"
+    "issue": "Reportar un problema",
+    "update": "¿Ya lo tienes? Ábrelo en Scriptable → <em>Buscar actualización</em>."
   }
 }

@@ -148,7 +148,7 @@ The script's menu offers:
    - It asks iOS to refresh every 15 min, though iOS decides when.
    - The time at the top right of each card is the time of the latest data Garmin has, which depends on when your watch syncs.
 4. **Errors:**
-   - If the API fails, it shows the last saved data with **⚠︎**.
+   - If the API fails, it shows the last saved data with **⚠︎**. If Garmin rejects the key (expired or deleted), it does not: it says so and points you to *Change key*.
    - On 5xx errors it retries up to 3 times.
    - If Garmin's token server fails (it sometimes does), it reuses the previous token while it is still valid.
 
@@ -271,7 +271,7 @@ No. Scriptable is iOS and iPadOS only.
 
 | Symptom | Fix |
 |---|---|
-| `Token HTTP 401` | The key expired or was deleted. Create a new one and use *Change key*. |
+| "Your Garmin key has expired…" (*Key expired* on the Lock Screen) | The key expired or was deleted. Create a new one and use *Change key*. |
 | `HTTP 5xx` / `504` | A temporary Garmin error. The widget retries and shows the saved data with ⚠︎. |
 | An old time at the top right, or *Not synced today* | Your watch hasn't synced today. Open the Garmin Connect app. |
 | Values show `—` | No data for today yet. For example, HRV and sleep need you to sleep with the watch. |

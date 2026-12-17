@@ -27,7 +27,7 @@ const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
 const HISTORY_DAYS = 28; // days of daily summaries: the normal range comes from them
 const CHART_DAYS = 14; // days drawn in the charts (and asked for sleep and HRV)
-const VERSION = "3.4.0";
+const VERSION = "3.5.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
@@ -154,6 +154,10 @@ const T = {
     changeKey: "Cambiar clave",
     checkUpdate: "Buscar actualización",
     openToSetKey: "Abre el script en Scriptable para poner tu clave.",
+    keyRejected:
+      "Tu clave de Garmin ha caducado o ya no es válida. Crea otra en Garmin Connect y ponla en Scriptable → Cambiar clave.",
+    keyRejectedShort: "Clave caducada",
+    loadFailed: (e) => `No se pudieron cargar tus datos de Garmin. Se reintenta en ${REFRESH_MINUTES} min. (${e})`,
   },
   en: {
     keyTitle: "Garmin key",
@@ -217,6 +221,10 @@ const T = {
     changeKey: "Change key",
     checkUpdate: "Check for update",
     openToSetKey: "Open the script in Scriptable to add your key.",
+    keyRejected:
+      "Your Garmin key has expired or is no longer valid. Create another in Garmin Connect and add it in Scriptable → Change key.",
+    keyRejectedShort: "Key expired",
+    loadFailed: (e) => `Couldn't load your Garmin data. It retries in ${REFRESH_MINUTES} min. (${e})`,
   },
 }[LANG];
 
@@ -347,6 +355,11 @@ async function newToken() {
     },
     body: "",
   });
+  if (status === 401 || status === 403) {
+    // The key expired, was revoked or was mistyped: retrying or painting the cache would hide it for good.
+    console.warn(`Token HTTP ${status}: ${text.slice(0, 80)}`);
+    throw Object.assign(new Error(T.keyRejected), { keyRejected: true });
+  }
   if (status !== 200) throw new Error(`Token HTTP ${status}: ${text.slice(0, 80)}`);
   const token = text.trim();
   Keychain.set(TOKEN_ID, JSON.stringify({ token, exp: jwtExp(token) }));
@@ -494,6 +507,7 @@ async function loadData() {
     fm.writeString(cachePath(), JSON.stringify(data));
     return { data, stale: false, error: null };
   } catch (e) {
+    if (e.keyRejected) return { data: null, stale: true, error: e.message, keyRejected: true };
     if (fm.fileExists(cachePath())) {
       return { data: JSON.parse(fm.readString(cachePath())), stale: true, error: e.message };
     }
@@ -1384,11 +1398,12 @@ function buildLockLegend(d, health, view) {
   return w;
 }
 
-function buildMessage(message) {
+/** A card with a message; the Lock Screen gets `short` when given, as it fits only a few words. */
+function buildMessage(message, short = message) {
   const accessory = (config.widgetFamily || "").startsWith("accessory");
   const w = accessory ? new ListWidget() : newCard();
   addText(w, accessory ? "Garmin ⚠︎" : "Garmin Health", Font.boldSystemFont(13), accessory ? Color.white() : ink());
-  const t = w.addText(message);
+  const t = w.addText(accessory ? short : message);
   t.font = Font.systemFont(11);
   t.textColor = accessory ? new Color("#FFFFFF", 0.7) : ink(0.7);
   return w;
@@ -1453,8 +1468,18 @@ async function updateScript() {
 // ---------- Main ----------
 
 async function preview(family, view = PARAMS.view) {
-  const { data, stale, error } = await loadData();
-  if (!data) return buildMessage(`Error: ${error}`).presentMedium();
+  const { data, stale, error, keyRejected } = await loadData();
+  if (keyRejected) {
+    // Straight to the fix: the same alert offers to change the key.
+    const a = new Alert();
+    a.title = T.keyRejectedShort;
+    a.message = error;
+    a.addAction(T.changeKey);
+    a.addCancelAction(T.close);
+    if ((await a.present()) === 0) await askForKey();
+    return;
+  }
+  if (!data) return buildMessage(T.loadFailed(error)).presentMedium();
   if (error) console.warn(`${T.usingCache}: ${error}`);
   const w = build(family, data, stale, view);
   const present = {
@@ -1509,8 +1534,10 @@ async function runInWidget() {
   if (!Keychain.contains(KEY_ID)) {
     widget = buildMessage(T.openToSetKey);
   } else {
-    const { data, stale, error } = await loadData();
-    widget = data ? build(config.widgetFamily, data, stale) : buildMessage(error);
+    const { data, stale, error, keyRejected } = await loadData();
+    if (data) widget = build(config.widgetFamily, data, stale);
+    else if (keyRejected) widget = buildMessage(error, T.keyRejectedShort);
+    else widget = buildMessage(T.loadFailed(error));
   }
   widget.refreshAfterDate = new Date(Date.now() + REFRESH_MINUTES * 60 * 1000);
   Script.setWidget(widget);

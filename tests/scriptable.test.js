@@ -398,7 +398,11 @@ describe("token and requests", () => {
       keychain: withKey,
       route: garmin({ personalapitoken: () => ({ status: 401, body: "bad key" }) }),
     });
-    await expect(get("getToken")()).rejects.toThrow("Token HTTP 401: bad key");
+    await expect(get("getToken")()).rejects.toMatchObject({
+      keyRejected: true,
+      message: expect.stringContaining("ha caducado o ya no es válida"),
+    });
+    expect(console.warn).toHaveBeenCalledWith("Token HTTP 401: bad key");
   });
 
   it("forces a new token once when an API call returns 401", async () => {
@@ -452,6 +456,56 @@ describe("cache", () => {
       stale: true,
       error: "/usersummary-service/v2/dailysummaries HTTP 503",
     });
+  });
+
+  it.each([401, 403])("never paints the cache over a rejected key (token HTTP %i)", async (status) => {
+    const { get } = await run({
+      keychain: withKey,
+      files: { [CACHE]: JSON.stringify({ steps: 1234 }) },
+      route: garmin({ personalapitoken: () => ({ status, body: "expired" }) }),
+    });
+    expect(await get("loadData")()).toMatchObject({ data: null, keyRejected: true });
+  });
+
+  it("says the key expired on the widget, in a few words on the Lock Screen", async () => {
+    const rejected = garmin({ personalapitoken: () => ({ status: 401, body: "expired" }) });
+    const files = { [CACHE]: JSON.stringify({ steps: 1234 }) };
+    const home = await run({ keychain: withKey, files, widgetFamily: "medium", route: rejected });
+    expect(home.texts).toContain(
+      "Tu clave de Garmin ha caducado o ya no es válida. Crea otra en Garmin Connect y ponla en Scriptable → Cambiar clave.",
+    );
+    const lock = await run({
+      language: "en",
+      keychain: withKey,
+      files,
+      widgetFamily: "accessoryRectangular",
+      route: rejected,
+    });
+    expect(lock.texts).toEqual(expect.arrayContaining(["Garmin ⚠︎", "Key expired"]));
+  });
+
+  it("offers to change a rejected key from the preview", async () => {
+    const { presented, store } = await run({
+      runsInWidget: false,
+      keychain: withKey,
+      alerts: [0, 0, 0],
+      alertText: "new-key",
+      route: garmin({ personalapitoken: () => ({ status: 401, body: "expired" }) }),
+    });
+    expect(presented[1].title).toBe("Clave caducada");
+    expect(presented[1].actions[0]).toBe("Cambiar clave");
+    expect(store.get(KEY_ID)).toBe("new-key");
+  });
+
+  it("leaves a rejected key alone when the alert is closed", async () => {
+    const { presented, store } = await run({
+      runsInWidget: false,
+      keychain: withKey,
+      alerts: [0, -1],
+      route: garmin({ personalapitoken: () => ({ status: 401, body: "expired" }) }),
+    });
+    expect(presented).toHaveLength(2);
+    expect(store.get(KEY_ID)).toBe("my-key");
   });
 
   it("returns the error when there is nothing cached", async () => {
@@ -509,7 +563,7 @@ describe("widgets", () => {
       route: garmin({ dailysummaries: () => ({ status: 500 }) }),
     });
     expect(texts).toContain("Garmin ⚠︎");
-    expect(texts).toContain("/usersummary-service/v2/dailysummaries HTTP 500");
+    expect(texts.some((t) => t.includes("/usersummary-service/v2/dailysummaries HTTP 500"))).toBe(true);
   });
 
   it.each(families)("builds the %s activity widget", async (widgetFamily) => {
@@ -736,7 +790,9 @@ describe("app menu", () => {
       alerts: [0],
       route: garmin({ dailysummaries: () => ({ status: 500 }) }),
     });
-    expect(texts).toContain("Error: /usersummary-service/v2/dailysummaries HTTP 500");
+    expect(texts).toContain(
+      "No se pudieron cargar tus datos de Garmin. Se reintenta en 15 min. (/usersummary-service/v2/dailysummaries HTTP 500)",
+    );
   });
 
   it("previews stale data with a warning", async () => {
@@ -781,7 +837,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.4.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.5.0)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -789,7 +845,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("3.4.0") }),
+        route: () => ({ status: 200, body: source("3.5.0") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

@@ -178,7 +178,7 @@
     "fix": "Fix",
     "r0s": "The widget is empty or asks you to choose a script",
     "r0": "The script isn't chosen yet. Touch and hold the widget → <kbd>Edit Widget</kbd> → under <strong>Script</strong> choose <strong>Garmin Health</strong>.",
-    "r1s": "The key doesn't work (the widget shows <code>HTTP 401</code>)",
+    "r1s": "The widget says your key has expired (or <em>Key expired</em> on the Lock Screen)",
     "r1": "The key expired or was deleted. Create a new one and use <em>Change key</em>.",
     "r2s": "⚠︎ next to the time, or an <code>HTTP 5xx</code> error",
     "r2": "A temporary Garmin failure (its token server is sometimes slow). The widget retries and meanwhile shows the last saved data, with ⚠︎ and the time in amber.",

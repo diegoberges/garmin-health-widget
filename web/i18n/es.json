@@ -178,7 +178,7 @@
     "fix": "Solución",
     "r0s": "El widget está vacío o te pide elegir un script",
     "r0": "Falta elegir el script. Mantén pulsado el widget → <kbd>Editar widget</kbd> → en <strong>Script</strong> elige <strong>Garmin Health</strong>.",
-    "r1s": "La clave no funciona (el widget muestra <code>HTTP 401</code>)",
+    "r1s": "El widget dice que tu clave ha caducado (o <em>Clave caducada</em> en la pantalla de bloqueo)",
     "r1": "La clave ha caducado o se ha borrado. Crea una nueva y usa <em>Cambiar clave</em>.",
     "r2s": "Sale ⚠︎ junto a la hora, o un error <code>HTTP 5xx</code>",
     "r2": "Fallo temporal de Garmin (su servidor de tokens a veces tarda). El widget reintenta y, mientras tanto, muestra los últimos datos guardados con ⚠︎ y la hora en ámbar.",

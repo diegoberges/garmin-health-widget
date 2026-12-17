@@ -53,6 +53,7 @@
     "themeWhite": "Blanco",
     "legend": "La franja sombreada es lo normal para ti, sacado de tus últimas 4 semanas (en la HRV, el rango que da Garmin). El punto es hoy. Las barras azules son los días con el objetivo cumplido. La intensidad se cuenta por semanas, de lunes a hoy, como en Garmin.",
     "views": "Sin parámetro muestran tu actividad. Con uno, tu salud o una sola métrica (<a href=\"#params\">paso 5</a>).",
+    "more": "Lista completa de métricas en el <a href=\"https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>.",
     "gActivity": "Actividad (por defecto)",
     "gHealth": "Salud",
     "gLock": "Pantalla de bloqueo",
@@ -78,17 +79,6 @@
     "goodD": "Dentro de tu rango normal, o fuera por el lado bueno, como un pulso en reposo más bajo.",
     "badT": "Ámbar",
     "badD": "Fuera por el lado malo, como un estrés alto o una HRV baja. La flecha dice hacia dónde."
-  },
-  "how": {
-    "title": "Tus datos no pasan por nadie más",
-    "lead": "El widget pide tus datos a la <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API oficial de Garmin<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a> directamente desde tu iPhone, sin servidores en medio. Tu clave se queda en el llavero (Keychain) del iPhone.",
-    "more": "Lista completa de métricas en el <a href=\"https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>.",
-    "p1T": "Tu reloj",
-    "p1D": "Sincroniza con Garmin Connect, como siempre.",
-    "p2T": "Garmin Connect",
-    "p2D": "Entrega tus datos por su Personal API oficial.",
-    "p3T": "Tu iPhone",
-    "p3D": "Scriptable los pide con tu clave y los dibuja en el widget."
   },
   "install": {
     "title": "Instálalo en 5 pasos",
@@ -157,6 +147,7 @@
       "mPick": "Elige el script"
     },
     "req": "Necesitas un reloj Garmin que sincronice con Garmin Connect y un iPhone con iOS 16 o superior.",
+    "privacy": "Tus datos van de Garmin a tu iPhone por la <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API oficial<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>, sin pasar por ningún servidor. <strong>Este proyecto no guarda nada</strong>: la clave se queda en el llavero (Keychain) de tu iPhone.",
     "done": {
       "t": "¿Ya lo ves en tu iPhone?",
       "d": "iOS decide cuándo lo refresca; la hora de arriba a la derecha es la del último dato de Garmin.",

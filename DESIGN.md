@@ -131,7 +131,7 @@ components:
 **Creative North Star: "Made of widgets"**
 
 The website is built from the thing it sells. On the light grey of an iPhone Home Screen, the widgets and the
-screens of the install are the only objects with a shape: everything else (headline, privacy, steps, help) is text on
+screens of the install are the only objects with a shape: everything else (headline, steps, help) is text on
 the ground, separated by rules, never wrapped in a card. The page and the widget share **one palette**, so a widget
 seen on a phone looks at home on the page.
 
@@ -213,8 +213,8 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
   the visitor's light or dark mode, as iOS does.
   Then three columns on the ground: Activity, Health and the Lock Screen. Under them, the colour key (the widget's
   own green and amber chips, each with its meaning) and how the charts read, as plain text.
-- **Privacy:** the path the data takes, in three steps under a dark rule: your watch → Garmin Connect → your iPhone.
-- **Install:** the steps on the ground, each under a hairline rule, its number on top in SF Mono and cobalt (no badge): steps 1–3 in a row of three, 4 and 5
+- **Install:** under the requirements, one privacy note with a cobalt rule on its left (data goes straight from Garmin
+  to the iPhone; the project stores nothing; the key stays in the Keychain). No privacy section of its own. Then the steps on the ground, each under a hairline rule, its number on top in SF Mono and cobalt (no badge): steps 1–3 in a row of three, 4 and 5
   in a row of two. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, the
   key page, the script's key alert, the Edit Widget sheet), drawn white. Every step has an anchor (`#step-1`…) and steps
   2 and 3 end with "come back here: step N". Then "¿Ya lo ves en tu iPhone?" with three shortcuts (empty widget,
@@ -222,7 +222,7 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 - **Help:** one section, everything visible: the troubleshooting table, ordered by how often each case happens (empty
   widget first), then the questions as a two-column list of question and answer. On phones the table rows stack.
 - **Footer:** under a hairline, the disclaimer, GitHub and report an issue.
-- **Phones (under 700px):** each widget group is one row you swipe (scroll snap), so privacy and install come up within a
+- **Phones (under 700px):** each widget group is one row you swipe (scroll snap), so install comes up within a
   few screens. Nav: the brand (its mark alone under 420px, never cut to "Garmin Health"), a cobalt Instalar, Ayuda
   (to troubleshooting) and EN, all 44px tall.
 

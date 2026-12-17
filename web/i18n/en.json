@@ -53,6 +53,7 @@
     "themeWhite": "White",
     "legend": "The shaded band is what is normal for you, taken from your last 4 weeks (for HRV, Garmin's own range). The dot is today. Blue bars are the days that met the goal. Intensity counts by week, Monday to today, as in Garmin.",
     "views": "With no parameter they show your activity. With one, your health or a single metric (<a href=\"#params\">step 5</a>).",
+    "more": "Full list of metrics in the <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/README.en.md#data-available-from-the-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (opens in a new tab)</span></a>.",
     "gActivity": "Activity (default)",
     "gHealth": "Health",
     "gLock": "Lock Screen",
@@ -78,17 +79,6 @@
     "goodD": "Within your normal range, or outside it on the good side, such as a lower resting heart rate.",
     "badT": "Amber",
     "badD": "Outside it on the bad side, such as high stress or low HRV. The arrow tells you which way."
-  },
-  "how": {
-    "title": "Your data goes through no one else",
-    "lead": "The widget asks Garmin's official <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API<span class=\"sr-only\"> (opens in a new tab)</span></a> for your data directly from your iPhone, with no servers in between. Your key stays in your iPhone's Keychain.",
-    "more": "Full list of metrics in the <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/README.en.md#data-available-from-the-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (opens in a new tab)</span></a>.",
-    "p1T": "Your watch",
-    "p1D": "Syncs with Garmin Connect, as always.",
-    "p2T": "Garmin Connect",
-    "p2D": "Hands your data over through its official Personal API.",
-    "p3T": "Your iPhone",
-    "p3D": "Scriptable asks for it with your key and draws it in the widget."
   },
   "install": {
     "title": "Install it in 5 steps",
@@ -157,6 +147,7 @@
       "mPick": "Pick the script"
     },
     "req": "You need a Garmin watch that syncs with Garmin Connect and an iPhone on iOS 16 or later.",
+    "privacy": "Your data goes from Garmin to your iPhone through the <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">official Personal API<span class=\"sr-only\"> (opens in a new tab)</span></a>, without passing through any server. <strong>This project stores nothing</strong>: your key stays in your iPhone's Keychain.",
     "done": {
       "t": "Is it on your iPhone?",
       "d": "iOS decides when it refreshes; the time at the top right is that of Garmin's latest data.",

@@ -389,6 +389,15 @@
                 Sin parámetro muestran tu actividad. Con uno, tu salud o una sola métrica (<a href="#params">paso 5</a
                 >).
               </p>
+              <p class="views" data-i18n-html="widgets.more">
+                Lista completa de métricas en el
+                <a
+                  href="https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >README<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+                >.
+              </p>
               <div class="theme">
                 <div
                   class="theme-nav"
@@ -1150,52 +1159,6 @@
         </div>
       </section>
 
-      <section id="how">
-        <div class="wrap">
-          <div class="head">
-            <div>
-              <h2 data-i18n="how.title">Tus datos no pasan por nadie más</h2>
-            </div>
-            <div class="privacy-copy">
-              <p class="lead" data-i18n-html="how.lead">
-                El widget pide tus datos a la
-                <a
-                  href="https://developer.garmin.com/gc-developer-program/personal/personal-api"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Personal API oficial de Garmin<span class="sr-only"> (se abre en una pestaña nueva)</span></a
-                >
-                directamente desde tu iPhone, sin servidores en medio. Tu clave se queda en el llavero (Keychain) del
-                iPhone.
-              </p>
-              <p class="aside" data-i18n-html="how.more">
-                Lista completa de métricas en el
-                <a
-                  href="https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >README<span class="sr-only"> (se abre en una pestaña nueva)</span></a
-                >.
-              </p>
-            </div>
-          </div>
-          <ol class="path">
-            <li>
-              <b data-i18n="how.p1T">Tu reloj</b
-              ><span data-i18n="how.p1D">Sincroniza con Garmin Connect, como siempre.</span>
-            </li>
-            <li>
-              <b data-i18n="how.p2T">Garmin Connect</b
-              ><span data-i18n="how.p2D">Entrega tus datos por su Personal API oficial.</span>
-            </li>
-            <li>
-              <b data-i18n="how.p3T">Tu iPhone</b
-              ><span data-i18n="how.p3D">Scriptable los pide con tu clave y los dibuja en el widget.</span>
-            </li>
-          </ol>
-        </div>
-      </section>
-
       <section id="install">
         <div class="wrap">
           <div class="head">
@@ -1205,6 +1168,16 @@
             <div>
               <p class="lead" data-i18n="install.req">
                 Necesitas un reloj Garmin que sincronice con Garmin Connect y un iPhone con iOS 16 o superior.
+              </p>
+              <p class="privacy" data-i18n-html="install.privacy">
+                Tus datos van de Garmin a tu iPhone por la
+                <a
+                  href="https://developer.garmin.com/gc-developer-program/personal/personal-api"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Personal API oficial<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+                >, sin pasar por ningún servidor. <strong>Este proyecto no guarda nada</strong>: la clave se queda en el
+                llavero (Keychain) de tu iPhone.
               </p>
               <div class="handoff">
                 <img

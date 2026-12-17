@@ -998,35 +998,16 @@ header.nav .lang-switch {
   font-size: 11px;
 }
 
-/* ---------- Privacy: the path your data takes, watch to iPhone, with nothing in between ---------- */
-.path {
-  display: grid;
-  gap: 20px;
+/* ---------- Privacy: one note under the install requirements, no section of its own ---------- */
+.privacy {
+  max-inline-size: 60ch;
   margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: path;
-}
-.path li {
-  display: grid;
-  gap: 4px;
-  padding-block-start: 14px;
-  border-block-start: 2px solid var(--ink);
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--accent);
   color: var(--muted);
 }
-.path b {
+.privacy strong {
   color: var(--ink);
-  font-size: 1.15rem;
-}
-@media (min-width: 760px) {
-  .path {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .path li:not(:last-child) b::after {
-    content: " →";
-    color: var(--muted);
-    font-weight: 400;
-  }
 }
 
 /* ---------- Install ---------- */

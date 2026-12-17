@@ -1119,6 +1119,12 @@ header.nav .lang-switch {
   color: var(--ink);
   font-weight: 600;
 }
+/* An address to type into Safari: one tap selects all of it, and it breaks anywhere on narrow phones */
+code.url {
+  user-select: all;
+  -webkit-user-select: all;
+  overflow-wrap: anywhere;
+}
 
 /* ---------- Mockups of the two screens people get lost in: drawn like the widgets, no brand ---------- */
 .mock {

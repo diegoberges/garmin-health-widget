@@ -1292,25 +1292,31 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   La clave es como una contraseña para que el widget lea tus datos de Garmin. Puedes borrarla en Garmin
                   Connect cuando quieras.
                 </p>
-                <p data-i18n-html="install.s3.d">
-                  Abre
-                  <a
-                    href="https://connect.garmin.com/app/settings/personalApiToken"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Garmin Connect → Configuración → Personal API Key<span class="sr-only">
-                      (se abre en una pestaña nueva)</span
-                    ></a
-                  >
-                  en Safari en el iPhone o en el navegador del ordenador. Acepta las condiciones, elige caducidad (<strong
-                    >1 año</strong
-                  >
-                  recomendado) y pulsa <kbd>Crear</kbd>.
-                  <strong>Cópiala en ese momento, porque solo se muestra una vez.</strong>
-                </p>
-                <p class="aside" data-i18n="install.s3.account">
-                  Entra con la misma cuenta que usas en la app Garmin Connect. Si el enlace abre la app en vez de la
-                  web, crea la clave en el navegador del ordenador.
+                <ol class="substeps">
+                  <li data-i18n-html="install.s3.a1">
+                    Abre
+                    <a
+                      href="https://connect.garmin.com/app/settings/personalApiToken"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Garmin Connect → Configuración → Personal API Key<span class="sr-only">
+                        (se abre en una pestaña nueva)</span
+                      ></a
+                    >
+                    en Safari y entra con la misma cuenta que usas en la app Garmin Connect.
+                  </li>
+                  <li data-i18n-html="install.s3.a2">
+                    Acepta las condiciones, elige caducidad (<strong>1 año</strong> recomendado) y pulsa
+                    <kbd>Crear</kbd>.
+                  </li>
+                  <li data-i18n-html="install.s3.a3">
+                    <strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Si la pierdes, crea
+                    otra.
+                  </li>
+                </ol>
+                <p class="aside" data-i18n-html="install.s3.account">
+                  ¿El enlace abre la app de Garmin Connect? Escribe o pega esta dirección en la barra de Safari:
+                  <code class="url">connect.garmin.com/app/settings/personalApiToken</code>. Así se abre la web.
                 </p>
                 <div class="mock" aria-hidden="true">
                   <p class="mock-title" data-i18n="install.s3.mTitle">Personal API Key</p>
@@ -1327,8 +1333,8 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   </p>
                 </div>
                 <p data-i18n-html="install.s3.warn">
-                  Si la creas en el ordenador, pásala al iPhone por AirDrop, Notas o la app Contraseñas. Si la pierdes,
-                  crea otra.
+                  También puedes crearla en el navegador del ordenador y pasarla al iPhone por AirDrop o con la app
+                  Contraseñas.
                 </p>
                 <p class="next" data-i18n-html="install.s3.next">
                   Con la clave copiada, vuelve aquí y sigue en el <a href="#step-4">paso 4</a>.
@@ -1340,9 +1346,8 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
               <div class="step-body">
                 <p data-i18n-html="install.s4.d">
                   Abre <strong>Garmin Health</strong> en Scriptable y pulsa
-                  <kbd class="k k-run"><span>ejecutar</span></kbd>. Pega la clave (si la creaste en el ordenador, desde
-                  Notas, AirDrop o Contraseñas). Se guarda en el <strong>llavero (Keychain) del iPhone</strong>, no en
-                  el script.
+                  <kbd class="k k-run"><span>ejecutar</span></kbd>. Pega la clave. Se guarda en el
+                  <strong>llavero (Keychain) del iPhone</strong>, no en el script.
                 </p>
                 <div class="mock mock-alert" aria-hidden="true">
                   <p class="mock-title" data-i18n="install.s4.mTitle">Clave de Garmin</p>
@@ -1388,6 +1393,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   <p class="mock-row"><span>Parameter</span><b class="mock-dim">salud</b></p>
                   <p class="mock-hint" data-i18n="install.s5.mPick">Elige el script</p>
                 </div>
+                <p class="next" data-i18n="install.s5.done">Listo. En unos minutos verás tus datos en el widget.</p>
                 <details class="param-details" id="params">
                   <summary data-i18n="install.s5.paramTitle">
                     Opcional: elegir la vista, el objetivo de calorías o el tema

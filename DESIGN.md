@@ -220,6 +220,8 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 ## Layout
 
 - Container 1320px with a fluid gutter; tiles 20px apart; sections start `clamp(72px, 9vw, 120px)` apart.
+- **Widget mockups** are iPhone 15 Pro size, the size the script is laid out for: small 158px, medium 338 × 158, large
+  338 × 354, with 22px between widgets as on the Home Screen. Under 386px they shrink as a whole with `zoom`.
 - **Hero:** the headline tile (button and three check chips: free, not affiliated, no servers) on the left, a 2 × 3 grid
   of live widgets on the right, in the switch's theme. Under 1180px the widgets go below the headline; on phones three of
   them stay.

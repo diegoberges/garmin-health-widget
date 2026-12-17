@@ -656,6 +656,11 @@ describe("widgets", () => {
     expect(texts).toEqual(["Sin sincronizar hoy", "Abre Garmin Connect"]);
   });
 
+  it("shows calories, today's minutes and steps on the Lock Screen with the min view", async () => {
+    const texts = await textsOf("accessoryRectangular", "int");
+    expect(texts).toEqual(["kcal", "320", "Minutos", "40", "Pasos", "7.612"]);
+  });
+
   it("names sleep, HRV and resting pulse in the rectangular health legend", async () => {
     const texts = await textsOf("accessoryRectangular", "health");
     expect(texts).toEqual(["Sueño", "84", "HRV", "48", "Reposo", "52"]);
@@ -776,7 +781,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.3.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.4.0)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -784,7 +789,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("3.3.0") }),
+        route: () => ({ status: 200, body: source("3.4.0") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

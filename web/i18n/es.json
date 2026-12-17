@@ -44,7 +44,8 @@
     "restRange": "Bajo · normal 50–56",
     "hrvRange": "Normal 52–64",
     "sleep": "Sueño",
-    "floors": "Pisos"
+    "floors": "Pisos",
+    "minutes": "Minutos"
   },
   "widgets": {
     "title": "Así queda en tu iPhone",
@@ -65,7 +66,7 @@
     "cMetrics": "Mediano · <code>metricas</code>",
     "cRest": "Pequeño · <code>reposo</code>",
     "cHrv": "Pequeño · <code>hrv</code>",
-    "cLock": "Arriba, los rectangulares de actividad y de <code>salud</code>; abajo, los circulares",
+    "cLock": "Arriba, los rectangulares de actividad y de <code>salud</code>; abajo, el de <code>min</code> y los circulares",
     "actMediumLabel": "Ejemplo de widget mediano de actividad: 7.643 pasos, el 76 % de 10.000, con los últimos 7 días; 320 de 500 calorías activas; 190 de 500 minutos de intensidad esta semana, 27 hoy",
     "actLargeLabel": "Ejemplo de widget grande de actividad: 7.643 pasos, el 76 % de 10.000, con los últimos 14 días y en azul los 5 con el objetivo cumplido; 320 de 500 calorías activas; 190 de 500 minutos de intensidad esta semana",
     "stepsSmallLabel": "Ejemplo de widget pequeño de pasos: 7.643, el 76 % de 10.000, con los últimos 7 días",
@@ -74,7 +75,7 @@
     "metricsLabel": "Ejemplo de widget mediano de métricas: reposo 49 lpm, bajo, en verde; HRV 58 ms, respiración 14,0 rpm y SpO2 96 %, normales; estrés 45, alto, en ámbar; cada una con sus últimos 7 días",
     "restSmallLabel": "Ejemplo de widget pequeño de pulso en reposo: 49 lpm, bajo frente a tu rango normal de 50 a 56 (bueno, en verde), con los últimos 14 días",
     "hrvSmallLabel": "Ejemplo de widget pequeño de HRV: 58 ms, normal (tu rango, de 52 a 64), con los últimos 14 días sobre tu rango normal",
-    "lockLabel": "Ejemplo de pantalla de bloqueo: en línea, 7.643 pasos, 320 kcal y 27 min. Rectangular de actividad: tres anillos, de fuera a dentro pasos 7.643, kcal 320 y pisos 6, con su leyenda. Con salud: sobre su rango normal, sueño 84, HRV 58 y reposo 49, bajo. Debajo, los mismos anillos en circulares",
+    "lockLabel": "Ejemplo de pantalla de bloqueo: en línea, 7.643 pasos, 320 kcal y 27 min. Rectangular de actividad: tres anillos, de fuera a dentro pasos 7.643, kcal 320 y pisos 6, con su leyenda. Con salud: sobre su rango normal, sueño 84, HRV 58 y reposo 49, bajo. Debajo, con min: kcal 320, 27 minutos activos hoy y pasos 7.643; y los circulares de actividad y de salud",
     "themeHint": "Los widgets siguen el modo claro u oscuro del iPhone; aquí empiezan en el de este dispositivo",
     "goodT": "Verde",
     "goodD": "En tu rango normal, o fuera por el lado bueno: un pulso en reposo bajo, más HRV, buen sueño.",

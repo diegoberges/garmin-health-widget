@@ -108,7 +108,11 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   `kcal=N` (objetivo de calorías activas, por defecto 500) y `tema=`/`theme=` (`blanco|white`, `negro|black`). `build()`
   elige la tarjeta según tamaño y vista. Sin tema, el texto, el fondo y las etiquetas usan `Color.dynamic`; las
   gráficas son imágenes y usan una paleta gris que se lee en los dos fondos (`AUTO_DRAWN`).
-- Los anillos solo están en la pantalla de bloqueo (en blanco, iOS los tiñe).
+- Pantalla de bloqueo (en blanco, iOS lo tiñe): cuatro anillos concéntricos (`lockRingsImage`, `lockRings`), cada uno
+  con su símbolo donde empieza. El rectangular añade una leyenda que nombra cada anillo y da su cifra: nunca anillos
+  sin nombre ni cifra. En salud, el anillo de una métrica no se llena: su rango normal es el tercio central y el
+  punto, hoy (`metricRing`).
+- Sin huecos: las gráficas crecen hasta llenar la tarjeta en vez de dejar un `addSpacer()` vacío encima.
 - Textos en el objeto `T` (`es`/`en`, según `Device.language()`), incluidos separadores decimales y de miles.
 
 ### Cómo se testea
@@ -141,20 +145,29 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
   tests fallan si las claves de los dos idiomas no coinciden, si alguna está vacía, si el HTML usa una clave que no
   existe o si el texto del HTML no coincide con `es.json` (se comparan con los espacios colapsados).
 - Las maquetas de widget copian lo que dibuja el script con los datos de ejemplo de la propuesta: las gráficas son SVG
-  en línea con clases (`d-bar`, `d-met`, `d-line`…) que colorean los tokens `--d-*` de `site.css`, así el botón
-  Negro/Blanco las cambia. Si cambia el script (tamaños, textos, `THEMES`), cambia también las maquetas.
+  en línea con clases (`d-bar`, `d-met`, `d-line`…) que colorean los tokens `--w-*` y `--d-*` de `site.css`. Esos
+  tokens son los `THEMES` del script (blanco por defecto), así que **la web y los
+  widgets comparten paleta**: si cambias `THEMES`, cambia también `site.css`, y al revés. El selector Blanco /
+  Negro, en la cabecera de la sección de widgets, solo cambia los widgets: pone `data-widget-theme` (`white` o `black`)
+  en `main.devices`. Al cargar, `app.js` elige el del modo claro u oscuro del dispositivo y lo sigue hasta que se pulsa
+  un botón. La maqueta de la pantalla de bloqueo es siempre la oscura. Si cambia el script (tamaños,
+  textos), cambia también las maquetas, también las del hero y las del cierre.
 - Botón de copiar: Invoker Commands (`command="--copy"`, `commandfor="installer"`) con alternativa por `click`. Al
   repetirse el mismo resultado añade un espacio duro (U+00A0) para que VoiceOver lo vuelva a anunciar.
 - Si cambias el instalador, cámbialo en los cuatro sitios: `scriptable/install.js`, el `<pre>` de `web/index.html`,
   `README.md` y `README.en.md`.
 - Las capturas `web/preview.png` y `web/preview-en.png` las usan los README y la imagen OG.
-- El sistema visual (fondo oscuro, retícula de 48 px, gráficas en gris donde el color solo es estado, la banda del rango normal, Archivo como única familia, animaciones) está en
+- Las tarjetas con `.reveal` aparecen al hacer scroll: `app.js` añade `motion` a `<html>` solo si puede mostrarlas
+  (IntersectionObserver y sin «reducir movimiento»), así que sin JS se ven todas.
+- El sistema visual (hecho de widgets: fondo gris claro, tarjetas blancas con el radio de los widgets, un único acento
+  cobalto compartido con los widgets, el color solo para el estado, fuente del sistema, animaciones) está en
   `DESIGN.md`: léelo antes de tocar `site.css`.
 
 ## SonarCloud
 
 - `sonar-project.properties`: fuentes `web`, `scriptable`, `explore`; tests en `tests`. Sin cobertura exigida para
-  `install.js`, `explore/**` ni HTML/CSS/JSON.
+  `install.js`, `explore/**` ni HTML/CSS/JSON. El HTML no cuenta para duplicación: las maquetas de la cabecera y del
+  cierre son copias a propósito de las de la galería.
 - El análisis es desde la CI (`SONAR_TOKEN` en los secretos del repo). El *Automatic Analysis* de SonarCloud tiene
   que estar desactivado o el scanner falla.
 - El quality gate mide el **código nuevo** del PR: cobertura ≥ 80 %, duplicación ≤ 3 % y rating A en fiabilidad,

@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#0b0e13">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#eef0f4">
     <title>Garmin Health Widget: tus datos de Garmin en los widgets del iPhone</title>
     <meta
       name="description"
@@ -22,7 +22,6 @@
     <link rel="alternate" hreflang="en" href="https://garmin-health-widget.vercel.app/en">
     <link rel="alternate" hreflang="x-default" href="https://garmin-health-widget.vercel.app/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/site.css">
     <script src="/assets/app.js" defer></script>
     <noscript
@@ -38,813 +37,1240 @@
       <nav class="wrap" aria-label="Principal" data-i18n-attr="aria-label: nav.label">
         <a class="brand" href="#top"
           ><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="12" width="4" height="9" />
-            <rect x="10" y="8" width="4" height="13" />
-            <rect class="met" x="17" y="3" width="4" height="18" />
+            <rect x="4" y="13" width="4" height="7" rx="1" />
+            <rect x="10" y="9" width="4" height="11" rx="1" />
+            <rect x="16" y="4" width="4" height="16" rx="1" />
           </svg><span>Garmin Health<span class="brand-tail"> Widget</span></span></a
         >
+        <a class="hide-sm" href="#widgets" data-i18n="nav.widgets">Widgets</a>
         <a class="nav-install" href="#install" data-i18n="nav.install">Instalar</a>
-        <a href="#faq" data-i18n="nav.faq">Ayuda</a>
+        <a class="nav-help" href="#trouble" data-i18n="nav.faq">Ayuda</a>
         <a class="hide-sm" href="https://github.com/diegoberges/garmin-health-widget">GitHub</a>
-        <a class="lang-switch" href="/en">EN</a>
+        <a class="lang-switch" href="/en" aria-label="English">EN</a>
       </nav>
     </header>
 
-    <main id="top">
+    <main id="top" class="devices" data-widget-theme="white">
+      <svg class="sprite" aria-hidden="true">
+        <symbol id="s-bolt" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M13.5 2 4 14h7l-1.5 8L19 10h-7z" />
+        </symbol>
+        <symbol id="s-timer" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M9 1h6v2H9zm3 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm1 9.4V7h-2v7.2l4.3 2.6 1-1.7z" />
+        </symbol>
+        <symbol id="s-moon" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M20 14.6A8.6 8.6 0 0 1 9.4 4 8.6 8.6 0 1 0 20 14.6z" />
+        </symbol>
+        <symbol id="s-wave" viewBox="0 0 24 24">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linejoin="round"
+            d="M1 12h5l2.5-6 4.5 13 3-9 1.5 2H23"
+          />
+        </symbol>
+        <symbol id="s-heart" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M12 21S3 15.3 3 9.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9 2.8C21 15.3 12 21 12 21z"
+          />
+        </symbol>
+        <symbol id="s-gauge" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2.6" d="M3.5 17a9 9 0 1 1 17 0M12 14l4-5" />
+        </symbol>
+        <symbol id="s-drop" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12 1.5S4.5 10 4.5 15a7.5 7.5 0 0 0 15 0C19.5 10 12 1.5 12 1.5z" />
+        </symbol>
+        <symbol id="s-lungs" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M11 3h2v7l3 2c.7-2.5 2-4 3.5-4 1.7 0 2.5 3 2.5 7 0 4-1 6-3 6-2.5 0-4.5-1-5-4l-2-1.6L10 17c-.5 3-2.5 4-5 4-2 0-3-2-3-6 0-4 .8-7 2.5-7 1.5 0 2.8 1.5 3.5 4l3-2z"
+          />
+        </symbol>
+        <symbol id="s-flame" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M12 23a7.5 7.5 0 0 0 7.5-7.5c0-4.4-3.2-6.6-4.3-11.5-2.2 1.9-3.2 4.3-3.2 6.5-1.3-.9-2.1-2.3-2.2-4.2C6.6 8.4 4.5 11.6 4.5 15.5A7.5 7.5 0 0 0 12 23z"
+          />
+        </symbol>
+        <symbol id="s-walk" viewBox="0 0 24 24">
+          <circle fill="currentColor" cx="13.5" cy="3.6" r="2.3" />
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="m7 12 3-4.5h4l2 4 3 1M12 7.5l-2 7 4 3 1 5M10 14.5 7.5 22"
+          />
+        </symbol>
+        <symbol id="m-check" viewBox="0 0 12 12">
+          <path class="mark" d="m2.5 6.3 2.3 2.2 4.7-5" />
+        </symbol>
+        <symbol id="m-down" viewBox="0 0 12 12">
+          <path class="mark" d="M6 2.5v7m-3-3 3 3 3-3" />
+        </symbol>
+        <symbol id="m-up" viewBox="0 0 12 12">
+          <path class="mark" d="M6 9.5v-7m-3 3 3-3 3 3" />
+        </symbol>
+      </svg>
       <section class="hero">
         <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <h1 data-i18n="hero.title">Tu Garmin en los widgets del iPhone</h1>
-            <svg class="bands" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true">
-              <rect class="band-range" y="12" width="1200" height="24" />
-              <polyline
-                class="band-line"
-                pathLength="100"
-                points="0,27 60,22 120,25 180,19 240,24 300,28 360,21 420,23 480,18 540,26 600,24 660,20 720,29 780,23 840,17 900,6 960,15 1020,22 1080,26 1140,21 1200,24"
-              />
-            </svg>
+          <div class="tile hero-main">
+            <h1 data-i18n-html="hero.title">Tu Garmin, <em>de un vistazo</em> en el iPhone</h1>
             <p class="lead" data-i18n="hero.lead">
               Pasos, Body Battery, sueño, HRV y más en tu pantalla de inicio y de bloqueo, comparados con lo normal para
               ti.
             </p>
-            <a class="btn" href="#install" data-i18n="hero.cta">Instalar en 5 pasos</a>
-            <p class="trust" data-i18n="hero.trust">
-              Gratis · proyecto independiente, no afiliado a Garmin · tus datos van de Garmin a tu iPhone, sin pasar por
-              nadie
-            </p>
+            <div class="cta">
+              <a class="btn" href="#install" data-i18n="hero.cta">Instalar en 5 pasos</a>
+              <ul class="trust">
+                <li>
+                  <svg aria-hidden="true"><use href="#m-check" /></svg><span data-i18n="hero.trust1">Gratis</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#m-check" /></svg
+                  ><span data-i18n="hero.trust2">No afiliado a Garmin</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#m-check" /></svg
+                  ><span data-i18n="hero.trust3">Sin servidores</span>
+                </li>
+              </ul>
+            </div>
           </div>
-          <figure class="hero-figure">
-            <svg
-              class="hero-chart"
-              viewBox="0 0 420 300"
-              role="img"
-              aria-label="Pasos de ejemplo de los últimos 14 días: en verde, los 5 días con el objetivo de 10.000 cumplido; hoy, 7.643"
-              data-i18n-attr="aria-label: hero.chartLabel"
-            >
-              <path class="h-goal" d="M0 69.2H420" />
-              <rect class="h-bar" x="5.7" y="110.8" width="18.6" height="189.2" style="--i: 0;" />
-              <rect class="h-bar h-met" x="35.7" y="60" width="18.6" height="240" style="--i: 1;" />
-              <rect class="h-bar" x="65.7" y="140.8" width="18.6" height="159.2" style="--i: 2;" />
-              <rect class="h-bar h-met" x="95.7" y="20.8" width="18.6" height="279.2" style="--i: 3;" />
-              <rect class="h-bar" x="125.7" y="85.4" width="18.6" height="214.6" style="--i: 4;" />
-              <rect class="h-bar" x="155.7" y="129.2" width="18.6" height="170.8" style="--i: 5;" />
-              <rect class="h-bar h-met" x="185.7" y="27.7" width="18.6" height="272.3" style="--i: 6;" />
-              <rect class="h-bar" x="215.7" y="71.5" width="18.6" height="228.5" style="--i: 7;" />
-              <rect class="h-bar" x="245.7" y="170.8" width="18.6" height="129.2" style="--i: 8;" />
-              <rect class="h-bar h-met" x="275.7" y="64.6" width="18.6" height="235.4" style="--i: 9;" />
-              <rect class="h-bar" x="305.7" y="96.9" width="18.6" height="203.1" style="--i: 10;" />
-              <rect class="h-bar" x="335.7" y="78.5" width="18.6" height="221.5" style="--i: 11;" />
-              <rect class="h-bar h-met" x="365.7" y="48.5" width="18.6" height="251.5" style="--i: 12;" />
-              <rect class="h-slot" x="395.7" y="70.2" width="18.6" height="228.8" />
-              <rect class="h-bar h-today" x="395.7" y="123.6" width="18.6" height="176.4" style="--i: 13;" />
-            </svg>
-          </figure>
+          <div class="hero-widgets" aria-hidden="true">
+            <div class="widget medium act-medium" aria-hidden="true">
+              <div class="act-main">
+                <div class="w-head">
+                  <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
+                  ><span data-i18n="mock.steps">Pasos</span>
+                </div>
+                <b class="big" data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b>
+                <span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
+                <svg class="chart" viewBox="0 0 172 66" width="172" height="66" aria-hidden="true">
+                  <rect class="d-plot" width="172" height="66" rx="5" />
+                  <path class="d-goal" d="M3 13H169" />
+                  <path
+                    class="d-bar"
+                    d="M6.8 13.5h16.1v49.5h-16.1zM30.5 35h16.1v28h-16.1zM77.9 19h16.1v44h-16.1zM101.7 15h16.1v48h-16.1z"
+                  />
+                  <path class="d-met" d="M54.2 12h16.1v51h-16.1zM125.4 8.5h16.1v54.5h-16.1z" />
+                  <rect class="d-slot" x="149.6" y="13.6" width="15.1" height="48.7" />
+                  <rect class="d-today" x="149.1" y="24.8" width="16.1" height="38.2" />
+                </svg>
+              </div>
+              <div class="act-side">
+                <div class="act-row">
+                  <div class="w-head">
+                    <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg
+                    ><span data-i18n="mock.kcal">Calorías</span><span class="w-time">18:32</span>
+                  </div>
+                  <div class="act-figure">
+                    <b class="big">320<span class="u">kcal</span></b
+                    ><span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
+                  </div>
+                  <svg class="chart progress-bar" viewBox="0 0 148 5" width="148" height="5" aria-hidden="true">
+                    <rect class="d-bar" width="148" height="5" rx="2.5" />
+                    <rect class="d-fill" width="94.7" height="5" rx="2.5" />
+                  </svg>
+                </div>
+                <div class="act-row">
+                  <div class="w-head">
+                    <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
+                    ><span data-i18n="mock.intWeek">Intensidad semana</span>
+                  </div>
+                  <div class="act-figure">
+                    <b class="big">190<span class="u">min</span></b
+                    ><span class="sub" data-i18n="mock.intPct">38 % de 500</span>
+                  </div>
+                  <svg class="chart progress-bar" viewBox="0 0 148 5" width="148" height="5" aria-hidden="true">
+                    <rect class="d-bar" width="148" height="5" rx="2.5" />
+                    <rect class="d-fill" width="56.2" height="5" rx="2.5" />
+                  </svg>
+                  <span class="sub" data-i18n="mock.intToday">Hoy 27 min</span>
+                </div>
+              </div>
+            </div>
+            <div class="widget small" aria-hidden="true">
+              <div class="w-head">
+                <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg>HRV<span class="w-time">18:32</span>
+              </div>
+              <b class="big">58<span class="u">ms</span></b>
+              <span class="chip good"
+                ><i
+                  ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                ><span data-i18n="mock.hrvRange">Normal 52–64</span></span
+              >
+              <svg class="chart" viewBox="0 0 144 56" width="144" height="56" aria-hidden="true">
+                <rect class="d-plot" width="144" height="56" rx="5" />
+                <rect class="d-band" y="14.8" width="144" height="26.3" />
+                <polyline
+                  class="d-line"
+                  points="3,29.6 13.4,26.3 23.8,32.9 34.2,28 44.5,23 54.9,31.3 65.3,34.6 75.7,26.3 86.1,24.7 96.5,28 106.8,31.3 117.2,29.6 127.6,26.3 138,31.3"
+                />
+                <circle class="d-dot good" cx="138" cy="31.3" r="3.6" />
+              </svg>
+            </div>
+            <div class="widget medium bb-medium" aria-hidden="true">
+              <div class="w-head">
+                <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg>Body Battery<span class="w-time"
+                  >18:32</span
+                >
+              </div>
+              <div class="bb-body">
+                <div class="bb-side">
+                  <b class="big">72<span class="u">%</span></b>
+                  <span class="bb-level" data-i18n="mock.bbLevel">Media</span>
+                  <span class="chip good"
+                    ><i
+                      ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                    ><span data-i18n="mock.bbCharge">Carga +54</span></span
+                  >
+                  <span class="sub" data-i18n="mock.bbDrained">−76 gastada hoy</span>
+                </div>
+                <svg class="chart" viewBox="0 0 196 110" width="196" height="110" aria-hidden="true">
+                  <rect class="d-plot" width="196" height="96" rx="5" />
+                  <polygon
+                    class="d-area"
+                    points="0,96 0,66.4 16.3,59.1 32.7,46.1 49,29.6 57.2,7.6 73.5,14.8 89.8,20.4 106.2,26 122.5,29.6 138.8,26.9 151.1,27.7 151.1,96"
+                  />
+                  <polyline
+                    class="d-line"
+                    points="0,66.4 16.3,59.1 32.7,46.1 49,29.6 57.2,7.6 73.5,14.8 89.8,20.4 106.2,26 122.5,29.6 138.8,26.9 151.1,27.7"
+                  />
+                  <circle class="d-dot line" cx="151.1" cy="27.7" r="3.6" />
+                  <text class="d-hour" x="0" y="108" text-anchor="start">0 h</text>
+                  <text class="d-hour" x="49" y="108" text-anchor="middle">6</text>
+                  <text class="d-hour" x="98" y="108" text-anchor="middle">12</text>
+                  <text class="d-hour" x="147" y="108" text-anchor="middle">18</text>
+                  <text class="d-hour" x="196" y="108" text-anchor="end">24</text>
+                </svg>
+              </div>
+            </div>
+            <div class="widget small" aria-hidden="true">
+              <div class="w-head">
+                <svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
+                ><span data-i18n="mock.rest">Reposo</span><span class="w-time">18:32</span>
+              </div>
+              <b class="big">49<span class="u" data-i18n="mock.bpm">lpm</span></b>
+              <span class="chip good"
+                ><i
+                  ><svg aria-hidden="true"><use href="#m-down" /></svg></i
+                ><span data-i18n="mock.restRange">Bajo · normal 50–56</span></span
+              >
+              <svg class="chart" viewBox="0 0 144 56" width="144" height="56" aria-hidden="true">
+                <rect class="d-plot" width="144" height="56" rx="5" />
+                <rect class="d-band" y="16.4" width="144" height="21.1" />
+                <polyline
+                  class="d-line"
+                  points="3,30.6 13.4,25.4 23.8,35.9 34.2,20.1 44.5,25.4 54.9,30.6 65.3,14.8 75.7,25.4 86.1,30.6 96.5,35.9 106.8,25.4 117.2,20.1 127.6,30.6 138,41.2"
+                />
+                <circle class="d-dot good" cx="138" cy="41.2" r="3.6" />
+              </svg>
+            </div>
+            <div class="widget medium" aria-hidden="true">
+              <div class="w-head">
+                <span data-i18n="mock.metrics">Métricas</span><span class="w-time">18:32</span>
+              </div>
+              <div class="cols">
+                <div>
+                  <span class="col-name"
+                    ><svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
+                    ><span data-i18n="mock.rest">Reposo</span></span
+                  >
+                  <span class="col-value"
+                    ><b class="big">49</b
+                    ><span class="chip good"
+                      ><i
+                        ><svg aria-hidden="true"><use href="#m-down" /></svg></i
+                      ></span
+                    ></span
+                  >
+                  <span class="sub" data-i18n="mock.bpm">lpm</span>
+                  <svg class="chart" viewBox="0 0 58 64" width="58" height="64" aria-hidden="true">
+                    <rect class="d-plot" width="58" height="64" rx="5" />
+                    <rect class="d-band" y="16.7" width="58" height="26.1" />
+                    <polyline
+                      class="d-line"
+                      points="3,27.7 11.2,34.3 19.3,40.7 27.5,27.7 35.7,21.2 43.8,34.3 52,47.3"
+                    />
+                    <circle class="d-dot good" cx="52" cy="47.3" r="3.6" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="col-name"
+                    ><svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg>HRV</span
+                  >
+                  <span class="col-value"><b class="big">58</b></span>
+                  <span class="sub">ms</span>
+                  <svg class="chart" viewBox="0 0 58 64" width="58" height="64" aria-hidden="true">
+                    <rect class="d-plot" width="58" height="64" rx="5" />
+                    <rect class="d-band" y="16.7" width="58" height="30.5" />
+                    <polyline class="d-line" points="3,30.1 11.2,28.3 19.3,32 27.5,35.7 35.7,33.9 43.8,30.1 52,35.7" />
+                    <circle class="d-dot good" cx="52" cy="35.7" r="3.6" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="col-name"
+                    ><svg class="sym" aria-hidden="true"><use href="#s-lungs" /></svg>Resp.</span
+                  >
+                  <span class="col-value"><b class="big" data-i18n="mock.respValue">14,0</b></span>
+                  <span class="sub" data-i18n="mock.rpm">rpm</span>
+                  <svg class="chart" viewBox="0 0 58 64" width="58" height="64" aria-hidden="true">
+                    <rect class="d-plot" width="58" height="64" rx="5" />
+                    <rect class="d-band" y="16.7" width="58" height="30.5" />
+                    <polyline class="d-line" points="3,32 11.2,35.1 19.3,28.9 27.5,32 35.7,38 43.8,26 52,32" />
+                    <circle class="d-dot good" cx="52" cy="32" r="3.6" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="col-name"
+                    ><svg class="sym" aria-hidden="true"><use href="#s-drop" /></svg>SpO2</span
+                  >
+                  <span class="col-value"><b class="big">96</b></span>
+                  <span class="sub">%</span>
+                  <svg class="chart" viewBox="0 0 58 64" width="58" height="64" aria-hidden="true">
+                    <rect class="d-plot" width="58" height="64" rx="5" />
+                    <rect class="d-band" y="16.7" width="58" height="28.4" />
+                    <polyline class="d-line" points="3,33 11.2,18.9 19.3,47.3 27.5,33 35.7,33 43.8,18.9 52,33" />
+                    <circle class="d-dot good" cx="52" cy="33" r="3.6" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="col-name"
+                    ><svg class="sym" aria-hidden="true"><use href="#s-gauge" /></svg
+                    ><span data-i18n="mock.stress">Estrés</span></span
+                  >
+                  <span class="col-value"
+                    ><b class="big">45</b
+                    ><span class="chip bad"
+                      ><i
+                        ><svg aria-hidden="true"><use href="#m-up" /></svg></i
+                      ></span
+                    ></span
+                  >
+                  <span class="sub">&nbsp;</span>
+                  <svg class="chart" viewBox="0 0 58 64" width="58" height="64" aria-hidden="true">
+                    <rect class="d-plot" width="58" height="64" rx="5" />
+                    <rect class="d-band" y="29.9" width="58" height="17.4" />
+                    <polyline
+                      class="d-line"
+                      points="3,41.7 11.2,46.5 19.3,33.9 27.5,40.3 35.7,43.4 43.8,35.5 52,16.7"
+                    />
+                    <circle class="d-dot bad" cx="52" cy="16.7" r="3.6" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="widget small" aria-hidden="true">
+              <div class="w-head">
+                <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg><span data-i18n="mock.steps">Pasos</span
+                ><span class="w-time">18:32</span>
+              </div>
+              <b class="big" data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b>
+              <span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
+              <svg class="chart" viewBox="0 0 144 56" width="144" height="56" aria-hidden="true">
+                <rect class="d-plot" width="144" height="56" rx="5" />
+                <path class="d-goal" d="M3 11.3H141" />
+                <path
+                  class="d-bar"
+                  d="M6.2 11.8h13.4v41.3h-13.4zM25.9 29.7h13.4v23.3h-13.4zM65.3 16.3h13.4v36.7h-13.4zM85 13h13.4v40h-13.4z"
+                />
+                <path class="d-met" d="M45.6 10.5h13.4v42.5h-13.4zM104.7 7.6h13.4v45.4h-13.4z" />
+                <rect class="d-slot" x="124.9" y="11.9" width="12.4" height="40.4" />
+                <rect class="d-today" x="124.4" y="21.2" width="13.4" height="31.8" />
+              </svg>
+            </div>
+          </div>
         </div>
       </section>
 
       <section id="widgets">
-        <svg class="sprite" aria-hidden="true">
-          <symbol id="s-bolt" viewBox="0 0 24 24">
-            <path fill="currentColor" d="M13.5 2 4 14h7l-1.5 8L19 10h-7z" />
-          </symbol>
-          <symbol id="s-moon" viewBox="0 0 24 24">
-            <path fill="currentColor" d="M20 14.6A8.6 8.6 0 0 1 9.4 4 8.6 8.6 0 1 0 20 14.6z" />
-          </symbol>
-          <symbol id="s-wave" viewBox="0 0 24 24">
-            <path
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.6"
-              stroke-linejoin="round"
-              d="M1 12h5l2.5-6 4.5 13 3-9 1.5 2H23"
-            />
-          </symbol>
-          <symbol id="s-heart" viewBox="0 0 24 24">
-            <path
-              fill="currentColor"
-              d="M12 21S3 15.3 3 9.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9 2.8C21 15.3 12 21 12 21z"
-            />
-          </symbol>
-          <symbol id="s-gauge" viewBox="0 0 24 24">
-            <path fill="none" stroke="currentColor" stroke-width="2.6" d="M3.5 17a9 9 0 1 1 17 0M12 14l4-5" />
-          </symbol>
-          <symbol id="s-drop" viewBox="0 0 24 24">
-            <path fill="currentColor" d="M12 1.5S4.5 10 4.5 15a7.5 7.5 0 0 0 15 0C19.5 10 12 1.5 12 1.5z" />
-          </symbol>
-          <symbol id="s-lungs" viewBox="0 0 24 24">
-            <path
-              fill="currentColor"
-              d="M11 3h2v7l3 2c.7-2.5 2-4 3.5-4 1.7 0 2.5 3 2.5 7 0 4-1 6-3 6-2.5 0-4.5-1-5-4l-2-1.6L10 17c-.5 3-2.5 4-5 4-2 0-3-2-3-6 0-4 .8-7 2.5-7 1.5 0 2.8 1.5 3.5 4l3-2z"
-            />
-          </symbol>
-          <symbol id="s-flame" viewBox="0 0 24 24">
-            <path
-              fill="currentColor"
-              d="M12 23a7.5 7.5 0 0 0 7.5-7.5c0-4.4-3.2-6.6-4.3-11.5-2.2 1.9-3.2 4.3-3.2 6.5-1.3-.9-2.1-2.3-2.2-4.2C6.6 8.4 4.5 11.6 4.5 15.5A7.5 7.5 0 0 0 12 23z"
-            />
-          </symbol>
-          <symbol id="s-walk" viewBox="0 0 24 24">
-            <circle fill="currentColor" cx="13.5" cy="3.6" r="2.3" />
-            <path
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="m7 12 3-4.5h4l2 4 3 1M12 7.5l-2 7 4 3 1 5M10 14.5 7.5 22"
-            />
-          </symbol>
-          <symbol id="m-check" viewBox="0 0 12 12">
-            <path class="mark" d="m2.5 6.3 2.3 2.2 4.7-5" />
-          </symbol>
-          <symbol id="m-down" viewBox="0 0 12 12">
-            <path class="mark" d="M6 2.5v7m-3-3 3 3 3-3" />
-          </symbol>
-          <symbol id="m-up" viewBox="0 0 12 12">
-            <path class="mark" d="M6 9.5v-7m-3 3 3-3 3 3" />
-          </symbol>
-        </svg>
         <div class="wrap">
-          <div class="widgets-head">
+          <div class="head reveal">
             <div>
               <h2 data-i18n="widgets.title">Así queda en tu iPhone</h2>
-              <p class="section-lead" data-i18n="widgets.lead">
+            </div>
+            <div>
+              <p class="lead" data-i18n="widgets.lead">
                 Seis tamaños en un solo script. Por defecto sigue el modo claro u oscuro de tu iPhone; aquí puedes ver
                 los dos temas.
               </p>
-            </div>
-            <div
-              class="theme-nav"
-              role="group"
-              aria-label="Tema de las maquetas"
-              data-i18n-attr="aria-label: widgets.themeLabel"
-            >
-              <button type="button" class="theme-tab" data-theme="black" aria-pressed="true">
-                <i class="swatch swatch-black" aria-hidden="true"></i><span data-i18n="widgets.themeBlack">Negro</span>
-              </button>
-              <button type="button" class="theme-tab" data-theme="white" aria-pressed="false">
-                <i class="swatch swatch-white" aria-hidden="true"></i><span data-i18n="widgets.themeWhite">Blanco</span>
-              </button>
+              <p class="views" data-i18n-html="widgets.views">
+                Sin ajustes, el widget muestra tu actividad; con un ajuste, tu salud o una sola métrica (<a
+                  href="#params"
+                  >paso 5</a
+                >).
+              </p>
+              <div class="tile theme">
+                <p data-i18n="widgets.themeHint">
+                  Los widgets siguen el modo claro u oscuro del iPhone; aquí empiezan en el de este dispositivo
+                </p>
+                <div
+                  class="theme-nav"
+                  role="group"
+                  aria-label="Tema de las maquetas"
+                  data-i18n-attr="aria-label: widgets.themeLabel"
+                >
+                  <button
+                    type="button"
+                    class="theme-tab"
+                    data-theme="white"
+                    aria-pressed="true"
+                    data-i18n="widgets.themeWhite"
+                  >
+                    Blanco
+                  </button>
+                  <button
+                    type="button"
+                    class="theme-tab"
+                    data-theme="black"
+                    aria-pressed="false"
+                    data-i18n="widgets.themeBlack"
+                  >
+                    Negro
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-
-          <p class="grid-order" data-i18n-html="widgets.views">
-            La vista se elige con el parámetro del widget (<a href="#params">paso 5</a>): sin parámetro, actividad; con
-            <code>salud</code> o el nombre de una métrica, salud.
-          </p>
-
-          <div class="devices widget-grid">
-            <div class="w-col">
+          <div class="widget-grid">
+            <div class="tile w-col reveal">
               <h3 class="w-group" data-i18n="widgets.gActivity">Actividad (por defecto)</h3>
-              <figure class="w-card">
-                <p class="sr-only" data-i18n="widgets.actMediumLabel">
-                  Ejemplo de widget mediano de actividad: 7.643 pasos, el 76 % de 10.000, con los últimos 7 días; 320 de
-                  500 calorías activas; 190 de 500 minutos de intensidad esta semana, 27 hoy
-                </p>
-                <div class="widget medium act-medium" aria-hidden="true">
-                  <div class="act-main">
-                    <div class="w-head">
-                      <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
-                      ><span data-i18n="mock.steps">Pasos</span>
-                    </div>
-                    <b class="big" data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b>
-                    <span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
-                    <svg class="chart" viewBox="0 0 172 50" width="172" height="50" aria-hidden="true">
-                      <rect class="d-plot" width="172" height="50" rx="5" />
-                      <path class="d-goal" d="M3 10.3H169" />
-                      <path
-                        class="d-bar"
-                        d="M6.8 10.7h16.1v36.3h-16.1zM30.5 26.5h16.1v20.5h-16.1zM77.9 14.7h16.1v32.3h-16.1zM101.7 11.8h16.1v35.2h-16.1z"
-                      />
-                      <path class="d-met" d="M54.2 9.6h16.1v37.4h-16.1zM125.4 7h16.1v40h-16.1z" />
-                      <rect class="d-slot" x="149.6" y="10.8" width="15.1" height="35.7" />
-                      <rect class="d-today" x="149.1" y="19" width="16.1" height="28" />
-                    </svg>
-                  </div>
-                  <div class="act-side">
-                    <div class="act-row">
-                      <div class="w-head">
-                        <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg
-                        ><span data-i18n="mock.kcal">Calorías</span><span class="w-time">18:32</span>
-                      </div>
-                      <div class="act-figure">
-                        <b class="big">320<span class="u">kcal</span></b
-                        ><span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
-                      </div>
-                      <svg class="chart progress-bar" viewBox="0 0 148 5" width="148" height="5" aria-hidden="true">
-                        <rect class="d-bar" width="148" height="5" rx="2.5" />
-                        <rect class="d-fill" width="94.7" height="5" rx="2.5" />
-                      </svg>
-                    </div>
-                    <div class="act-row">
-                      <div class="w-head">
-                        <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
-                        ><span data-i18n="mock.intWeek">Intensidad semana</span>
-                      </div>
-                      <div class="act-figure">
-                        <b class="big">190<span class="u">min</span></b
-                        ><span class="sub" data-i18n="mock.intPct">38 % de 500</span>
-                      </div>
-                      <svg class="chart progress-bar" viewBox="0 0 148 5" width="148" height="5" aria-hidden="true">
-                        <rect class="d-bar" width="148" height="5" rx="2.5" />
-                        <rect class="d-fill" width="56.2" height="5" rx="2.5" />
-                      </svg>
-                      <span class="sub" data-i18n="mock.intToday">Hoy 27 min</span>
-                    </div>
-                  </div>
-                </div>
-                <figcaption data-i18n="widgets.cMedium">Mediano</figcaption>
-              </figure>
-
-              <figure class="w-card">
-                <p class="sr-only" data-i18n="widgets.actLargeLabel">
-                  Ejemplo de widget grande de actividad: 7.643 pasos, el 76 % de 10.000, con los últimos 14 días y en
-                  verde los 5 con el objetivo cumplido; 320 de 500 calorías activas; 190 de 500 minutos de intensidad
-                  esta semana
-                </p>
-                <div class="widget large act-large" aria-hidden="true">
-                  <div class="w-head">
-                    <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
-                    ><span data-i18n="mock.steps">Pasos</span><span class="w-time">18:32</span>
-                  </div>
-                  <div class="act-figure">
-                    <b class="big" data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b
-                    ><span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
-                  </div>
-                  <svg class="chart" viewBox="0 0 336 127" width="336" height="127" aria-hidden="true">
-                    <rect class="d-plot" width="336" height="127" rx="5" />
-                    <path class="d-goal" d="M3 24H333" />
-                    <path
-                      class="d-bar"
-                      d="M6.8 42h16v82h-16zM53.9 55h16v69h-16zM101.1 31h16v93h-16zM124.6 50h16v74h-16zM171.8 25h16v99h-16zM195.3 68h16v56h-16zM242.5 36h16v88h-16zM266.1 28h16v96h-16z"
-                    />
-                    <path
-                      class="d-met"
-                      d="M30.3 20h16v104h-16zM77.5 3h16v121h-16zM148.2 6h16v118h-16zM218.9 22h16v102h-16zM289.6 15h16v109h-16z"
-                    />
-                    <rect class="d-slot" x="313.7" y="24.5" width="15" height="99" />
-                    <rect class="d-today" x="313.2" y="47.6" width="16" height="76.4" />
-                  </svg>
-                  <div class="days" aria-hidden="true" data-i18n-html="mock.days">
-                    <span>J</span><span>V</span><span>S</span><span>D</span><span>L</span><span>M</span><span>X</span
-                    ><span>J</span><span>V</span><span>S</span><span>D</span><span>L</span><span>M</span><span>X</span>
-                  </div>
-                  <div class="act-halves">
-                    <div class="act-row">
-                      <div class="w-head">
-                        <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg
-                        ><span data-i18n="mock.kcal">Calorías</span>
-                      </div>
-                      <b class="big">320<span class="u">kcal</span></b>
-                      <span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
-                      <svg class="chart progress-bar" viewBox="0 0 161 5" width="161" height="5" aria-hidden="true">
-                        <rect class="d-bar" width="161" height="5" rx="2.5" />
-                        <rect class="d-fill" width="103" height="5" rx="2.5" />
-                      </svg>
-                      <span class="sub">&nbsp;</span>
-                    </div>
-                    <div class="act-row">
-                      <div class="w-head">
-                        <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
-                        ><span data-i18n="mock.intWeek">Intensidad semana</span>
-                      </div>
-                      <b class="big">190<span class="u">min</span></b>
-                      <span class="sub" data-i18n="mock.intPctWeek">38 % de 500 min/sem</span>
-                      <svg class="chart progress-bar" viewBox="0 0 161 5" width="161" height="5" aria-hidden="true">
-                        <rect class="d-bar" width="161" height="5" rx="2.5" />
-                        <rect class="d-fill" width="61.2" height="5" rx="2.5" />
-                      </svg>
-                      <span class="sub" data-i18n="mock.intToday">Hoy 27 min</span>
-                    </div>
-                  </div>
-                </div>
-                <figcaption data-i18n="widgets.cLarge">Grande</figcaption>
-              </figure>
-
-              <div class="w-pair">
+              <div class="w-cards">
                 <figure class="w-card">
-                  <p class="sr-only" data-i18n="widgets.stepsSmallLabel">
-                    Ejemplo de widget pequeño de pasos: 7.643, el 76 % de 10.000, con los últimos 7 días
+                  <p class="sr-only" data-i18n="widgets.actMediumLabel">
+                    Ejemplo de widget mediano de actividad: 7.643 pasos, el 76 % de 10.000, con los últimos 7 días; 320
+                    de 500 calorías activas; 190 de 500 minutos de intensidad esta semana, 27 hoy
                   </p>
-                  <div class="widget small" aria-hidden="true">
+                  <div class="widget medium act-medium" aria-hidden="true">
+                    <div class="act-main">
+                      <div class="w-head">
+                        <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
+                        ><span data-i18n="mock.steps">Pasos</span>
+                      </div>
+                      <b class="big" data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b>
+                      <span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
+                      <svg class="chart" viewBox="0 0 172 66" width="172" height="66" aria-hidden="true">
+                        <rect class="d-plot" width="172" height="66" rx="5" />
+                        <path class="d-goal" d="M3 13H169" />
+                        <path
+                          class="d-bar"
+                          d="M6.8 13.5h16.1v49.5h-16.1zM30.5 35h16.1v28h-16.1zM77.9 19h16.1v44h-16.1zM101.7 15h16.1v48h-16.1z"
+                        />
+                        <path class="d-met" d="M54.2 12h16.1v51h-16.1zM125.4 8.5h16.1v54.5h-16.1z" />
+                        <rect class="d-slot" x="149.6" y="13.6" width="15.1" height="48.7" />
+                        <rect class="d-today" x="149.1" y="24.8" width="16.1" height="38.2" />
+                      </svg>
+                    </div>
+                    <div class="act-side">
+                      <div class="act-row">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg
+                          ><span data-i18n="mock.kcal">Calorías</span><span class="w-time">18:32</span>
+                        </div>
+                        <div class="act-figure">
+                          <b class="big">320<span class="u">kcal</span></b
+                          ><span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
+                        </div>
+                        <svg class="chart progress-bar" viewBox="0 0 148 5" width="148" height="5" aria-hidden="true">
+                          <rect class="d-bar" width="148" height="5" rx="2.5" />
+                          <rect class="d-fill" width="94.7" height="5" rx="2.5" />
+                        </svg>
+                      </div>
+                      <div class="act-row">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
+                          ><span data-i18n="mock.intWeek">Intensidad semana</span>
+                        </div>
+                        <div class="act-figure">
+                          <b class="big">190<span class="u">min</span></b
+                          ><span class="sub" data-i18n="mock.intPct">38 % de 500</span>
+                        </div>
+                        <svg class="chart progress-bar" viewBox="0 0 148 5" width="148" height="5" aria-hidden="true">
+                          <rect class="d-bar" width="148" height="5" rx="2.5" />
+                          <rect class="d-fill" width="56.2" height="5" rx="2.5" />
+                        </svg>
+                        <span class="sub" data-i18n="mock.intToday">Hoy 27 min</span>
+                      </div>
+                    </div>
+                  </div>
+                  <figcaption data-i18n="widgets.cMedium">Mediano</figcaption>
+                </figure>
+
+                <figure class="w-card">
+                  <p class="sr-only" data-i18n="widgets.actLargeLabel">
+                    Ejemplo de widget grande de actividad: 7.643 pasos, el 76 % de 10.000, con los últimos 14 días y en
+                    azul los 5 con el objetivo cumplido; 320 de 500 calorías activas; 190 de 500 minutos de intensidad
+                    esta semana
+                  </p>
+                  <div class="widget large act-large" aria-hidden="true">
                     <div class="w-head">
                       <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
                       ><span data-i18n="mock.steps">Pasos</span><span class="w-time">18:32</span>
                     </div>
-                    <b class="big" data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b>
-                    <span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
-                    <svg class="chart" viewBox="0 0 144 44" width="144" height="44" aria-hidden="true">
-                      <rect class="d-plot" width="144" height="44" rx="5" />
-                      <path class="d-goal" d="M3 9.3H141" />
+                    <div class="act-figure">
+                      <b class="big" data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b
+                      ><span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
+                    </div>
+                    <svg class="chart" viewBox="0 0 336 163" width="336" height="163" aria-hidden="true">
+                      <rect class="d-plot" width="336" height="163" rx="5" />
+                      <path class="d-goal" d="M3 30.2H333" />
                       <path
                         class="d-bar"
-                        d="M6.2 9.7h13.4v31.4h-13.4zM25.9 23.3h13.4v17.7h-13.4zM65.3 13.1h13.4v27.9h-13.4zM85 10.6h13.4v30.4h-13.4z"
+                        d="M6.8 53.6h16v106.4h-16zM53.9 70.5h16v89.5h-16zM101.1 39.3h16v120.7h-16zM124.6 64h16v96h-16zM171.8 31.5h16v128.5h-16zM195.3 87.3h16v72.7h-16zM242.5 45.8h16v114.2h-16zM266.1 35.4h16v124.6h-16z"
                       />
-                      <path class="d-met" d="M45.6 8.7h13.4v32.3h-13.4zM104.7 6.5h13.4v34.5h-13.4z" />
-                      <rect class="d-slot" x="124.9" y="9.8" width="12.4" height="30.7" />
-                      <rect class="d-today" x="124.4" y="16.8" width="13.4" height="24.2" />
-                    </svg>
-                  </div>
-                  <figcaption data-i18n="widgets.cSmall">Pequeño</figcaption>
-                </figure>
-                <figure class="w-card">
-                  <p class="sr-only" data-i18n="widgets.intSmallLabel">
-                    Ejemplo de widget pequeño de intensidad: 190 minutos esta semana, el 38 % de 500, sumados de lunes a
-                    hoy
-                  </p>
-                  <div class="widget small" aria-hidden="true">
-                    <div class="w-head">
-                      <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
-                      ><span data-i18n="mock.intensity">Intensidad</span><span class="w-time">18:32</span>
-                    </div>
-                    <b class="big">190<span class="u">min</span></b>
-                    <span class="sub" data-i18n="mock.intPctWeek">38 % de 500 min/sem</span>
-                    <svg class="chart" viewBox="0 0 144 44" width="144" height="44" aria-hidden="true">
-                      <rect class="d-plot" width="144" height="44" rx="5" />
-                      <path class="d-goal" d="M3 8H141" />
                       <path
-                        class="d-bar"
-                        d="M6.2 34.7h13.4v6.3h-13.4zM25.9 30.2h13.4v10.8h-13.4zM65.3 39.5h13.4v1.5h-13.4zM85 39.5h13.4v1.5h-13.4zM104.7 39.5h13.4v1.5h-13.4zM124.4 39.5h13.4v1.5h-13.4z"
+                        class="d-met"
+                        d="M30.3 25.1h16v134.9h-16zM77.5 3h16v157h-16zM148.2 6.9h16v153.1h-16zM218.9 27.7h16v132.3h-16zM289.6 18.6h16v141.4h-16z"
                       />
-                      <rect class="d-slot" x="46.1" y="8.5" width="12.4" height="32" />
-                      <rect class="d-today" x="45.6" y="28.4" width="13.4" height="12.6" />
+                      <rect class="d-slot" x="313.7" y="30.9" width="15" height="128.5" />
+                      <rect class="d-today" x="313.2" y="60.9" width="16" height="99.1" />
                     </svg>
-                  </div>
-                  <figcaption data-i18n-html="widgets.cSmallMin">Pequeño · <code>min</code></figcaption>
-                </figure>
-              </div>
-            </div>
-
-            <div class="w-col">
-              <h3 class="w-group" data-i18n="widgets.gHealth">Salud</h3>
-              <figure class="w-card">
-                <p class="sr-only" data-i18n="widgets.bbMediumLabel">
-                  Ejemplo de widget mediano de Body Battery: 72 %, media; esta noche cargó 54, lo normal para ti; 76
-                  gastada hoy, con la curva del día
-                </p>
-                <div class="widget medium" aria-hidden="true">
-                  <div class="w-head">
-                    <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg>Body Battery<span class="w-time"
-                      >18:32</span
-                    >
-                  </div>
-                  <div class="bb-hero">
-                    <b class="big">72<span class="u">%</span></b>
-                    <div>
-                      <span class="bb-level" data-i18n="mock.bbLevel">Media</span>
-                      <span class="chip good"
-                        ><i
-                          ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                        ><span data-i18n="mock.bbCharge">Carga +54</span></span
-                      >
-                      <span class="sub" data-i18n="mock.bbDrained">−76 gastada hoy</span>
+                    <div class="days" aria-hidden="true" data-i18n-html="mock.days">
+                      <span>J</span><span>V</span><span>S</span><span>D</span><span>L</span><span>M</span><span>X</span
+                      ><span>J</span><span>V</span><span>S</span><span>D</span><span>L</span><span>M</span
+                      ><span>X</span>
                     </div>
-                  </div>
-                  <svg class="chart" viewBox="0 0 336 52" width="336" height="52" aria-hidden="true">
-                    <rect class="d-plot" width="336" height="52" rx="5" />
-                    <polygon
-                      class="d-area"
-                      points="0,52 0,35.6 28,31.8 56,25 84,16.4 98,4.9 126,8.7 154,11.6 182,14.5 210,16.4 238,15 259,15.4 259,52"
-                    />
-                    <polyline
-                      class="d-line"
-                      points="0,35.6 28,31.8 56,25 84,16.4 98,4.9 126,8.7 154,11.6 182,14.5 210,16.4 238,15 259,15.4"
-                    />
-                    <circle class="d-dot line" cx="259" cy="15.4" r="3.6" />
-                  </svg>
-                </div>
-                <figcaption data-i18n-html="widgets.cHealth">Mediano · <code>salud</code></figcaption>
-              </figure>
-
-              <figure class="w-card">
-                <p class="sr-only" data-i18n="widgets.metricsLabel">
-                  Ejemplo de widget mediano de métricas: reposo 49 lpm, bajo, en verde; HRV 58 ms, respiración 14,0 rpm
-                  y SpO2 96 %, normales; estrés 45, alto, en ámbar; cada una con sus últimos 7 días
-                </p>
-                <div class="widget medium" aria-hidden="true">
-                  <div class="w-head">
-                    <span data-i18n="mock.metrics">Métricas</span><span class="w-time">18:32</span>
-                  </div>
-                  <div class="cols">
-                    <div>
-                      <span class="col-name"
-                        ><svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
-                        ><span data-i18n="mock.rest">Reposo</span></span
-                      >
-                      <span class="col-value"
-                        ><b class="big">49</b
-                        ><span class="chip good"
-                          ><i
-                            ><svg aria-hidden="true"><use href="#m-down" /></svg></i
-                          ></span
-                        ></span
-                      >
-                      <span class="sub" data-i18n="mock.bpm">lpm</span>
-                      <svg class="chart" viewBox="0 0 58 34" width="58" height="34" aria-hidden="true">
-                        <rect class="d-plot" width="58" height="34" rx="5" />
-                        <rect class="d-band" y="9.6" width="58" height="12.6" />
-                        <polyline
-                          class="d-line"
-                          points="3,14.9 11.2,18.1 19.3,21.2 27.5,14.9 35.7,11.8 43.8,18.1 52,24.4"
-                        />
-                        <circle class="d-dot good" cx="52" cy="24.4" r="3.6" />
-                      </svg>
-                    </div>
-                    <div>
-                      <span class="col-name"
-                        ><svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg>HRV</span
-                      >
-                      <span class="col-value"><b class="big">58</b></span>
-                      <span class="sub">ms</span>
-                      <svg class="chart" viewBox="0 0 58 34" width="58" height="34" aria-hidden="true">
-                        <rect class="d-plot" width="58" height="34" rx="5" />
-                        <rect class="d-band" y="9.6" width="58" height="14.7" />
-                        <polyline
-                          class="d-line"
-                          points="3,16.1 11.2,15.2 19.3,17 27.5,18.8 35.7,17.9 43.8,16.1 52,18.8"
-                        />
-                        <circle class="d-dot good" cx="52" cy="18.8" r="3.6" />
-                      </svg>
-                    </div>
-                    <div>
-                      <span class="col-name"
-                        ><svg class="sym" aria-hidden="true"><use href="#s-lungs" /></svg>Resp.</span
-                      >
-                      <span class="col-value"><b class="big" data-i18n="mock.respValue">14,0</b></span>
-                      <span class="sub" data-i18n="mock.rpm">rpm</span>
-                      <svg class="chart" viewBox="0 0 58 34" width="58" height="34" aria-hidden="true">
-                        <rect class="d-plot" width="58" height="34" rx="5" />
-                        <rect class="d-band" y="9.6" width="58" height="14.7" />
-                        <polyline class="d-line" points="3,17 11.2,18.5 19.3,15.5 27.5,17 35.7,19.9 43.8,14.1 52,17" />
-                        <circle class="d-dot good" cx="52" cy="17" r="3.6" />
-                      </svg>
-                    </div>
-                    <div>
-                      <span class="col-name"
-                        ><svg class="sym" aria-hidden="true"><use href="#s-drop" /></svg>SpO2</span
-                      >
-                      <span class="col-value"><b class="big">96</b></span>
-                      <span class="sub">%</span>
-                      <svg class="chart" viewBox="0 0 58 34" width="58" height="34" aria-hidden="true">
-                        <rect class="d-plot" width="58" height="34" rx="5" />
-                        <rect class="d-band" y="9.6" width="58" height="13.7" />
-                        <polyline
-                          class="d-line"
-                          points="3,17.5 11.2,10.7 19.3,24.4 27.5,17.5 35.7,17.5 43.8,10.7 52,17.5"
-                        />
-                        <circle class="d-dot good" cx="52" cy="17.5" r="3.6" />
-                      </svg>
-                    </div>
-                    <div>
-                      <span class="col-name"
-                        ><svg class="sym" aria-hidden="true"><use href="#s-gauge" /></svg
-                        ><span data-i18n="mock.stress">Estrés</span></span
-                      >
-                      <span class="col-value"
-                        ><b class="big">45</b
-                        ><span class="chip bad"
-                          ><i
-                            ><svg aria-hidden="true"><use href="#m-up" /></svg></i
-                          ></span
-                        ></span
-                      >
-                      <span class="sub">&nbsp;</span>
-                      <svg class="chart" viewBox="0 0 58 34" width="58" height="34" aria-hidden="true">
-                        <rect class="d-plot" width="58" height="34" rx="5" />
-                        <rect class="d-band" y="16" width="58" height="8.4" />
-                        <polyline class="d-line" points="3,21.7 11.2,24 19.3,17.9 27.5,21 35.7,22.5 43.8,18.7 52,9.6" />
-                        <circle class="d-dot bad" cx="52" cy="9.6" r="3.6" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <figcaption data-i18n-html="widgets.cMetrics">Mediano · <code>metricas</code></figcaption>
-              </figure>
-
-              <div class="w-pair">
-                <figure class="w-card">
-                  <p class="sr-only" data-i18n="widgets.restSmallLabel">
-                    Ejemplo de widget pequeño de pulso en reposo: 49 lpm, bajo frente a tu rango normal (bueno, en
-                    verde), con los últimos 14 días
-                  </p>
-                  <div class="widget small" aria-hidden="true">
-                    <div class="w-head">
-                      <svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
-                      ><span data-i18n="mock.rest">Reposo</span><span class="w-time">18:32</span>
-                    </div>
-                    <b class="big">49<span class="u" data-i18n="mock.bpm">lpm</span></b>
-                    <span class="chip good"
-                      ><i
-                        ><svg aria-hidden="true"><use href="#m-down" /></svg></i
-                      ><span data-i18n="mock.low">Bajo</span></span
-                    >
-                    <svg class="chart" viewBox="0 0 144 44" width="144" height="44" aria-hidden="true">
-                      <rect class="d-plot" width="144" height="44" rx="5" />
-                      <rect class="d-band" y="13.2" width="144" height="16" />
-                      <polyline
-                        class="d-line"
-                        points="3,24 13.4,20 23.8,28 34.2,16 44.5,20 54.9,24 65.3,12 75.7,20 86.1,24 96.5,28 106.8,20 117.2,16 127.6,24 138,32"
-                      />
-                      <circle class="d-dot good" cx="138" cy="32" r="3.6" />
-                    </svg>
-                  </div>
-                  <figcaption data-i18n-html="widgets.cRest">Pequeño · <code>reposo</code></figcaption>
-                </figure>
-                <figure class="w-card">
-                  <p class="sr-only" data-i18n="widgets.hrvSmallLabel">
-                    Ejemplo de widget pequeño de HRV: 58 ms, normal, con los últimos 14 días sobre tu rango normal
-                  </p>
-                  <div class="widget small" aria-hidden="true">
-                    <div class="w-head">
-                      <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg>HRV<span class="w-time"
-                        >18:32</span
-                      >
-                    </div>
-                    <b class="big">58<span class="u">ms</span></b>
-                    <span class="chip good"
-                      ><i
-                        ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                      >Normal</span
-                    >
-                    <svg class="chart" viewBox="0 0 144 44" width="144" height="44" aria-hidden="true">
-                      <rect class="d-plot" width="144" height="44" rx="5" />
-                      <rect class="d-band" y="12" width="144" height="20" />
-                      <polyline
-                        class="d-line"
-                        points="3,23.2 13.4,20.7 23.8,25.7 34.2,22 44.5,18.2 54.9,24.5 65.3,27 75.7,20.7 86.1,19.5 96.5,22 106.8,24.5 117.2,23.2 127.6,20.7 138,24.5"
-                      />
-                      <circle class="d-dot good" cx="138" cy="24.5" r="3.6" />
-                    </svg>
-                  </div>
-                  <figcaption data-i18n-html="widgets.cHrv">Pequeño · <code>hrv</code></figcaption>
-                </figure>
-              </div>
-            </div>
-
-            <div class="w-col">
-              <h3 class="w-group" data-i18n="widgets.gLock">Pantalla de bloqueo</h3>
-              <figure class="w-card">
-                <p class="sr-only" data-i18n="widgets.lockLabel">
-                  Ejemplo de pantalla de bloqueo: en línea, 7.643 pasos, 320 kcal y 27 min; anillos de pasos, calorías e
-                  intensidad de la semana con el 76 % de los pasos; con salud, Body Battery 72, reposo 49 lpm bajo, HRV
-                  58 ms normal y sueño 84 bueno
-                </p>
-                <div class="lock-card" aria-hidden="true">
-                  <div class="ls-inline" data-i18n="mock.inline">7.643 · 320 kcal · 27 min</div>
-                  <div class="ls-clock">18:32</div>
-                  <div class="ls-row">
-                    <div class="ls-circ">
-                      <svg class="ls-rings" viewBox="0 0 62 62" width="62" height="62" aria-hidden="true">
-                        <circle class="ls-track" cx="31" cy="31" r="27.5" stroke-width="5" />
-                        <circle
-                          class="ls-arc"
-                          cx="31"
-                          cy="31"
-                          r="27.5"
-                          stroke-width="5"
-                          pathLength="100"
-                          stroke-dasharray="76.4 200"
-                          transform="rotate(-90 31 31)"
-                        />
-                        <circle class="ls-track" cx="31" cy="31" r="20.5" stroke-width="5" />
-                        <circle
-                          class="ls-arc"
-                          cx="31"
-                          cy="31"
-                          r="20.5"
-                          stroke-width="5"
-                          pathLength="100"
-                          stroke-dasharray="64 200"
-                          transform="rotate(-90 31 31)"
-                        />
-                        <circle class="ls-track" cx="31" cy="31" r="13.5" stroke-width="5" />
-                        <circle
-                          class="ls-arc"
-                          cx="31"
-                          cy="31"
-                          r="13.5"
-                          stroke-width="5"
-                          pathLength="100"
-                          stroke-dasharray="38 200"
-                          transform="rotate(-90 31 31)"
-                        />
-                        <text x="31" y="34.5">76%</text>
-                      </svg>
-                    </div>
-                    <div class="ls-rect">
-                      <svg class="ls-rings" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
-                        <circle class="ls-track" cx="28" cy="28" r="24" stroke-width="6" />
-                        <circle
-                          class="ls-arc"
-                          cx="28"
-                          cy="28"
-                          r="24"
-                          stroke-width="6"
-                          pathLength="100"
-                          stroke-dasharray="76.4 200"
-                          transform="rotate(-90 28 28)"
-                        />
-                        <circle class="ls-track" cx="28" cy="28" r="16" stroke-width="6" />
-                        <circle
-                          class="ls-arc"
-                          cx="28"
-                          cy="28"
-                          r="16"
-                          stroke-width="6"
-                          pathLength="100"
-                          stroke-dasharray="64 200"
-                          transform="rotate(-90 28 28)"
-                        />
-                        <circle class="ls-track" cx="28" cy="28" r="8" stroke-width="6" />
-                        <circle
-                          class="ls-arc"
-                          cx="28"
-                          cy="28"
-                          r="8"
-                          stroke-width="6"
-                          pathLength="100"
-                          stroke-dasharray="38 200"
-                          transform="rotate(-90 28 28)"
-                        />
-                      </svg>
-                      <div class="ls-lines">
-                        <span class="ls-label"
-                          ><svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
-                          ><span data-i18n="mock.steps">Pasos</span></span
-                        >
-                        <b class="big" data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b>
-                        <span data-i18n="mock.stepsPct">76 % de 10.000</span>
-                        <span data-i18n="mock.lockWeek">Semana 190/500 min</span>
+                    <div class="act-halves">
+                      <div class="act-row">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg
+                          ><span data-i18n="mock.kcal">Calorías</span>
+                        </div>
+                        <b class="big">320<span class="u">kcal</span></b>
+                        <span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
+                        <svg class="chart progress-bar" viewBox="0 0 161 5" width="161" height="5" aria-hidden="true">
+                          <rect class="d-bar" width="161" height="5" rx="2.5" />
+                          <rect class="d-fill" width="103" height="5" rx="2.5" />
+                        </svg>
+                        <span class="sub">&nbsp;</span>
+                      </div>
+                      <div class="act-row">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
+                          ><span data-i18n="mock.intWeek">Intensidad semana</span>
+                        </div>
+                        <b class="big">190<span class="u">min</span></b>
+                        <span class="sub" data-i18n="mock.intPctWeek">38 % de 500 min/sem</span>
+                        <svg class="chart progress-bar" viewBox="0 0 161 5" width="161" height="5" aria-hidden="true">
+                          <rect class="d-bar" width="161" height="5" rx="2.5" />
+                          <rect class="d-fill" width="61.2" height="5" rx="2.5" />
+                        </svg>
+                        <span class="sub" data-i18n="mock.intToday">Hoy 27 min</span>
                       </div>
                     </div>
                   </div>
-                  <div class="ls-row">
-                    <div class="ls-circ ls-bb">
-                      <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg>
-                      <b class="big">72</b>
+                  <figcaption data-i18n="widgets.cLarge">Grande</figcaption>
+                </figure>
+
+                <div class="w-pair">
+                  <figure class="w-card">
+                    <p class="sr-only" data-i18n="widgets.stepsSmallLabel">
+                      Ejemplo de widget pequeño de pasos: 7.643, el 76 % de 10.000, con los últimos 7 días
+                    </p>
+                    <div class="widget small" aria-hidden="true">
+                      <div class="w-head">
+                        <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
+                        ><span data-i18n="mock.steps">Pasos</span><span class="w-time">18:32</span>
+                      </div>
+                      <b class="big" data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b>
+                      <span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
+                      <svg class="chart" viewBox="0 0 144 56" width="144" height="56" aria-hidden="true">
+                        <rect class="d-plot" width="144" height="56" rx="5" />
+                        <path class="d-goal" d="M3 11.3H141" />
+                        <path
+                          class="d-bar"
+                          d="M6.2 11.8h13.4v41.3h-13.4zM25.9 29.7h13.4v23.3h-13.4zM65.3 16.3h13.4v36.7h-13.4zM85 13h13.4v40h-13.4z"
+                        />
+                        <path class="d-met" d="M45.6 10.5h13.4v42.5h-13.4zM104.7 7.6h13.4v45.4h-13.4z" />
+                        <rect class="d-slot" x="124.9" y="11.9" width="12.4" height="40.4" />
+                        <rect class="d-today" x="124.4" y="21.2" width="13.4" height="31.8" />
+                      </svg>
                     </div>
-                    <div class="ls-rect ls-metrics">
-                      <span
-                        ><svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg><b class="big">49</b
-                        ><span data-i18n="mock.bpm">lpm</span><span data-i18n="mock.lockLow">↓ Bajo</span></span
+                    <figcaption data-i18n="widgets.cSmall">Pequeño</figcaption>
+                  </figure>
+                  <figure class="w-card">
+                    <p class="sr-only" data-i18n="widgets.intSmallLabel">
+                      Ejemplo de widget pequeño de intensidad: 190 minutos esta semana, el 38 % de 500, sumados de lunes
+                      a hoy
+                    </p>
+                    <div class="widget small" aria-hidden="true">
+                      <div class="w-head">
+                        <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
+                        ><span data-i18n="mock.intensity">Intensidad</span><span class="w-time">18:32</span>
+                      </div>
+                      <b class="big">190<span class="u">min</span></b>
+                      <span class="sub" data-i18n="mock.intPctWeek">38 % de 500 min/sem</span>
+                      <svg class="chart" viewBox="0 0 144 56" width="144" height="56" aria-hidden="true">
+                        <rect class="d-plot" width="144" height="56" rx="5" />
+                        <path class="d-goal" d="M3 9.6H141" />
+                        <path
+                          class="d-bar"
+                          d="M6.2 44.7h13.4v8.3h-13.4zM25.9 38.8h13.4v14.2h-13.4zM65.3 51h13.4v2h-13.4zM85 51h13.4v2h-13.4zM104.7 51h13.4v2h-13.4zM124.4 51h13.4v2h-13.4z"
+                        />
+                        <rect class="d-slot" x="46.1" y="10.2" width="12.4" height="42.1" />
+                        <rect class="d-today" x="45.6" y="36.4" width="13.4" height="16.6" />
+                      </svg>
+                    </div>
+                    <figcaption data-i18n-html="widgets.cSmallMin">Pequeño · <code>min</code></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <div class="tile w-col reveal">
+              <h3 class="w-group" data-i18n="widgets.gHealth">Salud</h3>
+              <div class="w-cards">
+                <figure class="w-card">
+                  <p class="sr-only" data-i18n="widgets.bbMediumLabel">
+                    Ejemplo de widget mediano de Body Battery: 72 %, media; esta noche cargó 54, lo normal para ti; 76
+                    gastada hoy; al lado, la curva del día por horas
+                  </p>
+                  <div class="widget medium bb-medium" aria-hidden="true">
+                    <div class="w-head">
+                      <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg>Body Battery<span class="w-time"
+                        >18:32</span
                       >
-                      <span
-                        ><svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg><b class="big">58</b
-                        ><span>ms</span><span>✓ Normal</span></span
-                      >
-                      <span
-                        ><svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg><b class="big">84</b
-                        ><span></span><span data-i18n="mock.lockSleep">✓ Bueno</span></span
-                      >
+                    </div>
+                    <div class="bb-body">
+                      <div class="bb-side">
+                        <b class="big">72<span class="u">%</span></b>
+                        <span class="bb-level" data-i18n="mock.bbLevel">Media</span>
+                        <span class="chip good"
+                          ><i
+                            ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                          ><span data-i18n="mock.bbCharge">Carga +54</span></span
+                        >
+                        <span class="sub" data-i18n="mock.bbDrained">−76 gastada hoy</span>
+                      </div>
+                      <svg class="chart" viewBox="0 0 196 110" width="196" height="110" aria-hidden="true">
+                        <rect class="d-plot" width="196" height="96" rx="5" />
+                        <polygon
+                          class="d-area"
+                          points="0,96 0,66.4 16.3,59.1 32.7,46.1 49,29.6 57.2,7.6 73.5,14.8 89.8,20.4 106.2,26 122.5,29.6 138.8,26.9 151.1,27.7 151.1,96"
+                        />
+                        <polyline
+                          class="d-line"
+                          points="0,66.4 16.3,59.1 32.7,46.1 49,29.6 57.2,7.6 73.5,14.8 89.8,20.4 106.2,26 122.5,29.6 138.8,26.9 151.1,27.7"
+                        />
+                        <circle class="d-dot line" cx="151.1" cy="27.7" r="3.6" />
+                        <text class="d-hour" x="0" y="108" text-anchor="start">0 h</text>
+                        <text class="d-hour" x="49" y="108" text-anchor="middle">6</text>
+                        <text class="d-hour" x="98" y="108" text-anchor="middle">12</text>
+                        <text class="d-hour" x="147" y="108" text-anchor="middle">18</text>
+                        <text class="d-hour" x="196" y="108" text-anchor="end">24</text>
+                      </svg>
                     </div>
                   </div>
+                  <figcaption data-i18n-html="widgets.cHealth">Mediano · <code>salud</code></figcaption>
+                </figure>
+
+                <figure class="w-card">
+                  <p class="sr-only" data-i18n="widgets.metricsLabel">
+                    Ejemplo de widget mediano de métricas: reposo 49 lpm, bajo, en verde; HRV 58 ms, respiración 14,0
+                    rpm y SpO2 96 %, normales; estrés 45, alto, en ámbar; cada una con sus últimos 7 días
+                  </p>
+                  <div class="widget medium" aria-hidden="true">
+                    <div class="w-head">
+                      <span data-i18n="mock.metrics">Métricas</span><span class="w-time">18:32</span>
+                    </div>
+                    <div class="cols">
+                      <div>
+                        <span class="col-name"
+                          ><svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
+                          ><span data-i18n="mock.rest">Reposo</span></span
+                        >
+                        <span class="col-value"
+                          ><b class="big">49</b
+                          ><span class="chip good"
+                            ><i
+                              ><svg aria-hidden="true"><use href="#m-down" /></svg></i
+                            ></span
+                          ></span
+                        >
+                        <span class="sub" data-i18n="mock.bpm">lpm</span>
+                        <svg class="chart" viewBox="0 0 58 64" width="58" height="64" aria-hidden="true">
+                          <rect class="d-plot" width="58" height="64" rx="5" />
+                          <rect class="d-band" y="16.7" width="58" height="26.1" />
+                          <polyline
+                            class="d-line"
+                            points="3,27.7 11.2,34.3 19.3,40.7 27.5,27.7 35.7,21.2 43.8,34.3 52,47.3"
+                          />
+                          <circle class="d-dot good" cx="52" cy="47.3" r="3.6" />
+                        </svg>
+                      </div>
+                      <div>
+                        <span class="col-name"
+                          ><svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg>HRV</span
+                        >
+                        <span class="col-value"><b class="big">58</b></span>
+                        <span class="sub">ms</span>
+                        <svg class="chart" viewBox="0 0 58 64" width="58" height="64" aria-hidden="true">
+                          <rect class="d-plot" width="58" height="64" rx="5" />
+                          <rect class="d-band" y="16.7" width="58" height="30.5" />
+                          <polyline
+                            class="d-line"
+                            points="3,30.1 11.2,28.3 19.3,32 27.5,35.7 35.7,33.9 43.8,30.1 52,35.7"
+                          />
+                          <circle class="d-dot good" cx="52" cy="35.7" r="3.6" />
+                        </svg>
+                      </div>
+                      <div>
+                        <span class="col-name"
+                          ><svg class="sym" aria-hidden="true"><use href="#s-lungs" /></svg>Resp.</span
+                        >
+                        <span class="col-value"><b class="big" data-i18n="mock.respValue">14,0</b></span>
+                        <span class="sub" data-i18n="mock.rpm">rpm</span>
+                        <svg class="chart" viewBox="0 0 58 64" width="58" height="64" aria-hidden="true">
+                          <rect class="d-plot" width="58" height="64" rx="5" />
+                          <rect class="d-band" y="16.7" width="58" height="30.5" />
+                          <polyline class="d-line" points="3,32 11.2,35.1 19.3,28.9 27.5,32 35.7,38 43.8,26 52,32" />
+                          <circle class="d-dot good" cx="52" cy="32" r="3.6" />
+                        </svg>
+                      </div>
+                      <div>
+                        <span class="col-name"
+                          ><svg class="sym" aria-hidden="true"><use href="#s-drop" /></svg>SpO2</span
+                        >
+                        <span class="col-value"><b class="big">96</b></span>
+                        <span class="sub">%</span>
+                        <svg class="chart" viewBox="0 0 58 64" width="58" height="64" aria-hidden="true">
+                          <rect class="d-plot" width="58" height="64" rx="5" />
+                          <rect class="d-band" y="16.7" width="58" height="28.4" />
+                          <polyline class="d-line" points="3,33 11.2,18.9 19.3,47.3 27.5,33 35.7,33 43.8,18.9 52,33" />
+                          <circle class="d-dot good" cx="52" cy="33" r="3.6" />
+                        </svg>
+                      </div>
+                      <div>
+                        <span class="col-name"
+                          ><svg class="sym" aria-hidden="true"><use href="#s-gauge" /></svg
+                          ><span data-i18n="mock.stress">Estrés</span></span
+                        >
+                        <span class="col-value"
+                          ><b class="big">45</b
+                          ><span class="chip bad"
+                            ><i
+                              ><svg aria-hidden="true"><use href="#m-up" /></svg></i
+                            ></span
+                          ></span
+                        >
+                        <span class="sub">&nbsp;</span>
+                        <svg class="chart" viewBox="0 0 58 64" width="58" height="64" aria-hidden="true">
+                          <rect class="d-plot" width="58" height="64" rx="5" />
+                          <rect class="d-band" y="29.9" width="58" height="17.4" />
+                          <polyline
+                            class="d-line"
+                            points="3,41.7 11.2,46.5 19.3,33.9 27.5,40.3 35.7,43.4 43.8,35.5 52,16.7"
+                          />
+                          <circle class="d-dot bad" cx="52" cy="16.7" r="3.6" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                  <figcaption data-i18n-html="widgets.cMetrics">Mediano · <code>metricas</code></figcaption>
+                </figure>
+
+                <div class="w-pair">
+                  <figure class="w-card">
+                    <p class="sr-only" data-i18n="widgets.restSmallLabel">
+                      Ejemplo de widget pequeño de pulso en reposo: 49 lpm, bajo frente a tu rango normal de 50 a 56
+                      (bueno, en verde), con los últimos 14 días
+                    </p>
+                    <div class="widget small" aria-hidden="true">
+                      <div class="w-head">
+                        <svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
+                        ><span data-i18n="mock.rest">Reposo</span><span class="w-time">18:32</span>
+                      </div>
+                      <b class="big">49<span class="u" data-i18n="mock.bpm">lpm</span></b>
+                      <span class="chip good"
+                        ><i
+                          ><svg aria-hidden="true"><use href="#m-down" /></svg></i
+                        ><span data-i18n="mock.restRange">Bajo · normal 50–56</span></span
+                      >
+                      <svg class="chart" viewBox="0 0 144 56" width="144" height="56" aria-hidden="true">
+                        <rect class="d-plot" width="144" height="56" rx="5" />
+                        <rect class="d-band" y="16.4" width="144" height="21.1" />
+                        <polyline
+                          class="d-line"
+                          points="3,30.6 13.4,25.4 23.8,35.9 34.2,20.1 44.5,25.4 54.9,30.6 65.3,14.8 75.7,25.4 86.1,30.6 96.5,35.9 106.8,25.4 117.2,20.1 127.6,30.6 138,41.2"
+                        />
+                        <circle class="d-dot good" cx="138" cy="41.2" r="3.6" />
+                      </svg>
+                    </div>
+                    <figcaption data-i18n-html="widgets.cRest">Pequeño · <code>reposo</code></figcaption>
+                  </figure>
+                  <figure class="w-card">
+                    <p class="sr-only" data-i18n="widgets.hrvSmallLabel">
+                      Ejemplo de widget pequeño de HRV: 58 ms, normal (tu rango, de 52 a 64), con los últimos 14 días
+                      sobre tu rango normal
+                    </p>
+                    <div class="widget small" aria-hidden="true">
+                      <div class="w-head">
+                        <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg>HRV<span class="w-time"
+                          >18:32</span
+                        >
+                      </div>
+                      <b class="big">58<span class="u">ms</span></b>
+                      <span class="chip good"
+                        ><i
+                          ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                        ><span data-i18n="mock.hrvRange">Normal 52–64</span></span
+                      >
+                      <svg class="chart" viewBox="0 0 144 56" width="144" height="56" aria-hidden="true">
+                        <rect class="d-plot" width="144" height="56" rx="5" />
+                        <rect class="d-band" y="14.8" width="144" height="26.3" />
+                        <polyline
+                          class="d-line"
+                          points="3,29.6 13.4,26.3 23.8,32.9 34.2,28 44.5,23 54.9,31.3 65.3,34.6 75.7,26.3 86.1,24.7 96.5,28 106.8,31.3 117.2,29.6 127.6,26.3 138,31.3"
+                        />
+                        <circle class="d-dot good" cx="138" cy="31.3" r="3.6" />
+                      </svg>
+                    </div>
+                    <figcaption data-i18n-html="widgets.cHrv">Pequeño · <code>hrv</code></figcaption>
+                  </figure>
                 </div>
-                <figcaption data-i18n-html="widgets.cLock">
-                  En línea, circular y rectangular; abajo, con <code>salud</code>
-                </figcaption>
-              </figure>
+              </div>
+            </div>
+            <div class="w-side">
+              <div class="tile w-col w-lock reveal">
+                <h3 class="w-group" data-i18n="widgets.gLock">Pantalla de bloqueo</h3>
+                <div class="w-cards">
+                  <figure class="w-card">
+                    <p class="sr-only" data-i18n="widgets.lockLabel">
+                      Ejemplo de pantalla de bloqueo: en línea, 7.643 pasos, 320 kcal y 27 min. Rectangular de
+                      actividad: cuatro anillos, de fuera a dentro pasos 7.643, kcal 320, semana 190 min y Body Battery
+                      72, con su leyenda. Con salud: Body Battery 72 y, sobre su rango normal, sueño 84, HRV 58 y reposo
+                      49, bajo. Debajo, los mismos anillos en circulares
+                    </p>
+                    <div class="lock-card" aria-hidden="true">
+                      <div class="ls-inline" data-i18n="mock.inline">7.643 · 320 kcal · 27 min</div>
+                      <div class="ls-clock">18:32</div>
+                      <div class="ls-row">
+                        <div class="ls-rect">
+                          <svg class="ls-rings" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                            <circle class="ls-track" cx="32" cy="32" r="28.5" stroke-width="6" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="28.5"
+                              stroke-width="6"
+                              pathLength="100"
+                              stroke-dasharray="76.4 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-walk" x="29.3" y="0.8" width="5.4" height="5.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="21.2" stroke-width="6" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="21.2"
+                              stroke-width="6"
+                              pathLength="100"
+                              stroke-dasharray="64 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-flame" x="29.3" y="8.1" width="5.4" height="5.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="13.9" stroke-width="6" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="13.9"
+                              stroke-width="6"
+                              pathLength="100"
+                              stroke-dasharray="38 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-timer" x="29.3" y="15.4" width="5.4" height="5.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="6.6" stroke-width="6" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="6.6"
+                              stroke-width="6"
+                              pathLength="100"
+                              stroke-dasharray="72 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-bolt" x="29.3" y="22.7" width="5.4" height="5.4" />
+                          </svg>
+                          <div class="ls-legend">
+                            <span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="on" />
+                                <circle cx="6" cy="6" r="3.8" class="" />
+                                <circle cx="6" cy="6" r="2.2" class="" />
+                                <circle cx="6" cy="6" r="0.7" class="" />
+                              </svg><span data-i18n="mock.steps">Pasos</span
+                              ><b
+                                ><span data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</span></b
+                              ></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.8" class="on" />
+                                <circle cx="6" cy="6" r="2.2" class="" />
+                                <circle cx="6" cy="6" r="0.7" class="" />
+                              </svg><span>kcal</span><b>320</b></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.8" class="" />
+                                <circle cx="6" cy="6" r="2.2" class="on" />
+                                <circle cx="6" cy="6" r="0.7" class="" />
+                              </svg><span data-i18n="mock.week">Semana</span><b>190</b></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.8" class="" />
+                                <circle cx="6" cy="6" r="2.2" class="" />
+                                <circle cx="6" cy="6" r="0.7" class="on" />
+                              </svg><span>Battery</span><b>72</b></span
+                            >
+                          </div>
+                        </div>
+                        <div class="ls-rect">
+                          <svg class="ls-rings" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                            <circle class="ls-track" cx="32" cy="32" r="28.5" stroke-width="6" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="28.5"
+                              stroke-width="6"
+                              pathLength="100"
+                              stroke-dasharray="72 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-bolt" x="29.3" y="0.8" width="5.4" height="5.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="21.2" stroke-width="6" />
+                            <circle
+                              class="ls-band"
+                              cx="32"
+                              cy="32"
+                              r="21.2"
+                              stroke-width="6"
+                              stroke-dasharray="0 44.4 44.4 133.2"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <circle class="ls-dot" cx="24.7" cy="51.9" r="4.2" />
+                            <use class="ls-ico" href="#s-moon" x="29.3" y="8.1" width="5.4" height="5.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="13.9" stroke-width="6" />
+                            <circle
+                              class="ls-band"
+                              cx="32"
+                              cy="32"
+                              r="13.9"
+                              stroke-width="6"
+                              stroke-dasharray="0 29.1 29.1 87.3"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <circle class="ls-dot" cx="32" cy="45.9" r="4.2" />
+                            <use class="ls-ico" href="#s-wave" x="29.3" y="15.4" width="5.4" height="5.4" />
+                            <circle class="ls-track" cx="32" cy="32" r="6.6" stroke-width="6" />
+                            <circle
+                              class="ls-band"
+                              cx="32"
+                              cy="32"
+                              r="6.6"
+                              stroke-width="6"
+                              stroke-dasharray="0 13.8 13.8 41.5"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <circle class="ls-dot" cx="38.5" cy="33.2" r="4.2" />
+                            <use class="ls-ico" href="#s-heart" x="29.3" y="22.7" width="5.4" height="5.4" />
+                          </svg>
+                          <div class="ls-legend ls-health">
+                            <span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="on" />
+                                <circle cx="6" cy="6" r="3.8" class="" />
+                                <circle cx="6" cy="6" r="2.2" class="" />
+                                <circle cx="6" cy="6" r="0.7" class="" />
+                              </svg><span>Battery</span><b>72</b><i></i></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.8" class="on" />
+                                <circle cx="6" cy="6" r="2.2" class="" />
+                                <circle cx="6" cy="6" r="0.7" class="" />
+                              </svg><span data-i18n="mock.sleep">Sueño</span><b>84</b
+                              ><i class="ls-st"
+                                ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                              ></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.8" class="" />
+                                <circle cx="6" cy="6" r="2.2" class="on" />
+                                <circle cx="6" cy="6" r="0.7" class="" />
+                              </svg><span>HRV</span><b>58</b
+                              ><i class="ls-st"
+                                ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                              ></span
+                            ><span
+                              ><svg class="ls-key" viewBox="0 0 12 12" aria-hidden="true">
+                                <circle cx="6" cy="6" r="5.3" class="" />
+                                <circle cx="6" cy="6" r="3.8" class="" />
+                                <circle cx="6" cy="6" r="2.2" class="" />
+                                <circle cx="6" cy="6" r="0.7" class="on" />
+                              </svg><span data-i18n="mock.rest">Reposo</span><b>49</b
+                              ><i class="ls-st"
+                                ><svg aria-hidden="true"><use href="#m-down" /></svg></i
+                              ></span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="ls-row">
+                        <div class="ls-circ">
+                          <svg class="ls-rings" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                            <circle class="ls-track" cx="32" cy="32" r="28.2" stroke-width="6.5" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="28.2"
+                              stroke-width="6.5"
+                              pathLength="100"
+                              stroke-dasharray="76.4 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-walk" x="29.1" y="0.8" width="5.9" height="5.9" />
+                            <circle class="ls-track" cx="32" cy="32" r="20.6" stroke-width="6.5" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="20.6"
+                              stroke-width="6.5"
+                              pathLength="100"
+                              stroke-dasharray="64 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-flame" x="29.1" y="8.5" width="5.9" height="5.9" />
+                            <circle class="ls-track" cx="32" cy="32" r="12.8" stroke-width="6.5" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="12.8"
+                              stroke-width="6.5"
+                              pathLength="100"
+                              stroke-dasharray="38 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-timer" x="29.1" y="16.2" width="5.9" height="5.9" />
+                            <circle class="ls-track" cx="32" cy="32" r="5.1" stroke-width="6.5" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="5.1"
+                              stroke-width="6.5"
+                              pathLength="100"
+                              stroke-dasharray="72 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-bolt" x="29.1" y="23.9" width="5.9" height="5.9" />
+                          </svg>
+                        </div>
+                        <div class="ls-circ">
+                          <svg class="ls-rings" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                            <circle class="ls-track" cx="32" cy="32" r="28.2" stroke-width="6.5" />
+                            <circle
+                              class="ls-arc"
+                              cx="32"
+                              cy="32"
+                              r="28.2"
+                              stroke-width="6.5"
+                              pathLength="100"
+                              stroke-dasharray="72 200"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <use class="ls-ico" href="#s-bolt" x="29.1" y="0.8" width="5.9" height="5.9" />
+                            <circle class="ls-track" cx="32" cy="32" r="20.6" stroke-width="6.5" />
+                            <circle
+                              class="ls-band"
+                              cx="32"
+                              cy="32"
+                              r="20.6"
+                              stroke-width="6.5"
+                              stroke-dasharray="0 43 43 129.1"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <circle class="ls-dot" cx="24.9" cy="51.3" r="4.5" />
+                            <use class="ls-ico" href="#s-moon" x="29.1" y="8.5" width="5.9" height="5.9" />
+                            <circle class="ls-track" cx="32" cy="32" r="12.8" stroke-width="6.5" />
+                            <circle
+                              class="ls-band"
+                              cx="32"
+                              cy="32"
+                              r="12.8"
+                              stroke-width="6.5"
+                              stroke-dasharray="0 26.9 26.9 80.7"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <circle class="ls-dot" cx="32" cy="44.9" r="4.5" />
+                            <use class="ls-ico" href="#s-wave" x="29.1" y="16.2" width="5.9" height="5.9" />
+                            <circle class="ls-track" cx="32" cy="32" r="5.1" stroke-width="6.5" />
+                            <circle
+                              class="ls-band"
+                              cx="32"
+                              cy="32"
+                              r="5.1"
+                              stroke-width="6.5"
+                              stroke-dasharray="0 10.8 10.8 32.4"
+                              transform="rotate(-90 32 32)"
+                            />
+                            <circle class="ls-dot" cx="37.1" cy="32.9" r="4.5" />
+                            <use class="ls-ico" href="#s-heart" x="29.1" y="23.9" width="5.9" height="5.9" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                    <figcaption data-i18n-html="widgets.cLock">
+                      Arriba, los rectangulares de actividad y de <code>salud</code>; abajo, los circulares
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="tile tone good reveal">
+                <span class="tone-mark" aria-hidden="true"
+                  ><svg aria-hidden="true"><use href="#m-check" /></svg></span
+                >
+                <h3 data-i18n="widgets.goodT">Verde</h3>
+                <p data-i18n="widgets.goodD">
+                  En tu rango normal, o fuera por el lado bueno: un pulso en reposo bajo, más HRV, buen sueño.
+                </p>
+              </div>
+              <div class="tile tone bad reveal">
+                <span class="tone-mark" aria-hidden="true"
+                  ><svg aria-hidden="true"><use href="#m-up" /></svg></span
+                >
+                <h3 data-i18n="widgets.badT">Ámbar</h3>
+                <p data-i18n="widgets.badD">
+                  Fuera por el lado malo: estrés alto, poco sueño, HRV baja. La flecha dice hacia dónde.
+                </p>
+              </div>
             </div>
           </div>
-          <p class="grid-legend" data-i18n-html="widgets.legend">
-            El color dice si importa: verde si el valor está en tu rango normal o se sale hacia el lado bueno (un pulso
-            en reposo bajo), ámbar si conviene mirarlo; la flecha dice hacia dónde. El rango normal es tu media de 28
-            días ± 1,5 desviaciones (el de la HRV es el de Garmin) y va sombreado en las gráficas. En las barras, en
-            verde los días con el objetivo cumplido; la intensidad se cuenta por semana, de lunes a hoy, como en Garmin.
-          </p>
+          <div class="tile legend-tile reveal">
+            <p class="legend" data-i18n-html="widgets.legend">
+              Lo normal para ti sale de tus últimas 4 semanas (en la HRV, del rango de Garmin) y va sombreado en las
+              gráficas; el punto es hoy. En las barras, en azul los días con el objetivo cumplido; la intensidad se
+              cuenta por semana, de lunes a hoy, como en Garmin.
+            </p>
+          </div>
         </div>
       </section>
 
       <section id="how">
-        <div class="wrap privacy">
-          <h2 data-i18n="how.title">Tus datos no pasan por nadie más</h2>
-          <div class="privacy-copy">
-            <p data-i18n-html="how.lead">
-              El widget consulta directamente la
-              <a
-                href="https://developer.garmin.com/gc-developer-program/personal/personal-api"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Personal API oficial de Garmin<span class="sr-only"> (se abre en una pestaña nueva)</span></a
-              >
-              desde tu iPhone: sin servidor intermedio y con tu clave guardada solo en el llavero (Keychain) del iPhone.
-            </p>
-            <p class="aside" data-i18n-html="how.more">
-              Lista completa de métricas en el
-              <a
-                href="https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api"
-                target="_blank"
-                rel="noopener noreferrer"
-                >README<span class="sr-only"> (se abre en una pestaña nueva)</span></a
-              >.
-            </p>
+        <div class="wrap">
+          <div class="head reveal">
+            <div>
+              <h2 data-i18n="how.title">Tus datos no pasan por nadie más</h2>
+            </div>
+            <div class="privacy-copy">
+              <p class="lead" data-i18n-html="how.lead">
+                El widget consulta directamente la
+                <a
+                  href="https://developer.garmin.com/gc-developer-program/personal/personal-api"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Personal API oficial de Garmin<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+                >
+                desde tu iPhone: sin servidor intermedio y con tu clave guardada solo en el llavero (Keychain) del
+                iPhone.
+              </p>
+              <p class="aside" data-i18n-html="how.more">
+                Lista completa de métricas en el
+                <a
+                  href="https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >README<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+                >.
+              </p>
+            </div>
           </div>
-          <ol class="route" aria-label="Camino de tus datos" data-i18n-attr="aria-label: how.routeLabel">
-            <li class="stop">
-              <span class="stop-tile">
-                <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="6" y="5" width="12" height="14" rx="3" />
-                  <path d="M9 2h6M9 22h6" />
-                </svg>
-              </span>
-              <strong data-i18n="how.watch">Tu reloj</strong>
-            </li>
-            <li class="leg">
-              <span class="leg-label" data-i18n="how.watchD">Sincroniza con la app Garmin Connect</span>
-              <span class="leg-lanes" aria-hidden="true"></span>
-            </li>
-            <li class="stop">
-              <span class="stop-tile">
-                <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 17h14a4 4 0 0 0 .5-7.97A6 6 0 0 0 8 7.5 4.5 4.5 0 0 0 5 17z" />
-                </svg>
-              </span>
-              <strong>Garmin Connect</strong>
-              <span data-i18n="how.connectD">Personal API oficial</span>
-            </li>
-            <li class="leg leg-direct">
-              <span class="leg-label" data-i18n="how.direct">Directo · sin servidor intermedio</span>
-              <span class="leg-lanes" aria-hidden="true"></span>
-              <span class="ghost" aria-hidden="true">
-                <svg viewBox="0 0 56 56" preserveAspectRatio="none" aria-hidden="true"><path d="M2 54 54 2" /></svg>
-                <s class="ghost-name" data-i18n="how.server">Servidor</s>
-              </span>
-            </li>
-            <li class="stop stop-end">
-              <span class="stop-tile">
-                <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="6" y="2" width="12" height="20" rx="2.5" />
-                  <path d="M10 18h4" />
-                </svg>
-              </span>
-              <strong data-i18n="how.iphone">Tu iPhone</strong>
-              <span data-i18n="how.iphoneD">Tu clave, solo en el llavero del iPhone</span>
-            </li>
-          </ol>
+          <div class="facts">
+            <div class="tile reveal">
+              <b data-i18n="how.t1N">0</b>
+              <p data-i18n="how.t1D">
+                servidores entre Garmin y tu iPhone: el script corre entero dentro de Scriptable.
+              </p>
+            </div>
+            <div class="tile reveal">
+              <b data-i18n="how.t2N">1</b>
+              <p data-i18n="how.t2D">
+                sitio donde vive tu clave: el llavero (Keychain) del iPhone. Ni en el script ni en ningún servidor.
+              </p>
+            </div>
+            <div class="tile reveal">
+              <b data-i18n="how.t3N">0 €</b>
+              <p data-i18n="how.t3D">de coste: gratis, de código abierto (MIT) y sin cuenta de desarrollador.</p>
+            </div>
+          </div>
         </div>
       </section>
 
       <section id="install">
-        <div class="wrap install-grid">
-          <div class="install-head">
-            <h2 data-i18n="install.title">Instálalo en 5 pasos</h2>
-            <p class="section-lead" data-i18n="install.req">
-              Necesitas un reloj Garmin que sincronice con Garmin Connect y un iPhone con iOS 16 o superior. Lo demás es
-              gratis y lo instalas en estos pasos.
-            </p>
-            <div class="handoff">
-              <img
-                class="handoff-qr"
-                src="assets/qr.svg"
-                width="104"
-                height="104"
-                alt="Código QR con la dirección de esta web"
-                data-i18n-attr="alt: install.handoffQr"
-              >
-              <p>
-                <strong data-i18n="install.handoffT">Ábrelo en tu iPhone</strong>
-                <span data-i18n-html="install.handoffD"
-                  >Apunta la cámara al código o escribe <b>garmin-health-widget.vercel.app</b> en Safari. La clave del
-                  paso 3 puedes crearla en este ordenador.</span
-                >
-              </p>
+        <div class="wrap">
+          <div class="head reveal">
+            <div>
+              <h2 data-i18n="install.title">Instálalo en 5 pasos</h2>
             </div>
-            <div class="step-now" aria-hidden="true">
-              <div class="step-ring">
-                <svg class="progress" viewBox="0 0 100 100" aria-hidden="true">
-                  <circle class="track" cx="50" cy="50" r="44" stroke-width="10" />
-                  <circle class="arc" cx="50" cy="50" r="44" data-c="action" stroke-width="10" pathLength="100" />
-                </svg>
-                <span class="step-num"><b data-step-num>1</b><span data-i18n="install.of">de 5</span></span>
+            <div>
+              <p class="lead" data-i18n="install.req">
+                Necesitas un reloj Garmin que sincronice con Garmin Connect y un iPhone con iOS 16 o superior. Lo demás
+                es gratis y lo instalas en estos pasos.
+              </p>
+              <div class="handoff">
+                <img
+                  class="handoff-qr"
+                  src="assets/qr.svg"
+                  width="104"
+                  height="104"
+                  alt="Código QR con la dirección de esta web"
+                  data-i18n-attr="alt: install.handoffQr"
+                >
+                <p>
+                  <strong data-i18n="install.handoffT">Ábrelo en tu iPhone</strong>
+                  <span data-i18n-html="install.handoffD"
+                    >Apunta la cámara al código o escribe <b>garmin-health-widget.vercel.app</b> en Safari. La clave del
+                    paso 3 puedes crearla en este ordenador.</span
+                  >
+                </p>
               </div>
-              <p class="step-title" data-step-title>Instala Scriptable</p>
             </div>
           </div>
-          <div class="steps-wrap">
-            <div class="step-bar" aria-hidden="true">
-              <span class="step-ring">
-                <svg class="progress" viewBox="0 0 100 100" aria-hidden="true">
-                  <circle class="track" cx="50" cy="50" r="40" stroke-width="14" />
-                  <circle class="arc" cx="50" cy="50" r="40" data-c="action" stroke-width="14" pathLength="100" />
-                </svg>
-              </span>
-              <span class="step-of"
-                ><span data-i18n="install.step">Paso</span> <b data-step-num>1</b>
-                <span data-i18n="install.of">de 5</span></span
-              >
-              <span class="step-title" data-step-title>Instala Scriptable</span>
-            </div>
-            <ol class="steps">
-              <li>
-                <h3 data-i18n="install.s1.t">Instala Scriptable</h3>
+          <ol class="steps">
+            <li class="tile reveal" id="step-1">
+              <h3 data-i18n="install.s1.t">Instala Scriptable</h3>
+              <div class="step-body">
                 <p data-i18n-html="install.s1.d">
                   Descárgala gratis de la
                   <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener noreferrer"
                     >App Store<span class="sr-only"> (se abre en una pestaña nueva)</span></a
                   >.
                 </p>
-              </li>
-              <li>
-                <h3 data-i18n="install.s2.t">Pega el instalador en Scriptable</h3>
+                <div class="mock mock-store" aria-hidden="true">
+                  <p class="mock-app">
+                    <i class="mock-icon"></i><span><b>Scriptable</b><small>Simon B. Støvring</small></span
+                    ><b class="mock-get" data-i18n="install.s1.mGet">Obtener</b>
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="tile reveal" id="step-2">
+              <h3 data-i18n="install.s2.t">Pega el instalador en Scriptable</h3>
+              <div class="step-body">
                 <p data-i18n-html="install.s2.d">Copia el instalador:</p>
                 <div class="code">
                   <div class="code-bar">
@@ -903,54 +1329,92 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     Pega el código y pulsa <kbd class="k k-run"><span>ejecutar</span></kbd>.
                   </li>
                   <li data-i18n-html="install.s2.a3">
-                    Cuando veas <strong>Instalado ✅</strong>, sigue al paso 3 para crear tu clave.
+                    Cuando veas <strong>Instalado ✅</strong>, vuelve aquí y sigue en el <a href="#step-3">paso 3</a>.
                   </li>
                 </ol>
                 <p class="aside" data-i18n-html="install.s2.help">
                   ¿No aparece? Mira la <a href="#trouble">solución de problemas</a>.
                 </p>
-              </li>
-              <li>
-                <h3 data-i18n="install.s3.t">Crea tu clave de Garmin (Personal API Key)</h3>
+              </div>
+            </li>
+            <li class="tile reveal" id="step-3">
+              <h3 data-i18n="install.s3.t">Crea tu clave de Garmin (Personal API Key)</h3>
+              <div class="step-body">
+                <p data-i18n="install.s3.what">
+                  La clave es como una contraseña para que el widget lea tus datos de Garmin. Puedes borrarla en Garmin
+                  Connect cuando quieras.
+                </p>
                 <p data-i18n-html="install.s3.d">
                   Abre
                   <a
                     href="https://connect.garmin.com/app/settings/personalApiToken"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Garmin Connect → Configuración (Settings) → Personal API Key<span class="sr-only">
+                    >Garmin Connect → Configuración → Personal API Key<span class="sr-only">
                       (se abre en una pestaña nueva)</span
                     ></a
                   >
                   en Safari en el iPhone o en el navegador del ordenador. Acepta las condiciones, elige caducidad (<strong
                     >1 año</strong
                   >
-                  recomendado) y pulsa <kbd>Crear</kbd> (<kbd>Create</kbd>).
+                  recomendado) y pulsa <kbd>Crear</kbd>.
+                  <strong>Cópiala en ese momento: solo se muestra una vez.</strong>
                 </p>
-                <p data-i18n="install.s3.what">
-                  La clave es como una contraseña para que el widget lea tus datos de Garmin. Puedes borrarla en Garmin
-                  Connect cuando quieras.
+                <p class="aside" data-i18n="install.s3.account">
+                  Entra con la misma cuenta que usas en la app Garmin Connect. Si el enlace abre la app en vez de la
+                  web, crea la clave en el navegador del ordenador.
                 </p>
-                <p class="note" data-i18n-html="install.s3.warn">
-                  <strong>Solo se muestra una vez:</strong> cópiala y pégala en el paso 4 antes de copiar nada más. Si
-                  la creas en el ordenador, pásala al iPhone (AirDrop, Notas o la app Contraseñas). Si la pierdes, crea
-                  otra.
+                <div class="mock" aria-hidden="true">
+                  <p class="mock-title" data-i18n="install.s3.mTitle">Personal API Key</p>
+                  <p class="mock-row">
+                    <span data-i18n="install.s3.mExpiry">Caducidad</span><b data-i18n="install.s3.mYear">1 año</b>
+                  </p>
+                  <p class="mock-row mock-check">
+                    <i></i><span data-i18n="install.s3.mTerms">Acepto las condiciones</span>
+                  </p>
+                  <p class="mock-btn" data-i18n="install.s3.mCreate">Crear</p>
+                  <p class="mock-key">
+                    <span><small data-i18n="install.s3.mKey">Tu clave</small>gk_7Qm2•••••••••••</span
+                    ><b data-i18n="install.s3.mCopy">Copiar</b>
+                  </p>
+                </div>
+                <p data-i18n-html="install.s3.warn">
+                  Si la creas en el ordenador, pásala al iPhone por AirDrop, Notas o la app Contraseñas. ¿La pierdes?
+                  Creas otra en un minuto.
                 </p>
-              </li>
-              <li>
-                <h3 data-i18n="install.s4.t">Pon tu clave</h3>
+                <p class="next" data-i18n-html="install.s3.next">
+                  Con la clave copiada, vuelve aquí y sigue en el <a href="#step-4">paso 4</a>.
+                </p>
+              </div>
+            </li>
+            <li class="tile reveal" id="step-4">
+              <h3 data-i18n="install.s4.t">Pon tu clave</h3>
+              <div class="step-body">
                 <p data-i18n-html="install.s4.d">
                   Abre <strong>Garmin Health</strong> en Scriptable y pulsa
-                  <kbd class="k k-run"><span>ejecutar</span></kbd>. Pega la clave: se guarda en el
-                  <strong>llavero (Keychain) del iPhone</strong>, no en el script.
+                  <kbd class="k k-run"><span>ejecutar</span></kbd>. Pega la clave (si la creaste en el ordenador, desde
+                  Notas, AirDrop o Contraseñas): se guarda en el <strong>llavero (Keychain) del iPhone</strong>, no en
+                  el script.
                 </p>
+                <div class="mock mock-alert" aria-hidden="true">
+                  <p class="mock-title" data-i18n="install.s4.mTitle">Clave de Garmin</p>
+                  <p class="mock-msg" data-i18n="install.s4.mMsg">
+                    Pega tu Personal API Key. Se guarda en el Keychain del iPhone.
+                  </p>
+                  <p class="mock-field">••••••••••••••••</p>
+                  <p class="mock-actions">
+                    <span data-i18n="install.s4.mCancel">Cancelar</span><b data-i18n="install.s4.mSave">Guardar</b>
+                  </p>
+                </div>
                 <p class="aside" data-i18n="install.s4.menu">
                   En el menú puedes ver la vista previa de cada tamaño, ver todos los datos que recibe, cambiar la clave
                   o buscar actualizaciones.
                 </p>
-              </li>
-              <li>
-                <h3 data-i18n="install.s5.t">Añade el widget</h3>
+              </div>
+            </li>
+            <li class="tile reveal" id="step-5">
+              <h3 data-i18n="install.s5.t">Añade el widget</h3>
+              <div class="step-body">
                 <p data-i18n-html="install.s5.lead">
                   No te saltes el último punto: si no eliges el script, el widget se queda vacío. ¿Sigue vacío?
                   <a href="#trouble">Solución de problemas</a>.
@@ -969,6 +1433,13 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     <strong>Script</strong> elige <strong>Garmin Health</strong>.
                   </li>
                 </ul>
+                <div class="mock mock-sheet" aria-hidden="true">
+                  <p class="mock-title" data-i18n="install.s5.mTitle">Editar widget</p>
+                  <p class="mock-row mock-on"><span>Script</span><b>Garmin Health</b></p>
+                  <p class="mock-row"><span>When Interacting</span><b>Open App</b></p>
+                  <p class="mock-row"><span>Parameter</span><b class="mock-dim">salud</b></p>
+                  <p class="mock-hint" data-i18n="install.s5.mPick">Elige el script</p>
+                </div>
                 <details class="param-details" id="params">
                   <summary data-i18n="install.s5.paramTitle">
                     Opcional: elegir la vista, el objetivo de calorías o el tema
@@ -1033,40 +1504,115 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     </div>
                   </div>
                 </details>
-              </li>
-            </ol>
+              </div>
+            </li>
+          </ol>
+          <div class="tile done">
+            <svg class="done-check" viewBox="0 0 120 120" aria-hidden="true">
+              <rect width="120" height="120" rx="30" />
+              <path pathLength="100" d="m30 62 20 19 41-44" />
+            </svg>
+            <div>
+              <h3 data-i18n="install.done.t">Listo</h3>
+              <p data-i18n-html="install.done.d">
+                Tu widget ya está en el iPhone. iOS decide cuándo lo refresca; la hora de arriba a la derecha es la del
+                último dato de Garmin.
+              </p>
+              <ul class="done-links">
+                <li data-i18n-html="install.done.l1">¿Widget vacío? <a href="#step-5">Elige el script (paso 5)</a></li>
+                <li data-i18n-html="install.done.l2">¿Otra vista u otro tema? <a href="#params">Parámetros</a></li>
+                <li data-i18n-html="install.done.l3">¿Otra cosa? <a href="#trouble">Solución de problemas</a></li>
+              </ul>
+            </div>
           </div>
-        </div>
-        <div class="wrap done">
-          <svg class="done-check" viewBox="0 0 120 120" aria-hidden="true">
-            <rect width="120" height="120" rx="6" />
-            <path pathLength="100" d="m30 62 20 19 41-44" />
-          </svg>
-          <div>
-            <h3 data-i18n="install.done.t">Listo</h3>
-            <p data-i18n-html="install.done.d">
-              Tu widget ya está en el iPhone. iOS decide cuándo lo refresca; la hora de arriba a la derecha es la del
-              último dato de Garmin.
-            </p>
-            <p class="done-help" data-i18n-html="install.done.help">
-              ¿Algo no va bien? <a href="#trouble">Ver solución de problemas</a>.
-            </p>
+          <div class="tile trouble" id="trouble">
+            <h3 data-i18n="trouble.title">Solución de problemas</h3>
+            <div class="table-wrap trouble-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="trouble.symptom">Síntoma</th>
+                    <th scope="col" data-i18n="trouble.fix">Solución</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n-html="trouble.r6s">El instalador da un error o no aparece «Instalado ✅»</td>
+                    <td data-i18n-html="trouble.r6">
+                      Vuelve a copiarlo con el botón <strong>Copiar instalador</strong> (a mano es fácil dejarse un
+                      trozo), comprueba que tienes conexión y ejecútalo otra vez.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-i18n-html="trouble.r0s">El widget está vacío o te pide elegir un script</td>
+                    <td data-i18n-html="trouble.r0">
+                      Falta elegir el script. Mantén pulsado el widget → <kbd>Editar widget</kbd> → en
+                      <strong>Script</strong> elige <strong>Garmin Health</strong>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-i18n-html="trouble.r7s">No puedo entrar en Garmin Connect en la web</td>
+                    <td data-i18n-html="trouble.r7">
+                      Usa la misma cuenta y la misma forma de entrar que en la app. Si no recuerdas la contraseña,
+                      restablécela desde esa misma pantalla, o crea la clave en el ordenador.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-i18n-html="trouble.r1s">Error de clave (<code>401</code>)</td>
+                    <td data-i18n-html="trouble.r1">
+                      La clave ha caducado o se ha borrado. Crea una nueva y usa <em>Cambiar clave</em>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-i18n-html="trouble.r2s">
+                      Aviso ⚠︎ o fallo temporal (<code>HTTP 5xx</code> / <code>504</code>)
+                    </td>
+                    <td data-i18n-html="trouble.r2">
+                      Fallo temporal de Garmin (su servidor de tokens a veces tarda). El widget reintenta y, mientras
+                      tanto, muestra los últimos datos guardados con ⚠︎ y la hora en ámbar.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-i18n-html="trouble.r3s">
+                      Una hora antigua arriba a la derecha, o <em>Sin sincronizar hoy</em>
+                    </td>
+                    <td data-i18n-html="trouble.r3">
+                      El reloj no ha sincronizado hoy. Abre la app Garmin Connect para forzar la sincronización.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-i18n-html="trouble.r4s">Valores con <code>—</code></td>
+                    <td data-i18n-html="trouble.r4">
+                      Todavía no hay datos de hoy (por ejemplo, HRV y sueño necesitan que duermas con el reloj).
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-i18n-html="trouble.r5s">El widget dice «Abre el script…»</td>
+                    <td data-i18n-html="trouble.r5">
+                      No hay clave guardada. Ejecuta Garmin Health en Scriptable y pégala.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="faq">
         <div class="wrap faq-grid">
-          <h2 id="faq-heading" data-i18n="faq.title">Ayuda</h2>
+          <div class="faq-head reveal">
+            <h2 id="faq-heading" data-i18n="faq.title">Preguntas frecuentes</h2>
+          </div>
           <div class="accordion" role="group" aria-labelledby="faq-heading">
-            <details>
+            <details class="tile">
               <summary data-i18n="faq.q1">¿Cuesta algo o hace falta cuenta de desarrollador?</summary>
               <p data-i18n-html="faq.a1">
                 No. Scriptable y la Personal API de Garmin son gratis, no hay servidor y no hace falta cuenta de
                 desarrollador de Apple ni firmar nada cada 7 días.
               </p>
             </details>
-            <details>
+            <details class="tile">
               <summary data-i18n="faq.q2">¿Dónde se guarda mi clave? ¿Es seguro?</summary>
               <p data-i18n-html="faq.a2">
                 En el llavero (Keychain) del iPhone, a través de Scriptable. Nunca está en el código ni sale de tu
@@ -1074,95 +1620,85 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 desde <em>Cambiar clave</em>.
               </p>
             </details>
-            <details>
-              <summary data-i18n="faq.q3">¿Cada cuánto se actualiza?</summary>
+            <details class="tile">
+              <summary data-i18n="faq.q3">¿Cada cuánto se refrescan los datos?</summary>
               <p data-i18n-html="faq.a3">
                 El widget pide refrescarse cada 15 minutos, pero iOS decide el momento real. Garmin solo tiene datos
                 nuevos cuando el reloj sincroniza con la app Garmin Connect: la hora arriba a la derecha del widget es
                 la de esa sincronización.
               </p>
             </details>
-            <details>
+            <details class="tile">
               <summary data-i18n="faq.q4">¿Por qué falta Training Readiness?</summary>
               <p data-i18n-html="faq.a4">
                 La Personal API todavía no ofrece Training Readiness, Training Status ni Endurance Score. Si Garmin los
                 añade, se incorporarán al widget.
               </p>
             </details>
-            <details>
-              <summary data-i18n="faq.q5">¿Cómo se actualiza? ¿Funciona en Android?</summary>
+            <details class="tile">
+              <summary data-i18n="faq.q5">¿Cómo consigo la última versión? ¿Funciona en Android?</summary>
               <p data-i18n-html="faq.a5">
                 Abre Garmin Health en Scriptable → <em>Buscar actualización</em>. En Android no funciona: Scriptable es
                 solo para iOS y iPadOS.
               </p>
             </details>
-            <details id="trouble">
-              <summary data-i18n="trouble.title">Solución de problemas</summary>
-              <div class="table-wrap trouble-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col" data-i18n="trouble.symptom">Síntoma</th>
-                      <th scope="col" data-i18n="trouble.fix">Solución</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td data-i18n-html="trouble.r6s">El instalador da un error o no aparece «Instalado ✅»</td>
-                      <td data-i18n-html="trouble.r6">
-                        Vuelve a copiarlo con el botón <strong>Copiar instalador</strong> (a mano es fácil dejarse un
-                        trozo), comprueba que tienes conexión y ejecútalo otra vez.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r0s">El widget está vacío o te pide elegir un script</td>
-                      <td data-i18n-html="trouble.r0">
-                        Falta elegir el script. Mantén pulsado el widget → <kbd>Editar widget</kbd> → en
-                        <strong>Script</strong> elige <strong>Garmin Health</strong>.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r1s">Error de clave (<code>Token HTTP 401</code>)</td>
-                      <td data-i18n-html="trouble.r1">
-                        La clave ha caducado o se ha borrado. Crea una nueva y usa <em>Cambiar clave</em>.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r2s">
-                        Aviso ⚠︎ o fallo temporal (<code>HTTP 5xx</code> / <code>504</code>)
-                      </td>
-                      <td data-i18n-html="trouble.r2">
-                        Fallo temporal de Garmin (su servidor de tokens a veces tarda). El widget reintenta y, mientras
-                        tanto, muestra los últimos datos guardados con ⚠︎ y la hora en ámbar.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r3s">
-                        Una hora antigua arriba a la derecha, o <em>Sin sincronizar hoy</em>
-                      </td>
-                      <td data-i18n-html="trouble.r3">
-                        El reloj no ha sincronizado hoy. Abre la app Garmin Connect para forzar la sincronización.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r4s">Valores con <code>—</code></td>
-                      <td data-i18n-html="trouble.r4">
-                        Todavía no hay datos de hoy (por ejemplo, HRV y sueño necesitan que duermas con el reloj).
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r5s">El widget dice «Abre el script…»</td>
-                      <td data-i18n-html="trouble.r5">
-                        No hay clave guardada. Ejecuta Garmin Health en Scriptable y pégala.
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </details>
           </div>
         </div>
       </section>
+
+      <div class="wrap">
+        <div class="end reveal">
+          <div>
+            <h2 data-i18n="end.title">Tus datos de Garmin, siempre a mano</h2>
+            <p data-i18n="end.lead">Cinco minutos y ya no abres la app para mirar tu HRV o tus pasos.</p>
+            <a class="btn" href="#install" data-i18n="end.cta">Instalar ahora</a>
+            <p class="end-have" data-i18n-html="end.have">
+              ¿Ya lo tienes? Ábrelo en Scriptable → <em>Buscar actualización</em>.
+            </p>
+          </div>
+          <div class="end-widgets" aria-hidden="true">
+            <div class="widget small" aria-hidden="true">
+              <div class="w-head">
+                <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg>HRV<span class="w-time">18:32</span>
+              </div>
+              <b class="big">58<span class="u">ms</span></b>
+              <span class="chip good"
+                ><i
+                  ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                ><span data-i18n="mock.hrvRange">Normal 52–64</span></span
+              >
+              <svg class="chart" viewBox="0 0 144 56" width="144" height="56" aria-hidden="true">
+                <rect class="d-plot" width="144" height="56" rx="5" />
+                <rect class="d-band" y="14.8" width="144" height="26.3" />
+                <polyline
+                  class="d-line"
+                  points="3,29.6 13.4,26.3 23.8,32.9 34.2,28 44.5,23 54.9,31.3 65.3,34.6 75.7,26.3 86.1,24.7 96.5,28 106.8,31.3 117.2,29.6 127.6,26.3 138,31.3"
+                />
+                <circle class="d-dot good" cx="138" cy="31.3" r="3.6" />
+              </svg>
+            </div>
+            <div class="widget small" aria-hidden="true">
+              <div class="w-head">
+                <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg><span data-i18n="mock.steps">Pasos</span
+                ><span class="w-time">18:32</span>
+              </div>
+              <b class="big" data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b>
+              <span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
+              <svg class="chart" viewBox="0 0 144 56" width="144" height="56" aria-hidden="true">
+                <rect class="d-plot" width="144" height="56" rx="5" />
+                <path class="d-goal" d="M3 11.3H141" />
+                <path
+                  class="d-bar"
+                  d="M6.2 11.8h13.4v41.3h-13.4zM25.9 29.7h13.4v23.3h-13.4zM65.3 16.3h13.4v36.7h-13.4zM85 13h13.4v40h-13.4z"
+                />
+                <path class="d-met" d="M45.6 10.5h13.4v42.5h-13.4zM104.7 7.6h13.4v45.4h-13.4z" />
+                <rect class="d-slot" x="124.9" y="11.9" width="12.4" height="40.4" />
+                <rect class="d-today" x="124.4" y="21.2" width="13.4" height="31.8" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
     </main>
 
     <footer>

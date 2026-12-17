@@ -1,4 +1,4 @@
-// Garmin Health Widget website: i18n, install step tracker and copy button. One HTML, one script, texts in /i18n/<lang>.json.
+// Garmin Health Widget website: i18n, mockup theme, reveal on scroll and copy button. One HTML, one script, texts in /i18n/<lang>.json.
 const LANGS = ["es", "en"];
 let dict = {};
 
@@ -31,8 +31,8 @@ function apply(lang) {
   sw.hreflang = other;
   sw.lang = other;
   sw.textContent = other.toUpperCase();
+  sw.setAttribute("aria-label", t("nav.langOther"));
   document.documentElement.classList.add("i18n-ready");
-  markStep(currentStep);
 }
 
 async function load(lang) {
@@ -52,19 +52,28 @@ document.addEventListener("click", (event) => {
 
 load(pickLang()).catch(() => document.documentElement.classList.add("i18n-ready"));
 
-// ---------- Widgets: mockup theme preview ----------
+// ---------- Widgets: mockup theme preview (both, white or black) ----------
 
 const devicesRail = document.querySelector(".devices");
 const themeTabs = [...document.querySelectorAll(".theme-tab")];
 
 if (devicesRail && themeTabs.length) {
-  document.addEventListener("click", (event) => {
-    const tab = event.target.closest(".theme-tab");
-    if (!tab) return;
-    const theme = tab.dataset.theme;
-    if (!theme) return;
+  const show = (theme) => {
     devicesRail.dataset.widgetTheme = theme;
-    for (const btn of themeTabs) btn.setAttribute("aria-pressed", String(btn === tab));
+    for (const btn of themeTabs) btn.setAttribute("aria-pressed", String(btn.dataset.theme === theme));
+  };
+  // The widgets start in this device's light or dark mode, as iOS draws them, and follow it until a tab is chosen.
+  const darkMode = window.matchMedia?.("(prefers-color-scheme: dark)");
+  let chosen = false;
+  const followMode = () => chosen || show(darkMode?.matches ? "black" : "white");
+  followMode();
+  darkMode?.addEventListener?.("change", followMode);
+
+  document.addEventListener("click", (event) => {
+    const theme = event.target.closest(".theme-tab")?.dataset.theme;
+    if (!theme) return;
+    chosen = true;
+    show(theme);
   });
 }
 
@@ -82,42 +91,34 @@ document.addEventListener("click", (event) => {
   if (link) openDetails(link.hash);
 });
 
-// ---------- Install: which step you are on ----------
+// ---------- Motion: tiles rise into place as they arrive ----------
 
-const steps = [...document.querySelectorAll(".steps > li")];
-let currentStep = 0;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tiles = [...document.querySelectorAll(".reveal")];
 
-function markStep(index) {
-  currentStep = index;
-  steps.forEach((li, i) => {
-    li.classList.toggle("is-current", i === index);
-    if (i === index) li.setAttribute("aria-current", "step");
-    else li.removeAttribute("aria-current");
-  });
-  const title = steps[index]?.querySelector("h3")?.textContent ?? "";
-  const progress = String(((index + 1) * 100) / steps.length);
-  for (const el of document.querySelectorAll(".progress")) el.style.setProperty("--v", progress);
-  for (const el of document.querySelectorAll("[data-step-num]")) el.textContent = String(index + 1);
-  for (const el of document.querySelectorAll("[data-step-title]")) el.textContent = title;
-}
-
-if (steps.length && "IntersectionObserver" in window) {
-  document.querySelector(".steps").dataset.tracking = "";
-  // The step crossing the middle of the screen is the one you are reading.
-  const observer = new IntersectionObserver(
+if (tiles.length && "IntersectionObserver" in window && !reduceMotion) {
+  // Without this class every tile stays visible: hiding them is only safe when something will show them again.
+  document.documentElement.classList.add("motion");
+  // Neighbours in a row arrive one after another.
+  for (const group of document.querySelectorAll(".widget-grid, .w-side, .facts, .steps")) {
+    const row = [...group.querySelectorAll(":scope > .reveal")];
+    for (const [i, el] of row.entries()) el.style.setProperty("--d", String(i % 3));
+  }
+  const tileObserver = new IntersectionObserver(
     (entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).map((entry) => steps.indexOf(entry.target));
-      if (visible.length) markStep(Math.min(...visible));
-      // Back above the list: start again at step 1 instead of keeping the last step read.
-      else if (steps[0].getBoundingClientRect().top > innerHeight * 0.45) markStep(0);
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("in");
+        tileObserver.unobserve(entry.target);
+      }
     },
-    { rootMargin: "-45% 0px -50% 0px" },
+    { threshold: 0.12 },
   );
-  for (const li of steps) observer.observe(li);
+  for (const el of tiles) tileObserver.observe(el);
 }
 
 const doneBlock = document.querySelector(".done");
-if (doneBlock && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (doneBlock && "IntersectionObserver" in window && !reduceMotion) {
   // The check waits undrawn (CSS) so it draws once instead of showing complete first.
   doneBlock.dataset.draw = "";
   const doneObserver = new IntersectionObserver(

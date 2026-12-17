@@ -67,10 +67,13 @@ servidor intermedio, sin cuenta de desarrollador de Apple, sin firmar nada cada 
 - **Proyecto independiente: no debe parecer de Garmin.** Ni logo, ni colores, ni marca de Garmin. Siempre visible el
   aviso de que no está afiliado ni respaldado por Garmin (Garmin, Garmin Connect y Body Battery son marcas de Garmin).
 - **Siempre bilingüe**: español e inglés con la misma calidad, en la web y en el widget.
-- **Lenguaje propio**: tarjetas de métrica en gris donde **el color solo dice el estado** (verde normal o cumplido,
-  ámbar a mirar), nunca un color por métrica ni una copia de la app Actividad de Apple. Los anillos quedan solo en la
-  pantalla de bloqueo, en blanco. La web es oscura; el widget tiene dos temas (blanco y negro) y por defecto sigue el
-  modo del iPhone.
+- **Lenguaje propio**: tarjetas de métrica en gris donde **el color dice el estado** (verde normal, ámbar a mirar) y
+  un único acento, el cobalto, marca los días con el objetivo cumplido; nunca un color por métrica ni una copia de la
+  app Actividad de Apple. Los anillos quedan solo en la pantalla de bloqueo, en blanco. El widget tiene dos temas
+  (blanco y negro) y por defecto sigue el modo del iPhone.
+- **La web está hecha de widgets** (decidido el 13 de diciembre de 2026): fondo gris claro, tarjetas blancas con el
+  radio de los widgets y **la misma paleta en la web y en el widget**. Sencilla, con el atractivo en los widgets vivos,
+  no en la decoración.
 - Nombre: Garmin Health Widget.
 
 ## Evidence on Hand

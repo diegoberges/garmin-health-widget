@@ -12,7 +12,7 @@ Gratis · Sin cuenta de desarrollador de Apple · Sin servidor · API oficial de
 
 [**🌐 Web e instrucciones**](https://garmin-health-widget.vercel.app/es) · [Instalación](#instalación) · [Datos](#datos-disponibles-en-la-personal-api) · [FAQ](#preguntas-frecuentes)
 
-<img src="web/preview.png" alt="Web de Garmin Health Widget: titular, banda del rango normal y gráfica de pasos de 14 días con los días cumplidos en verde" width="720">
+<img src="web/preview.png" alt="Web de Garmin Health Widget: el titular en una tarjeta blanca junto a seis widgets de ejemplo, claros y oscuros" width="720">
 
 </div>
 
@@ -23,21 +23,21 @@ Gratis · Sin cuenta de desarrollador de Apple · Sin servidor · API oficial de
 Garmin Connect no tiene widgets en iOS. Este proyecto los añade con **un único script de [Scriptable](https://scriptable.app)** (app gratuita), que lee tus datos con la **[Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) oficial de Garmin**. Corre entero en tu iPhone: no hay servidor, ni cuenta de desarrollador, ni nada que firmar cada 7 días.
 
 Cada tarjeta enseña **una cifra grande, su estado frente a tu rango normal y los últimos días**, en el estilo de las tarjetas de métrica de la app The Outsiders:
-- **El color solo dice el estado.** Verde: en tu rango normal o con el objetivo cumplido. Ámbar: algo que mirar. La flecha y la palabra dicen la dirección; el color, si importa (un pulso en reposo bajo sale en verde, una HRV baja en ámbar). Todo lo demás es blanco y gris.
+- **El color dice el estado.** Verde: en tu rango normal. Ámbar: algo que mirar. La flecha y la palabra dicen la dirección; el color, si importa (un pulso en reposo bajo sale en verde, una HRV baja en ámbar). El único acento, azul cobalto, marca los días con el objetivo cumplido; todo lo demás es blanco y gris.
 - **Tu rango normal** es tu media de los últimos 28 días ± 1,5 desviaciones, con un ancho mínimo por métrica. La HRV usa el rango que calcula Garmin y el sueño, su valoración (Excelente, Bueno, Aceptable, Malo).
-- **Actividad:** pasos y calorías activas frente a su objetivo, con barras de los últimos días (verde apagado los días cumplidos, gris el resto y hoy dentro del hueco del objetivo). Los minutos de intensidad se cuentan por semana, como Garmin.
-- Los anillos de actividad (pasos, calorías e intensidad de la semana) quedan en la pantalla de bloqueo.
+- **Actividad:** pasos y calorías activas frente a su objetivo, con barras de los últimos días (azul cobalto los días cumplidos, gris el resto y hoy dentro del hueco del objetivo). Los minutos de intensidad se cuentan por semana, como Garmin.
+- **Tu rango en cifras:** los pequeños de una métrica dicen el estado con tu rango normal, p. ej. «Bajo · normal 50–56».
 
 | Widget | Dónde | Contenido |
 |---|---|---|
-| Circular | 🔒 Pantalla de bloqueo | Los tres anillos, con el % de pasos en el centro |
-| Rectangular | 🔒 Pantalla de bloqueo | Anillos, pasos, su porcentaje y la intensidad de la semana |
+| Circular | 🔒 Pantalla de bloqueo | Cuatro anillos, cada uno con su icono: pasos, calorías activas, intensidad de la semana y Body Battery (con `salud`: Body Battery, sueño, HRV y reposo) |
+| Rectangular | 🔒 Pantalla de bloqueo | Los mismos anillos con una leyenda que nombra cada uno y da su cifra; en salud, el anillo marca tu rango normal y un punto, hoy |
 | En línea | 🔒 Encima de la hora | `7.643 · 320 kcal · 27 min` (pasos, calorías activas y minutos de intensidad de hoy) |
 | Pequeño | 🏠 Inicio | Pasos de hoy, % del objetivo y los últimos 7 días |
 | Mediano | 🏠 Inicio | Pasos con su gráfica, más calorías activas e intensidad de la semana |
 | Grande | 🏠 Inicio | Pasos de 14 días con los días marcados, calorías activas e intensidad de la semana |
 
-Con el parámetro `salud`, el mediano es la tarjeta de Body Battery (cifra, nivel, lo que cargó esta noche frente a tus noches normales y la curva del día) y el grande añade sueño, HRV, pulso en reposo, estrés, respiración y oxígeno. Cada tarjeta lleva la hora de la última sincronización: con **⚠︎** en ámbar si muestra datos guardados, y sin hora y con «Sin sincronizar hoy» si el reloj aún no ha sincronizado.
+Con el parámetro `salud`, el mediano es la tarjeta de Body Battery (cifra, nivel, lo que cargó esta noche frente a tus noches normales y, al lado, la curva del día por horas) y el grande añade sueño, HRV, pulso en reposo, estrés, respiración y oxígeno. Cada tarjeta lleva la hora de la última sincronización: con **⚠︎** en ámbar si muestra datos guardados, y sin hora y con «Sin sincronizar hoy» si el reloj aún no ha sincronizado.
 
 Los textos del widget salen en español o en inglés según el idioma del iPhone.
 
@@ -61,10 +61,10 @@ Se pueden combinar: `salud, kcal=600, tema=blanco`. Pon varios pequeños, cada u
 
 | Tema | Fondo | Verde (normal) | Ámbar (a mirar) | Barras: cumplido / no |
 |---|---|---|---|---|
-| `negro` | `#272C35` → `#15181E` | `#27D271` | `#E6A400` | `#2F8A5A` / `#454C57` |
-| `blanco` | `#FFFFFF` → `#EEF1F5` | `#05773B` | `#875900` | `#4FA97A` / `#C9D0DA` |
+| `negro` | `#1C212B` → `#161A22` | `#3DDC84` | `#FFB224` | `#6F8CFF` / `#363D4A` |
+| `blanco` | `#FFFFFF` → `#F4F6F9` | `#1F9D55` | `#D98A00` | `#2F5BFF` / `#D5DAE2` |
 
-Sin tema fijo, el fondo, el texto y las etiquetas siguen el modo del iPhone. Las gráficas son imágenes y no pueden cambiar solas, así que usan una paleta gris (`#8A94A6`) y verdes y ámbares intermedios que se leen sobre los dos fondos.
+Sin tema fijo, el fondo, el texto y las etiquetas siguen el modo del iPhone. Las gráficas son imágenes y no pueden cambiar solas, así que usan una paleta gris (`#8A94A6`), un cobalto (`#4A72FF`) y verdes y ámbares intermedios que se leen sobre los dos fondos. Es la misma paleta que la web.
 
 ## Requisitos
 

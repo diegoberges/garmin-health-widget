@@ -48,7 +48,7 @@ Mantén pulsado el widget → *Editar widget* → *Parameter*. Las palabras vale
 | Parámetro | Efecto |
 |---|---|
 | *(nada)* | Actividad: pasos, calorías activas e intensidad de la semana |
-| `pasos`, `calorias` o `min` | Pequeño de esa métrica de actividad (`steps`, `calories`, `intensity`) |
+| `pasos`, `calorias` o `min` | Pequeño de esa métrica de actividad (`steps`, `calories`, `intensity`). En la pantalla de bloqueo, `min` cambia los anillos a calorías, minutos activos de hoy y pasos |
 | `salud` (o `health`) | Body Battery; el grande añade todas las métricas del cuerpo |
 | `metricas` (o `metrics`) | Varias métricas del cuerpo en una tarjeta |
 | `reposo`, `hrv`, `sueno`, `battery`, `resp`, `spo2` o `estres` | Pequeño de una sola métrica del cuerpo (`resting`, `sleep`, `stress`…) |

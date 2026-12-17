@@ -27,7 +27,7 @@ const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
 const HISTORY_DAYS = 28; // days of daily summaries: the normal range comes from them
 const CHART_DAYS = 14; // days drawn in the charts (and asked for sleep and HRV)
-const VERSION = "3.3.0";
+const VERSION = "3.4.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
@@ -104,6 +104,7 @@ const T = {
     intensity: "Intensidad",
     intWeek: "Intensidad semana",
     floors: "Pisos",
+    minutes: "Minutos",
     perWeek: "min/sem",
     stepsWord: "pasos",
     usual: "normal",
@@ -166,6 +167,7 @@ const T = {
     intensity: "Intensity",
     intWeek: "Weekly intensity",
     floors: "Floors",
+    minutes: "Minutes",
     perWeek: "min/wk",
     stepsWord: "steps",
     usual: "normal",
@@ -1306,23 +1308,43 @@ function metricRing(m) {
   return { ...ring, band: [1 / 3, 2 / 3], at: Math.max(0, Math.min(1, at)) };
 }
 
-/** The Lock Screen rings, outer first: steps, calories and floors climbed, or with health sleep, HRV and resting HR. */
-function lockRings(d, health) {
+/**
+ * The Lock Screen rings, outer first: steps, calories and floors climbed; with the "min" view calories, today's
+ * intensity minutes (against a seventh of the weekly goal) and steps; with health sleep, HRV and resting HR.
+ */
+function lockRings(d, health, view) {
   if (health) return ["sleep", "hrv", "rhr"].map((key) => metricRing(metricOf(d, key)));
+  const steps = { symbol: "figure.walk", label: T.steps, text: fmtInt(d.steps), value: ratio(d.steps, d.stepGoal) };
+  const kcal = {
+    symbol: "flame.fill",
+    label: "kcal",
+    text: fmt(d.kcalActive),
+    value: ratio(d.kcalActive, PARAMS.kcalGoal),
+  };
+  if (view === "int") {
+    const goal = d.intensityGoal ? d.intensityGoal / 7 : null;
+    const minutes = {
+      symbol: "bolt.fill",
+      label: T.minutes,
+      text: fmt(d.intensityToday),
+      value: ratio(d.intensityToday, goal),
+    };
+    return [kcal, minutes, steps];
+  }
   return [
-    { symbol: "figure.walk", label: T.steps, text: fmtInt(d.steps), value: ratio(d.steps, d.stepGoal) },
-    { symbol: "flame.fill", label: "kcal", text: fmt(d.kcalActive), value: ratio(d.kcalActive, PARAMS.kcalGoal) },
+    steps,
+    kcal,
     { symbol: "figure.stairs", label: T.floors, text: fmt(d.floors), value: ratio(d.floors, d.floorGoal) },
   ];
 }
 
 /** Circular Lock Screen widget: the three rings, each with its symbol. */
-function buildLockCircle(d, health) {
+function buildLockCircle(d, health, view) {
   const w = new ListWidget();
   w.addAccessoryWidgetBackground = true;
   const row = w.addStack();
   row.addSpacer();
-  row.addImage(lockRingsImage(lockRings(d, health), 64, 8.5, 1.5));
+  row.addImage(lockRingsImage(lockRings(d, health, view), 64, 8.5, 1.5));
   row.addSpacer();
   return w;
 }
@@ -1330,7 +1352,7 @@ function buildLockCircle(d, health) {
 const STATUS_SYMBOLS = { normal: "checkmark.square.fill", low: "arrow.down.square.fill", high: "arrow.up.square.fill" };
 
 /** Rectangular Lock Screen widget: the rings and, beside them, a legend that names each ring and gives its figure. */
-function buildLockLegend(d, health) {
+function buildLockLegend(d, health, view) {
   const w = new ListWidget();
   if (!health && !activitySynced(d)) {
     addSymbol(w, "figure.walk", 12);
@@ -1338,7 +1360,7 @@ function buildLockLegend(d, health) {
     addText(w, T.openGC, Font.systemFont(12), dim());
     return w;
   }
-  const rings = lockRings(d, health);
+  const rings = lockRings(d, health, view);
   const row = w.addStack();
   row.centerAlignContent();
   row.addImage(lockRingsImage(rings, 64, 8, 1.6));
@@ -1385,8 +1407,8 @@ function buildHealthCard(family, d, stale, view) {
 // Activity cards and Lock Screen widgets, by family: [activity view, health view].
 const BUILDERS = {
   accessoryInline: [(d) => buildInline(d, false), (d) => buildInline(d, true)],
-  accessoryCircular: [(d) => buildLockCircle(d, false), (d) => buildLockCircle(d, true)],
-  accessoryRectangular: [(d) => buildLockLegend(d, false), (d) => buildLockLegend(d, true)],
+  accessoryCircular: [(d, _, view) => buildLockCircle(d, false, view), (d) => buildLockCircle(d, true)],
+  accessoryRectangular: [(d, _, view) => buildLockLegend(d, false, view), (d) => buildLockLegend(d, true)],
   large: [buildActivityLarge, buildHealthLarge],
   extraLarge: [buildActivityLarge, buildHealthLarge],
 };
@@ -1394,7 +1416,7 @@ const BUILDERS = {
 /** Picks the card for a widget size and the parameter's view. */
 function build(family, d, stale, view = PARAMS.view) {
   const health = !ACTIVITY_VIEWS.has(view);
-  if (BUILDERS[family]) return BUILDERS[family][health ? 1 : 0](d, stale);
+  if (BUILDERS[family]) return BUILDERS[family][health ? 1 : 0](d, stale, view);
   if (health) return buildHealthCard(family, d, stale, view);
   if (family !== "small") return buildActivityMedium(d, stale);
   const kind = view === "activity" ? "steps" : view;

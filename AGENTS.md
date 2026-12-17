@@ -108,10 +108,12 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   `kcal=N` (objetivo de calorías activas, por defecto 500) y `tema=`/`theme=` (`blanco|white`, `negro|black`). `build()`
   elige la tarjeta según tamaño y vista. Sin tema, el texto, el fondo y las etiquetas usan `Color.dynamic`; las
   gráficas son imágenes y usan una paleta gris que se lee en los dos fondos (`AUTO_DRAWN`).
-- Pantalla de bloqueo (en blanco, iOS lo tiñe): cuatro anillos concéntricos (`lockRingsImage`, `lockRings`), cada uno
+- Pantalla de bloqueo (en blanco, iOS lo tiñe): tres anillos concéntricos (`lockRingsImage`, `lockRings`; con cuatro no se distinguía cuál era cuál), cada uno
   con su símbolo donde empieza. El rectangular añade una leyenda que nombra cada anillo y da su cifra: nunca anillos
   sin nombre ni cifra. En salud, el anillo de una métrica no se llena: su rango normal es el tercio central y el
   punto, hoy (`metricRing`).
+- Tamaños: las tarjetas están maquetadas para el mediano de 364 pt (iPhone Pro Max); `mediumWidth()` saca el ancho real
+  del widget por la pantalla y `pt()` escala cada ancho fijo, para que en iPhones más pequeños nada se coma el margen.
 - Sin huecos: las gráficas crecen hasta llenar la tarjeta en vez de dejar un `addSpacer()` vacío encima.
 - Textos en el objeto `T` (`es`/`en`, según `Device.language()`), incluidos separadores decimales y de miles.
 

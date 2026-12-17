@@ -27,7 +27,7 @@ const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
 const HISTORY_DAYS = 28; // days of daily summaries: the normal range comes from them
 const CHART_DAYS = 14; // days drawn in the charts (and asked for sleep and HRV)
-const VERSION = "3.2.0";
+const VERSION = "3.3.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
@@ -103,7 +103,7 @@ const T = {
     kcal: "Calorías",
     intensity: "Intensidad",
     intWeek: "Intensidad semana",
-    week: "Semana",
+    floors: "Pisos",
     perWeek: "min/sem",
     stepsWord: "pasos",
     usual: "normal",
@@ -165,7 +165,7 @@ const T = {
     kcal: "Active cal",
     intensity: "Intensity",
     intWeek: "Weekly intensity",
-    week: "Week",
+    floors: "Floors",
     perWeek: "min/wk",
     stepsWord: "steps",
     usual: "normal",
@@ -447,6 +447,8 @@ async function fetchData() {
     steps: steps.value ?? null,
     stepGoal: steps.goal ?? null,
     kcalActive: day.calories?.burnedActive ?? null,
+    floors: day.movement?.floorsAscended?.value ?? null,
+    floorGoal: day.movement?.floorsAscended?.goal ?? null,
     intensityToday: day.intensityMinutes ? intensityOf(day) : null,
     intensityWeek: days.filter((d) => d.calendarDate >= monday).reduce((s, d) => s + intensityOf(d), 0),
     intensityGoal: day.intensityMinutes?.goal ?? null,
@@ -834,7 +836,7 @@ function lockRingsImage(items, size, width, gap) {
 function ringKeyImage(index, count) {
   const ctx = newCtx(12, 12);
   for (let i = 0; i < count; i++) {
-    const r = 6 - 0.65 - i * 1.55;
+    const r = 6 - 0.65 - i * 1.9;
     strokeArc(ctx, 6, 6, r, 0, 360, i === index ? Color.white() : new Color("#FFFFFF", 0.3), 1.3);
   }
   return ctx.getImage();
@@ -869,6 +871,24 @@ function addText(stack, text, font, color) {
   t.minimumScaleFactor = 0.7;
   return t;
 }
+
+/**
+ * Medium widget width in points for this iPhone (Apple's widget sizes by screen). The cards are laid out for the
+ * largest phones (364 pt); on smaller ones every fixed width shrinks with it, so nothing eats into the padding.
+ */
+function mediumWidth(screen) {
+  if (!screen) return 364;
+  const w = Math.min(screen.width, screen.height);
+  const h = Math.max(screen.width, screen.height);
+  if (w >= 428) return 364;
+  if (w >= 414) return h >= 896 ? 360 : 348;
+  if (w >= 390) return 338;
+  if (w >= 375) return h >= 812 ? 329 : 321;
+  return w >= 360 ? 329 : 292;
+}
+const FIT = (mediumWidth(Device.screenSize?.()) - 28) / 336;
+/** A width or height from the 364 pt layout, scaled to this phone. */
+const pt = (n) => Math.round(n * FIT);
 
 function newCard(padding = [13, 13, 12, 13]) {
   const w = new ListWidget();
@@ -972,7 +992,7 @@ function buildSingle(d, stale, key) {
   w.addSpacer(4);
   if (m.st) addChip(w, m.st, m.tone, statusWithRange(m));
   w.addSpacer();
-  w.addImage(sparkImage(m.series, m.band, 144, 56, m.tone));
+  w.addImage(sparkImage(m.series, m.band, pt(144), pt(56), m.tone));
   return w;
 }
 
@@ -985,7 +1005,7 @@ function buildBBSmall(d, stale) {
   const charge = chargeOf(d);
   if (charge) addChip(w, charge.st, charge.tone, charge.word);
   w.addSpacer();
-  w.addImage(bbCurveImage(d.bbSeries, 144, 56));
+  w.addImage(bbCurveImage(d.bbSeries, pt(144), pt(56)));
   return w;
 }
 
@@ -1013,7 +1033,7 @@ function buildBBMedium(d, stale) {
   body.topAlignContent();
   const side = body.addStack();
   side.layoutVertically();
-  side.size = new Size(126, 0);
+  side.size = new Size(pt(126), 0);
   side.spacing = 4;
   addFigure(side, d.bb, "%", 40);
   addText(side, bbLevel(d.bb), Font.semiboldSystemFont(13), ink());
@@ -1021,8 +1041,8 @@ function buildBBMedium(d, stale) {
   if (charge) addChip(side, charge.st, charge.tone, charge.word);
   if (d.bbDrained != null) addText(side, T.drainedToday(d.bbDrained), Font.systemFont(12), muted());
   side.addSpacer();
-  body.addSpacer(14);
-  body.addImage(bbCurveImage(d.bbSeries, 196, 110, true));
+  body.addSpacer(pt(14));
+  body.addImage(bbCurveImage(d.bbSeries, pt(196), pt(110), true));
   return w;
 }
 
@@ -1032,12 +1052,12 @@ function buildHealthLarge(d, stale) {
   w.addSpacer(4);
   addBBHero(w, d);
   w.addSpacer(8);
-  w.addImage(bbCurveImage(d.bbSeries, 336, 40));
+  w.addImage(bbCurveImage(d.bbSeries, pt(336), 40));
   w.addSpacer();
   for (const key of ["sleep", "hrv", "rhr", "stress", "resp", "spo2"]) {
     const m = metricOf(d, key);
     const r = w.addStack();
-    r.size = new Size(336, 32);
+    r.size = new Size(pt(336), 32);
     r.centerAlignContent();
     addSymbol(r, m.symbol, 12, muted());
     r.addSpacer(8);
@@ -1046,10 +1066,10 @@ function buildHealthLarge(d, stale) {
     addText(r, m.text, Font.boldMonospacedSystemFont(16), ink());
     r.addSpacer(8);
     const chip = r.addStack();
-    chip.size = new Size(86, 0);
+    chip.size = new Size(pt(86), 0);
     if (m.st) addChip(chip, m.st, m.tone, m.word);
     chip.addSpacer();
-    r.addImage(sparkImage(m.series.slice(-7), m.band, 62, 24, m.tone));
+    r.addImage(sparkImage(m.series.slice(-7), m.band, pt(62), 24, m.tone));
   }
   return w;
 }
@@ -1059,13 +1079,13 @@ function buildMetricsMedium(d, stale) {
   addHeader(w, null, T.metrics, d, stale);
   w.addSpacer(6);
   const row = w.addStack();
-  row.spacing = 8;
+  row.spacing = pt(8);
   for (const key of ["rhr", "hrv", "resp", "spo2", "stress"]) {
     const m = metricOf(d, key);
     const col = row.addStack();
     col.layoutVertically();
     col.centerAlignContent();
-    col.size = new Size(60, 0);
+    col.size = new Size(pt(60), 0);
     const name = col.addStack();
     name.centerAlignContent();
     addSymbol(name, m.symbol, 11, muted());
@@ -1081,7 +1101,7 @@ function buildMetricsMedium(d, stale) {
     }
     addText(col, m.unit || " ", Font.systemFont(11), muted());
     col.addSpacer();
-    col.addImage(sparkImage(m.series.slice(-7), m.band, 58, 64, m.tone));
+    col.addImage(sparkImage(m.series.slice(-7), m.band, pt(58), pt(64), m.tone));
   }
   return w;
 }
@@ -1093,7 +1113,7 @@ function buildMetricsSmall(d, stale) {
   for (const key of ["hrv", "rhr", "sleep", "stress"]) {
     const m = metricOf(d, key);
     const r = w.addStack();
-    r.size = new Size(144, 28);
+    r.size = new Size(pt(144), 28);
     r.centerAlignContent();
     addSymbol(r, m.symbol, 12, muted());
     r.addSpacer(6);
@@ -1147,7 +1167,7 @@ function buildActivitySmall(d, stale, kind = "steps") {
       );
     } else addProgress(w, d.intensityWeek, d.intensityGoal);
     w.addSpacer();
-    w.addImage(weekImage(d, 144, 56));
+    w.addImage(weekImage(d, pt(144), pt(56)));
     return w;
   }
   const a = ACTIVITY[kind](d);
@@ -1157,7 +1177,7 @@ function buildActivitySmall(d, stale, kind = "steps") {
   w.addSpacer(4);
   addProgress(w, a.value, a.goal);
   w.addSpacer();
-  w.addImage(barsImage(lastN(a.series, 7), a.goal, 144, 56, a.value));
+  w.addImage(barsImage(lastN(a.series, 7), a.goal, pt(144), pt(56), a.value));
   return w;
 }
 
@@ -1199,7 +1219,7 @@ function addActivityRow(parent, item, { d, stale, sync }) {
   const { value, goal } = item;
   if (value != null && goal && value >= goal) addChip(line, "normal", "good", T.done);
   else if (value != null && goal) addText(line, T.pctOf(pct(value, goal), fmtInt(goal)), Font.systemFont(11), muted());
-  s.addImage(progressImage(value, goal, 148));
+  s.addImage(progressImage(value, goal, pt(148)));
   if (item.extra) addText(s, item.extra, Font.systemFont(11), muted());
 }
 
@@ -1208,28 +1228,28 @@ function addActivityHalf(parent, item, d, stale) {
   const s = parent.addStack();
   s.layoutVertically();
   s.spacing = 4;
-  s.size = new Size(161, 0);
+  s.size = new Size(pt(161), 0);
   addHeader(s, item.symbol, item.label, d, stale, { sync: false, size: 11.5 });
   addFigure(s, item.value, item.unit, 24);
   addProgress(s, item.value, item.goal, item.of);
-  s.addImage(progressImage(item.value, item.goal, 161));
+  s.addImage(progressImage(item.value, item.goal, pt(161)));
   addText(s, item.extra || " ", Font.systemFont(11), muted());
 }
 
 function buildActivityMedium(d, stale) {
   const w = newCard([13, 14, 12, 14]);
   const row = w.addStack();
-  row.spacing = 16;
+  row.spacing = pt(16);
   const left = row.addStack();
   left.layoutVertically();
-  left.size = new Size(172, 0);
+  left.size = new Size(pt(172), 0);
   addHeader(left, "figure.walk", T.steps, d, stale, { sync: false });
   left.addSpacer(3);
   addFigure(left, d.steps, "", 30);
   left.addSpacer(3);
   addProgress(left, d.steps, d.stepGoal);
   left.addSpacer();
-  left.addImage(barsImage(lastN(d.history?.steps, 7), d.stepGoal, 172, 66, d.steps));
+  left.addImage(barsImage(lastN(d.history?.steps, 7), d.stepGoal, pt(172), pt(66), d.steps));
   const right = row.addStack();
   right.layoutVertically();
   right.spacing = 10;
@@ -1248,10 +1268,12 @@ function buildActivityLarge(d, stale) {
   hero.addSpacer(10);
   addProgress(hero, d.steps, d.stepGoal);
   w.addSpacer(8);
-  w.addImage(barsImage(lastN(d.history?.steps, CHART_DAYS), d.stepGoal, 336, 178, d.steps, dayInitials(CHART_DAYS)));
+  w.addImage(
+    barsImage(lastN(d.history?.steps, CHART_DAYS), d.stepGoal, pt(336), pt(178), d.steps, dayInitials(CHART_DAYS)),
+  );
   w.addSpacer();
   const halves = w.addStack();
-  halves.spacing = 14;
+  halves.spacing = pt(14);
   addActivityHalf(halves, kcalItem(d), d, stale);
   addActivityHalf(halves, weekItem(d), d, stale);
   return w;
@@ -1275,8 +1297,6 @@ function buildInline(d, health) {
 
 const dim = () => new Color("#FFFFFF", 0.75);
 
-const bbRing = (d) => ({ symbol: "bolt.fill", label: "Battery", text: fmt(d.bb), value: (d.bb ?? 0) / 100 });
-
 /** A body metric as a ring: its normal range is the middle third, and the dot is today on that scale. */
 function metricRing(m) {
   const ring = { symbol: m.symbol, label: T.short[m.key], text: m.text, st: m.st };
@@ -1286,29 +1306,23 @@ function metricRing(m) {
   return { ...ring, band: [1 / 3, 2 / 3], at: Math.max(0, Math.min(1, at)) };
 }
 
-/** The Lock Screen rings, outer first: the three goals and Body Battery, or with health Body Battery and three metrics. */
+/** The Lock Screen rings, outer first: steps, calories and floors climbed, or with health sleep, HRV and resting HR. */
 function lockRings(d, health) {
-  if (health) return [bbRing(d), ...["sleep", "hrv", "rhr"].map((key) => metricRing(metricOf(d, key)))];
+  if (health) return ["sleep", "hrv", "rhr"].map((key) => metricRing(metricOf(d, key)));
   return [
     { symbol: "figure.walk", label: T.steps, text: fmtInt(d.steps), value: ratio(d.steps, d.stepGoal) },
     { symbol: "flame.fill", label: "kcal", text: fmt(d.kcalActive), value: ratio(d.kcalActive, PARAMS.kcalGoal) },
-    {
-      symbol: "stopwatch.fill",
-      label: T.week,
-      text: fmt(d.intensityWeek),
-      value: ratio(d.intensityWeek, d.intensityGoal),
-    },
-    bbRing(d),
+    { symbol: "figure.stairs", label: T.floors, text: fmt(d.floors), value: ratio(d.floors, d.floorGoal) },
   ];
 }
 
-/** Circular Lock Screen widget: the four rings, each with its symbol. */
+/** Circular Lock Screen widget: the three rings, each with its symbol. */
 function buildLockCircle(d, health) {
   const w = new ListWidget();
   w.addAccessoryWidgetBackground = true;
   const row = w.addStack();
   row.addSpacer();
-  row.addImage(lockRingsImage(lockRings(d, health), 64, 6.5, 1.2));
+  row.addImage(lockRingsImage(lockRings(d, health), 64, 8.5, 1.5));
   row.addSpacer();
   return w;
 }
@@ -1327,11 +1341,11 @@ function buildLockLegend(d, health) {
   const rings = lockRings(d, health);
   const row = w.addStack();
   row.centerAlignContent();
-  row.addImage(lockRingsImage(rings, 64, 6, 1.3));
+  row.addImage(lockRingsImage(rings, 64, 8, 1.6));
   row.addSpacer(8);
   const legend = row.addStack();
   legend.layoutVertically();
-  legend.spacing = 2;
+  legend.spacing = 4;
   rings.forEach((ring, i) => {
     const r = legend.addStack();
     r.centerAlignContent();

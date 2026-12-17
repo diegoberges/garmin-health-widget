@@ -44,7 +44,7 @@
     "restRange": "Low · normal 50–56",
     "hrvRange": "Normal 52–64",
     "sleep": "Sleep",
-    "week": "Week"
+    "floors": "Floors"
   },
   "widgets": {
     "title": "How it looks on your iPhone",
@@ -74,7 +74,7 @@
     "metricsLabel": "Example medium metrics widget: resting 49 bpm, low, in green; HRV 58 ms, respiration 14.0 br/min and SpO2 96%, normal; stress 45, high, in amber; each with its last 7 days",
     "restSmallLabel": "Example small resting heart rate widget: 49 bpm, low against your normal range of 50 to 56 (good, in green), with the last 14 days",
     "hrvSmallLabel": "Example small HRV widget: 58 ms, normal (your range, 52 to 64), with the last 14 days over your normal range",
-    "lockLabel": "Example Lock Screen: inline, 7,643 steps, 320 kcal and 27 min. Activity rectangular: four rings, outer to inner steps 7,643, kcal 320, week 190 min and Body Battery 72, with their legend. With health: Body Battery 72 and, on their normal range, sleep 84, HRV 58 and resting 49, low. Below, the same rings as circulars",
+    "lockLabel": "Example Lock Screen: inline, 7,643 steps, 320 kcal and 27 min. Activity rectangular: three rings, outer to inner steps 7,643, kcal 320 and floors 6, with their legend. With health: on their normal range, sleep 84, HRV 58 and resting 49, low. Below, the same rings as circulars",
     "themeHint": "The widgets follow your iPhone’s light or dark mode; here they start in this device’s",
     "goodT": "Green",
     "goodD": "Within your normal range, or outside it on the good side: a low resting heart rate, higher HRV, good sleep.",

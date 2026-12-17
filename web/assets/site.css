@@ -408,8 +408,8 @@ header.nav .lang-switch {
 }
 .hero-widgets {
   display: grid;
-  grid-template-columns: 364px 170px;
-  grid-auto-rows: 170px;
+  grid-template-columns: 338px 158px;
+  grid-auto-rows: 158px;
   gap: var(--gap);
   justify-content: center;
 }
@@ -455,7 +455,7 @@ header.nav .lang-switch {
 }
 @media (min-width: 1180px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1fr) 364px 170px;
+    grid-template-columns: minmax(0, 1fr) 338px 158px;
   }
   .hero-main {
     grid-row: 1;
@@ -475,12 +475,11 @@ header.nav .lang-switch {
 }
 @media (max-width: 699px) {
   .hero-widgets {
-    grid-template-columns: 170px 170px;
-    gap: 14px;
+    grid-template-columns: 158px 158px;
+    gap: 22px;
   }
   .hero-widgets > .widget.medium:first-child {
     grid-column: 1 / -1;
-    inline-size: 354px;
   }
   .hero-widgets > :nth-child(n + 3):not(:nth-child(4)) {
     display: none;
@@ -526,7 +525,7 @@ header.nav .lang-switch {
 }
 .w-pair {
   display: flex;
-  gap: 24px;
+  gap: 22px;
 }
 .w-lock {
   background: var(--tile-2);
@@ -600,17 +599,19 @@ header.nav .lang-switch {
     grid-column: 1 / -1;
   }
 }
-/* Narrow phones: shrink the 364pt mockups as a whole instead of squeezing their contents */
+/* Phones: narrower gutters, and the 338pt mockups shrink as a whole instead of squeezing their contents */
 @media (max-width: 420px) {
+  .w-col {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 385px) {
   .w-col .widget.medium,
   .w-col .widget.large,
   .w-col .w-pair,
   .w-col .lock-card,
   .hero-widgets {
-    zoom: 0.88;
-  }
-  .w-col {
-    padding-inline: 8px;
+    zoom: 0.92;
   }
 }
 @media (max-width: 359px) {
@@ -753,19 +754,20 @@ header.nav .lang-switch {
   line-height: 1.15;
   box-shadow: inset 0 0 0 1px var(--w-edge);
 }
+/* iPhone 15 Pro sizes, the ones the script is laid out for */
 .widget.small {
-  inline-size: 170px;
-  block-size: 170px;
+  inline-size: 158px;
+  block-size: 158px;
   padding: 13px 13px 12px;
 }
 .widget.medium {
-  inline-size: 364px;
-  block-size: 170px;
+  inline-size: 338px;
+  block-size: 158px;
   padding: 13px 14px 12px;
 }
 .widget.large {
-  inline-size: 364px;
-  block-size: 382px;
+  inline-size: 338px;
+  block-size: 354px;
   padding: 13px 14px 12px;
 }
 .w-head {
@@ -905,12 +907,12 @@ header.nav .lang-switch {
 /* Activity: steps with their bars on the left; calories and this week's intensity on the right */
 .act-medium {
   flex-direction: row;
-  gap: 16px;
+  gap: 15px;
 }
 .act-main {
   display: flex;
   flex-direction: column;
-  inline-size: 172px;
+  inline-size: 158px;
   flex: none;
 }
 .act-main .big {
@@ -959,7 +961,7 @@ header.nav .lang-switch {
   font-size: 12px;
 }
 .act-large > .chart {
-  margin-block: 8px 0;
+  margin-block: 6px 0;
 }
 .days {
   display: grid;
@@ -977,7 +979,7 @@ header.nav .lang-switch {
 .act-halves {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 12px;
   margin-block-start: auto;
 }
 .act-halves .big {
@@ -989,13 +991,13 @@ header.nav .lang-switch {
 .bb-body {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 13px;
   margin-block-start: 6px;
 }
 .bb-side {
   display: grid;
   gap: 4px;
-  inline-size: 126px;
+  inline-size: 116px;
   flex: none;
 }
 .bb-side .big {
@@ -1019,7 +1021,7 @@ header.nav .lang-switch {
 .cols {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  gap: 7px;
   flex: 1;
   margin-block-start: 6px;
 }

@@ -112,8 +112,9 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   con su símbolo donde empieza. El rectangular añade una leyenda que nombra cada anillo y da su cifra: nunca anillos
   sin nombre ni cifra. En salud, el anillo de una métrica no se llena: su rango normal es el tercio central y el
   punto, hoy (`metricRing`).
-- Tamaños: las tarjetas están maquetadas para el mediano de 364 pt (iPhone Pro Max); `mediumWidth()` saca el ancho real
-  del widget por la pantalla y `pt()` escala cada ancho fijo, para que en iPhones más pequeños nada se coma el margen.
+- Tamaños: las tarjetas están maquetadas para el **iPhone 15 Pro** (pequeño 158 pt, mediano 338 × 158, grande
+  338 × 354); `mediumWidth()` saca el ancho real del widget por la pantalla y `pt()` escala cada medida fija, para que
+  en otros iPhones nada se coma el margen. Las maquetas de la web usan los mismos tamaños.
 - Sin huecos: las gráficas crecen hasta llenar la tarjeta en vez de dejar un `addSpacer()` vacío encima.
 - Textos en el objeto `T` (`es`/`en`, según `Device.language()`), incluidos separadores decimales y de miles.
 

@@ -175,62 +175,21 @@ describe("widget mockups", () => {
     expect(captions).toContain(lang === "es" ? "salud" : "health");
   });
 
+  it("let keyboard and screen-reader users reach the rows you swipe on phones, named by their group", () => {
+    document.documentElement.innerHTML = html;
+    const rows = [...document.querySelectorAll('.w-cards[role="region"]')];
+    expect(rows).toHaveLength(2);
+    for (const row of rows) {
+      expect(row.getAttribute("tabindex")).toBe("0");
+      const heading = document.getElementById(row.getAttribute("aria-labelledby"));
+      expect(heading.className).toBe("w-group");
+      expect(heading.parentElement).toBe(row.parentElement);
+    }
+  });
+
   it("use colour only for status: no metric colours are left in the page", () => {
     expect(html).not.toMatch(/data-c="(steps|kcal|int)"/);
     expect(read("assets/site.css")).not.toMatch(/--(steps|kcal|int):/);
-  });
-});
-
-describe("reveal on scroll", () => {
-  let observed;
-  const stubObserver = () =>
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor(callback, opts) {
-          if (opts?.threshold === 0.12) observed = { callback, targets: [], observer: this };
-        }
-        observe(el) {
-          if (el.matches(".reveal")) observed.targets.push(el);
-        }
-        unobserve(el) {
-          observed.targets.splice(observed.targets.indexOf(el), 1);
-        }
-        disconnect() {}
-      },
-    );
-  afterEach(() => vi.unstubAllGlobals());
-
-  it("hides the tiles until they arrive, then shows each one once", async () => {
-    stubObserver();
-    await loadSite();
-    expect(document.documentElement.classList.contains("motion")).toBe(true);
-    const tiles = [...document.querySelectorAll(".reveal")];
-    expect(tiles.length).toBeGreaterThan(10);
-    expect(observed.targets).toEqual(tiles);
-    // Neighbours in a row arrive one after another.
-    const steps = [...document.querySelectorAll(".steps > .reveal")];
-    expect(steps.map((el) => el.style.getPropertyValue("--d"))).toEqual(["0", "1", "2", "0", "1"]);
-
-    observed.callback([
-      { target: tiles[0], isIntersecting: true },
-      { target: tiles[1], isIntersecting: false },
-    ]);
-    expect(tiles[0].classList.contains("in")).toBe(true);
-    expect(tiles[1].classList.contains("in")).toBe(false);
-    expect(observed.targets).not.toContain(tiles[0]);
-  });
-
-  it("leaves every tile visible when the visitor prefers less motion", async () => {
-    stubObserver();
-    const media = vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true });
-    try {
-      await loadSite();
-      expect(document.documentElement.classList.contains("motion")).toBe(false);
-      expect(document.querySelector(".done").hasAttribute("data-draw")).toBe(false);
-    } finally {
-      media.mockRestore();
-    }
   });
 });
 
@@ -348,47 +307,61 @@ describe("links to a collapsed section", () => {
     expect(params().open).toBe(true);
   });
 
-  it("keeps troubleshooting always visible, outside the FAQ", async () => {
+  it("keeps troubleshooting and the questions visible, together in the help section", async () => {
     await loadSite({ path: "/es#trouble" });
-    const trouble = document.getElementById("trouble");
-    expect(trouble.tagName).toBe("DIV");
-    expect(trouble.closest("#install")).not.toBeNull();
+    const help = document.getElementById("help");
+    expect(document.getElementById("trouble").closest("#help")).toBe(help);
+    expect(document.getElementById("faq").closest("#help")).toBe(help);
+    expect(help.querySelector("details")).toBeNull();
+    expect(document.querySelector(".nav-help").getAttribute("href")).toBe("#help");
   });
 });
 
 describe("widget mockup theme switcher", () => {
-  it("starts in white on a light device and switches every mockup to black or white", async () => {
+  it("starts on Automatic, drawn white on a light device, and switches every mockup to black or white", async () => {
     await loadSite({ path: "/es" });
     const rail = document.querySelector(".devices");
     const tabs = [...document.querySelectorAll(".theme-tab")];
     const pressed = () => tabs.map((t) => t.getAttribute("aria-pressed"));
-    expect(tabs.map((t) => t.dataset.theme)).toEqual(["white", "black"]);
+    expect(tabs.map((t) => t.dataset.theme)).toEqual(["auto", "white", "black"]);
     expect(rail.dataset.widgetTheme).toBe("white");
-    expect(pressed()).toEqual(["true", "false"]);
+    expect(pressed()).toEqual(["true", "false", "false"]);
+    // The group is named by the visible label.
+    const group = document.querySelector(".theme-nav");
+    expect(document.getElementById(group.getAttribute("aria-labelledby")).textContent).toBe("Tema");
     // The rail holds every mockup on the page, the hero's included.
     expect(rail.querySelector(".hero-widgets")).not.toBeNull();
 
-    tabs[1].click();
+    tabs[2].click();
     expect(rail.dataset.widgetTheme).toBe("black");
-    expect(pressed()).toEqual(["false", "true"]);
+    expect(pressed()).toEqual(["false", "false", "true"]);
 
-    tabs[0].click();
+    tabs[1].click();
     expect(rail.dataset.widgetTheme).toBe("white");
+    expect(pressed()).toEqual(["false", "true", "false"]);
   });
 
-  it("starts in black on a dark device and follows its changes until a theme is chosen", async () => {
+  it("follows a dark device on Automatic, holds a chosen theme, and follows again when Automatic is chosen", async () => {
     let onChange;
     const scheme = { matches: true, addEventListener: (_type, fn) => (onChange = fn) };
     const media = vi.spyOn(window, "matchMedia").mockReturnValue(scheme);
     try {
       await loadSite({ path: "/es" });
       const rail = document.querySelector(".devices");
+      const tab = (theme) => document.querySelector(`.theme-tab[data-theme="${theme}"]`);
       expect(rail.dataset.widgetTheme).toBe("black");
       scheme.matches = false;
       onChange();
       expect(rail.dataset.widgetTheme).toBe("white");
-      document.querySelector('.theme-tab[data-theme="black"]').click();
-      scheme.matches = false;
+
+      tab("black").click();
+      onChange();
+      expect(rail.dataset.widgetTheme).toBe("black");
+
+      tab("auto").click();
+      expect(rail.dataset.widgetTheme).toBe("white");
+      expect(tab("auto").getAttribute("aria-pressed")).toBe("true");
+      scheme.matches = true;
       onChange();
       expect(rail.dataset.widgetTheme).toBe("black");
     } finally {
@@ -408,36 +381,6 @@ describe("install external links", () => {
         expect(link.getAttribute("rel")).toBe("noopener noreferrer");
         expect(link.querySelector(".sr-only")?.textContent.trim()).toBeTruthy();
       }
-    }
-  });
-});
-
-describe("done check", () => {
-  it("draws the check once once when entering the viewport", async () => {
-    let doneCb;
-    const RealIO = globalThis.IntersectionObserver;
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor(cb, opts) {
-          if (opts?.threshold === 0.2) doneCb = cb;
-        }
-        observe() {}
-        disconnect() {}
-      },
-    );
-    try {
-      await loadSite({ path: "/es" });
-      const done = document.querySelector(".done");
-      // The check waits undrawn until it draws, instead of showing complete first.
-      expect(done.hasAttribute("data-draw")).toBe(true);
-      expect(done.classList.contains("is-drawn")).toBe(false);
-      doneCb([{ isIntersecting: false }]);
-      expect(done.classList.contains("is-drawn")).toBe(false);
-      doneCb([{ isIntersecting: true }]);
-      expect(done.classList.contains("is-drawn")).toBe(true);
-    } finally {
-      vi.stubGlobal("IntersectionObserver", RealIO);
     }
   });
 });

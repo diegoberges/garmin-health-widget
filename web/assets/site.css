@@ -375,7 +375,11 @@ header.nav .lang-switch {
 .theme-label {
   color: var(--muted);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 400;
+}
+/* A name for the switch, not a fourth option */
+.theme-label::after {
+  content: ":";
 }
 .theme-nav {
   display: inline-flex;
@@ -1009,7 +1013,7 @@ header.nav .lang-switch {
 
 /* ---------- Privacy: one note under the install requirements, no section of its own ---------- */
 .privacy {
-  max-inline-size: 60ch;
+  max-inline-size: min(60ch, 38rem);
   margin: 0;
   padding-inline-start: 14px;
   border-inline-start: 2px solid var(--accent);
@@ -1020,7 +1024,7 @@ header.nav .lang-switch {
 }
 /* The short path for people who already use Scriptable: one line, each step a link */
 .quick {
-  max-inline-size: 60ch;
+  max-inline-size: min(60ch, 38rem);
   margin: 0;
   color: var(--muted);
 }
@@ -1162,7 +1166,6 @@ header.nav .lang-switch {
 code.url {
   user-select: all;
   -webkit-user-select: all;
-  overflow-wrap: anywhere;
 }
 
 /* ---------- Mockups of the two screens people get lost in: drawn like the widgets, no brand ---------- */
@@ -1274,11 +1277,12 @@ code.url {
   color: #ffffff;
   font: 800 0.95rem var(--mono);
 }
+/* Drawn, not a button: ink instead of the link colour, so only the real App Store link reads as tappable */
 .mock-get {
   padding: 5px 16px;
   border-radius: 999px;
   background: var(--tile);
-  color: var(--accent-deep);
+  color: var(--ink);
   font-weight: 750;
 }
 .mock-alert {
@@ -1332,8 +1336,8 @@ code.url {
   color: var(--muted);
 }
 .mock-hint {
-  color: var(--accent-deep);
-  font-weight: 700;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .code {
@@ -1550,6 +1554,7 @@ tbody tr:last-child td {
 .qa dd {
   margin: 6px 0 0;
   color: var(--muted);
+  text-wrap: pretty;
 }
 @media (min-width: 880px) {
   .qa {
@@ -1746,4 +1751,10 @@ html:not(.i18n-ready) body {
   to {
     clip-path: inset(0);
   }
+}
+
+/* Parameter words: one tap selects a whole word to copy into the widget's Parameter field */
+.words code {
+  user-select: all;
+  -webkit-user-select: all;
 }

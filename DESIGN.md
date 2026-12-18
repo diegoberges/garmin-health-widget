@@ -223,7 +223,11 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
   to the iPhone; the project stores nothing; the key stays in the Keychain). No privacy section of its own. Then the steps on the ground, each under a hairline rule, its number on top in SF Mono and cobalt (no badge), one step per row. From 960px the
   instructions take the left column (60ch) and the mockup or the installer code the right one, top-aligned, so a long
   step never leaves a hole beside a short one. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, the
-  key page, the script's key alert, the alert that confirms how the saved key ends, then its menu, the Edit Widget sheet), drawn white. Every step has an anchor
+  key page with the start and the end of the key showing, the script's key alert, the alert that confirms how the saved key ends,
+  then its menu, the Edit Widget sheet with Parameter left optional), drawn white. Steps are numbered substeps; a way round a substep
+  (the link that opens the Garmin app) sits right under it. Step 5 ends on the payoff: the Home Screen with the medium widget
+  on it (a dark wallpaper and four app tiles) and one optional next step that links to the widget options, which a link
+  unfolds. Every step has an anchor
   (`#step-1`…) and steps 2 and 3 end with "come back here: step N". Above the steps, a step bar ("Pasos 1 2 3 4 5")
   sticks under the nav while the steps are on screen, the step in view filled cobalt, so a visitor back from Garmin
   Connect or Scriptable sees where they were.
@@ -233,8 +237,8 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 - **Hero:** the button follows the lead, and on wide screens the text column is centred against the widgets.
 - **Phones (under 700px):** each widget group is one row you swipe (scroll snap), its cards top-aligned with the
   edge of the next one showing (in a row with a large widget, the shorter cards stack in one page as tall as it, so
-  no empty band is left under them), a labelled region the keyboard can focus and scroll, so install comes up within a few screens. Nav: the brand ("Garmin Health" under
-  420px, the mark alone under 380px), a cobalt Instalar, Ayuda (to the help) and EN, all 44px tall.
+  no empty band is left under them), a labelled region the keyboard can focus and scroll, so install comes up within a few screens. Nav: the brand (the full name, smaller, with
+  "Widget" on a second line under 420px, so it never reads as Garmin's own; the mark alone under 380px), a cobalt Instalar, Ayuda (to the help) and EN, all 44px tall.
 
 ## Motion
 

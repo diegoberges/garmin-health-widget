@@ -114,13 +114,13 @@ Copia el contenido de [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health
 
 Abre [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken) en Safari en el iPhone o en el navegador del ordenador. Acepta las condiciones, elige la caducidad (**1 año** recomendado) y pulsa *Create*.
 
-> ⚠️ La clave **solo se muestra una vez**: cópiala y pégala en el paso 4 antes de copiar nada más. Si la creas en el ordenador, pásala al iPhone (AirDrop, Notas o la app Contraseñas). Si la pierdes, crea otra.
+> ⚠️ La clave **solo se muestra una vez**: cópiala, fíjate en cómo acaba (en el paso 4 lo comprobarás) y pégala antes de copiar nada más. Si la creas en el ordenador, pásala al iPhone (AirDrop, Notas o la app Contraseñas). Si la pierdes, crea otra.
 
 ### 4. Pon tu clave
 
 Abre **Garmin Health** en Scriptable y pulsa **▶︎**. Pega la clave y pulsa *Guardar*: se guarda en el **Keychain del iPhone**, no en el script.
 
-Al guardar, el script te dice cómo acaba la clave: tiene que acabar igual que la que copiaste. Después sale el menú: toca **Vista previa: mediano** y, si ves tus datos de hoy, la clave funciona. Si sale *Clave no válida* nada más pegarla, lo normal es que no se copiara entera: si aún la tienes, toca *Cambiar clave* y pégala de nuevo; si no, crea otra.
+Al guardar, el script te dice cómo acaba la clave: tiene que acabar igual que la que copiaste. Después sale el menú: toca **Vista previa: mediano** y, si ves tus datos de hoy, la clave funciona. Si sale *Clave no válida* al abrir la vista previa, lo normal es que no se copiara entera: si aún la tienes, toca *Cambiar clave* y pégala de nuevo; si no, crea otra.
 
 El menú del script ofrece:
 - Vista previa de cada tamaño

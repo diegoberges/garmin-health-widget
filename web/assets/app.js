@@ -191,3 +191,11 @@ if (stepLinks.length) {
   );
   markStep();
 }
+
+// A link to a folded section (the widget options) unfolds it on arrival.
+function openTarget() {
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}
+window.addEventListener("hashchange", openTarget);
+openTarget();

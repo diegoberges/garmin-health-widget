@@ -1322,25 +1322,34 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   Connect cuando quieras.
                 </p>
                 <ol class="substeps">
-                  <li data-i18n-html="install.s3.a1">
-                    Abre
-                    <a
-                      href="https://connect.garmin.com/app/settings/personalApiToken"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Garmin Connect → Configuración → Personal API Key<span class="sr-only">
-                        (se abre en una pestaña nueva)</span
-                      ></a
+                  <li>
+                    <span data-i18n-html="install.s3.a1"
+                      >Abre
+                      <a
+                        href="https://connect.garmin.com/app/settings/personalApiToken"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Garmin Connect → Configuración → Personal API Key<span class="sr-only">
+                          (se abre en una pestaña nueva)</span
+                        ></a
+                      >
+                      en Safari y entra con la misma cuenta que usas en la app Garmin Connect.</span
                     >
-                    en Safari y entra con la misma cuenta que usas en la app Garmin Connect.
+                    <p class="aside" data-i18n-html="install.s3.account">
+                      ¿El enlace abre la app de Garmin Connect? Escribe o pega esta dirección en la barra de Safari:
+                      <code class="url">connect.garmin.com/<wbr>app/<wbr>settings/<wbr>personalApiToken</code>. ¿No
+                      puedes entrar? Hazlo igual que en la app o restablece la contraseña desde esa pantalla. También
+                      puedes crear la clave en el navegador del ordenador y pasarla al iPhone por AirDrop o con la app
+                      Contraseñas.
+                    </p>
                   </li>
                   <li data-i18n-html="install.s3.a2">
                     Acepta las condiciones, elige caducidad (<strong>1 año</strong> recomendado) y pulsa
                     <kbd>Crear</kbd>.
                   </li>
                   <li data-i18n-html="install.s3.a3">
-                    <strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Si la pierdes, crea
-                    otra.
+                    <strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Fíjate en cómo
+                    acaba: en el paso 4 lo comprobarás. Si la pierdes, crea otra.
                   </li>
                 </ol>
                 <div class="mock" aria-hidden="true">
@@ -1353,16 +1362,10 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   </p>
                   <p class="mock-btn" data-i18n="install.s3.mCreate">Crear</p>
                   <p class="mock-key">
-                    <span><small data-i18n="install.s3.mKey">Tu clave</small>gk_7Qm2•••••••••••</span
+                    <span><small data-i18n="install.s3.mKey">Tu clave</small>gk_7Qm2••••••7Q2f</span
                     ><b data-i18n="install.s3.mCopy">Copiar</b>
                   </p>
                 </div>
-                <p class="aside" data-i18n-html="install.s3.account">
-                  ¿El enlace abre la app de Garmin Connect? Escribe o pega esta dirección en la barra de Safari:
-                  <code class="url">connect.garmin.com/<wbr>app/<wbr>settings/<wbr>personalApiToken</code>. También
-                  puedes crear la clave en el navegador del ordenador y pasarla al iPhone por AirDrop o con la app
-                  Contraseñas.
-                </p>
                 <p class="next" data-i18n-html="install.s3.next">
                   Con la clave copiada, vuelve aquí y sigue en el <a href="#step-4">paso 4</a>.
                 </p>
@@ -1371,16 +1374,22 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
             <li id="step-4">
               <h3 data-i18n="install.s4.t">Pega tu clave</h3>
               <div class="step-body">
-                <p data-i18n-html="install.s4.d">
-                  Abre <strong>Garmin Health</strong> en Scriptable y pulsa
-                  <kbd class="k k-run"><span>ejecutar</span></kbd>. Pega la clave y pulsa <kbd>Guardar</kbd>. Se guarda
-                  en el <strong>llavero (Keychain) del iPhone</strong>, no en el script.
-                </p>
-                <p class="next" data-i18n-html="install.s4.check">
-                  Al guardar, el script te dice cómo acaba la clave: tiene que acabar igual que la que copiaste. Después
-                  sale el menú: toca <strong>Vista previa: mediano</strong> y, si ves tus datos de hoy, la clave
-                  funciona. Sigue en el <a href="#step-5">paso 5</a>.
-                </p>
+                <ol class="substeps">
+                  <li data-i18n-html="install.s4.a1">
+                    Abre <strong>Garmin Health</strong> en Scriptable y pulsa
+                    <kbd class="k k-run"><span>ejecutar</span></kbd>.
+                  </li>
+                  <li data-i18n-html="install.s4.a2">
+                    Pega la clave y pulsa <kbd>Guardar</kbd>. Se guarda en el
+                    <strong>llavero (Keychain) del iPhone</strong>, no en el script.
+                  </li>
+                  <li data-i18n-html="install.s4.a3">
+                    Comprueba cómo acaba: el script te lo dice al guardar, y tiene que acabar igual que la que copiaste.
+                  </li>
+                  <li data-i18n-html="install.s4.a4">
+                    En el menú, toca <strong>Vista previa: mediano</strong>. Si ves tus datos de hoy, la clave funciona.
+                  </li>
+                </ol>
                 <div class="mock-stack" aria-hidden="true">
                   <div class="mock mock-alert">
                     <p class="mock-title" data-i18n="install.s4.mKeyTitle">Clave de Garmin</p>
@@ -1413,13 +1422,14 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   </div>
                 </div>
                 <p class="aside" data-i18n-html="install.s4.fail">
-                  ¿Sale <em>Clave no válida</em> nada más pegarla? Suele ser que no se copió entera. Si aún la tienes,
-                  toca <em>Cambiar clave</em> y pégala de nuevo; si no, <a href="#step-3">crea otra</a>.
+                  ¿Sale <em>Clave no válida</em> al abrir la vista previa? Suele ser que no se copió entera. Si aún la
+                  tienes, toca <em>Cambiar clave</em> y pégala de nuevo; si no, <a href="#step-3">crea otra</a>.
                 </p>
                 <p class="aside" data-i18n-html="install.s4.menu">
                   El menú sale cada vez que abres el script: tiene la vista previa de cada tamaño, los datos que recibe,
                   <em>Cambiar clave</em> y <em>Buscar actualización</em>.
                 </p>
+                <p class="next" data-i18n-html="install.s4.next">Sigue en el <a href="#step-5">paso 5</a>.</p>
               </div>
             </li>
             <li id="step-5">
@@ -1454,13 +1464,75 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   <p class="mock-row mock-on"><span>Script</span><b>Garmin Health</b></p>
                   <p class="mock-row"><span>When Interacting</span><b>Open App</b></p>
                   <p class="mock-row">
-                    <span>Parameter</span><b class="mock-dim" data-i18n="install.s5.mParam">salud</b>
+                    <span>Parameter</span><b class="mock-dim" data-i18n="install.s5.mParam">opcional</b>
                   </p>
                   <p class="mock-hint" data-i18n="install.s5.mPick">Elige el script</p>
                 </div>
                 <p class="next" data-i18n-html="install.s5.done">
                   Listo: al salir del modo edición, el widget muestra tu actividad de hoy. Si sigue vacío pasados unos
                   minutos, mira la <a href="#trouble">solución de problemas</a>.
+                </p>
+                <figure class="mock-home">
+                  <p class="sr-only" data-i18n="install.s5.mHome">Tu pantalla de inicio, con el widget puesto</p>
+                  <div class="mock-home-screen" aria-hidden="true">
+                    <div class="widget medium act-medium">
+                      <div class="act-main">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
+                          ><span data-i18n="mock.steps">Pasos</span>
+                        </div>
+                        <b class="big" data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b>
+                        <span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
+                        <svg class="chart" viewBox="0 0 172 66" width="158" height="61" aria-hidden="true">
+                          <rect class="d-plot" width="172" height="66" rx="5" />
+                          <path class="d-goal" d="M3 13H169" />
+                          <path
+                            class="d-bar"
+                            d="M6.8 13.5h16.1v49.5h-16.1zM30.5 35h16.1v28h-16.1zM77.9 19h16.1v44h-16.1zM101.7 15h16.1v48h-16.1z"
+                          />
+                          <path class="d-met" d="M54.2 12h16.1v51h-16.1zM125.4 8.5h16.1v54.5h-16.1z" />
+                          <rect class="d-slot" x="149.6" y="13.6" width="15.1" height="48.7" />
+                          <rect class="d-today" x="149.1" y="24.8" width="16.1" height="38.2" />
+                        </svg>
+                      </div>
+                      <div class="act-side">
+                        <div class="act-row">
+                          <div class="w-head">
+                            <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg
+                            ><span data-i18n="mock.kcal">Calorías</span><span class="w-time">18:32</span>
+                          </div>
+                          <div class="act-figure">
+                            <b class="big">320<span class="u">kcal</span></b
+                            ><span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
+                          </div>
+                          <svg class="chart progress-bar" viewBox="0 0 148 5" width="137" height="5" aria-hidden="true">
+                            <rect class="d-bar" width="148" height="5" rx="2.5" />
+                            <rect class="d-fill" width="94.7" height="5" rx="2.5" />
+                          </svg>
+                        </div>
+                        <div class="act-row">
+                          <div class="w-head">
+                            <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
+                            ><span data-i18n="mock.intWeek">Intensidad semana</span>
+                          </div>
+                          <div class="act-figure">
+                            <b class="big">190<span class="u">min</span></b
+                            ><span class="sub" data-i18n="mock.intPct">38 % de 500</span>
+                          </div>
+                          <svg class="chart progress-bar" viewBox="0 0 148 5" width="137" height="5" aria-hidden="true">
+                            <rect class="d-bar" width="148" height="5" rx="2.5" />
+                            <rect class="d-fill" width="56.2" height="5" rx="2.5" />
+                          </svg>
+                          <span class="sub" data-i18n="mock.intToday">Hoy 27 min</span>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="mock-apps"><i></i><i></i><i></i><i></i></p>
+                  </div>
+                </figure>
+                <p data-i18n-html="install.s5.then">
+                  ¿Y ahora? Si quieres, pon otro con la vista <code>salud</code> o añade uno a la pantalla de bloqueo:
+                  tienes todas las vistas en las <a href="#params">opciones del widget</a>.
                 </p>
                 <details class="param-details" id="params">
                   <summary data-i18n="install.s5.paramTitle">

@@ -390,7 +390,7 @@ describe("checking the key in step 4", () => {
   /** The script's text for a key of T, in the language block that starts with `lang: {`. */
   const scriptText = (lang, key) => {
     const block = script.slice(script.indexOf(`${lang}: {`));
-    return block.match(new RegExp(`\\b${key}: "([^"]+)"`))[1];
+    return block.match(new RegExp(`\\b${key}:\\s*"([^"]+)"`))[1];
   };
 
   it("draws the menu with the labels the script really shows, in both languages", () => {
@@ -409,9 +409,26 @@ describe("checking the key in step 4", () => {
     }
   });
 
+  it("draws the key prompt with the script's title, message and buttons, in both languages", () => {
+    for (const lang of ["es", "en"]) {
+      const s4 = dicts[lang].install.s4;
+      expect(s4.mKeyTitle).toBe(scriptText(lang, "keyTitle"));
+      expect(s4.mKeyMsg).toBe(scriptText(lang, "keyMessage").replace("\\n", " "));
+      expect(s4.mSave).toBe(scriptText(lang, "save"));
+      expect(s4.mCancel).toBe(scriptText(lang, "cancel"));
+    }
+  });
+
+  it("tells a key rejected right after pasting from an expired one, with a way back to step 3", () => {
+    for (const lang of ["es", "en"]) {
+      expect(dicts[lang].install.s4.fail).toContain(scriptText(lang, "changeKey"));
+      expect(dicts[lang].install.s4.fail).toContain('href="#step-3"');
+    }
+  });
+
   it("says what happens when the key expires and how to remove everything", () => {
     for (const lang of ["es", "en"]) {
-      expect(dicts[lang].install.s3.a2).toContain(scriptText(lang, "changeKey"));
+      expect(dicts[lang].faq.a2).toContain(scriptText(lang, "changeKey"));
       expect(dicts[lang].faq.a6).toContain("personalApiToken");
     }
   });
@@ -423,6 +440,20 @@ describe("install steps layout", () => {
     const links = [...document.querySelectorAll('[data-i18n-html="install.quick"] a')];
     expect(links.map((a) => a.getAttribute("href"))).toEqual(["#step-2", "#step-3", "#step-5"]);
     for (const a of links) expect(document.querySelector(a.getAttribute("href"))).not.toBeNull();
+  });
+
+  it("has a step bar whose links land on each step and mark one as current", async () => {
+    await loadSite({ path: "/es" });
+    const links = [...document.querySelectorAll(".step-nav a")];
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(["#step-1", "#step-2", "#step-3", "#step-4", "#step-5"]);
+    for (const a of links) expect(document.querySelector(a.getAttribute("href"))).not.toBeNull();
+    expect(document.querySelectorAll('.step-nav a[aria-current="step"]')).toHaveLength(1);
+  });
+
+  it("puts the colour key and the theme switch before the gallery, in reading order", () => {
+    const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
+    const order = [...page.querySelector("#widgets .wrap").children].map((el) => el.className);
+    expect(order).toEqual(["head", "legend", "theme", "widget-grid"]);
   });
 
   it("numbers copying the installer and choosing the script, with the two screens nested as ways to add it", () => {

@@ -279,7 +279,7 @@ Touch and hold each widget → *Remove Widget*, delete the Garmin Health script 
 | Symptom | Fix |
 |---|---|
 | "Your Garmin key has expired…" (*Key expired* on the Lock Screen) | The key expired or was deleted. Create a new one and use *Change key*. |
-| `HTTP 5xx` / `504` | A temporary Garmin error. The widget retries and shows the saved data with ⚠︎. |
+| ⚠︎ next to the time, or “Couldn't load your Garmin data” | A temporary Garmin error. The widget retries and shows the saved data with ⚠︎. |
 | An old time at the top right, or *Not synced today* | Your watch hasn't synced today. Open the Garmin Connect app. |
 | Values show `—` | No data for today yet. For example, HRV and sleep need you to sleep with the watch. |
 | “Open the script…” | No key saved. Run Garmin Health in Scriptable. |

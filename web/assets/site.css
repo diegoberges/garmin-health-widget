@@ -353,8 +353,10 @@ header.nav .lang-switch {
   padding-block-start: 6px;
 }
 .hero-note {
+  max-inline-size: 44ch;
   color: var(--muted);
   font-size: 0.95rem;
+  text-wrap: pretty;
 }
 .hero-widgets {
   display: grid;
@@ -1016,6 +1018,12 @@ header.nav .lang-switch {
 .privacy strong {
   color: var(--ink);
 }
+/* The short path for people who already use Scriptable: one line, each step a link */
+.quick {
+  max-inline-size: 60ch;
+  margin: 0;
+  color: var(--muted);
+}
 
 /* ---------- Install ---------- */
 .handoff {
@@ -1111,6 +1119,13 @@ header.nav .lang-switch {
     grid-column: 2;
     grid-row: 1 / -1;
   }
+  .step-body > .code {
+    max-inline-size: 34rem;
+  }
+  /* Two lists split around the installer read as one */
+  .step-body > .substeps + .code + .substeps {
+    margin-block-start: 8px;
+  }
 }
 .steps ul {
   display: grid;
@@ -1130,6 +1145,14 @@ header.nav .lang-switch {
 .substeps li::marker {
   color: var(--accent);
   font-weight: 800;
+}
+/* One list split around the installer: the code sits between its first item and the rest */
+.substeps + .code + .substeps {
+  margin-block-start: -6px;
+}
+/* The ways to reach a step, nested under it */
+.substeps ul {
+  margin-block-start: 8px;
 }
 .next {
   color: var(--ink);
@@ -1581,6 +1604,18 @@ footer p {
     flex: none;
     scroll-snap-align: start;
   }
+  /* The colour key comes before the gallery, so the first amber chip is already explained */
+  #widgets .wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  #widgets .legend {
+    order: 1;
+    margin-block: 0 28px;
+  }
+  #widgets .widget-grid {
+    order: 2;
+  }
   .w-col .w-group {
     justify-self: stretch;
   }
@@ -1600,6 +1635,12 @@ footer p {
   }
   .trouble-wrap td + td {
     margin-block-start: 4px;
+  }
+}
+/* Narrow phones: the mockups a little smaller, so a good slice of the next one shows and says "swipe" */
+@media (max-width: 439px) {
+  .w-cards > * {
+    zoom: 0.86;
   }
 }
 @media (max-width: 720px) {

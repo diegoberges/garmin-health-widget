@@ -126,7 +126,10 @@
             </p>
             <div class="cta">
               <a class="btn" href="#install" data-i18n="hero.cta">Instalar en 5 pasos</a>
-              <p class="hero-note" data-i18n="hero.note">Gratis, de código abierto e independiente de Garmin.</p>
+              <p class="hero-note" data-i18n="hero.note">
+                Gratis, de código abierto e independiente de Garmin. Lee tus datos por la API oficial, sin servidores
+                intermedios.
+              </p>
             </div>
           </div>
           <div class="hero-widgets" aria-hidden="true">
@@ -355,21 +358,23 @@
             </div>
             <div class="widget small" aria-hidden="true">
               <div class="w-head">
-                <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg><span data-i18n="mock.steps">Pasos</span
+                <svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg><span data-i18n="mock.sleep">Sueño</span
                 ><span class="w-time">18:32</span>
               </div>
-              <b class="big" data-i18n-html="mock.stepsValue">7<span class="th">.</span>643</b>
-              <span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
+              <b class="big">84<span class="u">7h32</span></b>
+              <span class="chip good"
+                ><i
+                  ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                ><span data-i18n="mock.sleepGood">Bueno</span></span
+              >
               <svg class="chart" viewBox="0 0 144 56" width="132" height="51" aria-hidden="true">
                 <rect class="d-plot" width="144" height="56" rx="5" />
-                <path class="d-goal" d="M3 11.3H141" />
-                <path
-                  class="d-bar"
-                  d="M6.2 11.8h13.4v41.3h-13.4zM25.9 29.7h13.4v23.3h-13.4zM65.3 16.3h13.4v36.7h-13.4zM85 13h13.4v40h-13.4z"
+                <rect class="d-band" y="13.2" width="144" height="27.9" />
+                <polyline
+                  class="d-line"
+                  points="3,27.6 13.4,32.9 23.8,22.4 34.2,25.4 44.5,38.6 54.9,29.6 65.3,20.1 75.7,26.3 86.1,34.6 96.5,23 106.8,28 117.2,31.3 127.6,24.7 138,17.5"
                 />
-                <path class="d-met" d="M45.6 10.5h13.4v42.5h-13.4zM104.7 7.6h13.4v45.4h-13.4z" />
-                <rect class="d-slot" x="124.9" y="11.9" width="12.4" height="40.4" />
-                <rect class="d-today" x="124.4" y="21.2" width="13.4" height="31.8" />
+                <circle class="d-dot good" cx="138" cy="17.5" r="3.6" />
               </svg>
             </div>
           </div>
@@ -1186,7 +1191,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   >Personal API oficial<span class="sr-only"> (se abre en una pestaña nueva)</span></a
-                >, sin pasar por ningún servidor. <strong>Este proyecto no guarda nada</strong>: la clave se queda en el
+                >, sin servidores intermedios. <strong>Este proyecto no guarda nada</strong>: la clave se queda en el
                 llavero (Keychain) de tu iPhone.
               </p>
               <div class="handoff">
@@ -1206,6 +1211,11 @@
                   >
                 </p>
               </div>
+              <p class="quick" data-i18n-html="install.quick">
+                ¿Ya usas Scriptable? <a href="#step-2">Copia el instalador</a> y ejecútalo,
+                <a href="#step-3">crea tu clave de Garmin</a>, pégala al abrir Garmin Health y
+                <a href="#step-5">añade el widget</a>.
+              </p>
             </div>
           </div>
           <ol class="steps">
@@ -1213,7 +1223,8 @@
               <h3 data-i18n="install.s1.t">Instala Scriptable</h3>
               <div class="step-body">
                 <p data-i18n-html="install.s1.d">
-                  Descárgala gratis de la
+                  Scriptable es una app gratuita que ejecuta pequeños programas (scripts) en el iPhone y los muestra
+                  como widgets. Descárgala de la
                   <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener noreferrer"
                     >App Store<span class="sr-only"> (se abre en una pestaña nueva)</span></a
                   >.
@@ -1229,7 +1240,11 @@
             <li id="step-2">
               <h3 data-i18n="install.s2.t">Pega el instalador en Scriptable</h3>
               <div class="step-body">
-                <p data-i18n-html="install.s2.d">Copia el instalador:</p>
+                <ol class="substeps">
+                  <li data-i18n-html="install.s2.d">
+                    Copia el instalador con el botón <strong>Copiar instalador</strong>.
+                  </li>
+                </ol>
                 <div class="code">
                   <div class="code-bar">
                     <span class="copy">
@@ -1273,11 +1288,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     </p>
                   </details>
                 </div>
-                <p class="aside" data-i18n-html="install.s2.safe">
-                  Solo descarga el widget de este proyecto desde GitHub y lo guarda como <strong>Garmin Health</strong>,
-                  sin pedir datos ni permisos. Después puedes borrar el instalador.
-                </p>
-                <ol class="substeps">
+                <ol class="substeps" start="2">
                   <li data-i18n-html="install.s2.a1">
                     Abre Scriptable y pulsa <kbd class="k k-plus"><span>+</span></kbd>.
                   </li>
@@ -1288,6 +1299,10 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     Cuando veas <strong>Instalado ✅</strong>, vuelve aquí y sigue en el <a href="#step-3">paso 3</a>.
                   </li>
                 </ol>
+                <p class="aside" data-i18n-html="install.s2.safe">
+                  Solo descarga el widget de este proyecto desde GitHub y lo guarda como <strong>Garmin Health</strong>,
+                  sin pedir datos ni permisos. Después puedes borrar el instalador.
+                </p>
                 <p class="aside" data-i18n-html="install.s2.help">
                   ¿No aparece? Mira la <a href="#trouble">solución de problemas</a>.
                 </p>
@@ -1384,28 +1399,30 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
             <li id="step-5">
               <h3 data-i18n="install.s5.t">Añade el widget</h3>
               <div class="step-body">
-                <p data-i18n-html="install.s5.lead">
-                  Primero añades un widget de Scriptable y luego eliges en él el script.
-                </p>
-                <ul>
-                  <li data-i18n-html="install.s5.home">
-                    <strong>Pantalla de inicio:</strong> mantén pulsado un hueco → <kbd>Editar</kbd> → <kbd
-                      >Añadir widget</kbd
-                    >
-                    (o <kbd>+</kbd> en iOS 16–17) → Scriptable → elige el tamaño.
-                  </li>
-                  <li data-i18n-html="install.s5.lock">
-                    <strong>Pantalla de bloqueo:</strong> mantén pulsada la pantalla de bloqueo → <kbd
-                      >Personalizar</kbd
-                    >
-                    → <kbd>Pantalla de bloqueo</kbd> → toca la zona de widgets → Scriptable.
+                <ol class="substeps">
+                  <li>
+                    <span data-i18n="install.s5.add">Añade un widget de Scriptable:</span>
+                    <ul>
+                      <li data-i18n-html="install.s5.home">
+                        <strong>Pantalla de inicio:</strong> mantén pulsado un hueco → <kbd>Editar</kbd> → <kbd
+                          >Añadir widget</kbd
+                        >
+                        (o <kbd>+</kbd> en iOS 16–17) → Scriptable → elige el tamaño.
+                      </li>
+                      <li data-i18n-html="install.s5.lock">
+                        <strong>Pantalla de bloqueo:</strong> mantén pulsada la pantalla de bloqueo → <kbd
+                          >Personalizar</kbd
+                        >
+                        → <kbd>Pantalla de bloqueo</kbd> → toca la zona de widgets → Scriptable.
+                      </li>
+                    </ul>
                   </li>
                   <li data-i18n-html="install.s5.pick">
                     Después toca el widget en modo edición (o mantén pulsado el widget → <kbd>Editar widget</kbd>) y en
                     <strong>Script</strong> elige <strong>Garmin Health</strong>.
                     <strong>Si te saltas esto, el widget se queda vacío.</strong>
                   </li>
-                </ul>
+                </ol>
                 <div class="mock mock-sheet" aria-hidden="true">
                   <p class="mock-title" data-i18n="install.s5.mTitle">Editar widget</p>
                   <p class="mock-row mock-on"><span>Script</span><b>Garmin Health</b></p>
@@ -1546,10 +1563,13 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                       </td>
                     </tr>
                     <tr>
-                      <td data-i18n-html="trouble.r2s">Sale ⚠︎ junto a la hora, o un error <code>HTTP 5xx</code></td>
+                      <td data-i18n-html="trouble.r2s">
+                        Sale ⚠︎ junto a la hora, o «No se pudieron cargar tus datos de Garmin»
+                      </td>
                       <td data-i18n-html="trouble.r2">
-                        Fallo temporal de Garmin (su servidor de tokens a veces tarda). El widget reintenta y, mientras
-                        tanto, muestra los últimos datos guardados con ⚠︎ y la hora en ámbar.
+                        Fallo temporal de Garmin (su servidor a veces tarda). El widget reintenta solo y, mientras
+                        tanto, muestra los últimos datos guardados con ⚠︎ y la hora en ámbar, o ese aviso si aún no tiene
+                        ninguno.
                       </td>
                     </tr>
                     <tr>

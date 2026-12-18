@@ -82,7 +82,7 @@ describe("translation files", () => {
     }
   });
   it("match the Spanish texts written in the HTML, so the page has content without JavaScript", () => {
-    const page = new DOMParser().parseFromString(html, "text/html");
+    const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
     const squash = (text) => text.replace(/\s+/g, " ").trim();
     for (const el of page.querySelectorAll("[data-i18n]")) {
       expect(squash(el.textContent), el.dataset.i18n).toBe(squash(lookup(dicts.es, el.dataset.i18n)));
@@ -414,6 +414,27 @@ describe("checking the key in step 4", () => {
       expect(dicts[lang].install.s3.a2).toContain(scriptText(lang, "changeKey"));
       expect(dicts[lang].faq.a6).toContain("personalApiToken");
     }
+  });
+});
+
+describe("install steps layout", () => {
+  it("gives Scriptable users a short path whose links all land on a step", async () => {
+    await loadSite({ path: "/es" });
+    const links = [...document.querySelectorAll('[data-i18n-html="install.quick"] a')];
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(["#step-2", "#step-3", "#step-5"]);
+    for (const a of links) expect(document.querySelector(a.getAttribute("href"))).not.toBeNull();
+  });
+
+  it("numbers copying the installer and choosing the script, with the two screens nested as ways to add it", () => {
+    const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
+    const [copy, rest] = page.querySelectorAll("#step-2 .substeps");
+    expect(copy.querySelector("[data-i18n-html]").dataset.i18nHtml).toBe("install.s2.d");
+    expect(rest.getAttribute("start")).toBe("2");
+    expect(copy.nextElementSibling.classList.contains("code")).toBe(true);
+    const items = page.querySelectorAll("#step-5 .substeps > li");
+    expect(items).toHaveLength(2);
+    expect(items[0].querySelectorAll("ul > li")).toHaveLength(2);
+    expect(items[1].dataset.i18nHtml).toBe("install.s5.pick");
   });
 });
 

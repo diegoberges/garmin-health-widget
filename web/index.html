@@ -1315,7 +1315,8 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   </li>
                   <li data-i18n-html="install.s3.a2">
                     Acepta las condiciones, elige caducidad (<strong>1 año</strong> recomendado) y pulsa
-                    <kbd>Crear</kbd>.
+                    <kbd>Crear</kbd>. Cuando caduque, el widget te avisa: creas otra y la pones con
+                    <em>Cambiar clave</em>.
                   </li>
                   <li data-i18n-html="install.s3.a3">
                     <strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Si la pierdes, crea
@@ -1354,22 +1355,29 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
               <div class="step-body">
                 <p data-i18n-html="install.s4.d">
                   Abre <strong>Garmin Health</strong> en Scriptable y pulsa
-                  <kbd class="k k-run"><span>ejecutar</span></kbd>. Pega la clave. Se guarda en el
-                  <strong>llavero (Keychain) del iPhone</strong>, no en el script.
+                  <kbd class="k k-run"><span>ejecutar</span></kbd>. Pega la clave y pulsa <kbd>Guardar</kbd>. Se guarda
+                  en el <strong>llavero (Keychain) del iPhone</strong>, no en el script.
                 </p>
-                <div class="mock mock-alert" aria-hidden="true">
-                  <p class="mock-title" data-i18n="install.s4.mTitle">Clave de Garmin</p>
-                  <p class="mock-msg" data-i18n="install.s4.mMsg">
-                    Pega tu Personal API Key. Se guarda en el Keychain del iPhone.
-                  </p>
-                  <p class="mock-field">••••••••••••••••</p>
-                  <p class="mock-actions">
-                    <span data-i18n="install.s4.mCancel">Cancelar</span><b data-i18n="install.s4.mSave">Guardar</b>
-                  </p>
+                <p class="next" data-i18n-html="install.s4.check">
+                  Al guardar sale el menú del script. Toca <strong>Vista previa: mediano</strong>: si ves tus datos de
+                  hoy, la clave funciona. Sigue en el <a href="#step-5">paso 5</a>.
+                </p>
+                <div class="mock mock-alert mock-menu" aria-hidden="true">
+                  <p class="mock-title">Garmin Health</p>
+                  <p class="mock-action mock-on" data-i18n="install.s4.mMedium">Vista previa: mediano</p>
+                  <p class="mock-action" data-i18n="install.s4.mSmall">Vista previa: pequeño</p>
+                  <p class="mock-action mock-dim">…</p>
+                  <p class="mock-action" data-i18n="install.s4.mChange">Cambiar clave</p>
+                  <p class="mock-action" data-i18n="install.s4.mUpdate">Buscar actualización</p>
+                  <p class="mock-action"><b data-i18n="install.s4.mClose">Cerrar</b></p>
                 </div>
-                <p class="aside" data-i18n="install.s4.menu">
-                  En el menú puedes ver la vista previa de cada tamaño, ver todos los datos que recibe, cambiar la clave
-                  o buscar actualizaciones.
+                <p class="aside" data-i18n-html="install.s4.fail">
+                  ¿Sale <em>Clave caducada</em>? La clave no se pegó entera: toca <em>Cambiar clave</em> y pégala otra
+                  vez.
+                </p>
+                <p class="aside" data-i18n-html="install.s4.menu">
+                  El menú sale cada vez que abres el script: tiene la vista previa de cada tamaño, los datos que recibe,
+                  <em>Cambiar clave</em> y <em>Buscar actualización</em>.
                 </p>
               </div>
             </li>
@@ -1406,8 +1414,8 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   <p class="mock-hint" data-i18n="install.s5.mPick">Elige el script</p>
                 </div>
                 <p class="next" data-i18n-html="install.s5.done">
-                  Listo. En unos minutos verás tus datos en el widget. ¿Sigue vacío? Mira la
-                  <a href="#trouble">solución de problemas</a>.
+                  Listo: al salir del modo edición, el widget muestra tu actividad de hoy. Si sigue vacío pasados unos
+                  minutos, mira la <a href="#trouble">solución de problemas</a>.
                 </p>
                 <details class="param-details" id="params">
                   <summary data-i18n="install.s5.paramTitle">
@@ -1593,6 +1601,21 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   <dd data-i18n-html="faq.a5">
                     Abre Garmin Health en Scriptable → <em>Buscar actualización</em>. En Android no funciona: Scriptable
                     es solo para iOS y iPadOS.
+                  </dd>
+                </div>
+                <div>
+                  <dt data-i18n="faq.q6">¿Cómo lo quito?</dt>
+                  <dd data-i18n-html="faq.a6">
+                    Mantén pulsado cada widget → <em>Eliminar widget</em>, borra el script Garmin Health en Scriptable y
+                    borra la clave en
+                    <a
+                      href="https://connect.garmin.com/app/settings/personalApiToken"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Garmin Connect → Configuración → Personal API Key<span class="sr-only">
+                        (se abre en una pestaña nueva)</span
+                      ></a
+                    >. Sin la clave, nadie puede volver a leer tus datos con ella.
                   </dd>
                 </div>
               </dl>

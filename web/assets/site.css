@@ -1282,6 +1282,32 @@ code.url {
   border-block-start: 1px solid var(--line);
   color: var(--accent-deep);
 }
+/* The script's menu: an alert with one action per row, the one to tap outlined */
+.mock-menu {
+  gap: 0;
+}
+.mock-menu .mock-title {
+  padding-block-end: 10px;
+}
+.mock-action {
+  justify-self: stretch;
+  padding: 9px 12px;
+  border-block-start: 1px solid var(--line);
+  color: var(--accent-deep);
+}
+.mock-action.mock-on {
+  border-radius: 12px;
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  font-weight: 650;
+}
+.mock-action.mock-on + .mock-action {
+  border-block-start-color: transparent;
+}
+.mock-action.mock-dim {
+  padding-block: 2px;
+  color: var(--muted);
+}
 .mock-hint {
   color: var(--accent-deep);
   font-weight: 700;

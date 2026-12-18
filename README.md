@@ -118,7 +118,9 @@ Abre [Garmin Connect → Settings → Personal API Key](https://connect.garmin.c
 
 ### 4. Pon tu clave
 
-Abre **Garmin Health** en Scriptable y pulsa **▶︎**. Pega la clave: se guarda en el **Keychain del iPhone**, no en el script.
+Abre **Garmin Health** en Scriptable y pulsa **▶︎**. Pega la clave y pulsa *Guardar*: se guarda en el **Keychain del iPhone**, no en el script.
+
+Al guardar sale el menú del script. Toca **Vista previa: mediano**: si ves tus datos de hoy, la clave funciona. Si sale *Clave caducada*, la clave no se pegó entera: toca *Cambiar clave* y pégala otra vez.
 
 El menú del script ofrece:
 - Vista previa de cada tamaño
@@ -254,7 +256,7 @@ La Personal API no ofrece Training Readiness, Training Status ni Endurance Score
 
 <details><summary><b>¿Qué pasa cuando caduca la clave?</b></summary>
 
-Garmin avisa por email una semana antes. Crea una nueva y usa *Cambiar clave* en el menú del script.
+Garmin avisa por email una semana antes, y el widget dice que ha caducado. Crea una nueva y usa *Cambiar clave* en el menú del script.
 </details>
 
 <details><summary><b>¿Cómo actualizo el widget?</b></summary>
@@ -265,6 +267,11 @@ Abre Garmin Health en Scriptable y pulsa *Buscar actualización*.
 <details><summary><b>¿Funciona en Android?</b></summary>
 
 No. Scriptable es solo para iOS y iPadOS.
+</details>
+
+<details><summary><b>¿Cómo lo quito?</b></summary>
+
+Mantén pulsado cada widget → *Eliminar widget*, borra el script Garmin Health en Scriptable y borra la clave en [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken). Sin la clave, nadie puede volver a leer tus datos con ella.
 </details>
 
 ## Solución de problemas

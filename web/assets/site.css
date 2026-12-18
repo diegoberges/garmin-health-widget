@@ -1673,6 +1673,17 @@ footer p {
     flex: none;
     scroll-snap-align: start;
   }
+  /* A row with a large widget: the shorter cards stack in one page as tall as the large one,
+     so the row keeps no empty band under them */
+  .w-cards:has(.widget.large) {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-auto-columns: max-content;
+    grid-auto-flow: column dense;
+  }
+  .w-cards > :has(.widget.large) {
+    grid-row: span 2;
+  }
   #widgets .theme {
     margin-block: 0 16px;
   }

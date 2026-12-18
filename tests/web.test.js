@@ -438,6 +438,17 @@ describe("install steps layout", () => {
   });
 });
 
+describe("parameter words", () => {
+  it("are translated in the step 5 mockup and split one word per chip in the table", async () => {
+    await loadSite({ path: "/en" });
+    expect(document.querySelector('[data-i18n="install.s5.mParam"]').textContent).toBe("health");
+    const words = [...document.querySelectorAll('[data-i18n-html="install.s5.pOneCode"] code')].map(
+      (c) => c.textContent,
+    );
+    expect(words).toEqual(["resting", "hrv", "sleep", "battery", "resp", "spo2", "stress"]);
+  });
+});
+
 describe("troubleshooting table", () => {
   it("covers a widget added without choosing the script, in both languages", () => {
     for (const dict of Object.values(dicts)) {

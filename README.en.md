@@ -114,13 +114,13 @@ Copy the contents of [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.
 
 Open [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken) in Safari on your iPhone or in a browser on your computer. Accept the terms, choose an expiration (**1 year** recommended) and tap *Create*.
 
-> ⚠️ The key is **shown only once**: copy it and paste it in step 4 before you copy anything else. If you create it on your computer, send it to your iPhone (AirDrop, Notes or the Passwords app). If you lose it, create another one.
+> ⚠️ The key is **shown only once**: copy it, note how it ends (step 4 checks it) and paste it in step 4 before you copy anything else. If you create it on your computer, send it to your iPhone (AirDrop, Notes or the Passwords app). If you lose it, create another one.
 
 ### 4. Add your key
 
 Open **Garmin Health** in Scriptable and tap **▶︎**. Paste your key and tap *Save*: it is stored in the **iPhone Keychain**, not in the script.
 
-Once saved, the script tells you how the key ends: it must end like the one you copied. Then the menu appears: tap **Preview: medium** and, if you see today's data, the key works. If it says *Key not accepted* right after you paste it, usually the key wasn't copied whole: if you still have it, tap *Change key* and paste it again; if not, create another.
+Once saved, the script tells you how the key ends: it must end like the one you copied. Then the menu appears: tap **Preview: medium** and, if you see today's data, the key works. If it says *Key not accepted* when you open the preview, usually the key wasn't copied whole: if you still have it, tap *Change key* and paste it again; if not, create another.
 
 The script's menu offers:
 - A preview of each size

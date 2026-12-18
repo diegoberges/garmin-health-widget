@@ -403,9 +403,9 @@ describe("checking the key in step 4", () => {
     };
     for (const lang of ["es", "en"]) {
       for (const [web, t] of Object.entries(labels)) expect(dicts[lang].install.s4[web]).toBe(scriptText(lang, t));
-      expect(dicts[lang].install.s4.check).toContain(scriptText(lang, "pMedium"));
+      expect(dicts[lang].install.s4.a4).toContain(scriptText(lang, "pMedium"));
       expect(dicts[lang].install.s4.fail).toContain(scriptText(lang, "keyRejectedShort"));
-      expect(dicts[lang].install.s4.check).toContain('href="#step-5"');
+      expect(dicts[lang].install.s4.next).toContain('href="#step-5"');
     }
   });
 
@@ -512,10 +512,43 @@ describe("install steps layout", () => {
   });
 });
 
+describe("key ending and the end of the install", () => {
+  it("asks to note how the key ends where it is copied, and draws that ending in both alerts", () => {
+    for (const lang of ["es", "en"]) {
+      expect(dicts[lang].install.s3.a3).toContain(lang === "es" ? "cómo acaba" : "how it ends");
+    }
+    expect(html).toContain("gk_7Qm2••••••7Q2f");
+    expect(dicts.es.install.s4.mSavedMsg).toContain("…7Q2f");
+  });
+
+  it("puts the way round a link that opens the Garmin app under the substep it rescues", () => {
+    const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
+    const first = page.querySelector("#step-3 .substeps > li");
+    expect(first.querySelector('[data-i18n-html="install.s3.account"]')).not.toBeNull();
+  });
+
+  it("splits step 4 into numbered substeps, ending with the preview", () => {
+    const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
+    const items = [...page.querySelectorAll("#step-4 .substeps > li")].map((li) => li.dataset.i18nHtml);
+    expect(items).toEqual(["install.s4.a1", "install.s4.a2", "install.s4.a3", "install.s4.a4"]);
+  });
+
+  it("shows the finished Home Screen after Done, and its link unfolds the widget options", async () => {
+    await loadSite({ path: "/es" });
+    const done = document.querySelector('[data-i18n-html="install.s5.done"]');
+    expect(done.nextElementSibling.classList.contains("mock-home")).toBe(true);
+    const params = document.getElementById("params");
+    expect(params.open).toBe(false);
+    location.hash = "#params";
+    window.dispatchEvent(new Event("hashchange"));
+    expect(params.open).toBe(true);
+  });
+});
+
 describe("parameter words", () => {
   it("are translated in the step 5 mockup and split one word per chip in the table", async () => {
     await loadSite({ path: "/en" });
-    expect(document.querySelector('[data-i18n="install.s5.mParam"]').textContent).toBe("health");
+    expect(document.querySelector('[data-i18n="install.s5.mParam"]').textContent).toBe("optional");
     const words = [...document.querySelectorAll('[data-i18n-html="install.s5.pOneCode"] code')].map(
       (c) => c.textContent,
     );

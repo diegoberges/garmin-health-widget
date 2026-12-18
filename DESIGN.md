@@ -210,18 +210,20 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
   them stay.
 - **Section heads:** one column, the h2 straight above its lead and its content.
 - **Widgets:** the mockup theme switch, labelled "Tema" (Automático / Blanco / Negro, the script's
-  own choices), sits right under the head on wide screens and right above the first row of widgets on phones (after
-  the colour key, which phones show first; the DOM follows the phone order), and changes the widgets only. Automático is the default: it draws the visitor's light or dark mode,
+  own choices), sits between the head and the gallery, right above the widgets it changes, and changes the widgets
+  only. Automático is the default: it draws the visitor's light or dark mode,
   as iOS does, and follows it.
 - **Keys:** on-screen buttons named in the steps are white chips on the ground; an arrow and a no-break space travel
   with the key after it, so a path never leaves an arrow at the end of a line.
   Then three columns on the ground: Activity, Health and the Lock Screen. Under them, the colour key (the widget's
-  own green and amber chips, each with its meaning) and how the charts read, as plain text.
+  own green and amber chips, each with its meaning) and how the charts read, as plain text. In the DOM the key
+  follows the first column, which is where phones show it: under the first row of widgets, before the first amber
+  chip, so the gallery starts right after the head.
 - **Install:** under the requirements, one privacy note with a cobalt rule on its left (data goes straight from Garmin
   to the iPhone; the project stores nothing; the key stays in the Keychain). No privacy section of its own. Then the steps on the ground, each under a hairline rule, its number on top in SF Mono and cobalt (no badge), one step per row. From 960px the
   instructions take the left column (60ch) and the mockup or the installer code the right one, top-aligned, so a long
   step never leaves a hole beside a short one. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, the
-  key page, the script's key alert followed by its menu, the Edit Widget sheet), drawn white. Every step has an anchor
+  key page, the script's key alert, the alert that confirms how the saved key ends, then its menu, the Edit Widget sheet), drawn white. Every step has an anchor
   (`#step-1`…) and steps 2 and 3 end with "come back here: step N". Above the steps, a step bar ("Pasos 1 2 3 4 5")
   sticks under the nav while the steps are on screen, the step in view filled cobalt, so a visitor back from Garmin
   Connect or Scriptable sees where they were.

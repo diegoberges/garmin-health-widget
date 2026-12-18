@@ -27,7 +27,7 @@ const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
 const HISTORY_DAYS = 28; // days of daily summaries: the normal range comes from them
 const CHART_DAYS = 14; // days drawn in the charts (and asked for sleep and HRV)
-const VERSION = "3.5.0";
+const VERSION = "3.6.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
@@ -155,8 +155,11 @@ const T = {
     checkUpdate: "Buscar actualización",
     openToSetKey: "Abre el script en Scriptable para poner tu clave.",
     keyRejected:
-      "Tu clave de Garmin ha caducado o ya no es válida. Crea otra en Garmin Connect y ponla en Scriptable → Cambiar clave.",
-    keyRejectedShort: "Clave caducada",
+      "Garmin no acepta tu clave: ha caducado, se ha borrado o no se pegó entera. Ponla de nuevo o crea otra en Garmin Connect, y cámbiala en Scriptable → Cambiar clave.",
+    keyRejectedShort: "Clave no válida",
+    keySaved: "Clave guardada",
+    keySavedMessage: (tail) =>
+      `Acaba en «…${tail}». Si la que copiaste de Garmin Connect no acaba igual, no se pegó entera: vuelve a pegarla con Cambiar clave.`,
     loadFailed: (e) => `No se pudieron cargar tus datos de Garmin. Se reintenta en ${REFRESH_MINUTES} min. (${e})`,
   },
   en: {
@@ -222,8 +225,11 @@ const T = {
     checkUpdate: "Check for update",
     openToSetKey: "Open the script in Scriptable to add your key.",
     keyRejected:
-      "Your Garmin key has expired or is no longer valid. Create another in Garmin Connect and add it in Scriptable → Change key.",
-    keyRejectedShort: "Key expired",
+      "Garmin doesn't accept your key: it expired, was deleted or wasn't pasted whole. Paste it again or create another in Garmin Connect, and add it in Scriptable → Change key.",
+    keyRejectedShort: "Key not accepted",
+    keySaved: "Key saved",
+    keySavedMessage: (tail) =>
+      `It ends in "…${tail}". If the one you copied from Garmin Connect doesn't end the same, it wasn't pasted whole: paste it again with Change key.`,
     loadFailed: (e) => `Couldn't load your Garmin data. It retries in ${REFRESH_MINUTES} min. (${e})`,
   },
 }[LANG];
@@ -319,6 +325,12 @@ async function askForKey() {
   if (!key) return null;
   Keychain.set(KEY_ID, key);
   if (Keychain.contains(TOKEN_ID)) Keychain.remove(TOKEN_ID);
+  // The field is secure, so show the end of what was saved: a key cut short on paste is caught here.
+  const done = new Alert();
+  done.title = T.keySaved;
+  done.message = T.keySavedMessage(key.slice(-4));
+  done.addAction("OK");
+  await done.present();
   return key;
 }
 

@@ -416,6 +416,20 @@ describe("checking the key in step 4", () => {
       expect(s4.mKeyMsg).toBe(scriptText(lang, "keyMessage").replace("\\n", " "));
       expect(s4.mSave).toBe(scriptText(lang, "save"));
       expect(s4.mCancel).toBe(scriptText(lang, "cancel"));
+      expect(s4.mSaved).toBe(scriptText(lang, "keySaved"));
+      const saved = script.split(`${lang}: {`)[1].match(/keySavedMessage: \(tail\) =>\s*`([^`]+)`/)[1];
+      expect(s4.mSavedMsg).toBe(saved.replace(/\$\{tail\}/, "7Q2f"));
+    }
+  });
+
+  it("links each fix to the step that sorts it out and names the script's own warning", () => {
+    const fixes = { r0: ["#step-5"], r1: ["#step-3", "#step-4"], r5: ["#step-4"], r6: ["#step-2"] };
+    for (const lang of ["es", "en"]) {
+      for (const [row, hrefs] of Object.entries(fixes)) {
+        const links = [...dicts[lang].trouble[row].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+        expect(links).toEqual(hrefs);
+      }
+      expect(dicts[lang].trouble.r1s).toContain(scriptText(lang, "keyRejectedShort"));
     }
   });
 
@@ -438,7 +452,7 @@ describe("install steps layout", () => {
   it("gives Scriptable users a short path whose links all land on a step", async () => {
     await loadSite({ path: "/es" });
     const links = [...document.querySelectorAll('[data-i18n-html="install.quick"] a')];
-    expect(links.map((a) => a.getAttribute("href"))).toEqual(["#step-2", "#step-3", "#step-5"]);
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(["#step-2"]);
     for (const a of links) expect(document.querySelector(a.getAttribute("href"))).not.toBeNull();
   });
 
@@ -464,10 +478,25 @@ describe("install steps layout", () => {
     expect(current.map((a) => a.getAttribute("href"))).toEqual(["#step-3"]);
   });
 
-  it("puts the colour key and the theme switch before the gallery, in reading order", () => {
+  it("marks no step while the section head is still on screen", async () => {
+    await loadSite({ path: "/es" });
+    for (const [i, a] of [...document.querySelectorAll(".step-nav a")].entries()) {
+      vi.spyOn(document.querySelector(a.getAttribute("href")), "getBoundingClientRect").mockReturnValue({
+        top: window.innerHeight * 0.4 + 1 + i * 500,
+      });
+    }
+    window.dispatchEvent(new Event("scroll"));
+    await new Promise((done) => requestAnimationFrame(done));
+    await new Promise((done) => setTimeout(done, 20));
+    expect(document.querySelectorAll('.step-nav a[aria-current="step"]')).toHaveLength(0);
+  });
+
+  it("puts the theme switch above the gallery and the colour key under its first row, in reading order", () => {
     const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
     const order = [...page.querySelector("#widgets .wrap").children].map((el) => el.className);
-    expect(order).toEqual(["head", "legend", "theme", "widget-grid"]);
+    expect(order).toEqual(["head", "theme", "widget-grid"]);
+    const gallery = [...page.querySelector("#widgets .widget-grid").children].map((el) => el.className);
+    expect(gallery).toEqual(["w-col", "legend", "w-col", "w-side"]);
   });
 
   it("numbers copying the installer and choosing the script, with the two screens nested as ways to add it", () => {

@@ -15,7 +15,7 @@
     "title": "Tu Garmin, de un vistazo en el iPhone",
     "lead": "Pasos, Body Battery, sueño, HRV y más en tu pantalla de inicio y de bloqueo, comparados con lo normal para ti.",
     "cta": "Instalar en 5 pasos",
-    "note": "Gratis, de código abierto e independiente de Garmin."
+    "note": "Gratis, de código abierto e independiente de Garmin. Lee tus datos por la API oficial, sin servidores intermedios."
   },
   "mock": {
     "steps": "Pasos",
@@ -85,7 +85,7 @@
     "title": "Instálalo en 5 pasos",
     "s1": {
       "t": "Instala Scriptable",
-      "d": "Descárgala gratis de la <a href=\"https://apps.apple.com/app/scriptable/id1405459188\" target=\"_blank\" rel=\"noopener noreferrer\">App Store<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>.",
+      "d": "Scriptable es una app gratuita que ejecuta pequeños programas (scripts) en el iPhone y los muestra como widgets. Descárgala de la <a href=\"https://apps.apple.com/app/scriptable/id1405459188\" target=\"_blank\" rel=\"noopener noreferrer\">App Store<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>.",
       "mGet": "Obtener"
     },
     "s2": {
@@ -154,7 +154,7 @@
       "mPick": "Elige el script"
     },
     "req": "Necesitas un reloj Garmin que sincronice con Garmin Connect y un iPhone con iOS 16 o superior.",
-    "privacy": "Tus datos van de Garmin a tu iPhone por la <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API oficial<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>, sin pasar por ningún servidor. <strong>Este proyecto no guarda nada</strong>: la clave se queda en el llavero (Keychain) de tu iPhone.",
+    "privacy": "Tus datos van de Garmin a tu iPhone por la <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">Personal API oficial<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>, sin servidores intermedios. <strong>Este proyecto no guarda nada</strong>: la clave se queda en el llavero (Keychain) de tu iPhone.",
     "handoffT": "Ábrelo en tu iPhone",
     "handoffD": "Apunta la cámara al código o escribe <b>garmin-health-widget.vercel.app</b> en Safari. La clave del paso 3 puedes crearla en este ordenador.",
     "handoffQr": "Código QR con la dirección de esta web"
@@ -185,8 +185,8 @@
     "r0": "Falta elegir el script. Mantén pulsado el widget → <kbd>Editar widget</kbd> → en <strong>Script</strong> elige <strong>Garmin Health</strong>.",
     "r1s": "El widget dice que tu clave ha caducado (o <em>Clave caducada</em> en la pantalla de bloqueo)",
     "r1": "La clave ha caducado o se ha borrado. Crea una nueva y usa <em>Cambiar clave</em>.",
-    "r2s": "Sale ⚠︎ junto a la hora, o un error <code>HTTP 5xx</code>",
-    "r2": "Fallo temporal de Garmin (su servidor de tokens a veces tarda). El widget reintenta y, mientras tanto, muestra los últimos datos guardados con ⚠︎ y la hora en ámbar.",
+    "r2s": "Sale ⚠︎ junto a la hora, o «No se pudieron cargar tus datos de Garmin»",
+    "r2": "Fallo temporal de Garmin (su servidor a veces tarda). El widget reintenta solo y, mientras tanto, muestra los últimos datos guardados con ⚠︎ y la hora en ámbar, o ese aviso si aún no tiene ninguno.",
     "r3s": "Una hora antigua arriba a la derecha, o <em>Sin sincronizar hoy</em>",
     "r3": "El reloj no ha sincronizado hoy. Abre la app Garmin Connect para forzar la sincronización.",
     "r4s": "Valores con <code>—</code>",

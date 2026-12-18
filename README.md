@@ -279,7 +279,7 @@ Mantén pulsado cada widget → *Eliminar widget*, borra el script Garmin Health
 | Síntoma | Solución |
 |---|---|
 | «Tu clave de Garmin ha caducado…» (*Clave caducada* en la pantalla de bloqueo) | La clave ha caducado o se ha borrado. Crea una nueva y usa *Cambiar clave*. |
-| `HTTP 5xx` / `504` | Fallo temporal de Garmin. El widget reintenta y muestra los datos guardados con ⚠︎. |
+| ⚠︎ junto a la hora, o «No se pudieron cargar tus datos de Garmin» | Fallo temporal de Garmin. El widget reintenta y muestra los datos guardados con ⚠︎. |
 | Una hora antigua arriba a la derecha, o *Sin sincronizar hoy* | El reloj no ha sincronizado hoy. Abre la app Garmin Connect. |
 | Valores con `—` | Todavía no hay datos de hoy. Por ejemplo, HRV y sueño necesitan que duermas con el reloj. |
 | «Abre el script…» | No hay clave guardada. Ejecuta Garmin Health en Scriptable. |

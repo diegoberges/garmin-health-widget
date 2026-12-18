@@ -126,7 +126,10 @@
             </p>
             <div class="cta">
               <a class="btn" href="#install" data-i18n="hero.cta">Instalar en 5 pasos</a>
-              <p class="hero-note" data-i18n="hero.note">Gratis, de código abierto e independiente de Garmin.</p>
+              <p class="hero-note" data-i18n="hero.note">
+                Gratis, de código abierto e independiente de Garmin. Lee tus datos por la API oficial, sin servidores
+                intermedios.
+              </p>
             </div>
           </div>
           <div class="hero-widgets" aria-hidden="true">
@@ -1186,7 +1189,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   >Personal API oficial<span class="sr-only"> (se abre en una pestaña nueva)</span></a
-                >, sin pasar por ningún servidor. <strong>Este proyecto no guarda nada</strong>: la clave se queda en el
+                >, sin servidores intermedios. <strong>Este proyecto no guarda nada</strong>: la clave se queda en el
                 llavero (Keychain) de tu iPhone.
               </p>
               <div class="handoff">
@@ -1213,7 +1216,8 @@
               <h3 data-i18n="install.s1.t">Instala Scriptable</h3>
               <div class="step-body">
                 <p data-i18n-html="install.s1.d">
-                  Descárgala gratis de la
+                  Scriptable es una app gratuita que ejecuta pequeños programas (scripts) en el iPhone y los muestra
+                  como widgets. Descárgala de la
                   <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener noreferrer"
                     >App Store<span class="sr-only"> (se abre en una pestaña nueva)</span></a
                   >.
@@ -1546,10 +1550,13 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                       </td>
                     </tr>
                     <tr>
-                      <td data-i18n-html="trouble.r2s">Sale ⚠︎ junto a la hora, o un error <code>HTTP 5xx</code></td>
+                      <td data-i18n-html="trouble.r2s">
+                        Sale ⚠︎ junto a la hora, o «No se pudieron cargar tus datos de Garmin»
+                      </td>
                       <td data-i18n-html="trouble.r2">
-                        Fallo temporal de Garmin (su servidor de tokens a veces tarda). El widget reintenta y, mientras
-                        tanto, muestra los últimos datos guardados con ⚠︎ y la hora en ámbar.
+                        Fallo temporal de Garmin (su servidor a veces tarda). El widget reintenta solo y, mientras
+                        tanto, muestra los últimos datos guardados con ⚠︎ y la hora en ámbar, o ese aviso si aún no tiene
+                        ninguno.
                       </td>
                     </tr>
                     <tr>

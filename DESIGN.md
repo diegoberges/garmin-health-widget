@@ -232,7 +232,8 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 - **Footer:** under a hairline, the disclaimer, GitHub and report an issue.
 - **Hero:** the button follows the lead, and on wide screens the text column is centred against the widgets.
 - **Phones (under 700px):** each widget group is one row you swipe (scroll snap), its cards top-aligned with the
-  edge of the next one showing, a labelled region the keyboard can focus and scroll, so install comes up within a few screens. Nav: the brand ("Garmin Health" under
+  edge of the next one showing (in a row with a large widget, the shorter cards stack in one page as tall as it, so
+  no empty band is left under them), a labelled region the keyboard can focus and scroll, so install comes up within a few screens. Nav: the brand ("Garmin Health" under
   420px, the mark alone under 380px), a cobalt Instalar, Ayuda (to the help) and EN, all 44px tall.
 
 ## Motion

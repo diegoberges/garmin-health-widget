@@ -114,13 +114,13 @@ Copia el contenido de [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health
 
 Abre [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken) en Safari en el iPhone o en el navegador del ordenador. Acepta las condiciones, elige la caducidad (**1 año** recomendado) y pulsa *Create*.
 
-> ⚠️ La clave **solo se muestra una vez**: cópiala, fíjate en cómo acaba (en el paso 4 lo comprobarás) y pégala antes de copiar nada más. Si la creas en el ordenador, pásala al iPhone (AirDrop, Notas o la app Contraseñas). Si la pierdes, crea otra.
+> ⚠️ La clave **solo se muestra una vez**: cópiala, apunta o memoriza sus 4 últimos caracteres (en el paso 4 el script te los enseña) y pégala antes de copiar nada más. Si la creas en el ordenador, pásala al iPhone (AirDrop, Notas o la app Contraseñas). Si la pierdes, crea otra.
 
 ### 4. Pon tu clave
 
 Abre **Garmin Health** en Scriptable y pulsa **▶︎**. Pega la clave y pulsa *Guardar*: se guarda en el **Keychain del iPhone**, no en el script.
 
-Al guardar, el script te dice cómo acaba la clave: tiene que acabar igual que la que copiaste. Después sale el menú: toca **Vista previa: mediano** y, si ves tus datos de hoy, la clave funciona. Si sale *Clave no válida* al abrir la vista previa, lo normal es que no se copiara entera: si aún la tienes, toca *Cambiar clave* y pégala de nuevo; si no, crea otra.
+Al guardar, el script te dice cómo acaba la clave: tiene que acabar igual que la que copiaste. Después sale el menú: toca **Vista previa: mediano** y, si ves tus datos de hoy (o *Sin sincronizar hoy*, si el reloj aún no ha sincronizado), la clave funciona. Si sale *Clave no válida* al abrir la vista previa, lo normal es que no se copiara entera: si aún la tienes, toca *Cambiar clave* y pégala de nuevo; si no, crea otra.
 
 El menú del script ofrece:
 - Vista previa de cada tamaño
@@ -283,6 +283,8 @@ Mantén pulsado cada widget → *Eliminar widget*, borra el script Garmin Health
 | Una hora antigua arriba a la derecha, o *Sin sincronizar hoy* | El reloj no ha sincronizado hoy. Abre la app Garmin Connect. |
 | Valores con `—` | Todavía no hay datos de hoy. Por ejemplo, HRV y sueño necesitan que duermas con el reloj. |
 | «Abre el script…» | No hay clave guardada. Ejecuta Garmin Health en Scriptable y pégala (paso 4). |
+| Al ejecutar Garmin Health no pasa nada | Se cerró el cuadro de la clave sin guardarla (con Cancelar o vacío). Pulsa ▶ otra vez, pega la clave y pulsa *Guardar* (paso 4). |
+| *Copiar instalador* no copia (en la web) | Algunos navegadores no dejan copiar con el botón. El código queda seleccionado: mantén pulsado encima y elige *Copiar*. |
 
 ## Estructura del repo
 

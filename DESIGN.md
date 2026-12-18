@@ -222,7 +222,7 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 - **Install:** under the requirements, one privacy note with a cobalt rule on its left (data goes straight from Garmin
   to the iPhone; the project stores nothing; the key stays in the Keychain). No privacy section of its own. Then the steps on the ground, each under a hairline rule, its number on top in SF Mono and cobalt (no badge), one step per row. From 960px the
   instructions take the left column (60ch) and the mockup or the installer code the right one, top-aligned, so a long
-  step never leaves a hole beside a short one. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, the
+  step never leaves a hole beside a short one. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, which is the App Store link itself, the
   key page with the start and the end of the key showing, the script's key alert, the alert that confirms how the saved key ends,
   then its menu, the Edit Widget sheet with Parameter left optional), drawn white. Steps are numbered substeps; a way round a substep
   (the link that opens the Garmin app) sits right under it. Step 5 ends on the payoff: the Home Screen with the medium widget
@@ -234,7 +234,9 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 - **Help:** one section, everything visible: the troubleshooting table, ordered by how often each case happens (empty
   widget first), then the questions as a two-column list of question and answer. On phones the table rows stack.
 - **Footer:** under a hairline, the disclaimer, GitHub and report an issue.
-- **Hero:** the button follows the lead, and on wide screens the text column is centred against the widgets.
+- **Hero:** the button follows the lead, and on wide screens the text column is centred against the widgets. From
+  960px a small QR sits under the button ("¿Estás en el ordenador?"), since the widget is installed on the iPhone;
+  step 2 adds, on those screens only, that a copy made on the computer only reaches the iPhone with Universal Clipboard.
 - **Phones (under 700px):** each widget group is one row you swipe (scroll snap), its cards top-aligned with the
   edge of the next one showing (in a row with a large widget, the shorter cards stack in one page as tall as it, so
   no empty band is left under them), a labelled region the keyboard can focus and scroll, so install comes up within a few screens. Nav: the brand (the full name, smaller, with

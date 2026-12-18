@@ -356,6 +356,40 @@ header.nav .lang-switch {
   font-size: 0.95rem;
   text-wrap: pretty;
 }
+/* On a computer the widget can't be installed: the QR that takes the page to the iPhone sits by the button */
+.hero-handoff {
+  display: none;
+}
+@media (min-width: 960px) {
+  .hero-handoff {
+    display: flex;
+    flex-basis: 100%;
+    gap: 14px;
+    align-items: center;
+    max-inline-size: 46ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .hero-handoff .handoff-qr {
+    inline-size: 72px;
+    block-size: 72px;
+    padding: 6px;
+    border-radius: 10px;
+  }
+  .hero-handoff strong {
+    color: var(--ink);
+  }
+}
+/* Only for a computer: how to get something from it to the iPhone */
+.desk-only {
+  display: none;
+}
+@media (min-width: 960px) {
+  .desk-only {
+    display: block;
+  }
+}
 .hero-widgets {
   display: grid;
   grid-template-columns: 338px 158px;
@@ -1329,12 +1363,22 @@ code.url {
   color: #ffffff;
   font: 800 0.95rem var(--mono);
 }
-/* Drawn, not a button: ink instead of the link colour, so only the real App Store link reads as tappable */
+/* The App Store mockup is the App Store link itself: tapping its Get button does what it looks like */
+a.mock-store {
+  color: var(--ink);
+  text-decoration: none;
+}
+a.mock-store::after {
+  content: none;
+}
+a.mock-store:hover .mock-get {
+  color: var(--accent-deep);
+}
 .mock-get {
   padding: 5px 16px;
   border-radius: 999px;
-  background: var(--tile);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--accent);
   font-weight: 750;
 }
 .mock-alert {

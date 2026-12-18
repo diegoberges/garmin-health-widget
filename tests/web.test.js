@@ -404,6 +404,8 @@ describe("checking the key in step 4", () => {
     for (const lang of ["es", "en"]) {
       for (const [web, t] of Object.entries(labels)) expect(dicts[lang].install.s4[web]).toBe(scriptText(lang, t));
       expect(dicts[lang].install.s4.a4).toContain(scriptText(lang, "pMedium"));
+      // A watch that hasn't synced yet is a working key too
+      expect(dicts[lang].install.s4.a4).toContain(scriptText(lang, "noSync"));
       expect(dicts[lang].install.s4.fail).toContain(scriptText(lang, "keyRejectedShort"));
       expect(dicts[lang].install.s4.next).toContain('href="#step-5"');
     }
@@ -423,7 +425,14 @@ describe("checking the key in step 4", () => {
   });
 
   it("links each fix to the step that sorts it out and names the script's own warning", () => {
-    const fixes = { r0: ["#step-5"], r1: ["#step-3", "#step-4"], r5: ["#step-4"], r6: ["#step-2"] };
+    const fixes = {
+      r0: ["#step-5"],
+      r1: ["#step-3", "#step-4"],
+      r5: ["#step-4"],
+      r6: ["#step-2"],
+      r8: ["#step-4"],
+      r9: ["#step-2"],
+    };
     for (const lang of ["es", "en"]) {
       for (const [row, hrefs] of Object.entries(fixes)) {
         const links = [...dicts[lang].trouble[row].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
@@ -515,7 +524,8 @@ describe("install steps layout", () => {
 describe("key ending and the end of the install", () => {
   it("asks to note how the key ends where it is copied, and draws that ending in both alerts", () => {
     for (const lang of ["es", "en"]) {
-      expect(dicts[lang].install.s3.a3).toContain(lang === "es" ? "cómo acaba" : "how it ends");
+      expect(dicts[lang].install.s3.a3).toContain(lang === "es" ? "4 últimos caracteres" : "last 4 characters");
+      expect(dicts[lang].install.s3.a3).toContain("7Q2f");
     }
     expect(html).toContain("gk_7Qm2••••••7Q2f");
     expect(dicts.es.install.s4.mSavedMsg).toContain("…7Q2f");
@@ -542,6 +552,22 @@ describe("key ending and the end of the install", () => {
     location.hash = "#params";
     window.dispatchEvent(new Event("hashchange"));
     expect(params.open).toBe(true);
+  });
+});
+
+describe("getting the widget onto the iPhone", () => {
+  it("makes the App Store mockup the App Store link, with its own name", () => {
+    const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
+    const store = page.querySelector("#step-1 a.mock-store");
+    expect(store.getAttribute("href")).toContain("apps.apple.com/app/scriptable");
+    expect(store.querySelector(".sr-only").textContent.trim()).toBe(dicts.es.install.s1.mLink);
+    expect(store.querySelector(".mock-app").getAttribute("aria-hidden")).toBe("true");
+  });
+
+  it("offers the QR beside the hero button and warns computers before copying the installer", () => {
+    const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
+    expect(page.querySelector(".cta .hero-handoff img.handoff-qr")).not.toBeNull();
+    expect(page.querySelector('#step-2 .substeps > li .desk-only[data-i18n="install.s2.desk"]')).not.toBeNull();
   });
 });
 

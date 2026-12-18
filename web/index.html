@@ -130,6 +130,20 @@
                 Gratis, de código abierto e independiente de Garmin. Lee tus datos por la API oficial, sin servidores
                 intermedios.
               </p>
+              <p class="hero-handoff">
+                <img
+                  class="handoff-qr"
+                  src="/assets/qr.svg"
+                  width="72"
+                  height="72"
+                  alt="Código QR con la dirección de esta web"
+                  data-i18n-attr="alt: install.handoffQr"
+                >
+                <span data-i18n-html="hero.handoff"
+                  ><strong>¿Estás en el ordenador?</strong> Apunta la cámara del iPhone al código y sigue allí: el
+                  widget se instala en el iPhone.</span
+                >
+              </p>
             </div>
           </div>
           <div class="hero-widgets" aria-hidden="true">
@@ -1235,20 +1249,34 @@
                     >App Store<span class="sr-only"> (se abre en una pestaña nueva)</span></a
                   >.
                 </p>
-                <div class="mock mock-store" aria-hidden="true">
-                  <p class="mock-app">
+                <a
+                  class="mock mock-store"
+                  href="https://apps.apple.com/app/scriptable/id1405459188"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="sr-only" data-i18n="install.s1.mLink"
+                    >Scriptable en la App Store (se abre en una pestaña nueva)</span
+                  >
+                  <p class="mock-app" aria-hidden="true">
                     <i class="mock-icon"></i><span><b>Scriptable</b><small>Simon B. Støvring</small></span
                     ><b class="mock-get" data-i18n="install.s1.mGet">Obtener</b>
                   </p>
-                </div>
+                </a>
               </div>
             </li>
             <li id="step-2">
               <h3 data-i18n="install.s2.t">Pega el instalador en Scriptable</h3>
               <div class="step-body">
                 <ol class="substeps">
-                  <li data-i18n-html="install.s2.d">
-                    Copia el instalador con el botón <strong>Copiar instalador</strong>.
+                  <li>
+                    <span data-i18n-html="install.s2.d"
+                      >Copia el instalador con el botón <strong>Copiar instalador</strong>.</span
+                    >
+                    <p class="aside desk-only" data-i18n="install.s2.desk">
+                      Hazlo en el iPhone: lo que copies en el ordenador solo llega al iPhone si tienes activado el
+                      Portapapeles universal.
+                    </p>
                   </li>
                 </ol>
                 <div class="code">
@@ -1348,8 +1376,9 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     <kbd>Crear</kbd>.
                   </li>
                   <li data-i18n-html="install.s3.a3">
-                    <strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Fíjate en cómo
-                    acaba: en el paso 4 lo comprobarás. Si la pierdes, crea otra.
+                    <strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Apunta o memoriza
+                    sus 4 últimos caracteres (en el ejemplo, <em>7Q2f</em>): en el paso 4 el script te los enseña. Si la
+                    pierdes, crea otra.
                   </li>
                 </ol>
                 <div class="mock" aria-hidden="true">
@@ -1387,14 +1416,15 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     Comprueba cómo acaba: el script te lo dice al guardar, y tiene que acabar igual que la que copiaste.
                   </li>
                   <li data-i18n-html="install.s4.a4">
-                    En el menú, toca <strong>Vista previa: mediano</strong>. Si ves tus datos de hoy, la clave funciona.
+                    En el menú, toca <strong>Vista previa: mediano</strong>. Si ves tus datos de hoy, o
+                    <em>Sin sincronizar hoy</em> si el reloj aún no ha sincronizado, la clave funciona.
                   </li>
                 </ol>
                 <div class="mock-stack" aria-hidden="true">
                   <div class="mock mock-alert">
                     <p class="mock-title" data-i18n="install.s4.mKeyTitle">Clave de Garmin</p>
                     <p class="mock-msg" data-i18n="install.s4.mKeyMsg">
-                      Pega tu Personal API Key (Garmin Connect web → Settings → Personal API Key). Se guarda en el
+                      Pega tu Personal API Key (Garmin Connect web → Configuración → Personal API Key). Se guarda en el
                       Keychain del iPhone.
                     </p>
                     <p class="mock-field">•••••••••••••••••</p>
@@ -1636,10 +1666,25 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                       </td>
                     </tr>
                     <tr>
+                      <td data-i18n-html="trouble.r9s"><strong>Copiar instalador</strong> no copia</td>
+                      <td data-i18n-html="trouble.r9">
+                        Algunos navegadores no dejan copiar con el botón. El código queda seleccionado: mantén pulsado
+                        encima y elige <kbd>Copiar</kbd> (<a href="#step-2">paso 2</a>).
+                      </td>
+                    </tr>
+                    <tr>
                       <td data-i18n-html="trouble.r5s">El widget dice «Abre el script…»</td>
                       <td data-i18n-html="trouble.r5">
                         No hay clave guardada. Ejecuta Garmin Health en Scriptable y pégala (<a href="#step-4">paso 4</a
                         >).
+                      </td>
+                    </tr>
+                    <tr>
+                      <td data-i18n-html="trouble.r8s">Al ejecutar Garmin Health no pasa nada</td>
+                      <td data-i18n-html="trouble.r8">
+                        Se cerró el cuadro de la clave sin guardarla (con Cancelar o vacío). Pulsa
+                        <kbd class="k k-run"><span>ejecutar</span></kbd> otra vez, pega la clave y pulsa
+                        <kbd>Guardar</kbd> (<a href="#step-4">paso 4</a>).
                       </td>
                     </tr>
                     <tr>

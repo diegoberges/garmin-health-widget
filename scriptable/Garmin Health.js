@@ -27,7 +27,7 @@ const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
 const HISTORY_DAYS = 28; // days of daily summaries: the normal range comes from them
 const CHART_DAYS = 14; // days drawn in the charts (and asked for sleep and HRV)
-const VERSION = "3.6.0";
+const VERSION = "3.6.1";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
@@ -95,7 +95,7 @@ const T = {
   es: {
     keyTitle: "Clave de Garmin",
     keyMessage:
-      "Pega tu Personal API Key (Garmin Connect web → Settings → Personal API Key).\nSe guarda en el Keychain del iPhone.",
+      "Pega tu Personal API Key (Garmin Connect web → Configuración → Personal API Key).\nSe guarda en el Keychain del iPhone.",
     save: "Guardar",
     cancel: "Cancelar",
     close: "Cerrar",

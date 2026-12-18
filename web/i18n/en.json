@@ -15,7 +15,8 @@
     "title": "Your Garmin, at a glance on your iPhone",
     "lead": "Steps, Body Battery, sleep, HRV and more on your Home Screen and Lock Screen, compared with what is normal for you.",
     "cta": "Install in 5 steps",
-    "note": "Free, open source and independent of Garmin. It reads your data through the official API, with no server in between."
+    "note": "Free, open source and independent of Garmin. It reads your data through the official API, with no server in between.",
+    "handoff": "<strong>On a computer?</strong> Point your iPhone's camera at the code and carry on there: the widget is installed on the iPhone."
   },
   "mock": {
     "steps": "Steps",
@@ -87,11 +88,13 @@
     "s1": {
       "t": "Install Scriptable",
       "d": "Scriptable is a free app that runs small programs (scripts) on your iPhone and shows them as widgets. Get it from the <a href=\"https://apps.apple.com/app/scriptable/id1405459188\" target=\"_blank\" rel=\"noopener noreferrer\">App Store<span class=\"sr-only\"> (opens in a new tab)</span></a>.",
-      "mGet": "Get"
+      "mGet": "Get",
+      "mLink": "Scriptable on the App Store (opens in a new tab)"
     },
     "s2": {
       "t": "Paste the installer into Scriptable",
       "d": "Copy the installer with the <strong>Copy installer</strong> button.",
+      "desk": "Do this on your iPhone: what you copy on a computer only reaches the iPhone with Universal Clipboard turned on.",
       "view": "View installer code",
       "manual": "Prefer doing it by hand? Copy <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\" target=\"_blank\" rel=\"noopener noreferrer\">the full script<span class=\"sr-only\"> (opens in a new tab)</span></a> into a new script, or save it to <code>iCloud Drive/Scriptable/</code>.",
       "safe": "It only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>, without asking for data or permissions. You can delete the installer afterwards.",
@@ -104,7 +107,7 @@
       "t": "Create your Garmin key (Personal API Key)",
       "a1": "Open <a href=\"https://connect.garmin.com/app/settings/personalApiToken\" target=\"_blank\" rel=\"noopener noreferrer\">Garmin Connect → Settings → Personal API Key<span class=\"sr-only\"> (opens in a new tab)</span></a> in Safari and sign in with the same account you use in the Garmin Connect app.",
       "a2": "Accept the terms, choose an expiration (<strong>1 year</strong> recommended) and tap <kbd>Create</kbd>.",
-      "a3": "<strong>Copy the key right away, because it is shown only once.</strong> Note how it ends: step 4 checks it. If you lose it, create another one.",
+      "a3": "<strong>Copy the key right away, because it is shown only once.</strong> Note down or remember its last 4 characters (in the example, <em>7Q2f</em>): in step 4 the script shows them to you. If you lose it, create another one.",
       "what": "The key works like a password that lets the widget read your Garmin data. You can delete it in Garmin Connect at any time.",
       "mTitle": "Personal API Key",
       "mExpiry": "Expiration",
@@ -121,7 +124,7 @@
       "a1": "Open <strong>Garmin Health</strong> in Scriptable and tap <kbd class=\"k k-run\"><span>run</span></kbd>.",
       "a2": "Paste your key and tap <kbd>Save</kbd>. It is stored in the <strong>iPhone Keychain</strong>, not in the script.",
       "a3": "Check how it ends: the script tells you once it is saved, and it must end like the one you copied.",
-      "a4": "In the menu, tap <strong>Preview: medium</strong>. If you see today's data, the key works.",
+      "a4": "In the menu, tap <strong>Preview: medium</strong>. If you see today's data, or <em>Not synced today</em> if your watch hasn't synced yet, the key works.",
       "fail": "Does it say <em>Key not accepted</em> when you open the preview? Usually the key wasn't copied whole. If you still have it, tap <em>Change key</em> and paste it again; if not, <a href=\"#step-3\">create another</a>.",
       "menu": "The menu appears every time you open the script: it has a preview of each size, the data it receives, <em>Change key</em> and <em>Check for update</em>.",
       "next": "Go on to <a href=\"#step-5\">step 5</a>.",
@@ -212,7 +215,11 @@
     "r6s": "The installer shows an error or “Installed ✅” never appears",
     "r6": "Copy it again with the <strong>Copy installer</strong> button (by hand it's easy to miss a piece), check you are online and run it again (<a href=\"#step-2\">step 2</a>).",
     "r7s": "I can’t sign in to Garmin Connect on the web",
-    "r7": "Use the same account and the same way of signing in as in the app. If you don’t remember the password, reset it from that same screen, or create the key on your computer."
+    "r7": "Use the same account and the same way of signing in as in the app. If you don’t remember the password, reset it from that same screen, or create the key on your computer.",
+    "r8s": "Running Garmin Health does nothing",
+    "r8": "The key prompt was closed without saving (Cancel, or left empty). Tap <kbd class=\"k k-run\"><span>run</span></kbd> again, paste the key and tap <kbd>Save</kbd> (<a href=\"#step-4\">step 4</a>).",
+    "r9s": "<strong>Copy installer</strong> doesn't copy",
+    "r9": "Some browsers block the button. The code is left selected: touch and hold it and choose <kbd>Copy</kbd> (<a href=\"#step-2\">step 2</a>)."
   },
   "copy": {
     "label": "Copy installer",

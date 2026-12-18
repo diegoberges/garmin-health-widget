@@ -155,3 +155,38 @@ if ("CommandEvent" in window) {
     if (target) copy(button, target);
   });
 }
+
+// ---------- Install: mark the step on screen in the step bar ----------
+
+const stepLinks = [...document.querySelectorAll(".step-nav a")];
+const steps = stepLinks.map((a) => document.getElementById(a.hash.slice(1)));
+
+function markStep() {
+  // The current step is the last one whose top has passed the bar (the first one until then).
+  const line = 160;
+  let current = 0;
+  steps.forEach((step, i) => {
+    if (step && step.getBoundingClientRect().top <= line) current = i;
+  });
+  stepLinks.forEach((a, i) => {
+    if (i === current) a.setAttribute("aria-current", "step");
+    else a.removeAttribute("aria-current");
+  });
+}
+
+if (stepLinks.length) {
+  let queued = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        markStep();
+      });
+    },
+    { passive: true },
+  );
+  markStep();
+}

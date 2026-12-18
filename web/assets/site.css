@@ -133,20 +133,18 @@ a {
 a:hover {
   text-decoration-color: currentColor;
 }
+/* An inline box, not inline-block: an atomic box lets the line break before it (an arrow alone on a line) or after
+   it (a comma starting the next one) */
 a[target="_blank"]::after {
   content: "";
-  display: inline-block;
-  inline-size: 0.72em;
-  block-size: 0.72em;
-  margin-inline-start: 0.25em;
-  vertical-align: -0.05em;
+  padding-inline-start: 0.97em;
   background: currentColor;
   -webkit-mask:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M3.5 2.5h6v6M9.5 2.5l-7 7'/%3E%3C/svg%3E")
-    center / contain no-repeat;
+    right 50% / 0.72em 0.72em no-repeat;
   mask:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M3.5 2.5h6v6M9.5 2.5l-7 7'/%3E%3C/svg%3E")
-    center / contain no-repeat;
+    right 50% / 0.72em 0.72em no-repeat;
 }
 code,
 kbd {
@@ -499,6 +497,24 @@ header.nav .lang-switch {
 }
 .legend p {
   max-inline-size: 58ch;
+}
+/* DOM order: head, colour key, theme switch, gallery (how phones show it and screen readers read it).
+   Wider screens put the key back under the gallery and the switch just under the head. */
+#widgets .wrap {
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 700px) {
+  #widgets .theme {
+    order: 1;
+    margin-block: -24px 28px;
+  }
+  #widgets .widget-grid {
+    order: 2;
+  }
+  #widgets .legend {
+    order: 3;
+  }
 }
 .key {
   display: grid;
@@ -1025,7 +1041,7 @@ header.nav .lang-switch {
 /* The short path for people who already use Scriptable: one line, each step a link */
 .quick {
   max-inline-size: min(60ch, 38rem);
-  margin: 0;
+  margin: 10px 0 0;
   color: var(--muted);
 }
 
@@ -1065,6 +1081,47 @@ header.nav .lang-switch {
     align-items: center;
   }
 }
+/* Where you are in the guide: sticks under the nav while the steps are on screen, so coming back from
+   Garmin Connect or Scriptable you see the step you were on and can jump to any other */
+.step-nav {
+  position: sticky;
+  inset-block-start: 68px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-block: -16px 16px;
+  margin-inline: -8px;
+  padding: 6px 8px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+}
+.step-nav-label {
+  margin-inline-end: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.step-nav a {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 12px;
+  color: var(--muted);
+  font: 700 1rem var(--mono);
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.step-nav a:hover {
+  color: var(--ink);
+}
+.step-nav a[aria-current="step"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
 .steps {
   counter-reset: step;
   display: grid;
@@ -1075,6 +1132,7 @@ header.nav .lang-switch {
 }
 .steps > li {
   counter-increment: step;
+  scroll-margin-block-start: 140px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1116,10 +1174,10 @@ header.nav .lang-switch {
   .step-body > * {
     grid-column: 1;
   }
-  .step-body > :not(:first-child, .mock, .code) {
+  .step-body > :not(:first-child, .mock, .mock-stack, .code) {
     margin-block-start: 14px;
   }
-  .step-body > :is(.mock, .code) {
+  .step-body > :is(.mock, .mock-stack, .code) {
     grid-column: 2;
     grid-row: 1 / -1;
   }
@@ -1308,6 +1366,19 @@ code.url {
   padding-block-start: 8px;
   border-block-start: 1px solid var(--line);
   color: var(--accent-deep);
+}
+/* Step 4: the key prompt, then the menu that follows it */
+.mock-stack {
+  display: grid;
+  gap: 12px;
+  max-inline-size: 300px;
+}
+.mock-actions .mock-on {
+  margin: -4px 0;
+  padding: 4px 14px;
+  border-radius: 10px;
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 /* The script's menu: an alert with one action per row, the one to tap outlined */
 .mock-menu {
@@ -1609,17 +1680,13 @@ footer p {
     flex: none;
     scroll-snap-align: start;
   }
-  /* The colour key comes before the gallery, so the first amber chip is already explained */
-  #widgets .wrap {
-    display: flex;
-    flex-direction: column;
-  }
+  /* The colour key comes first (as in the DOM), so the first amber chip is already explained,
+     and the theme switch sits right above the widgets it changes */
   #widgets .legend {
-    order: 1;
     margin-block: 0 28px;
   }
-  #widgets .widget-grid {
-    order: 2;
+  #widgets .theme {
+    margin-block: 0 16px;
   }
   .w-col .w-group {
     justify-self: stretch;

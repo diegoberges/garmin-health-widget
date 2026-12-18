@@ -209,8 +209,9 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
   of live widgets on the right, in the switch's theme. Under 1180px the widgets go below the headline; on phones three of
   them stay.
 - **Section heads:** one column, the h2 straight above its lead and its content.
-- **Widgets:** the head carries the mockup theme switch, labelled "Tema" (Automático / Blanco / Negro, the script's
-  own choices), which changes the widgets only. Automático is the default: it draws the visitor's light or dark mode,
+- **Widgets:** the mockup theme switch, labelled "Tema" (Automático / Blanco / Negro, the script's
+  own choices), sits right under the head on wide screens and right above the first row of widgets on phones (after
+  the colour key, which phones show first; the DOM follows the phone order), and changes the widgets only. Automático is the default: it draws the visitor's light or dark mode,
   as iOS does, and follows it.
 - **Keys:** on-screen buttons named in the steps are white chips on the ground; an arrow and a no-break space travel
   with the key after it, so a path never leaves an arrow at the end of a line.
@@ -220,8 +221,10 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
   to the iPhone; the project stores nothing; the key stays in the Keychain). No privacy section of its own. Then the steps on the ground, each under a hairline rule, its number on top in SF Mono and cobalt (no badge), one step per row. From 960px the
   instructions take the left column (60ch) and the mockup or the installer code the right one, top-aligned, so a long
   step never leaves a hole beside a short one. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, the
-  key page, the script's key alert, the Edit Widget sheet), drawn white. Every step has an anchor (`#step-1`…) and steps
-  2 and 3 end with "come back here: step N".
+  key page, the script's key alert followed by its menu, the Edit Widget sheet), drawn white. Every step has an anchor
+  (`#step-1`…) and steps 2 and 3 end with "come back here: step N". Above the steps, a step bar ("Pasos 1 2 3 4 5")
+  sticks under the nav while the steps are on screen, the step in view filled cobalt, so a visitor back from Garmin
+  Connect or Scriptable sees where they were.
 - **Help:** one section, everything visible: the troubleshooting table, ordered by how often each case happens (empty
   widget first), then the questions as a two-column list of question and answer. On phones the table rows stack.
 - **Footer:** under a hairline, the disclaimer, GitHub and report an issue.

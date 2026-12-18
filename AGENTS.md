@@ -154,7 +154,7 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
   en línea con clases (`d-bar`, `d-met`, `d-line`…) que colorean los tokens `--w-*` y `--d-*` de `site.css`. Esos
   tokens son los `THEMES` del script (blanco por defecto), así que **la web y los
   widgets comparten paleta**: si cambias `THEMES`, cambia también `site.css`, y al revés. El selector de tema
-  (Automático / Blanco / Negro, como el script), en la cabecera de la sección de widgets, solo cambia los widgets: pone
+  (Automático / Blanco / Negro, como el script), entre la cabecera de la sección de widgets y la galería, solo cambia los widgets: pone
   `data-widget-theme` (`white` o `black`) en `main.devices`. Automático, el de partida, pinta el modo claro u oscuro del
   dispositivo y lo sigue; Blanco y Negro lo fijan hasta que se vuelve a Automático. La maqueta de la pantalla de bloqueo es siempre la oscura. Si cambia el script (tamaños,
   textos), cambia también las maquetas, también las del hero.

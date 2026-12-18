@@ -400,7 +400,7 @@ describe("token and requests", () => {
     });
     await expect(get("getToken")()).rejects.toMatchObject({
       keyRejected: true,
-      message: expect.stringContaining("ha caducado o ya no es válida"),
+      message: expect.stringContaining("Garmin no acepta tu clave"),
     });
     expect(console.warn).toHaveBeenCalledWith("Token HTTP 401: bad key");
   });
@@ -472,7 +472,7 @@ describe("cache", () => {
     const files = { [CACHE]: JSON.stringify({ steps: 1234 }) };
     const home = await run({ keychain: withKey, files, widgetFamily: "medium", route: rejected });
     expect(home.texts).toContain(
-      "Tu clave de Garmin ha caducado o ya no es válida. Crea otra en Garmin Connect y ponla en Scriptable → Cambiar clave.",
+      "Garmin no acepta tu clave: ha caducado, se ha borrado o no se pegó entera. Ponla de nuevo o crea otra en Garmin Connect, y cámbiala en Scriptable → Cambiar clave.",
     );
     const lock = await run({
       language: "en",
@@ -481,7 +481,7 @@ describe("cache", () => {
       widgetFamily: "accessoryRectangular",
       route: rejected,
     });
-    expect(lock.texts).toEqual(expect.arrayContaining(["Garmin ⚠︎", "Key expired"]));
+    expect(lock.texts).toEqual(expect.arrayContaining(["Garmin ⚠︎", "Key not accepted"]));
   });
 
   it("offers to change a rejected key from the preview", async () => {
@@ -492,7 +492,7 @@ describe("cache", () => {
       alertText: "new-key",
       route: garmin({ personalapitoken: () => ({ status: 401, body: "expired" }) }),
     });
-    expect(presented[1].title).toBe("Clave caducada");
+    expect(presented[1].title).toBe("Clave no válida");
     expect(presented[1].actions[0]).toBe("Cambiar clave");
     expect(store.get(KEY_ID)).toBe("new-key");
   });
@@ -752,6 +752,15 @@ describe("app menu", () => {
     expect(store.get(KEY_ID)).toBe("new-key");
   });
 
+  it("confirms a saved key by its last four characters", async () => {
+    const { presented } = await run({ runsInWidget: false, alerts: [0, 0, -1], alertText: "gk_abcd1234" });
+    expect(presented[1].title).toBe("Clave guardada");
+    expect(presented[1].message).toContain("«…1234»");
+    const en = await run({ language: "en", runsInWidget: false, alerts: [0, 0, -1], alertText: "gk_abcd1234" });
+    expect(en.presented[1]).toMatchObject({ title: "Key saved" });
+    expect(en.presented[1].message).toContain('"…1234"');
+  });
+
   it("does nothing when the key prompt is cancelled or left empty", async () => {
     const cancelled = await run({ runsInWidget: false, alerts: [-1] });
     expect(cancelled.store.has(KEY_ID)).toBe(false);
@@ -837,7 +846,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.5.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.6.0)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -845,7 +854,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("3.5.0") }),
+        route: () => ({ status: 200, body: source("3.6.0") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

@@ -120,7 +120,7 @@ Open [Garmin Connect → Settings → Personal API Key](https://connect.garmin.c
 
 Open **Garmin Health** in Scriptable and tap **▶︎**. Paste your key and tap *Save*: it is stored in the **iPhone Keychain**, not in the script.
 
-Once saved, the script's menu appears. Tap **Preview: medium**: if you see today's data, the key works. If it says *Key expired* right after you paste it, usually the key wasn't copied whole: if you still have it, tap *Change key* and paste it again; if not, create another.
+Once saved, the script tells you how the key ends: it must end like the one you copied. Then the menu appears: tap **Preview: medium** and, if you see today's data, the key works. If it says *Key not accepted* right after you paste it, usually the key wasn't copied whole: if you still have it, tap *Change key* and paste it again; if not, create another.
 
 The script's menu offers:
 - A preview of each size
@@ -278,11 +278,11 @@ Touch and hold each widget → *Remove Widget*, delete the Garmin Health script 
 
 | Symptom | Fix |
 |---|---|
-| "Your Garmin key has expired…" (*Key expired* on the Lock Screen) | The key expired, was deleted or wasn't pasted whole. Create a new one and add it with *Change key*. |
+| "Garmin doesn't accept your key…" (*Key not accepted* on the Lock Screen) | The key expired, was deleted or wasn't pasted whole. Create a new one (step 3) and add it with *Change key* (step 4). |
 | ⚠︎ next to the time, or “Couldn't load your Garmin data” | A temporary Garmin error. The widget retries and shows the saved data with ⚠︎. |
 | An old time at the top right, or *Not synced today* | Your watch hasn't synced today. Open the Garmin Connect app. |
 | Values show `—` | No data for today yet. For example, HRV and sleep need you to sleep with the watch. |
-| “Open the script…” | No key saved. Run Garmin Health in Scriptable. |
+| “Open the script…” | No key saved. Run Garmin Health in Scriptable and paste it (step 4). |
 
 ## Repo layout
 

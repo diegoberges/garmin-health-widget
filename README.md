@@ -120,7 +120,7 @@ Abre [Garmin Connect → Settings → Personal API Key](https://connect.garmin.c
 
 Abre **Garmin Health** en Scriptable y pulsa **▶︎**. Pega la clave y pulsa *Guardar*: se guarda en el **Keychain del iPhone**, no en el script.
 
-Al guardar sale el menú del script. Toca **Vista previa: mediano**: si ves tus datos de hoy, la clave funciona. Si sale *Clave caducada* nada más pegarla, lo normal es que no se copiara entera: si aún la tienes, toca *Cambiar clave* y pégala de nuevo; si no, crea otra.
+Al guardar, el script te dice cómo acaba la clave: tiene que acabar igual que la que copiaste. Después sale el menú: toca **Vista previa: mediano** y, si ves tus datos de hoy, la clave funciona. Si sale *Clave no válida* nada más pegarla, lo normal es que no se copiara entera: si aún la tienes, toca *Cambiar clave* y pégala de nuevo; si no, crea otra.
 
 El menú del script ofrece:
 - Vista previa de cada tamaño
@@ -278,11 +278,11 @@ Mantén pulsado cada widget → *Eliminar widget*, borra el script Garmin Health
 
 | Síntoma | Solución |
 |---|---|
-| «Tu clave de Garmin ha caducado…» (*Clave caducada* en la pantalla de bloqueo) | La clave ha caducado, se ha borrado o no se pegó entera. Crea una nueva y ponla con *Cambiar clave*. |
+| «Garmin no acepta tu clave…» (*Clave no válida* en la pantalla de bloqueo) | La clave ha caducado, se ha borrado o no se pegó entera. Crea una nueva (paso 3) y ponla con *Cambiar clave* (paso 4). |
 | ⚠︎ junto a la hora, o «No se pudieron cargar tus datos de Garmin» | Fallo temporal de Garmin. El widget reintenta y muestra los datos guardados con ⚠︎. |
 | Una hora antigua arriba a la derecha, o *Sin sincronizar hoy* | El reloj no ha sincronizado hoy. Abre la app Garmin Connect. |
 | Valores con `—` | Todavía no hay datos de hoy. Por ejemplo, HRV y sueño necesitan que duermas con el reloj. |
-| «Abre el script…» | No hay clave guardada. Ejecuta Garmin Health en Scriptable. |
+| «Abre el script…» | No hay clave guardada. Ejecuta Garmin Health en Scriptable y pégala (paso 4). |
 
 ## Estructura del repo
 

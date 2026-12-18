@@ -96,8 +96,8 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   `garmin_health_token`). Peticiones secuenciales a propósito (la primera obtiene el token). Reintenta 5xx hasta 3
   veces, renueva el token una vez ante 401 y, si el endpoint de tokens falla, reutiliza el anterior si le queda más de
   1 min. Si todo falla, pinta la caché (`garmin-health-cache.json`) marcada con ⚠︎, salvo si el endpoint de tokens
-  rechaza la clave (401/403): entonces no hay caché que valga, el widget dice que la clave ha caducado
-  (`keyRejected`) y la vista previa de la app ofrece *Cambiar clave*.
+  rechaza la clave (401/403): entonces no hay caché que valga, el widget dice que Garmin no acepta la clave
+  (`keyRejected`, «Clave no válida»: caducada, borrada o mal pegada) y la vista previa de la app ofrece *Cambiar clave*.
 - `fetchData()` es el modelo de datos del widget: aquí se decide qué se muestra. Pide 28 días de resúmenes diarios
   y 14 de sueño y HRV, y guarda en `history` una serie por métrica (hoy al final, `null` donde no hay dato).
   Intensidad = moderados + 2 × vigorosos (como Garmin) y se cuenta por semana, desde el lunes; la serie de Body

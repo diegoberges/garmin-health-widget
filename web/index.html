@@ -408,35 +408,6 @@
               </p>
             </div>
           </div>
-          <div class="legend">
-            <ul class="key">
-              <li>
-                <span class="chip good"
-                  ><i
-                    ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                  ><span data-i18n="widgets.goodT">Verde</span></span
-                >
-                <span data-i18n="widgets.goodD"
-                  >Dentro de tu rango normal, o fuera por el lado bueno, como un pulso en reposo más bajo.</span
-                >
-              </li>
-              <li>
-                <span class="chip bad"
-                  ><i
-                    ><svg aria-hidden="true"><use href="#m-up" /></svg></i
-                  ><span data-i18n="widgets.badT">Ámbar</span></span
-                >
-                <span data-i18n="widgets.badD"
-                  >Fuera por el lado malo, como un estrés alto o una HRV baja. La flecha dice hacia dónde.</span
-                >
-              </li>
-            </ul>
-            <p data-i18n-html="widgets.legend">
-              La franja sombreada es lo normal para ti, sacado de tus últimas 4 semanas (en la HRV, el rango que da
-              Garmin). El punto es hoy. Las barras azules son los días con el objetivo cumplido. La intensidad se cuenta
-              por semanas, de lunes a hoy, como en Garmin.
-            </p>
-          </div>
           <div class="theme">
             <span class="theme-label" id="theme-label" data-i18n="widgets.themeLabel">Tema</span>
             <div class="theme-nav" role="group" aria-labelledby="theme-label">
@@ -653,6 +624,35 @@
                   </figure>
                 </div>
               </div>
+            </div>
+            <div class="legend">
+              <ul class="key">
+                <li>
+                  <span class="chip good"
+                    ><i
+                      ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                    ><span data-i18n="widgets.goodT">Verde</span></span
+                  >
+                  <span data-i18n="widgets.goodD"
+                    >Dentro de tu rango normal, o fuera por el lado bueno, como un pulso en reposo más bajo.</span
+                  >
+                </li>
+                <li>
+                  <span class="chip bad"
+                    ><i
+                      ><svg aria-hidden="true"><use href="#m-up" /></svg></i
+                    ><span data-i18n="widgets.badT">Ámbar</span></span
+                  >
+                  <span data-i18n="widgets.badD"
+                    >Fuera por el lado malo, como un estrés alto o una HRV baja. La flecha dice hacia dónde.</span
+                  >
+                </li>
+              </ul>
+              <p data-i18n-html="widgets.legend">
+                La franja sombreada es lo normal para ti, sacado de tus últimas 4 semanas (en la HRV, el rango que da
+                Garmin). El punto es hoy. Las barras azules son los días con el objetivo cumplido. La intensidad se
+                cuenta por semanas, de lunes a hoy, como en Garmin.
+              </p>
             </div>
             <div class="w-col">
               <h3 class="w-group" id="g-health" data-i18n="widgets.gHealth">Salud</h3>
@@ -1180,8 +1180,7 @@
             <div>
               <h2 data-i18n="install.title">Instálalo en 5 pasos</h2>
               <p class="quick" data-i18n-html="install.quick">
-                ¿Ya usas Scriptable? Ve directo: <a href="#step-2">instalador</a>, <a href="#step-3">clave</a> y
-                <a href="#step-5">widget</a>.
+                ¿Ya usas Scriptable? Sáltate el paso 1 y empieza por el <a href="#step-2">instalador</a>.
               </p>
             </div>
             <div>
@@ -1378,8 +1377,9 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   en el <strong>llavero (Keychain) del iPhone</strong>, no en el script.
                 </p>
                 <p class="next" data-i18n-html="install.s4.check">
-                  Al guardar sale el menú del script. Toca <strong>Vista previa: mediano</strong>: si ves tus datos de
-                  hoy, la clave funciona. Sigue en el <a href="#step-5">paso 5</a>.
+                  Al guardar, el script te dice cómo acaba la clave: tiene que acabar igual que la que copiaste. Después
+                  sale el menú: toca <strong>Vista previa: mediano</strong> y, si ves tus datos de hoy, la clave
+                  funciona. Sigue en el <a href="#step-5">paso 5</a>.
                 </p>
                 <div class="mock-stack" aria-hidden="true">
                   <div class="mock mock-alert">
@@ -1394,6 +1394,14 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                       ><b class="mock-on" data-i18n="install.s4.mSave">Guardar</b>
                     </p>
                   </div>
+                  <div class="mock mock-alert">
+                    <p class="mock-title" data-i18n="install.s4.mSaved">Clave guardada</p>
+                    <p class="mock-msg" data-i18n="install.s4.mSavedMsg">
+                      Acaba en «…7Q2f». Si la que copiaste de Garmin Connect no acaba igual, no se pegó entera: vuelve a
+                      pegarla con Cambiar clave.
+                    </p>
+                    <p class="mock-actions"><b class="mock-on">OK</b></p>
+                  </div>
                   <div class="mock mock-alert mock-menu">
                     <p class="mock-title">Garmin Health</p>
                     <p class="mock-action mock-on" data-i18n="install.s4.mMedium">Vista previa: mediano</p>
@@ -1405,9 +1413,8 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   </div>
                 </div>
                 <p class="aside" data-i18n-html="install.s4.fail">
-                  ¿Sale <em>Clave caducada</em> nada más pegarla? Suele ser que no se copió entera. Si aún la tienes,
-                  toca
-                  <em>Cambiar clave</em> y pégala de nuevo; si no, <a href="#step-3">crea otra</a>.
+                  ¿Sale <em>Clave no válida</em> nada más pegarla? Suele ser que no se copió entera. Si aún la tienes,
+                  toca <em>Cambiar clave</em> y pégala de nuevo; si no, <a href="#step-3">crea otra</a>.
                 </p>
                 <p class="aside" data-i18n-html="install.s4.menu">
                   El menú sale cada vez que abres el script: tiene la vista previa de cada tamaño, los datos que recibe,
@@ -1546,20 +1553,21 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                       <td data-i18n-html="trouble.r0s">El widget está vacío o te pide elegir un script</td>
                       <td data-i18n-html="trouble.r0">
                         Falta elegir el script. Mantén pulsado el widget → <kbd>Editar widget</kbd> → en
-                        <strong>Script</strong> elige <strong>Garmin Health</strong>.
+                        <strong>Script</strong> elige <strong>Garmin Health</strong> (<a href="#step-5">paso 5</a>).
                       </td>
                     </tr>
                     <tr>
                       <td data-i18n-html="trouble.r6s">El instalador da un error o no aparece «Instalado ✅»</td>
                       <td data-i18n-html="trouble.r6">
                         Vuelve a copiarlo con el botón <strong>Copiar instalador</strong> (a mano es fácil dejarse un
-                        trozo), comprueba que tienes conexión y ejecútalo otra vez.
+                        trozo), comprueba que tienes conexión y ejecútalo otra vez (<a href="#step-2">paso 2</a>).
                       </td>
                     </tr>
                     <tr>
                       <td data-i18n-html="trouble.r5s">El widget dice «Abre el script…»</td>
                       <td data-i18n-html="trouble.r5">
-                        No hay clave guardada. Ejecuta Garmin Health en Scriptable y pégala.
+                        No hay clave guardada. Ejecuta Garmin Health en Scriptable y pégala (<a href="#step-4">paso 4</a
+                        >).
                       </td>
                     </tr>
                     <tr>
@@ -1578,11 +1586,12 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     </tr>
                     <tr>
                       <td data-i18n-html="trouble.r1s">
-                        El widget dice que tu clave ha caducado (o <em>Clave caducada</em> en la pantalla de bloqueo)
+                        El widget dice que Garmin no acepta tu clave (o <em>Clave no válida</em> en la pantalla de
+                        bloqueo)
                       </td>
                       <td data-i18n-html="trouble.r1">
-                        La clave ha caducado, se ha borrado o no se pegó entera. Crea una nueva y ponla con
-                        <em>Cambiar clave</em>.
+                        La clave ha caducado, se ha borrado o no se pegó entera. <a href="#step-3">Crea una nueva</a> y
+                        <a href="#step-4">ponla</a> con <em>Cambiar clave</em>.
                       </td>
                     </tr>
                     <tr>

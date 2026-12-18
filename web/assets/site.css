@@ -487,33 +487,26 @@ header.nav .lang-switch {
   gap: var(--gap);
   align-content: start;
 }
-/* The colour key and how the charts read, under the gallery, on the ground */
+/* The colour key and how the charts read, on the ground. In the DOM it follows the first row of widgets
+   (where phones show it, before the first amber chip); wider screens move it under the whole gallery. */
 .legend {
   display: grid;
   gap: 14px;
   max-inline-size: 72ch;
-  margin-block-start: 28px;
   color: var(--muted);
 }
 .legend p {
   max-inline-size: 58ch;
 }
-/* DOM order: head, colour key, theme switch, gallery (how phones show it and screen readers read it).
-   Wider screens put the key back under the gallery and the switch just under the head. */
-#widgets .wrap {
-  display: flex;
-  flex-direction: column;
+/* The theme switch sits right above the widgets it changes */
+#widgets .theme {
+  margin-block: -24px 28px;
 }
 @media (min-width: 700px) {
-  #widgets .theme {
+  .widget-grid .legend {
     order: 1;
-    margin-block: -24px 28px;
-  }
-  #widgets .widget-grid {
-    order: 2;
-  }
-  #widgets .legend {
-    order: 3;
+    grid-column: 1 / -1;
+    margin-block-start: 28px;
   }
 }
 .key {
@@ -1679,11 +1672,6 @@ footer p {
   .w-cards > * {
     flex: none;
     scroll-snap-align: start;
-  }
-  /* The colour key comes first (as in the DOM), so the first amber chip is already explained,
-     and the theme switch sits right above the widgets it changes */
-  #widgets .legend {
-    margin-block: 0 28px;
   }
   #widgets .theme {
     margin-block: 0 16px;

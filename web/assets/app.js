@@ -162,9 +162,10 @@ const stepLinks = [...document.querySelectorAll(".step-nav a")];
 const steps = stepLinks.map((a) => document.getElementById(a.hash.slice(1)));
 
 function markStep() {
-  // The current step is the last one whose top has passed the bar (the first one until then).
-  const line = 160;
-  let current = 0;
+  // The current step is the last one whose top has reached the upper part of the screen, so the mark
+  // follows what is being read; none is marked while the section head is still on screen.
+  const line = Math.max(160, window.innerHeight * 0.4);
+  let current = -1;
   steps.forEach((step, i) => {
     if (step && step.getBoundingClientRect().top <= line) current = i;
   });

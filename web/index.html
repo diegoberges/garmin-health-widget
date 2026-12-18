@@ -1340,7 +1340,8 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 </ol>
                 <p class="aside" data-i18n-html="install.s3.account">
                   ¿El enlace abre la app de Garmin Connect? Escribe o pega esta dirección en la barra de Safari:
-                  <code class="url">connect.garmin.com/app/settings/personalApiToken</code>. Así se abre la web.
+                  <code class="url">connect.garmin.com/<wbr>app/<wbr>settings/<wbr>personalApiToken</code>. Así se abre
+                  la web.
                 </p>
                 <div class="mock" aria-hidden="true">
                   <p class="mock-title" data-i18n="install.s3.mTitle">Personal API Key</p>
@@ -1427,7 +1428,9 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   <p class="mock-title" data-i18n="install.s5.mTitle">Editar widget</p>
                   <p class="mock-row mock-on"><span>Script</span><b>Garmin Health</b></p>
                   <p class="mock-row"><span>When Interacting</span><b>Open App</b></p>
-                  <p class="mock-row"><span>Parameter</span><b class="mock-dim">salud</b></p>
+                  <p class="mock-row">
+                    <span>Parameter</span><b class="mock-dim" data-i18n="install.s5.mParam">salud</b>
+                  </p>
                   <p class="mock-hint" data-i18n="install.s5.mPick">Elige el script</p>
                 </div>
                 <p class="next" data-i18n-html="install.s5.done">
@@ -1457,7 +1460,9 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                             <td data-i18n="install.s5.pKcal">Objetivo diario de calorías activas (por defecto 500).</td>
                           </tr>
                           <tr>
-                            <td><code data-i18n="install.s5.pActCode">pasos, calorias, min</code></td>
+                            <td class="words" data-i18n-html="install.s5.pActCode">
+                              <code>pasos</code> <code>calorias</code> <code>min</code>
+                            </td>
                             <td data-i18n="install.s5.pAct">
                               Vista de actividad, la de por defecto. En el pequeño eligen qué enseña: pasos, calorías
                               activas o minutos de intensidad de la semana. En la pantalla de bloqueo, «min» pone
@@ -1478,10 +1483,9 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                             </td>
                           </tr>
                           <tr>
-                            <td>
-                              <code data-i18n="install.s5.pOneCode"
-                                >reposo, hrv, sueno, battery, resp, spo2, estres</code
-                              >
+                            <td class="words" data-i18n-html="install.s5.pOneCode">
+                              <code>reposo</code> <code>hrv</code> <code>sueno</code> <code>battery</code>
+                              <code>resp</code> <code>spo2</code> <code>estres</code>
                             </td>
                             <td data-i18n="install.s5.pOne">
                               Una sola métrica en el pequeño, con su estado y los últimos 14 días. Pon varios pequeños,

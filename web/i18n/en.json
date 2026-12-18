@@ -114,7 +114,7 @@
       "mCreate": "Create",
       "mKey": "Your key",
       "mCopy": "Copy",
-      "account": "Does the link open the Garmin Connect app? Type or paste this address into Safari's address bar: <code class=\"url\">connect.garmin.com/app/settings/personalApiToken</code>. That opens the website.",
+      "account": "Does the link open the Garmin Connect app? Type or paste this address into Safari's address bar: <code class=\"url\">connect.garmin.com/<wbr>app/<wbr>settings/<wbr>personalApiToken</code>. That opens the website.",
       "next": "With the key copied, come back here and go on to <a href=\"#step-4\">step 4</a>."
     },
     "s4": {
@@ -141,18 +141,19 @@
       "paramCol": "Parameter",
       "paramDesc": "What it changes",
       "pKcal": "Daily active-calorie goal (defaults to 500).",
-      "pActCode": "steps, calories, min",
+      "pActCode": "<code>steps</code> <code>calories</code> <code>min</code>",
       "pAct": "Activity view, the default. On the small widget they choose what it shows: steps, active calories or this week's intensity minutes. On the Lock Screen, “min” shows rings for calories, today's minutes and steps.",
       "pHealthCode": "health",
       "pHealth": "Health view: Body Battery on the small and medium widgets, battery and six metrics on the large, and sleep, HRV and resting heart rate on the Lock Screen.",
       "pMetricsCode": "metrics",
       "pMetrics": "Several metrics with their status: five on the medium widget, four on the small.",
-      "pOneCode": "resting, hrv, sleep, battery, resp, spo2, stress",
+      "pOneCode": "<code>resting</code> <code>hrv</code> <code>sleep</code> <code>battery</code> <code>resp</code> <code>spo2</code> <code>stress</code>",
       "pOne": "One metric on the small widget, with its status and the last 14 days. Add several small widgets, one per metric.",
       "pThemeCode": "theme=white",
       "pTheme": "Fixes the widget theme: <code>white</code> or <code>black</code>.",
       "mTitle": "Edit Widget",
-      "mPick": "Pick the script"
+      "mPick": "Pick the script",
+      "mParam": "health"
     },
     "req": "You need a Garmin watch that syncs with Garmin Connect and an iPhone on iOS 16 or later.",
     "privacy": "Your data goes from Garmin to your iPhone through the <a href=\"https://developer.garmin.com/gc-developer-program/personal/personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">official Personal API<span class=\"sr-only\"> (opens in a new tab)</span></a>, with no server in between. <strong>This project stores nothing</strong>: your key stays in your iPhone's Keychain.",

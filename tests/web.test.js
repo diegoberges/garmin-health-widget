@@ -450,6 +450,20 @@ describe("install steps layout", () => {
     expect(document.querySelectorAll('.step-nav a[aria-current="step"]')).toHaveLength(1);
   });
 
+  it("moves the mark to the step on screen as the page scrolls", async () => {
+    await loadSite({ path: "/es" });
+    const tops = { "step-1": -900, "step-2": -400, "step-3": 120, "step-4": 700, "step-5": 1400 };
+    for (const [id, top] of Object.entries(tops)) {
+      vi.spyOn(document.getElementById(id), "getBoundingClientRect").mockReturnValue({ top });
+    }
+    window.dispatchEvent(new Event("scroll"));
+    window.dispatchEvent(new Event("scroll")); // a second event in the same frame is folded into the first
+    await new Promise((done) => requestAnimationFrame(done));
+    await new Promise((done) => setTimeout(done, 20));
+    const current = [...document.querySelectorAll('.step-nav a[aria-current="step"]')];
+    expect(current.map((a) => a.getAttribute("href"))).toEqual(["#step-3"]);
+  });
+
   it("puts the colour key and the theme switch before the gallery, in reading order", () => {
     const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
     const order = [...page.querySelector("#widgets .wrap").children].map((el) => el.className);

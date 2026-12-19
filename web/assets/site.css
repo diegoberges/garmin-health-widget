@@ -356,6 +356,15 @@ header.nav .lang-switch {
   font-size: 0.95rem;
   text-wrap: pretty;
 }
+/* What it takes, said before the first step */
+.hero-needs {
+  flex-basis: 100%;
+  max-inline-size: 52ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
 /* On a computer the widget can't be installed: the QR that takes the page to the iPhone sits by the button */
 .hero-handoff {
   display: none;
@@ -1188,6 +1197,10 @@ header.nav .lang-switch {
 .step-body :is(strong, kbd, :not(pre) > code) {
   color: var(--ink);
 }
+/* What to do reads in ink; context and the "if this goes wrong" notes stay muted and smaller */
+.step-body .substeps > li {
+  color: var(--ink);
+}
 /* Wide screens: one step per row, the instructions on the left and what you will see on the right.
    Explicit rows: the text fills them in order, the figure spans them all, and the last (1fr) row takes the slack,
    so a tall figure never spreads the text apart. */
@@ -1439,6 +1452,25 @@ a.mock-store:hover .mock-get {
 /* A way round a substep, right under it */
 .substeps .aside {
   margin-block-start: 6px;
+}
+/* Step 4: each alert carries the number of the substep it belongs to */
+.mock-stack .mock {
+  position: relative;
+}
+.mock-step {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: 16px;
+  color: var(--accent);
+  font: 800 0.95rem var(--mono);
+}
+/* Step 3: where to look for the ending that step 4 checks */
+.mock-key .mock-tail {
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 800;
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 3px;
 }
 /* Step 4: the key prompt, then the menu that follows it */
 .mock-stack {

@@ -126,6 +126,9 @@
             </p>
             <div class="cta">
               <a class="btn" href="#install" data-i18n="hero.cta">Instalar en 5 pasos</a>
+              <p class="hero-needs" data-i18n="hero.needs">
+                Necesitas la app gratuita Scriptable y una clave que creas en Garmin Connect. Unos 10 minutos.
+              </p>
               <p class="hero-note" data-i18n="hero.note">
                 Gratis, de código abierto e independiente de Garmin. Lee tus datos por la API oficial, sin servidores
                 intermedios.
@@ -1224,7 +1227,8 @@
                   <strong data-i18n="install.handoffT">Ábrelo en tu iPhone</strong>
                   <span data-i18n-html="install.handoffD"
                     >Apunta la cámara al código o escribe <b>garmin-health-widget.vercel.app</b> en Safari. La clave del
-                    paso 3 puedes crearla en este ordenador.</span
+                    paso 3 puedes crearla en este ordenador y pasarla al iPhone por AirDrop o con la app
+                    Contraseñas.</span
                   >
                 </p>
               </div>
@@ -1365,20 +1369,24 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     >
                     <p class="aside" data-i18n-html="install.s3.account">
                       ¿El enlace abre la app de Garmin Connect? Escribe o pega esta dirección en la barra de Safari:
-                      <code class="url">connect.garmin.com/<wbr>app/<wbr>settings/<wbr>personalApiToken</code>. ¿No
-                      puedes entrar? Hazlo igual que en la app o restablece la contraseña desde esa pantalla. También
-                      puedes crear la clave en el navegador del ordenador y pasarla al iPhone por AirDrop o con la app
-                      Contraseñas.
+                      <code class="url">connect.garmin.com/<wbr>app/<wbr>settings/<wbr>personalApiToken</code>. ¿Otro
+                      problema para entrar? Mira la <a href="#trouble">solución de problemas</a>.
                     </p>
                   </li>
                   <li data-i18n-html="install.s3.a2">
                     Acepta las condiciones, elige caducidad (<strong>1 año</strong> recomendado) y pulsa
                     <kbd>Crear</kbd>.
                   </li>
-                  <li data-i18n-html="install.s3.a3">
-                    <strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Apunta o memoriza
-                    sus 4 últimos caracteres (en el ejemplo, <em>7Q2f</em>): en el paso 4 el script te los enseña. Si la
-                    pierdes, crea otra.
+                  <li>
+                    <span data-i18n-html="install.s3.a3"
+                      ><strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Deja esa pestaña
+                      abierta o apunta sus 4 últimos caracteres (en el ejemplo, <em>7Q2f</em>): en el paso 4 los
+                      comprobarás. Si la pierdes, crea otra.</span
+                    >
+                    <p class="aside desk-only" data-i18n="install.s3.desk">
+                      ¿La creas en el ordenador? Pásala al iPhone por AirDrop, con la app Contraseñas o con el
+                      Portapapeles universal (un Mac con tu misma cuenta de Apple).
+                    </p>
                   </li>
                 </ol>
                 <div class="mock" aria-hidden="true">
@@ -1391,7 +1399,10 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                   </p>
                   <p class="mock-btn" data-i18n="install.s3.mCreate">Crear</p>
                   <p class="mock-key">
-                    <span><small data-i18n="install.s3.mKey">Tu clave</small>gk_7Qm2••••••7Q2f</span
+                    <span
+                      ><small data-i18n="install.s3.mKey">Tu clave</small>gk_7Qm2••••••<b class="mock-tail"
+                        >7Q2f</b
+                      ></span
                     ><b data-i18n="install.s3.mCopy">Copiar</b>
                   </p>
                 </div>
@@ -1413,7 +1424,8 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     <strong>llavero (Keychain) del iPhone</strong>, no en el script.
                   </li>
                   <li data-i18n-html="install.s4.a3">
-                    Comprueba cómo acaba: el script te lo dice al guardar, y tiene que acabar igual que la que copiaste.
+                    Comprueba cómo acaba: el script te lo dice al guardar. Compáralo con la pestaña de Garmin Connect,
+                    si sigue abierta, o con los 4 caracteres que apuntaste.
                   </li>
                   <li data-i18n-html="install.s4.a4">
                     En el menú, toca <strong>Vista previa: mediano</strong>. Si ves tus datos de hoy, o
@@ -1422,6 +1434,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                 </ol>
                 <div class="mock-stack" aria-hidden="true">
                   <div class="mock mock-alert">
+                    <span class="mock-step">2</span>
                     <p class="mock-title" data-i18n="install.s4.mKeyTitle">Clave de Garmin</p>
                     <p class="mock-msg" data-i18n="install.s4.mKeyMsg">
                       Pega tu Personal API Key (Garmin Connect web → Configuración → Personal API Key). Se guarda en el
@@ -1434,6 +1447,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     </p>
                   </div>
                   <div class="mock mock-alert">
+                    <span class="mock-step">3</span>
                     <p class="mock-title" data-i18n="install.s4.mSaved">Clave guardada</p>
                     <p class="mock-msg" data-i18n="install.s4.mSavedMsg">
                       Acaba en «…7Q2f». Si la que copiaste de Garmin Connect no acaba igual, no se pegó entera: vuelve a
@@ -1442,6 +1456,7 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                     <p class="mock-actions"><b class="mock-on">OK</b></p>
                   </div>
                   <div class="mock mock-alert mock-menu">
+                    <span class="mock-step">4</span>
                     <p class="mock-title">Garmin Health</p>
                     <p class="mock-action mock-on" data-i18n="install.s4.mMedium">Vista previa: mediano</p>
                     <p class="mock-action" data-i18n="install.s4.mSmall">Vista previa: pequeño</p>
@@ -1725,7 +1740,8 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                       <td data-i18n-html="trouble.r7s">No puedo entrar en Garmin Connect en la web</td>
                       <td data-i18n-html="trouble.r7">
                         Usa la misma cuenta y la misma forma de entrar que en la app. Si no recuerdas la contraseña,
-                        restablécela desde esa misma pantalla, o crea la clave en el ordenador.
+                        restablécela desde esa misma pantalla. También puedes crear la clave en el ordenador y pasarla
+                        al iPhone por AirDrop, con la app Contraseñas o con el Portapapeles universal.
                       </td>
                     </tr>
                   </tbody>

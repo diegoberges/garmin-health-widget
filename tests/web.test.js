@@ -532,6 +532,16 @@ describe("key ending and the end of the install", () => {
     expect(dicts.es.install.s4.mSavedMsg).toContain("…7Q2f");
   });
 
+  it("says how to move a key created on a computer to the iPhone, wherever it suggests the computer", () => {
+    const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
+    expect(page.querySelector('#step-3 .substeps > li .desk-only[data-i18n="install.s3.desk"]')).not.toBeNull();
+    for (const lang of ["es", "en"]) {
+      for (const text of [dicts[lang].install.handoffD, dicts[lang].install.s3.desk, dicts[lang].trouble.r7]) {
+        expect(text).toContain("AirDrop");
+      }
+    }
+  });
+
   it("puts the way round a link that opens the Garmin app under the substep it rescues", () => {
     const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
     const first = page.querySelector("#step-3 .substeps > li");

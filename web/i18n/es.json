@@ -109,6 +109,7 @@
       "a1": "Abre <a href=\"https://connect.garmin.com/app/settings/personalApiToken\" target=\"_blank\" rel=\"noopener noreferrer\">Garmin Connect → Configuración → Personal API Key<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a> en Safari y entra con la misma cuenta que usas en la app Garmin Connect.",
       "a2": "Acepta las condiciones, elige caducidad (<strong>1 año</strong> recomendado) y pulsa <kbd>Crear</kbd>.",
       "a3": "<strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Deja esa pestaña abierta o apunta sus 4 últimos caracteres (en el ejemplo, <em>7Q2f</em>): en el paso 4 los comprobarás. Si la pierdes, crea otra.",
+      "desk": "¿La creas en el ordenador? Pásala al iPhone por AirDrop, con la app Contraseñas o con el Portapapeles universal (un Mac con tu misma cuenta de Apple).",
       "what": "La clave es como una contraseña para que el widget lea tus datos de Garmin. Puedes borrarla en Garmin Connect cuando quieras.",
       "mTitle": "Personal API Key",
       "mExpiry": "Caducidad",
@@ -176,7 +177,7 @@
     "navLabel": "Pasos",
     "navStep": "Paso",
     "handoffT": "Ábrelo en tu iPhone",
-    "handoffD": "Apunta la cámara al código o escribe <b>garmin-health-widget.vercel.app</b> en Safari. La clave del paso 3 puedes crearla en este ordenador.",
+    "handoffD": "Apunta la cámara al código o escribe <b>garmin-health-widget.vercel.app</b> en Safari. La clave del paso 3 puedes crearla en este ordenador y pasarla al iPhone por AirDrop o con la app Contraseñas.",
     "handoffQr": "Código QR con la dirección de esta web"
   },
   "help": {
@@ -216,7 +217,7 @@
     "r6s": "El instalador da un error o no aparece «Instalado ✅»",
     "r6": "Vuelve a copiarlo con el botón <strong>Copiar instalador</strong> (a mano es fácil dejarse un trozo), comprueba que tienes conexión y ejecútalo otra vez (<a href=\"#step-2\">paso 2</a>).",
     "r7s": "No puedo entrar en Garmin Connect en la web",
-    "r7": "Usa la misma cuenta y la misma forma de entrar que en la app. Si no recuerdas la contraseña, restablécela desde esa misma pantalla, o crea la clave en el ordenador.",
+    "r7": "Usa la misma cuenta y la misma forma de entrar que en la app. Si no recuerdas la contraseña, restablécela desde esa misma pantalla. También puedes crear la clave en el ordenador y pasarla al iPhone por AirDrop, con la app Contraseñas o con el Portapapeles universal.",
     "r8s": "Al ejecutar Garmin Health no pasa nada",
     "r8": "Se cerró el cuadro de la clave sin guardarla (con Cancelar o vacío). Pulsa <kbd class=\"k k-run\"><span>ejecutar</span></kbd> otra vez, pega la clave y pulsa <kbd>Guardar</kbd> (<a href=\"#step-4\">paso 4</a>).",
     "r9s": "<strong>Copiar instalador</strong> no copia",

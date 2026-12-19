@@ -15,6 +15,7 @@
     "title": "Tu Garmin, de un vistazo en el iPhone",
     "lead": "Pasos, Body Battery, sueño, HRV y más en tu pantalla de inicio y de bloqueo, comparados con lo normal para ti.",
     "cta": "Instalar en 5 pasos",
+    "needs": "Necesitas la app gratuita Scriptable y una clave que creas en Garmin Connect. Unos 10 minutos.",
     "note": "Gratis, de código abierto e independiente de Garmin. Lee tus datos por la API oficial, sin servidores intermedios.",
     "handoff": "<strong>¿Estás en el ordenador?</strong> Apunta la cámara del iPhone al código y sigue allí: el widget se instala en el iPhone."
   },
@@ -107,7 +108,7 @@
       "t": "Crea tu clave de Garmin (Personal API Key)",
       "a1": "Abre <a href=\"https://connect.garmin.com/app/settings/personalApiToken\" target=\"_blank\" rel=\"noopener noreferrer\">Garmin Connect → Configuración → Personal API Key<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a> en Safari y entra con la misma cuenta que usas en la app Garmin Connect.",
       "a2": "Acepta las condiciones, elige caducidad (<strong>1 año</strong> recomendado) y pulsa <kbd>Crear</kbd>.",
-      "a3": "<strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Apunta o memoriza sus 4 últimos caracteres (en el ejemplo, <em>7Q2f</em>): en el paso 4 el script te los enseña. Si la pierdes, crea otra.",
+      "a3": "<strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Deja esa pestaña abierta o apunta sus 4 últimos caracteres (en el ejemplo, <em>7Q2f</em>): en el paso 4 los comprobarás. Si la pierdes, crea otra.",
       "what": "La clave es como una contraseña para que el widget lea tus datos de Garmin. Puedes borrarla en Garmin Connect cuando quieras.",
       "mTitle": "Personal API Key",
       "mExpiry": "Caducidad",
@@ -116,14 +117,14 @@
       "mCreate": "Crear",
       "mKey": "Tu clave",
       "mCopy": "Copiar",
-      "account": "¿El enlace abre la app de Garmin Connect? Escribe o pega esta dirección en la barra de Safari: <code class=\"url\">connect.garmin.com/<wbr>app/<wbr>settings/<wbr>personalApiToken</code>. ¿No puedes entrar? Hazlo igual que en la app o restablece la contraseña desde esa pantalla. También puedes crear la clave en el navegador del ordenador y pasarla al iPhone por AirDrop o con la app Contraseñas.",
+      "account": "¿El enlace abre la app de Garmin Connect? Escribe o pega esta dirección en la barra de Safari: <code class=\"url\">connect.garmin.com/<wbr>app/<wbr>settings/<wbr>personalApiToken</code>. ¿Otro problema para entrar? Mira la <a href=\"#trouble\">solución de problemas</a>.",
       "next": "Con la clave copiada, vuelve aquí y sigue en el <a href=\"#step-4\">paso 4</a>."
     },
     "s4": {
       "t": "Pega tu clave",
       "a1": "Abre <strong>Garmin Health</strong> en Scriptable y pulsa <kbd class=\"k k-run\"><span>ejecutar</span></kbd>.",
       "a2": "Pega la clave y pulsa <kbd>Guardar</kbd>. Se guarda en el <strong>llavero (Keychain) del iPhone</strong>, no en el script.",
-      "a3": "Comprueba cómo acaba: el script te lo dice al guardar, y tiene que acabar igual que la que copiaste.",
+      "a3": "Comprueba cómo acaba: el script te lo dice al guardar. Compáralo con la pestaña de Garmin Connect, si sigue abierta, o con los 4 caracteres que apuntaste.",
       "a4": "En el menú, toca <strong>Vista previa: mediano</strong>. Si ves tus datos de hoy, o <em>Sin sincronizar hoy</em> si el reloj aún no ha sincronizado, la clave funciona.",
       "fail": "¿Sale <em>Clave no válida</em> al abrir la vista previa? Suele ser que no se copió entera. Si aún la tienes, toca <em>Cambiar clave</em> y pégala de nuevo; si no, <a href=\"#step-3\">crea otra</a>.",
       "menu": "El menú sale cada vez que abres el script: tiene la vista previa de cada tamaño, los datos que recibe, <em>Cambiar clave</em> y <em>Buscar actualización</em>.",

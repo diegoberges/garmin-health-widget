@@ -527,7 +527,8 @@ describe("key ending and the end of the install", () => {
       expect(dicts[lang].install.s3.a3).toContain(lang === "es" ? "4 últimos caracteres" : "last 4 characters");
       expect(dicts[lang].install.s3.a3).toContain("7Q2f");
     }
-    expect(html).toContain("gk_7Qm2••••••7Q2f");
+    const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
+    expect(page.querySelector("#step-3 .mock-key .mock-tail").textContent).toBe("7Q2f");
     expect(dicts.es.install.s4.mSavedMsg).toContain("…7Q2f");
   });
 
@@ -537,10 +538,21 @@ describe("key ending and the end of the install", () => {
     expect(first.querySelector('[data-i18n-html="install.s3.account"]')).not.toBeNull();
   });
 
-  it("splits step 4 into numbered substeps, ending with the preview", () => {
+  it("splits step 4 into numbered substeps, ending with the preview, and numbers each alert like its substep", () => {
     const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
     const items = [...page.querySelectorAll("#step-4 .substeps > li")].map((li) => li.dataset.i18nHtml);
     expect(items).toEqual(["install.s4.a1", "install.s4.a2", "install.s4.a3", "install.s4.a4"]);
+    const numbers = [...page.querySelectorAll("#step-4 .mock-stack .mock-step")].map((n) => n.textContent);
+    expect(numbers).toEqual(["2", "3", "4"]);
+  });
+
+  it("says what it takes under the hero button, and sends other sign-in trouble to the help", () => {
+    const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
+    expect(page.querySelector('.cta [data-i18n="hero.needs"]')).not.toBeNull();
+    for (const lang of ["es", "en"]) {
+      expect(dicts[lang].hero.needs).toContain("Scriptable");
+      expect(dicts[lang].install.s3.account).toContain('href="#trouble"');
+    }
   });
 
   it("shows the finished Home Screen after Done, and its link unfolds the widget options", async () => {

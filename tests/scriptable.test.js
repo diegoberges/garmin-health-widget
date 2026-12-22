@@ -160,15 +160,10 @@ describe("number formatting", () => {
 
   it("shows a dash for missing values", async () => {
     const { get } = await run();
-    for (const name of ["fmtInt", "fmtDec", "fmtDuration", "fmt", "bbLevel"]) expect(get(name)(null)).toBe("—");
+    for (const name of ["fmtInt", "fmtDec", "fmtDuration", "fmt"]) expect(get(name)(null)).toBe("—");
     expect(get("ratio")(null, 100)).toBe(0);
     expect(get("ratio")(50, 0)).toBe(0);
     expect(get("ratio")(50, 200)).toBe(0.25);
-  });
-
-  it("names the Body Battery level", async () => {
-    const { get } = await run();
-    expect([10, 30, 60, 100].map(get("bbLevel"))).toEqual(["Muy baja", "Baja", "Media", "Alta"]);
   });
 });
 
@@ -251,8 +246,8 @@ describe("themes", () => {
     expect([ink.hex, ink.alpha, ink.dark.hex]).toEqual(["#12161D", 0.5, "#F3F5F8"]);
     expect(get("themed")("bg", 1, 1).dark.hex).toBe("#161A22");
     expect([get("muted")().alpha, get("muted")().dark.alpha]).toEqual([0.62, 0.6]);
-    expect(get("drawn")("line").hex).toBe("#8A94A6");
-    expect(get("drawn")("bar")).toEqual({ hex: "#8A94A6", alpha: 0.38 });
+    expect(get("drawn")("gap").hex).toBe("#8A94A6");
+    expect(get("drawn")("fill")).toEqual({ hex: "#4A72FF", alpha: 0.28 });
   });
 
   it.each([
@@ -594,27 +589,32 @@ describe("widgets", () => {
 
   it("shows steps with the percentage of the goal and the sync time on the small card", async () => {
     const texts = await textsOf("small", "activity");
-    expect(texts).toEqual(expect.arrayContaining(["Pasos", "10:42", "7", ".", "612", "76 % de 10.000"]));
+    expect(texts).toEqual(expect.arrayContaining(["Pasos", "10:42", "7.612", "76 % de 10.000"]));
   });
 
-  it("shows active calories and this week's intensity next to the steps on the medium card", async () => {
+  it("shows steps, active calories and today's intensity minutes side by side on the medium card", async () => {
     const texts = await textsOf("medium", "activity");
-    expect(texts).toEqual(
-      expect.arrayContaining([
-        "Calorías",
-        "320",
-        "64 % de 500",
-        "Intensidad semana",
-        "100",
-        "67 % de 150",
-        "Hoy 40 min",
-      ]),
-    );
+    expect(texts).toEqual([
+      "Pasos",
+      "7.612",
+      "76 % de 10.000",
+      "Calorías",
+      "320",
+      "64 % de 500",
+      "10:42",
+      "Min. hoy",
+      "40",
+      "Hecho",
+    ]);
   });
 
-  it("counts intensity by week on its own small card", async () => {
-    const texts = await textsOf("small", "int");
-    expect(texts).toEqual(expect.arrayContaining(["Intensidad", "100", "min", "67 % de 150 min/sem"]));
+  it("measures today's minutes against a seventh of the weekly goal and keeps the week on the small card", async () => {
+    const data = { steps: 1, intensityToday: 27, intensityWeek: 190, intensityGoal: 500, bbSeries: [], history: {} };
+    const texts = await textsOf("small", "int", data);
+    expect(texts).toEqual(expect.arrayContaining(["Min. hoy", "27", "min", "38 % de 71", "Semana 190 de 500"]));
+    expect(await textsOf("small", "int", { ...data, intensityGoal: null })).not.toContainEqual(
+      expect.stringContaining("Semana"),
+    );
   });
 
   it("says Done once a goal is met", async () => {
@@ -622,11 +622,20 @@ describe("widgets", () => {
     expect(texts).toEqual(expect.arrayContaining(["Calorías", "320", "kcal", "Hecho"]));
   });
 
-  it("weekday initials and the large card build from today's data", async () => {
+  it("adds the last 7 days, with how many met the goal, on the large card", async () => {
     const texts = await textsOf("large", "activity");
-    expect(texts).toEqual(
-      expect.arrayContaining(["76 % de 10.000", "64 % de 500", "67 % de 150 min/sem", "Hoy 40 min"]),
-    );
+    expect(texts).toEqual(expect.arrayContaining(["76 % de 10.000", "64 % de 500", "Hecho", "Pasos, últimos 7 días"]));
+    expect(texts.filter((t) => /^\d de 7 hechos$/.test(t))).toHaveLength(1);
+    expect(texts.slice(-7)).toEqual(["J", "V", "S", "D", "L", "M", "X"]);
+  });
+
+  it("keeps the last known step goal before today's first sync, so the previous days still count", async () => {
+    const past = { data: summaries.data.slice(0, -1) };
+    const { get } = await run({
+      keychain: withKey,
+      route: garmin({ dailysummaries: () => ({ status: 200, body: JSON.stringify(past) }) }),
+    });
+    expect(await get("fetchData")()).toMatchObject({ steps: null, stepGoal: 10000 });
   });
 
   it("asks to open Garmin Connect when nothing has synced today, without a sync time", async () => {
@@ -645,7 +654,7 @@ describe("widgets", () => {
 
   it("shows a body metric with its unit and status", async () => {
     const texts = await textsOf("small", "rhr");
-    expect(texts).toEqual(expect.arrayContaining(["Reposo", "52", "lpm", "Normal 50–54"]));
+    expect(texts).toEqual(expect.arrayContaining(["Reposo", "52", "lpm", "Normal", "50–54"]));
     const sleep = await textsOf("small", "sleep");
     expect(sleep).toEqual(expect.arrayContaining(["Sueño", "84", "7h30", "Bueno"]));
   });
@@ -664,18 +673,18 @@ describe("widgets", () => {
     expect(mediumWidth({ width: 320, height: 568 })).toBe(292);
   });
 
-  it("adds your normal range in figures to the status, but not to sleep, which keeps Garmin's word", async () => {
+  it("gives your normal range in figures, but not for sleep, which keeps Garmin's word", async () => {
     const { get } = await run({ runsInWidget: false });
-    const statusWithRange = get("statusWithRange");
-    expect(statusWithRange({ key: "rhr", st: "low", word: "Bajo", band: [47.2, 53.4] })).toBe("Bajo · normal 47–53");
-    expect(statusWithRange({ key: "resp", st: "normal", word: "Normal", band: [13.5, 15] })).toBe("Normal 13,5–15,0");
-    expect(statusWithRange({ key: "sleep", st: "normal", word: "Bueno", band: [70, 90] })).toBe("Bueno");
-    expect(statusWithRange({ key: "rhr", st: "normal", word: "Normal", band: null })).toBe("Normal");
+    const rangeText = get("rangeText");
+    expect(rangeText({ key: "rhr", band: [47.2, 53.4] })).toBe("47–53");
+    expect(rangeText({ key: "resp", band: [13.5, 15] })).toBe("13,5–15,0");
+    expect(rangeText({ key: "sleep", band: [70, 90] })).toBe("");
+    expect(rangeText({ key: "rhr", band: null })).toBe("");
   });
 
-  it("shows Body Battery with its level, last night's charge and what was drained", async () => {
+  it("shows Body Battery with last night's charge and what was drained", async () => {
     const texts = await textsOf("medium", "health");
-    expect(texts).toEqual(expect.arrayContaining(["Body Battery", "68", "%", "Media", "Carga +60", "−30 gastada hoy"]));
+    expect(texts).toEqual(expect.arrayContaining(["Body Battery", "68", "%", "Carga +60", "−30 gastada hoy"]));
   });
 
   it("names every body metric on the metrics and large health cards", async () => {
@@ -685,7 +694,7 @@ describe("widgets", () => {
     expect(small).toEqual(expect.arrayContaining(["HRV", "Reposo", "Sueño", "Estrés"]));
     const large = await textsOf("large", "health");
     expect(large).toEqual(
-      expect.arrayContaining(["Sueño", "HRV", "Reposo", "Estrés", "Respiración", "Oxígeno", "Bueno"]),
+      expect.arrayContaining(["Sueño", "HRV", "Reposo", "Estrés", "Respiración", "Oxígeno", "Bueno, 7h30"]),
     );
   });
 
@@ -700,9 +709,58 @@ describe("widgets", () => {
     expect(await textsOf("accessoryInline", "activity", data)).toEqual(["Sin sincronizar hoy"]);
   });
 
-  it("names each ring and gives its figure in the rectangular Lock Screen widget's legend", async () => {
-    const texts = await textsOf("accessoryRectangular", "activity");
-    expect(texts).toEqual(["Pasos", "7.612", "kcal", "320", "Minutos", "40"]);
+  describe("large health card sentence", () => {
+    const metric = (key, tone) => ({ key, st: tone === "bad" ? "high" : "normal", tone });
+    const sentence = async (d, metrics, language = "es") => {
+      const { get } = await run({ runsInWidget: false, language });
+      return get("healthSentence")(d, metrics).map((l) => l.text);
+    };
+
+    it("sums up the night, Body Battery and what is worth a look", async () => {
+      const d = { sleepQualifier: "GOOD", bb: 72 };
+      const [hrv, stress, spo2] = ["hrv", "stress", "spo2"].map((key) => metric(key, "bad"));
+      const lead = ["Buena noche y 72 %", "de batería."];
+      expect(await sentence(d, [stress])).toEqual([...lead, "Ojo al estrés."]);
+      expect(await sentence(d, [hrv, stress])).toEqual([...lead, "Ojo a la HRV y al estrés."]);
+      expect(await sentence(d, [hrv, stress, spo2])).toEqual([...lead, "Ojo a 3 métricas."]);
+      expect(await sentence(d, [metric("hrv", "good")])).toEqual([...lead, "Lo demás, bien."]);
+      expect(await sentence(d, [stress, hrv], "en")).toEqual([
+        "You slept well.",
+        "Body Battery 72%.",
+        "Watch your stress and HRV.",
+      ]);
+      expect(await sentence(d, [hrv, stress, spo2], "en")).toContain("Watch 3 metrics.");
+    });
+
+    it("leaves out what the watch did not measure", async () => {
+      expect(await sentence({ bb: 40 }, [])).toEqual(["40 % de batería."]);
+      expect(await sentence({ sleepQualifier: "POOR", bb: null }, [])).toEqual(["Mala noche."]);
+      expect(await sentence({ bb: null }, [])).toEqual(["Sin datos de hoy."]);
+      expect(await sentence({ bb: null }, [], "en")).toEqual(["No data today."]);
+    });
+
+    it("puts the metrics to look at first", async () => {
+      const { get } = await run({ keychain: withKey, route: garmin() });
+      const data = await get("fetchData")();
+      data.history.stress = [...data.history.stress.slice(0, -1), 70];
+      const texts = await textsOf("large", "health", data);
+      expect(texts).toContain("Ojo al estrés.");
+      expect(texts.indexOf("Estrés")).toBeLessThan(texts.indexOf("Sueño"));
+    });
+  });
+
+  it("gives each tank its figure in the rectangular Lock Screen widget, thousands shortened", async () => {
+    expect(await textsOf("accessoryRectangular", "activity")).toEqual(["7,6k", "320", "40"]);
+    const { get } = await run({ runsInWidget: false });
+    expect([null, 0, 999, 1000, 9999, 10000, 23456].map(get("fmtShort"))).toEqual([
+      "—",
+      "0",
+      "999",
+      "1,0k",
+      "9,9k",
+      "10k",
+      "23k",
+    ]);
   });
 
   it("asks to open Garmin Connect on the rectangular Lock Screen widget before any sync", async () => {
@@ -712,28 +770,41 @@ describe("widgets", () => {
 
   it("shows calories, today's minutes and steps on the Lock Screen with the min view", async () => {
     const texts = await textsOf("accessoryRectangular", "int");
-    expect(texts).toEqual(["kcal", "320", "Minutos", "40", "Pasos", "7.612"]);
+    expect(texts).toEqual(["320", "40", "7,6k"]);
   });
 
-  it("names sleep, HRV and resting pulse in the rectangular health legend", async () => {
-    const texts = await textsOf("accessoryRectangular", "health");
-    expect(texts).toEqual(["Sueño", "84", "HRV", "48", "Reposo", "52"]);
+  it("shows Body Battery, sleep and HRV on the rectangular health widget", async () => {
+    expect(await textsOf("accessoryRectangular", "health")).toEqual(["68", "84", "48"]);
   });
 
-  it("draws only rings on the circular Lock Screen widgets", async () => {
-    expect(await textsOf("accessoryCircular", "activity")).toEqual([]);
-    expect(await textsOf("accessoryCircular", "health")).toEqual([]);
+  it.each([
+    ["activity", "7,6k"],
+    ["kcal", "320"],
+    ["int", "40"],
+    ["health", "68"],
+    ["metrics", "68"],
+    ["rhr", "52"],
+  ])("shows one figure on the circular Lock Screen widget (%s)", async (view, figure) => {
+    expect(await textsOf("accessoryCircular", view)).toEqual([figure]);
   });
 
-  it("puts a body metric's normal range in the middle third of its ring and today on that scale", async () => {
+  it("fills a Lock Screen tank only for a goal or a score, and only a met goal to the top", async () => {
     const { get } = await run({ runsInWidget: false });
-    const metricRing = get("metricRing");
-    const ring = metricRing({ key: "rhr", symbol: "heart.fill", text: "49", v: 49, st: "low", band: [50, 56] });
-    expect(ring).toMatchObject({ label: "Reposo", band: [1 / 3, 2 / 3], st: "low" });
-    expect(ring.at).toBeCloseTo(5 / 18);
-    expect(metricRing({ key: "rhr", v: 90, band: [50, 56] }).at).toBe(1);
-    expect(metricRing({ key: "hrv", v: null, band: null })).toMatchObject({ value: 0 });
-    expect(metricRing({ key: "hrv", v: 50, band: [50, 50] }).at).toBeCloseTo(1 / 3);
+    const lockItem = get("lockItem");
+    const d = { steps: 12000, stepGoal: 10000, bb: 100, history: { hrv: [58] } };
+    expect(lockItem(d, "steps").level).toBeGreaterThanOrEqual(1);
+    expect(lockItem(d, "bb").level).toBeLessThan(1);
+    expect(lockItem(d, "hrv").level).toBe(0);
+  });
+
+  it("puts a body metric's normal range in the middle third of its gauge and today on that scale", async () => {
+    const { get } = await run({ runsInWidget: false });
+    const levelOf = get("levelOf");
+    expect(levelOf({ v: 49, band: [50, 56] })).toBeCloseTo(5 / 18);
+    expect(levelOf({ v: 90, band: [50, 56] })).toBe(1);
+    expect(levelOf({ v: null, band: [50, 56] })).toBeNull();
+    expect(levelOf({ v: 50, band: null })).toBeNull();
+    expect(levelOf({ v: 50, band: [50, 50] })).toBeCloseTo(1 / 3);
   });
 
   it("builds every widget with stale and missing data", async () => {
@@ -846,7 +917,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.7.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 4.0.0)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -854,7 +925,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("3.7.0") }),
+        route: () => ({ status: 200, body: source("4.0.0") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

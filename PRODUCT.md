@@ -52,8 +52,8 @@ servidor intermedio, sin cuenta de desarrollador de Apple, sin firmar nada cada 
 
 ## Capabilities and Constraints
 
-- Datos que muestra el widget: pasos, calorías activas, minutos de intensidad (semanales, los vigorosos cuentan
-  doble, como en Garmin), Body Battery (actual, carga de la noche y gráfica del día), sueño (puntuación, valoración y
+- Datos que muestra el widget: pasos, calorías activas, minutos de intensidad (de hoy, frente a la séptima parte del objetivo
+  semanal; los vigorosos cuentan doble, como en Garmin), Body Battery (actual, carga de la noche y gráfica del día), sueño (puntuación, valoración y
   duración), HRV (con el rango de Garmin), pulso en reposo, estrés, SpO2 y respiración, con 28 días de historia para
   el rango normal (media ± 1,5 desviaciones).
 - La Personal API **no ofrece** Training Readiness, Training Status ni Endurance Score: no se pueden prometer.
@@ -67,9 +67,10 @@ servidor intermedio, sin cuenta de desarrollador de Apple, sin firmar nada cada 
 - **Proyecto independiente: no debe parecer de Garmin.** Ni logo, ni colores, ni marca de Garmin. Siempre visible el
   aviso de que no está afiliado ni respaldado por Garmin (Garmin, Garmin Connect y Body Battery son marcas de Garmin).
 - **Siempre bilingüe**: español e inglés con la misma calidad, en la web y en el widget.
-- **Lenguaje propio**: tarjetas de métrica en gris donde **el color dice el estado** (verde normal, ámbar a mirar) y
-  un único acento, el cobalto, marca los días con el objetivo cumplido; nunca un color por métrica ni una copia de la
-  app Actividad de Apple. Los anillos quedan solo en la pantalla de bloqueo, en blanco. El widget tiene dos temas
+- **Lenguaje propio**: tarjetas que se llenan como un depósito hasta el nivel de hoy (diseño «Nivel», elegido el 22 de
+  diciembre de 2026). **El color dice el estado** (verde normal, ámbar a mirar) y un único acento, el cobalto, llena los
+  depósitos y cubre la tarjeta entera al cumplir el objetivo; nunca un color por métrica ni una copia de la
+  app Actividad de Apple. Sin anillos: la pantalla de bloqueo usa los mismos depósitos, en blanco. El widget tiene dos temas
   (blanco y negro) y por defecto sigue el modo del iPhone.
 - **La web está hecha de widgets** (decidido el 13 de diciembre de 2026): fondo gris claro, tarjetas blancas con el
   radio de los widgets y **la misma paleta en la web y en el widget**. Sencilla, con el atractivo en los widgets vivos,

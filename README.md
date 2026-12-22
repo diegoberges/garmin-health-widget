@@ -12,7 +12,7 @@ Gratis · Sin cuenta de desarrollador de Apple · Sin servidor · API oficial de
 
 [**🌐 Web e instrucciones**](https://garmin-health-widget.vercel.app/es) · [Instalación](#instalación) · [Datos](#datos-disponibles-en-la-personal-api) · [FAQ](#preguntas-frecuentes)
 
-<img src="web/preview.png" alt="Web de Garmin Health Widget: el titular en una tarjeta blanca junto a seis widgets de ejemplo, claros y oscuros" width="720">
+<img src="web/preview.png" alt="Web de Garmin Health Widget: el titular junto a seis widgets de ejemplo que se llenan como depósitos" width="720">
 
 </div>
 
@@ -22,22 +22,22 @@ Gratis · Sin cuenta de desarrollador de Apple · Sin servidor · API oficial de
 
 Garmin Connect no tiene widgets en iOS. Este proyecto los añade con **un único script de [Scriptable](https://scriptable.app)** (app gratuita), que lee tus datos con la **[Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) oficial de Garmin**. Corre entero en tu iPhone: no hay servidor, ni cuenta de desarrollador, ni nada que firmar cada 7 días.
 
-Cada tarjeta enseña **una cifra grande, su estado frente a tu rango normal y los últimos días**, en el estilo de las tarjetas de métrica de la app The Outsiders:
-- **El color dice el estado.** Verde: en tu rango normal. Ámbar: algo que mirar. La flecha y la palabra dicen la dirección; el color, si importa (un pulso en reposo bajo sale en verde, una HRV baja en ámbar). El único acento, azul cobalto, marca los días con el objetivo cumplido; todo lo demás es blanco y gris.
+**Cada tarjeta es un depósito que se llena**: el nivel es lo que llevas de tu objetivo de hoy y, al cumplirlo, la tarjeta se vuelve azul cobalto entera.
+- **Actividad:** pasos, calorías activas y minutos de intensidad de hoy, cada uno frente a su objetivo del día. El de intensidad es la séptima parte de tu objetivo semanal de Garmin.
+- **Métricas del cuerpo:** la franja verde es lo normal para ti y la línea es hoy. El pequeño de una métrica da además tu rango en cifras, p. ej. «Bajo, Normal 50–56».
+- **El color dice el estado.** Verde: en tu rango normal. Ámbar: algo que mirar. La flecha y la palabra dicen la dirección; el color, si importa (un pulso en reposo bajo sale en verde, una HRV baja en ámbar). El único acento, el cobalto, es lo que llena los depósitos.
 - **Tu rango normal** es tu media de los últimos 28 días ± 1,5 desviaciones, con un ancho mínimo por métrica. La HRV usa el rango que calcula Garmin y el sueño, su valoración (Excelente, Bueno, Aceptable, Malo).
-- **Actividad:** pasos y calorías activas frente a su objetivo, con barras de los últimos días (azul cobalto los días cumplidos, gris el resto y hoy dentro del hueco del objetivo). Los minutos de intensidad se cuentan por semana, como Garmin.
-- **Tu rango en cifras:** los pequeños de una métrica dicen el estado con tu rango normal, p. ej. «Bajo · normal 50–56».
 
 | Widget | Dónde | Contenido |
 |---|---|---|
-| Circular | 🔒 Pantalla de bloqueo | Tres anillos, cada uno con su icono: pasos, calorías activas y minutos de intensidad de hoy (con `salud`: sueño, HRV y reposo) |
-| Rectangular | 🔒 Pantalla de bloqueo | Los mismos anillos con una leyenda que nombra cada uno y da su cifra; en salud, el anillo marca tu rango normal y un punto, hoy |
+| Circular | 🔒 Pantalla de bloqueo | Un depósito con su icono y su cifra: pasos (con `calorias`, `min`, `salud` o una métrica, el de esa vista) |
+| Rectangular | 🔒 Pantalla de bloqueo | Tres depósitos, cada uno con su icono y su cifra: pasos, calorías activas y minutos de intensidad de hoy (con `salud`: Body Battery, sueño y HRV) |
 | En línea | 🔒 Encima de la hora | `7.643 · 320 kcal · 27 min` (pasos, calorías activas y minutos de intensidad de hoy) |
-| Pequeño | 🏠 Inicio | Pasos de hoy, % del objetivo y los últimos 7 días |
-| Mediano | 🏠 Inicio | Pasos con su gráfica, más calorías activas e intensidad de la semana |
-| Grande | 🏠 Inicio | Pasos de 14 días con los días marcados, calorías activas e intensidad de la semana |
+| Pequeño | 🏠 Inicio | Pasos de hoy y % del objetivo |
+| Mediano | 🏠 Inicio | Pasos, calorías activas y minutos de intensidad de hoy, en tres depósitos |
+| Grande | 🏠 Inicio | Los tres depósitos y los pasos de los últimos 7 días, con los días cumplidos en azul |
 
-Con el parámetro `salud`, el mediano es la tarjeta de Body Battery (cifra, nivel, lo que cargó esta noche frente a tus noches normales y, al lado, la curva del día por horas) y el grande añade sueño, HRV, pulso en reposo, estrés, respiración y oxígeno. Cada tarjeta lleva la hora de la última sincronización: con **⚠︎** en ámbar si muestra datos guardados, y sin hora y con «Sin sincronizar hoy» si el reloj aún no ha sincronizado.
+Con el parámetro `salud`, el mediano es la tarjeta de Body Battery (cifra, lo que cargó esta noche frente a tus noches normales y, de fondo, el nivel a lo largo del día) y el grande te lo resume en una frase, p. ej. «Buena noche y 72 % de batería. Ojo al estrés.», con sueño, HRV, pulso en reposo, estrés, respiración y oxígeno debajo, primero lo que hay que mirar. Cada tarjeta lleva la hora de la última sincronización: con **⚠︎** en ámbar si muestra datos guardados, y sin hora y con «Sin sincronizar hoy» si el reloj aún no ha sincronizado.
 
 Los textos del widget salen en español o en inglés según el idioma del iPhone.
 
@@ -47,11 +47,11 @@ Mantén pulsado el widget → *Editar widget* → *Parameter*. Las palabras vale
 
 | Parámetro | Efecto |
 |---|---|
-| *(nada)* | Actividad: pasos, calorías activas e intensidad de la semana |
-| `pasos`, `calorias` o `min` | Pequeño de esa métrica de actividad (`steps`, `calories`, `intensity`). En la pantalla de bloqueo, `min` ordena los anillos así: calorías, minutos de intensidad de hoy y pasos |
-| `salud` (o `health`) | Body Battery; el grande añade todas las métricas del cuerpo |
+| *(nada)* | Actividad: pasos, calorías activas y minutos de intensidad de hoy |
+| `pasos`, `calorias` o `min` | Esa métrica de actividad en el pequeño y en el circular (`steps`, `calories`, `intensity`). El pequeño de `min` añade lo que llevas en la semana. En el rectangular, `min` ordena los depósitos así: calorías, minutos y pasos |
+| `salud` (o `health`) | Body Battery; el grande resume en una frase cómo estás y enseña todas las métricas del cuerpo |
 | `metricas` (o `metrics`) | Varias métricas del cuerpo en una tarjeta |
-| `reposo`, `hrv`, `sueno`, `battery`, `resp`, `spo2` o `estres` | Pequeño de una sola métrica del cuerpo (`resting`, `sleep`, `stress`…) |
+| `reposo`, `hrv`, `sueno`, `battery`, `resp`, `spo2` o `estres` | Una sola métrica del cuerpo en el pequeño y en el circular (`resting`, `sleep`, `stress`…) |
 | `kcal=600` | Objetivo de calorías activas. Garmin no tiene uno; por defecto 500. |
 | `tema=blanco` o `tema=negro` (o `theme=white\|black`) | Tema fijo. Sin parámetro, el widget sigue el modo claro u oscuro del iPhone |
 
@@ -59,12 +59,12 @@ Se pueden combinar: `salud, kcal=600, tema=blanco`. Pon varios pequeños, cada u
 
 ### Temas
 
-| Tema | Fondo | Verde (normal) | Ámbar (a mirar) | Barras: cumplido / no |
+| Tema | Fondo | Verde (normal) | Ámbar (a mirar) | Depósito: cumplido / nivel |
 |---|---|---|---|---|
-| `negro` | `#1C212B` → `#161A22` | `#3DDC84` | `#FFB224` | `#6F8CFF` / `#363D4A` |
-| `blanco` | `#FFFFFF` → `#F4F6F9` | `#1F9D55` | `#D98A00` | `#2F5BFF` / `#D5DAE2` |
+| `negro` | `#1C212B` → `#161A22` | `#3DDC84` | `#FFB224` | `#3F63F0` / `#6F8CFF` al 32 % |
+| `blanco` | `#FFFFFF` → `#F4F6F9` | `#1F9D55` | `#D98A00` | `#2F5BFF` / `#2F5BFF` al 24 % |
 
-Sin tema fijo, el fondo, el texto y las etiquetas siguen el modo del iPhone. Las gráficas son imágenes y no pueden cambiar solas, así que usan una paleta gris (`#8A94A6`), un cobalto (`#4A72FF`) y verdes y ámbares intermedios que se leen sobre los dos fondos. Es la misma paleta que la web.
+Sin tema fijo, el fondo, el texto y las etiquetas siguen el modo del iPhone. Los depósitos y las gráficas son imágenes y no pueden cambiar solos, así que usan un cobalto translúcido (`#4A72FF`), grises (`#8A94A6`) y verdes y ámbares intermedios que se leen sobre los dos fondos. Es la misma paleta que la web.
 
 ## Requisitos
 
@@ -246,7 +246,7 @@ Garmin no tiene objetivo de calorías activas. Cámbialo con el parámetro del w
 
 <details><summary><b>¿Cómo se calculan los minutos de intensidad?</b></summary>
 
-Se cuentan por semana, como en Garmin: los minutos de lunes a hoy (los vigorosos valen doble) frente a tu objetivo semanal. La gráfica los va sumando día a día. El mediano y el grande enseñan además los minutos de hoy.
+Los vigorosos valen doble, como en Garmin. El widget enseña los de hoy frente a la séptima parte de tu objetivo semanal (con 500 por semana, 71 al día), porque Garmin solo da un objetivo por semana. El pequeño con `min` añade lo que llevas de lunes a hoy.
 </details>
 
 <details><summary><b>¿Por qué no aparece Training Readiness?</b></summary>

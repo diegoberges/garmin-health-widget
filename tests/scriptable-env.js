@@ -35,6 +35,9 @@ class Color {
   static gray() {
     return new Color("#8E8E93");
   }
+  static black() {
+    return new Color("#000000");
+  }
   static white() {
     return new Color("#FFFFFF");
   }

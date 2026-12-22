@@ -1,6 +1,6 @@
 ---
 name: Garmin Health Widget
-description: Garmin data on the iPhone's Home and Lock Screen widgets as metric cards; the website sets the widgets on a light grey ground as the only objects on the page and shares one palette with the widget, whose only accent is cobalt and whose colour otherwise means status.
+description: Garmin data on the iPhone's Home and Lock Screen widgets as tanks that fill up to today's goal; the website sets the widgets on a light grey ground as the only objects on the page and shares one palette with the widget, whose only accent is cobalt and whose colour otherwise means status.
 colors:
   # Website (:root in web/assets/site.css)
   ground: "#eef0f4"
@@ -24,6 +24,8 @@ colors:
   widget-white-bad: "#d98a00"
   widget-white-bar: "#d5dae2"
   widget-white-met: "#2f5bff"
+  widget-white-fill: "rgb(47 91 255 / 0.24)"
+  widget-white-solid: "#2f5bff"
   widget-black-tile-top: "#1c212b"
   widget-black-tile-bottom: "#161a22"
   widget-black-ink: "#f3f5f8"
@@ -31,6 +33,8 @@ colors:
   widget-black-bad: "#ffb224"
   widget-black-bar: "#363d4a"
   widget-black-met: "#6f8cff"
+  widget-black-fill: "rgb(111 140 255 / 0.32)"
+  widget-black-solid: "#3f63f0"
   widget-auto-line: "#8a94a6"
   widget-auto-met: "#4a72ff"
   widget-auto-good: "#22a95c"
@@ -69,9 +73,9 @@ typography:
     fontSize: "0.8rem"
     lineHeight: 1.65
   widget-figure:
-    fontFamily: "ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: "30px"
-    fontWeight: 700
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, system-ui, sans-serif"
+    fontSize: "42px"
+    fontWeight: 800
     letterSpacing: "-0.02em"
   widget-label:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, system-ui, sans-serif"
@@ -108,7 +112,7 @@ components:
     textColor: "{colors.ink}"
   step-marker:
     textColor: "{colors.accent}"
-    typography: "{typography.widget-figure}"
+    typography: "{typography.code}"
   code-block:
     backgroundColor: "{colors.code-bg}"
     textColor: "{colors.code-ink}"
@@ -136,13 +140,13 @@ the ground, separated by rules, never wrapped in a card. The page and the widget
 seen on a phone looks at home on the page.
 
 It is simple on purpose: one grey ground, one accent, the system font. The visual interest comes from the widgets
-themselves (in the hero their bars rise and their lines draw; light and dark side by side), not from decoration.
+themselves (in the hero their tanks fill up), not from decoration.
 
 **Key Characteristics:**
 - A light grey ground; widgets keep the iOS radius of 22px and the step mockups are white with the same radius. Text
   sections are not cards: rules separate them.
 - One accent, **cobalt**, for actions, step markers and the highlighted row of the screen mockups, and, in the widget,
-  the bars of the days that met the goal. It is the only colour that is not status.
+  what fills the tanks. It is the only colour that is not status.
 - Otherwise colour means status: green in range, amber worth a look.
 - The system font (SF Pro on Apple devices), heavy and tightly tracked in headings: the iOS look, no web font.
 - No template blocks: no stat rows, no check-pill rows, no icon tiles, no closing banner, no scroll reveal.
@@ -165,20 +169,25 @@ themselves (in the hero their bars rise and their lines draw; light and dark sid
 
 ### Widget palettes (contract with `scriptable/Garmin Health.js`)
 `THEMES` in the script defines `bg` (two gradient stops), `ink`, `muted` (ink alpha), `good`, `bad`, `glyph` (the mark
-cut out of a chip) and the drawn colours `line`, `plot`, `bar`, `met`, `dot`. The mockups copy them as `--w-*` (text,
+cut out of a chip), `bar` (rules) and the drawn colours `fill`, `solid`, `met` (the tick), `gap`, `plot`, `dot`. The mockups copy them as `--w-*` (text,
 chips) and `--d-*` (charts).
 
-| Theme | Tile | Ink / muted | Good / bad | Bar / met | Line / plot |
+| Theme | Tile | Ink / muted | Good / bad | Tank: level / met | Tick / plot |
 |---|---|---|---|---|---|
-| white | #ffffff → #f4f6f9 | #12161d / 62 % | #1f9d55 / #d98a00 | #d5dae2 / #2f5bff | #12161d / ink 5 % |
-| black | #1c212b → #161a22 | #f3f5f8 / 60 % | #3ddc84 / #ffb224 | #363d4a / #6f8cff | #f3f5f8 / white 6 % |
+| white | #ffffff → #f4f6f9 | #12161d / 62 % | #1f9d55 / #d98a00 | #2f5bff 24 % / #2f5bff | #2f5bff / ink 5 % |
+| black | #1c212b → #161a22 | #f3f5f8 / 60 % | #3ddc84 / #ffb224 | #6f8cff 32 % / #3f63f0 | #6f8cff / white 6 % |
 
-- Without `tema=`, the widget follows iOS light/dark (`Color.dynamic`). Charts are images and cannot switch, so
-  `AUTO_DRAWN` draws them in a grey that reads on both (#8a94a6), cobalt #4a72ff for met days, green #22a95c and amber
-  #d48a00.
-- The Lock Screen widget is drawn white and tinted by iOS; its mockup is always the dark one, whatever the theme switch says.
-- Lock Screen: three concentric rings (four were too many to tell apart), each with its symbol where it starts; the rectangular one names every ring in a
-  legend with its figure. A body metric's ring shows the normal range as a band and today as a dot. Charts grow to fill a card; a card never keeps an empty band above its chart.
+- Without `tema=`, the widget follows iOS light/dark (`Color.dynamic`). Tanks and gauges are images and cannot switch, so
+  `AUTO_DRAWN` draws them in translucent cobalt (#4a72ff 28 %), greys (#8a94a6), green #22a95c and amber #d48a00, which
+  read on both.
+- **Level** is the widget's one idea: a card is a tank filled up to today's share of the goal, and solid cobalt with white
+  text once it is met. No line crosses the card (it would strike the figures through); a short tick marks the surface.
+- A body metric has a gauge instead: the normal range is its middle third, in green, and a line is today, in its status
+  tone. Body Battery's medium card draws the level through the day, edge to edge.
+- The large health card speaks: a three-line sentence with last night, Body Battery and, in amber, what is worth a look;
+  then every metric with its range, that one first and larger.
+- The Lock Screen widgets are the same tanks, drawn white and tinted by iOS, each with its symbol and figure; the mockup is
+  always the dark one, whatever the theme switch says.
 - On the page, `main.devices[data-widget-theme]` is `white` or `black`: it starts in the visitor's light or dark mode
   and follows it until a tab is chosen.
 
@@ -194,7 +203,7 @@ direction; the colour says whether it matters.
 ## Typography
 
 The system font stack, so the page reads like iOS: SF Pro Display on Apple devices, Segoe UI or Roboto elsewhere. No web
-font is downloaded. Figures inside the widget mockups use SF Mono, as the script does.
+font is downloaded. Figures inside the widgets are the heaviest text on the card (SF Pro, 800).
 
 - **Display** (h1): 800, up to 3.6rem, line-height 1.02, tracking −0.035em, all in ink: the widgets beside it are the loudest thing.
 - **Headline** (h2): 800, up to 2.5rem, tracking −0.03em. No eyebrow labels above headings: the heading carries the section.
@@ -215,7 +224,7 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
   as iOS does, and follows it.
 - **Keys:** on-screen buttons named in the steps are white chips on the ground; an arrow and a no-break space travel
   with the key after it, so a path never leaves an arrow at the end of a line.
-  Then three columns on the ground: Activity, Health and the Lock Screen. Under them, the colour key (the widget's
+  Then three columns on the ground: Activity, Health and the Lock Screen. Under them (on wide screens, in the third column, under the Lock Screen), the colour key (the widget's
   own green and amber chips, each with its meaning) and how the charts read, as plain text. In the DOM the key
   follows the first column, which is where phones show it: under the first row of widgets, before the first amber
   chip, so the gallery starts right after the head.
@@ -249,8 +258,8 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 
 One authored moment, and it respects `prefers-reduced-motion`: nothing on the page is hidden waiting to appear.
 
-- **Hero widgets come alive:** as the page opens, their bars grow from the baseline and their lines and areas wipe in
-  from the left. The widgets sit straight, as on an iPhone.
+- **Hero widgets come alive:** as the page opens, their tanks fill from the bottom and Body Battery's day wipes in from
+  the left. The widgets sit straight, as on an iPhone.
 - **Theme switch:** the mockups cross-fade (0.4s).
 - Buttons darken, lift 1px and nudge their arrow right on hover.
 

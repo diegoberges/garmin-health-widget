@@ -165,7 +165,7 @@ describe("widget mockups", () => {
     await loadSite({ path: `/${lang}` });
     // Each drawing is hidden from screen readers and described by the text just before it.
     const mockups = [...document.querySelectorAll('#widgets .w-card > [aria-hidden="true"]')];
-    expect(mockups).toHaveLength(9);
+    expect(mockups).toHaveLength(12);
     for (const el of mockups) {
       const name = el.previousElementSibling;
       expect(name.className).toBe("sr-only");

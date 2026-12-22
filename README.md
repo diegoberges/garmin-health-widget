@@ -30,7 +30,7 @@ Cada tarjeta enseña **una cifra grande, su estado frente a tu rango normal y lo
 
 | Widget | Dónde | Contenido |
 |---|---|---|
-| Circular | 🔒 Pantalla de bloqueo | Tres anillos, cada uno con su icono: pasos, calorías activas y pisos subidos hoy (con `salud`: sueño, HRV y reposo) |
+| Circular | 🔒 Pantalla de bloqueo | Tres anillos, cada uno con su icono: pasos, calorías activas y minutos de intensidad de hoy (con `salud`: sueño, HRV y reposo) |
 | Rectangular | 🔒 Pantalla de bloqueo | Los mismos anillos con una leyenda que nombra cada uno y da su cifra; en salud, el anillo marca tu rango normal y un punto, hoy |
 | En línea | 🔒 Encima de la hora | `7.643 · 320 kcal · 27 min` (pasos, calorías activas y minutos de intensidad de hoy) |
 | Pequeño | 🏠 Inicio | Pasos de hoy, % del objetivo y los últimos 7 días |
@@ -48,7 +48,7 @@ Mantén pulsado el widget → *Editar widget* → *Parameter*. Las palabras vale
 | Parámetro | Efecto |
 |---|---|
 | *(nada)* | Actividad: pasos, calorías activas e intensidad de la semana |
-| `pasos`, `calorias` o `min` | Pequeño de esa métrica de actividad (`steps`, `calories`, `intensity`). En la pantalla de bloqueo, `min` cambia los anillos a calorías, minutos activos de hoy y pasos |
+| `pasos`, `calorias` o `min` | Pequeño de esa métrica de actividad (`steps`, `calories`, `intensity`). En la pantalla de bloqueo, `min` ordena los anillos así: calorías, minutos de intensidad de hoy y pasos |
 | `salud` (o `health`) | Body Battery; el grande añade todas las métricas del cuerpo |
 | `metricas` (o `metrics`) | Varias métricas del cuerpo en una tarjeta |
 | `reposo`, `hrv`, `sueno`, `battery`, `resp`, `spo2` o `estres` | Pequeño de una sola métrica del cuerpo (`resting`, `sleep`, `stress`…) |

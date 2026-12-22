@@ -30,7 +30,7 @@ Each card shows **one big figure, its status against your normal range and the l
 
 | Widget | Where | Shows |
 |---|---|---|
-| Circular | 🔒 Lock Screen | Three rings, each with its symbol: steps, active calories and floors climbed today (with `health`: sleep, HRV and resting HR) |
+| Circular | 🔒 Lock Screen | Three rings, each with its symbol: steps, active calories and today's intensity minutes (with `health`: sleep, HRV and resting HR) |
 | Rectangular | 🔒 Lock Screen | The same rings with a legend that names each one and gives its figure; in health, the ring shows your normal range and a dot, today |
 | Inline | 🔒 Above the clock | `7,643 · 320 kcal · 27 min` (today's steps, active calories and intensity minutes) |
 | Small | 🏠 Home Screen | Today's steps, % of goal and the last 7 days |
@@ -48,7 +48,7 @@ Touch and hold the widget → *Edit Widget* → *Parameter*. Words work in Engli
 | Parameter | Effect |
 |---|---|
 | *(nothing)* | Activity: steps, active calories and weekly intensity |
-| `steps`, `calories` or `intensity` | Small card for that activity metric (`min` also works). On the Lock Screen, `min` switches the rings to calories, today's active minutes and steps |
+| `steps`, `calories` or `intensity` | Small card for that activity metric (`min` also works). On the Lock Screen, `min` orders the rings as calories, today's intensity minutes and steps |
 | `health` (or `salud`) | Body Battery; the large adds every body metric |
 | `metrics` | Several body metrics on one card |
 | `resting`, `hrv`, `sleep`, `battery`, `resp`, `spo2` or `stress` | Small card for one body metric |

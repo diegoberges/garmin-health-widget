@@ -112,8 +112,8 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   gráficas son imágenes y usan una paleta gris que se lee en los dos fondos (`AUTO_DRAWN`).
 - Pantalla de bloqueo (en blanco, iOS lo tiñe): tres anillos concéntricos (`lockRingsImage`, `lockRings`; con cuatro no se distinguía cuál era cuál), cada uno
   con su símbolo donde empieza. El rectangular añade una leyenda que nombra cada anillo y da su cifra: nunca anillos
-  sin nombre ni cifra. Con la vista `min`, los anillos son calorías, minutos de hoy (frente a la séptima parte del
-  objetivo semanal) y pasos. En salud, el anillo de una métrica no se llena: su rango normal es el tercio central y el
+  sin nombre ni cifra. Los anillos son pasos, calorías y minutos de intensidad de hoy (frente a la séptima parte
+  del objetivo semanal); la vista `min` los ordena calorías, minutos y pasos. Nada de pisos: Garmin los cuenta de forma poco fiable. En salud, el anillo de una métrica no se llena: su rango normal es el tercio central y el
   punto, hoy (`metricRing`).
 - Tamaños: las tarjetas están maquetadas para el **iPhone 15 Pro** (pequeño 158 pt, mediano 338 × 158, grande
   338 × 354); `mediumWidth()` saca el ancho real del widget por la pantalla y `pt()` escala cada medida fija, para que

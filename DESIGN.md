@@ -224,7 +224,9 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
   instructions take the left column (60ch) and the mockup or the installer code the right one, top-aligned, so a long
   step never leaves a hole beside a short one. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, which is the App Store link itself, the
   key page with the start and the end of the key showing, the script's key alert, the alert that confirms how the saved key ends,
-  then its menu, the Edit Widget sheet with Parameter left optional), drawn white. Steps are numbered substeps; a way round a substep
+  then its menu, the Edit Widget sheet with Parameter left optional), drawn white. Steps are numbered substeps in ink, while the context above them and the notes for when something goes wrong stay
+  muted and smaller; step 4's alerts carry the number of their substep (2, 3, 4), and step 3's key mockup underlines the
+  last 4 characters that step 4 checks. A way round a substep
   (the link that opens the Garmin app) sits right under it. Step 5 ends on the payoff: the Home Screen with the medium widget
   on it (a dark wallpaper and four app tiles) and one optional next step that links to the widget options, which a link
   unfolds. Every step has an anchor
@@ -234,7 +236,8 @@ font is downloaded. Figures inside the widget mockups use SF Mono, as the script
 - **Help:** one section, everything visible: the troubleshooting table, ordered by how often each case happens (empty
   widget first), then the questions as a two-column list of question and answer. On phones the table rows stack.
 - **Footer:** under a hairline, the disclaimer, GitHub and report an issue.
-- **Hero:** the button follows the lead, and on wide screens the text column is centred against the widgets. From
+- **Hero:** the button follows the lead, then one line in ink with what it takes (the free Scriptable app, a key
+  from Garmin Connect, about 10 minutes), and on wide screens the text column is centred against the widgets. From
   960px a small QR sits under the button ("¿Estás en el ordenador?"), since the widget is installed on the iPhone;
   step 2 adds, on those screens only, that a copy made on the computer only reaches the iPhone with Universal Clipboard.
 - **Phones (under 700px):** each widget group is one row you swipe (scroll snap), its cards top-aligned with the

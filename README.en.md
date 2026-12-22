@@ -114,7 +114,7 @@ Copy the contents of [`scriptable/Garmin Health.js`](scriptable/Garmin%20Health.
 
 Open [Garmin Connect → Settings → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken) in Safari on your iPhone or in a browser on your computer. Accept the terms, choose an expiration (**1 year** recommended) and tap *Create*.
 
-> ⚠️ The key is **shown only once**: copy it, note down or remember its last 4 characters (in step 4 the script shows them to you) and paste it in step 4 before you copy anything else. If you create it on your computer, send it to your iPhone (AirDrop, Notes or the Passwords app). If you lose it, create another one.
+> ⚠️ The key is **shown only once**: copy it, leave that tab open or note down its last 4 characters (in step 4 the script shows them to you) and paste it in step 4 before you copy anything else. If you create it on your computer, send it to your iPhone (AirDrop, Notes or the Passwords app). If you lose it, create another one.
 
 ### 4. Add your key
 

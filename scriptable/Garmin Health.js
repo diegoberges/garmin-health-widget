@@ -8,11 +8,12 @@
 // (circular, rectangular, inline). Reads the Garmin Connect Personal API directly;
 // the API key is stored in the iOS Keychain through Scriptable, never in this file.
 //
-// Each Home Screen card shows a big figure, its status against your normal range and the last days.
+// Each Home Screen card is a tank that fills up to today's goal, and turns solid cobalt once it is met. For a body
+// metric, the green zone is your normal range and the line is today.
 // Widget parameter (long-press the widget → Edit Widget → Parameter), optional, words can be combined:
-//   (nothing)          activity: steps, active calories and this week's intensity minutes
+//   (nothing)          activity: steps, active calories and today's intensity minutes
 //   pasos|steps, calorias|calories, min|intensidad|intensity   small card for that activity metric
-//   salud|health       Body Battery card; the large adds every body metric
+//   salud|health       Body Battery card; the large sums up every body metric in a sentence
 //   metricas|metrics   several body metrics on one card
 //   reposo|resting, hrv, sueno|sleep, battery, resp, spo2, estres|stress   small card for one body metric
 //   kcal=600           daily active-calorie goal (Garmin has none; default 500)
@@ -26,14 +27,15 @@ const CACHE_FILE = "garmin-health-cache.json";
 const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
 const HISTORY_DAYS = 28; // days of daily summaries: the normal range comes from them
-const CHART_DAYS = 14; // days drawn in the charts (and asked for sleep and HRV)
-const VERSION = "3.7.0";
+const RECENT_DAYS = 14; // days asked for sleep and HRV
+const VERSION = "4.0.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
 // Themes: white and black, the same palette as the website. Colour means status (green = normal, amber = worth a
-// look); the one accent, cobalt, marks the days with the goal met.
-// Charts are drawn images: line, plot, bar (missed day), met (day with the goal met) and dot (inside the last point).
+// look); the one accent, cobalt, is what fills the tanks: a tint up to today's level, solid once the goal is met.
+// Drawn in images: fill (the tint), solid (goal met), met (the tick at the surface), gap (between tanks), plot (an
+// empty gauge or day) and dot (inside the last point). bar: rules between rows.
 const THEMES = {
   white: {
     bg: ["#FFFFFF", "#F4F6F9"],
@@ -42,10 +44,12 @@ const THEMES = {
     good: "#1F9D55",
     bad: "#D98A00",
     glyph: "#FFFFFF",
-    line: "#12161D",
     plot: ["#12161D", 0.05],
     bar: "#D5DAE2",
     met: "#2F5BFF",
+    fill: ["#2F5BFF", 0.24],
+    solid: "#2F5BFF",
+    gap: "#EEF0F4",
     dot: "#FFFFFF",
   },
   black: {
@@ -55,21 +59,24 @@ const THEMES = {
     good: "#3DDC84",
     bad: "#FFB224",
     glyph: "#0F131B",
-    line: "#F3F5F8",
     plot: ["#FFFFFF", 0.06],
     bar: "#363D4A",
     met: "#6F8CFF",
+    fill: ["#6F8CFF", 0.32],
+    solid: "#3F63F0",
+    gap: "#0B0D12",
     dot: "#161A22",
   },
 };
-// Drawn images cannot follow light/dark on their own. The automatic theme draws them in greys, the cobalt of a met
-// goal and status colours, all of which read on both grounds; text and chips do follow the mode.
+// Drawn images cannot follow light/dark on their own. The automatic theme draws them in greys, the cobalt of the
+// tanks and status colours, all of which read on both grounds; text and chips do follow the mode.
 const AUTO_DRAWN = {
-  line: "#8A94A6",
   plot: ["#8A94A6", 0.14],
-  bar: ["#8A94A6", 0.38],
   met: "#4A72FF",
-  dot: "#8A94A6",
+  fill: ["#4A72FF", 0.28],
+  solid: "#2F5BFF",
+  gap: ["#8A94A6", 0.3],
+  dot: "#FFFFFF",
   good: "#22A95C",
   bad: "#D48A00",
 };
@@ -101,13 +108,30 @@ const T = {
     close: "Cerrar",
     steps: "Pasos",
     kcal: "Calorías",
-    intensity: "Intensidad",
-    intWeek: "Intensidad semana",
-    minutes: "Minutos",
-    perWeek: "min/sem",
-    stepsWord: "pasos",
     usual: "normal",
-    today: "Hoy",
+    minToday: "Min. hoy",
+    weekOf: (n, of) => `Semana ${n} de ${of}`,
+    stepsWeek: "Pasos, últimos 7 días",
+    doneOf: (n, of) => `${n} de ${of} hechos`,
+    health: "Salud",
+    // The large health card's sentence, one text per line.
+    nightAndBattery: (sleep, bb) => {
+      const night = { EXCELLENT: "Gran noche", GOOD: "Buena noche", FAIR: "Noche regular", POOR: "Mala noche" }[sleep];
+      if (bb == null) return night ? [`${night}.`] : [];
+      return night ? [`${night} y ${bb} %`, "de batería."] : [`${bb} % de batería.`];
+    },
+    watch: (keys) => {
+      const names = {
+        hrv: "a la HRV",
+        rhr: "al pulso",
+        stress: "al estrés",
+        resp: "a la respiración",
+        spo2: "al oxígeno",
+      };
+      return keys.length > 2 ? `Ojo a ${keys.length} métricas.` : `Ojo ${keys.map((k) => names[k]).join(" y ")}.`;
+    },
+    restFine: "Lo demás, bien.",
+    noHealth: "Sin datos de hoy.",
     metrics: "Métricas",
     bb: "Body Battery",
     sleep: "Sueño",
@@ -126,7 +150,6 @@ const T = {
     openGC: "Abre Garmin Connect",
     charge: (n) => `Carga +${n}`,
     drainedToday: (n) => `−${n} gastada hoy`,
-    bbLevel: ["Muy baja", "Baja", "Media", "Alta"],
     days: ["L", "M", "X", "J", "V", "S", "D"],
     bpm: "lpm",
     rpm: "rpm",
@@ -170,13 +193,29 @@ const T = {
     close: "Close",
     steps: "Steps",
     kcal: "Active cal",
-    intensity: "Intensity",
-    intWeek: "Weekly intensity",
-    minutes: "Minutes",
-    perWeek: "min/wk",
-    stepsWord: "steps",
     usual: "normal",
-    today: "Today",
+    minToday: "Min. today",
+    weekOf: (n, of) => `Week ${n} of ${of}`,
+    stepsWeek: "Steps, last 7 days",
+    doneOf: (n, of) => `${n} of ${of} done`,
+    health: "Health",
+    nightAndBattery: (sleep, bb) => {
+      const night = {
+        EXCELLENT: "You slept great.",
+        GOOD: "You slept well.",
+        FAIR: "You slept so-so.",
+        POOR: "You slept badly.",
+      }[sleep];
+      return [night, bb == null ? null : `Body Battery ${bb}%.`].filter(Boolean);
+    },
+    watch: (keys) => {
+      const names = { hrv: "HRV", rhr: "heart rate", stress: "stress", resp: "breathing", spo2: "oxygen" };
+      return keys.length > 2
+        ? `Watch ${keys.length} metrics.`
+        : `Watch your ${keys.map((k) => names[k]).join(" and ")}.`;
+    },
+    restFine: "The rest is fine.",
+    noHealth: "No data today.",
     metrics: "Body Metrics",
     bb: "Body Battery",
     sleep: "Sleep",
@@ -195,7 +234,6 @@ const T = {
     openGC: "Open Garmin Connect",
     charge: (n) => `Charged +${n}`,
     drainedToday: (n) => `−${n} drained today`,
-    bbLevel: ["Very low", "Low", "Medium", "High"],
     days: ["M", "T", "W", "T", "F", "S", "S"],
     bpm: "bpm",
     rpm: "br/min",
@@ -432,15 +470,15 @@ async function fetchData() {
   const now = new Date();
   const dates = lastDays(HISTORY_DAYS, now);
   const today = dates.at(-1);
-  const chartStart = dates.at(-CHART_DAYS);
+  const recentStart = dates.at(-RECENT_DAYS);
   const monday = lastDays(((now.getDay() + 6) % 7) + 1, now)[0];
 
   // Sequential on purpose: the first call obtains and caches the token, the rest reuse it.
   const summaries = await api(`/usersummary-service/v2/dailysummaries?startDate=${dates[0]}&endDate=${today}`);
   const sleeps = await optional(
-    api(`/sleep-service/sleep/dailySleepSummariesByDate?startDate=${chartStart}&endDate=${today}`),
+    api(`/sleep-service/sleep/dailySleepSummariesByDate?startDate=${recentStart}&endDate=${today}`),
   );
-  const hrvs = await optional(api(`/hrv-service/hrv/daily/${chartStart}/${today}`));
+  const hrvs = await optional(api(`/hrv-service/hrv/daily/${recentStart}/${today}`));
   const bbReport = await optional(
     api(`/wellness-service/wellness/bodyBattery/reports/daily?startDate=${today}&endDate=${today}&chunks=96`),
   );
@@ -470,7 +508,8 @@ async function fetchData() {
 
   return {
     steps: steps.value ?? null,
-    stepGoal: steps.goal ?? null,
+    // Before today's first sync the goal is the last known one: the previous days still need it.
+    stepGoal: steps.goal ?? [...days].reverse().find((d) => d.movement?.steps?.goal)?.movement.steps.goal ?? null,
     kcalActive: day.calories?.burnedActive ?? null,
     intensityToday: day.intensityMinutes ? intensityOf(day) : null,
     intensityWeek: days.filter((d) => d.calendarDate >= monday).reduce((s, d) => s + intensityOf(d), 0),
@@ -542,8 +581,6 @@ function fmtDuration(sec) {
   const m = Math.round((sec % 3600) / 60);
   return `${h}h${String(m).padStart(2, "0")}`;
 }
-
-const bbLevel = (v) => (v == null ? dash : T.bbLevel[Math.min(3, Math.floor(v / 25))]);
 
 // ---------- Normal range and status ----------
 
@@ -627,7 +664,12 @@ function newCtx(w, h) {
   return ctx;
 }
 
-function fillRound(ctx, x, y, w, h, color, r = 1.5) {
+function fillBox(ctx, x, y, w, h, color) {
+  ctx.setFillColor(color);
+  ctx.fillRect(new Rect(x, y, w, h));
+}
+
+function fillRound(ctx, x, y, w, h, color, r) {
   const p = new Path();
   p.addRoundedRect(new Rect(x, y, w, h), r, r);
   ctx.addPath(p);
@@ -635,246 +677,159 @@ function fillRound(ctx, x, y, w, h, color, r = 1.5) {
   ctx.fillPath();
 }
 
-function strokeRound(ctx, x, y, w, h, color, r = 1.5) {
+function fillPolygon(ctx, points, color) {
   const p = new Path();
-  p.addRoundedRect(new Rect(x, y, w, h), r, r);
+  p.addLines(points);
+  p.closeSubpath();
   ctx.addPath(p);
-  ctx.setStrokeColor(color);
-  ctx.setLineWidth(1);
-  ctx.strokePath();
+  ctx.setFillColor(color);
+  ctx.fillPath();
 }
 
-// The goal line: dashes of 3 points (Scriptable paths have no dash pattern).
-function dashedLine(ctx, x1, x2, y) {
-  const p = new Path();
-  for (let x = x1; x < x2; x += 6) {
-    p.move(new Point(x, y));
-    p.addLine(new Point(Math.min(x + 3, x2), y));
-  }
-  ctx.addPath(p);
-  ctx.setStrokeColor(withAlpha(drawn("line"), 0.5));
-  ctx.setLineWidth(1);
-  ctx.strokePath();
-}
-
-// The last point, ringed in its tone.
-function ringDot(ctx, x, y, tone) {
-  const r = new Rect(x - 3.6, y - 3.6, 7.2, 7.2);
-  ctx.setFillColor(drawn("dot"));
-  ctx.fillEllipse(r);
-  ctx.setStrokeColor(drawn(tone));
-  ctx.setLineWidth(2.2);
-  ctx.strokeEllipse(r);
-}
-
-/** The last days as a line over the shaded normal band, the last point ringed in its status tone. */
-function sparkImage(series, band, w, h, tone = "good") {
-  const ctx = newCtx(w, h);
-  fillRound(ctx, 0, 0, w, h, drawn("plot"), 5);
-  const vals = (series || []).slice(-CHART_DAYS).filter((v) => v != null);
-  if (!vals.length) return ctx.getImage();
-  const lo = Math.min(...vals, ...(band ? [band[0]] : []));
-  const hi = Math.max(...vals, ...(band ? [band[1]] : []));
-  const pad = (hi - lo) * 0.45 || 1;
-  const y = (v) => h - 3 - ((v - (lo - pad)) / (hi - lo + 2 * pad)) * (h - 6);
-  const x = (i) => (vals.length === 1 ? w - 6 : 3 + (i / (vals.length - 1)) * (w - 9));
-  if (band) fillRound(ctx, 0, y(band[1]), w, y(band[0]) - y(band[1]), withAlpha(drawn("good"), 0.22), 0);
-  if (vals.length > 1) {
-    const line = new Path();
-    line.addLines(vals.map((v, i) => new Point(x(i), y(v))));
-    ctx.addPath(line);
-    ctx.setStrokeColor(withAlpha(drawn("line"), 0.85));
-    ctx.setLineWidth(1.4);
-    ctx.strokePath();
-  }
-  ringDot(ctx, x(vals.length - 1), y(vals.at(-1)), tone);
-  return ctx.getImage();
-}
-
-// Geometry shared by the bar charts: n slots across w, values from 0 to max on a plot plotH high.
-function barGrid(w, plotH, n, max) {
-  const base = plotH - 3;
-  const bw = (w - 6) / n;
-  const y = (v) => base - (Math.min(v, max) / max) * (base - 3);
-  return { base, bw, y, x: (i) => 3 + i * bw + bw * 0.16, width: bw * 0.68 };
-}
-const barColor = (v, goal) => (goal && v >= goal ? drawn("met") : drawn("bar"));
-
-function drawBar(ctx, g, i, value, color) {
-  const top = g.y(value);
-  fillRound(ctx, g.x(i), top, g.width, Math.max(1.5, g.base - top), color);
-}
-
-// Today's bar: an outline as high as the goal, filled up to today's value (ink, or cobalt once met).
-function drawTodaySlot(ctx, g, i, value, goal) {
-  const top = goal ? g.y(goal) : 3;
-  strokeRound(ctx, g.x(i) + 0.5, top + 0.5, g.width - 1, g.base - top - 1, withAlpha(drawn("line"), 0.55));
-  if (value != null) drawBar(ctx, g, i, value, goal && value >= goal ? drawn("met") : drawn("line"));
-}
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const ratio = (v, goal) => (v == null || !goal ? 0 : v / goal);
+const isMet = (v, goal) => v != null && Boolean(goal) && v >= goal;
 
 /**
- * Daily bars with the goal line: days that met the goal in cobalt, the rest grey, today in its slot.
- * `labels` adds a row of weekday initials under the bars.
+ * One tank: a tint as high as `level` (0–1) with a short tick at the surface, or solid cobalt once the goal is met.
+ * No line across: figures sit on top, and a line would strike them through at some level.
  */
-function barsImage(series, goal, w, h, today, labels = null) {
-  const ctx = newCtx(w, h);
-  const n = series.length;
-  const plotH = labels ? h - 15 : h;
-  fillRound(ctx, 0, 0, w, plotH, drawn("plot"), 5);
-  const past = series.slice(0, -1).map((v) => v ?? 0);
-  const g = barGrid(w, plotH, n, Math.max(goal ? goal * 1.2 : 1, ...past, today ?? 0));
-  for (const [i, v] of past.entries()) drawBar(ctx, g, i, v, barColor(v, goal));
-  drawTodaySlot(ctx, g, n - 1, today, goal);
-  if (goal) dashedLine(ctx, 3, w - 3, g.y(goal));
-  if (labels) {
-    ctx.setFont(Font.mediumSystemFont(11));
-    ctx.setTextAlignedCenter();
-    labels.forEach((l, i) => {
-      ctx.setTextColor(withAlpha(drawn("line"), i === n - 1 ? 1 : 0.6));
-      ctx.drawTextInRect(l, new Rect(3 + i * g.bw, h - 14, g.bw, 14));
-    });
+function drawTank(ctx, x, w, h, level, met) {
+  if (met) {
+    fillBox(ctx, x, 0, w, h, drawn("solid"));
+    return;
   }
+  const top = h * (1 - clamp01(level));
+  if (level <= 0) return;
+  fillBox(ctx, x, top, w, h - top, drawn("fill"));
+  fillRound(ctx, x + w - 15, Math.min(h - 3, top), 15, 3, drawn("met"), 1.5);
+}
+
+/** The background of a card: its tanks side by side, `tankH` high, split by hairlines. */
+function tanksImage(tanks, w, h, tankH = h) {
+  const ctx = newCtx(w, h);
+  const gap = 2;
+  const tw = (w - gap * (tanks.length - 1)) / tanks.length;
+  for (const [i, t] of tanks.entries()) {
+    const x = i * (tw + gap);
+    drawTank(ctx, x, tw, tankH, t.level, t.met);
+    if (i) fillBox(ctx, x - gap, 0, gap, tankH, drawn("gap"));
+  }
+  if (tankH < h) fillBox(ctx, 0, tankH, w, gap, drawn("gap"));
   return ctx.getImage();
 }
 
-/** This week, Monday to Sunday: intensity minutes added up day by day against the weekly goal. */
-function weekImage(d, w, h) {
+/** Where a metric is on its scale (0–1): your normal range is the middle third. Null without a value or a range. */
+function levelOf(m) {
+  if (!m.band || m.v == null) return null;
+  const span = m.band[1] - m.band[0] || 1;
+  return clamp01((m.v - (m.band[0] - span)) / (3 * span));
+}
+
+/** A vertical gauge: the green zone is your normal range and the line is today, in its status tone. */
+function drawGauge(ctx, x, w, h, m) {
+  fillBox(ctx, x, 0, w, h, drawn("plot"));
+  const at = levelOf(m);
+  if (at == null) return;
+  fillBox(ctx, x, h / 3, w, h / 3, withAlpha(drawn("good"), 0.22));
+  fillBox(ctx, x, Math.max(0, Math.min(h - 6, h * (1 - at) - 3)), w, 6, drawn(m.tone || "good"));
+}
+
+/** A gauge alone; the stack that shows it rounds its corners. */
+function gaugeImage(m, w, h) {
   const ctx = newCtx(w, h);
-  fillRound(ctx, 0, 0, w, h, drawn("plot"), 5);
-  const daily = weekDaily(d);
-  const goal = d.intensityGoal;
-  const cum = [];
-  let total = 0;
-  for (const v of daily) {
-    total += v ?? 0;
-    cum.push(total);
-  }
-  if (daily.at(-1) == null) cum[cum.length - 1] = null; // today not synced yet
-  const g = barGrid(w, h, 7, Math.max(goal ? goal * 1.15 : 1, total));
-  const today = daily.length - 1;
-  for (let i = 0; i < 7; i++) {
-    if (i === today) drawTodaySlot(ctx, g, i, cum[i], goal);
-    else if (i > today) fillRound(ctx, g.x(i), g.base - 1.5, g.width, 1.5, drawn("bar"), 0.75);
-    else drawBar(ctx, g, i, cum[i], barColor(cum[i], goal));
-  }
-  if (goal) dashedLine(ctx, 3, w - 3, g.y(goal));
+  drawGauge(ctx, 0, w, h, m);
   return ctx.getImage();
 }
 
-/** A thin progress bar: neutral track, ink fill, cobalt once met. */
-function progressImage(value, goal, w) {
-  const ctx = newCtx(w, 5);
-  fillRound(ctx, 0, 0, w, 5, drawn("bar"), 2.5);
-  const p = value == null || !goal ? 0 : Math.min(1, value / goal);
-  if (p > 0) fillRound(ctx, 0, 0, Math.max(5, p * w), 5, p >= 1 ? drawn("met") : drawn("line"), 2.5);
+/** The background of a small metric card: its gauge down the right edge. */
+function edgeGaugeImage(m, w, h, gaugeW) {
+  const ctx = newCtx(w, h);
+  drawGauge(ctx, w - gaugeW, gaugeW, h, m);
   return ctx.getImage();
 }
 
-/** Body Battery through the day (00:00 → 24:00), in neutral ink like every other line; `hours` adds the hour axis. */
-function bbCurveImage(series, w, h, hours = false) {
+/** The background of the Body Battery card: its level through the day (00:00 → 24:00), a ring on the last point. */
+function bbDayImage(series, w, h, headroom) {
   const ctx = newCtx(w, h);
-  const plotH = hours ? h - 14 : h;
-  fillRound(ctx, 0, 0, w, plotH, drawn("plot"), 5);
-  if (hours) {
-    ctx.setFont(Font.mediumSystemFont(10));
-    ctx.setTextColor(withAlpha(drawn("line"), 0.8));
-    ["0 h", "6", "12", "18", "24"].forEach((label, i) => {
-      if (i === 0) ctx.setTextAlignedLeft();
-      else if (i === 4) ctx.setTextAlignedRight();
-      else ctx.setTextAlignedCenter();
-      const x = Math.max(0, Math.min(w - 24, (i / 4) * w - 12));
-      ctx.drawTextInRect(label, new Rect(x, h - 13, 24, 13));
-    });
-  }
   if (!series || series.length < 2) return ctx.getImage();
   const midnight = new Date();
   midnight.setHours(0, 0, 0, 0);
-  const x = (ts) => Math.max(0, Math.min(w, ((ts - midnight.getTime()) / 86400000) * w));
-  const y = (lvl) => plotH - 2 - (lvl / 100) * (plotH - 4);
+  const x = (ts) => clamp01((ts - midnight.getTime()) / 86400000) * w;
+  const y = (lvl) => h - (lvl / 100) * (h - headroom);
   const pts = series.map(([ts, lvl]) => new Point(x(ts), y(lvl)));
-  const area = new Path();
-  area.move(new Point(pts[0].x, plotH));
-  area.addLines(pts);
-  area.addLine(new Point(pts.at(-1).x, plotH));
-  area.closeSubpath();
-  ctx.addPath(area);
-  ctx.setFillColor(withAlpha(drawn("line"), 0.12));
-  ctx.fillPath();
-  const line = new Path();
-  line.addLines(pts);
-  ctx.addPath(line);
-  ctx.setStrokeColor(withAlpha(drawn("line"), 0.85));
-  ctx.setLineWidth(1.6);
-  ctx.strokePath();
-  const last = pts.at(-1);
+  const [firstTs] = series[0];
+  const [lastTs, lastLevel] = series.at(-1);
+  fillPolygon(ctx, [new Point(x(firstTs), h), ...pts, new Point(x(lastTs), h)], drawn("fill"));
+  const r = new Rect(x(lastTs) - 5, y(lastLevel) - 5, 10, 10);
   ctx.setFillColor(drawn("dot"));
-  ctx.fillEllipse(new Rect(last.x - 3.6, last.y - 3.6, 7.2, 7.2));
-  ctx.setStrokeColor(drawn("line"));
-  ctx.setLineWidth(2.2);
-  ctx.strokeEllipse(new Rect(last.x - 3.6, last.y - 3.6, 7.2, 7.2));
+  ctx.fillEllipse(r);
+  ctx.setStrokeColor(drawn("met"));
+  ctx.setLineWidth(3);
+  ctx.strokeEllipse(r);
   return ctx.getImage();
 }
 
-// Stroke an arc (degrees, 0 = top, clockwise).
-function strokeArc(ctx, cx, cy, r, fromDeg, toDeg, color, width) {
-  const pts = [];
-  for (let d = fromDeg; d <= toDeg + 0.01; d += 2) {
-    const rad = ((d - 90) * Math.PI) / 180;
-    pts.push(new Point(cx + r * Math.cos(rad), cy + r * Math.sin(rad)));
+const DAY_GAP = 6;
+
+/** One small tank per day, today last. */
+function daysImage(series, goal, w, h) {
+  const ctx = newCtx(w, h);
+  const tw = (w - DAY_GAP * (series.length - 1)) / series.length;
+  for (const [i, v] of series.entries()) {
+    const x = i * (tw + DAY_GAP);
+    const fillH = clamp01(ratio(v, goal)) * h;
+    fillRound(ctx, x, 0, tw, h, drawn("plot"), 8);
+    // Paths cannot be clipped: a fill lower than its corners takes a smaller radius.
+    if (isMet(v, goal)) fillRound(ctx, x, 0, tw, h, drawn("solid"), 8);
+    else if (fillH > 1) fillRound(ctx, x, h - fillH, tw, fillH, drawn("fill"), Math.min(8, fillH / 2));
   }
-  if (pts.length < 2) return;
-  const path = new Path();
-  path.addLines(pts);
-  ctx.addPath(path);
-  ctx.setStrokeColor(color);
-  ctx.setLineWidth(width);
-  ctx.strokePath();
-}
-
-/**
- * Lock Screen rings in white (iOS tints them), one inside the other, outer first; each with its symbol where it starts.
- * A ring with a goal fills up to `value` (0–1); a body metric shows its normal range as a band and today as a dot.
- */
-function lockRingsImage(items, size, width, gap) {
-  const ctx = newCtx(size, size);
-  const c = size / 2;
-  items.forEach((it, i) => {
-    const r = c - width / 2 - 0.5 - i * (width + gap);
-    strokeArc(ctx, c, c, r, 0, 360, new Color("#FFFFFF", 0.22), width);
-    if (it.band) {
-      strokeArc(ctx, c, c, r, it.band[0] * 360, it.band[1] * 360, new Color("#FFFFFF", 0.6), width);
-      const a = ((it.at * 360 - 90) * Math.PI) / 180;
-      const dot = width / 2 + 1.2;
-      ctx.setFillColor(Color.white());
-      ctx.fillEllipse(new Rect(c + r * Math.cos(a) - dot, c + r * Math.sin(a) - dot, 2 * dot, 2 * dot));
-    } else if (it.value > 0.005) {
-      strokeArc(ctx, c, c, r, 0, Math.max(4, 360 * Math.min(it.value, 1)), Color.white(), width);
-    }
-    const s = width - 0.6;
-    ctx.drawImageInRect(symbolImage(it.symbol), new Rect(c - s / 2, c - r - s / 2, s, s));
-  });
   return ctx.getImage();
 }
 
-/** Legend key: the same rings in miniature, with ring `index` solid and the rest faint. */
-function ringKeyImage(index, count) {
-  const ctx = newCtx(12, 12);
-  for (let i = 0; i < count; i++) {
-    const r = 6 - 0.65 - i * 1.9;
-    strokeArc(ctx, 6, 6, r, 0, 360, i === index ? Color.white() : new Color("#FFFFFF", 0.3), 1.3);
+const LOCK_FILL = 0.36; // strength of the white (iOS tints it) that fills a Lock Screen tank
+
+/** A Lock Screen tank, square: the stack that shows it rounds its corners. */
+function lockTankImage(level, w, h) {
+  const ctx = newCtx(w, h);
+  fillBox(ctx, 0, 0, w, h, new Color("#FFFFFF", level >= 1 ? 1 : 0.18));
+  const fillH = h * clamp01(level);
+  if (level < 1 && fillH > 0) fillBox(ctx, 0, h - fillH, w, fillH, new Color("#FFFFFF", LOCK_FILL));
+  return ctx.getImage();
+}
+
+/** The circular Lock Screen tank: the part of the circle under the level. */
+function lockCircleImage(level, size) {
+  const ctx = newCtx(size, size);
+  const r = size / 2;
+  if (level >= 1) {
+    ctx.setFillColor(Color.white());
+    ctx.fillEllipse(new Rect(0, 0, size, size));
+  } else if (level > 0) {
+    // From the left end of the surface, along the bottom, to its right end (0 = right, clockwise).
+    const start = Math.asin(1 - 2 * level);
+    const sweep = Math.PI - 2 * start;
+    const points = Array.from({ length: 61 }, (_, i) => {
+      const a = start + (sweep * i) / 60;
+      return new Point(r + r * Math.cos(a), r + r * Math.sin(a));
+    });
+    fillPolygon(ctx, points, new Color("#FFFFFF", LOCK_FILL));
   }
   return ctx.getImage();
 }
 
 // ---------- Widget building blocks ----------
 
-const ratio = (v, goal) => (v == null || !goal ? 0 : v / goal);
-/** Minutes of intensity of each day this week, Monday first; today last (null before today's first sync). */
-const weekDaily = (d) => (d.history?.intensity || []).slice(-(((new Date().getDay() + 6) % 7) + 1));
 /** Weekday initials of the last `n` days, today last. */
 function dayInitials(n) {
   const dow = (new Date().getDay() + 6) % 7;
   return Array.from({ length: n }, (_, i) => T.days[(((dow - (n - 1 - i)) % 7) + 7) % 7]);
+}
+
+/** The last `n` values of a series, today last, padded with nulls when there is less history. */
+function lastN(series, n) {
+  const s = (series || []).slice(-n);
+  return [...new Array(n - s.length).fill(null), ...s];
 }
 
 // Fallback in case a symbol does not exist on this iOS version
@@ -910,55 +865,78 @@ function mediumWidth(screen) {
   if (w >= 375) return h >= 812 ? 329 : 321;
   return w >= 360 ? 329 : 292;
 }
-const FIT = (mediumWidth(Device.screenSize?.()) - 28) / 310;
+const CARD_WIDTH = mediumWidth(Device.screenSize?.());
+const FIT = (CARD_WIDTH - 28) / 310;
 /** A width or height from the iPhone 15 Pro layout, scaled to this phone. */
 const pt = (n) => Math.round(n * FIT);
 
-function newCard(padding = [13, 13, 12, 13]) {
+const SMALL = [158, 158];
+const MEDIUM = [338, 158];
+const LARGE = [338, 354];
+const PADDING = [13, 13, 12, 13];
+
+/**
+ * A card with its drawing edge to edge behind the content. The image goes on a stack that fills the widget, over the
+ * card's gradient, so in the automatic theme the ground still follows light and dark mode.
+ */
+function newCard(image = null, padding = PADDING) {
   const w = new ListWidget();
   const g = new LinearGradient();
   g.colors = [themed("bg", 1, 0), themed("bg", 1, 1)];
   g.locations = [0, 1];
   w.backgroundGradient = g;
-  w.setPadding(...padding);
-  return w;
+  w.setPadding(0, 0, 0, 0);
+  const root = w.addStack();
+  root.layoutVertically();
+  root.setPadding(...padding);
+  if (image) root.backgroundImage = image;
+  return { w, root };
 }
+
+/** A row `width` wide whose content is centred: the caller adds it and closes with a spacer. */
+function centered(parent, width) {
+  const row = parent.addStack();
+  row.size = new Size(width, 0);
+  row.centerAlignContent();
+  row.addSpacer();
+  return row;
+}
+
+/** Text colours on a tank: white on solid cobalt; otherwise ink, and a secondary tone that reads on the tint. */
+const onTank = (met) =>
+  met ? { main: Color.white(), soft: Color.white() } : { main: ink(), soft: themed("ink", SOFT_ALPHA) };
+const SOFT_ALPHA = 0.76;
 
 /** Last sync time; ⚠︎ and amber when the widget is painting the cache. */
-function addSync(stack, d, stale) {
+function addSync(stack, d, stale, color = muted(), warning = themed("bad")) {
   const text = `${stale ? "⚠︎ " : ""}${d.syncedAt || dash}`;
-  addText(stack, text, stale ? Font.boldSystemFont(11) : Font.mediumSystemFont(11), stale ? themed("bad") : muted());
+  addText(stack, text, stale ? Font.boldSystemFont(11) : Font.mediumSystemFont(11), stale ? warning : color);
 }
 
-/** Header row: symbol, label and, on the right, the sync time. */
-function addHeader(parent, symbol, label, d, stale, { sync = true, size = 12 } = {}) {
+/** Header row, as wide as the card: symbol, label and, on the right, the sync time. */
+function addHeader(parent, symbol, label, d, stale, { sync = true, color = muted(), warning } = {}) {
   const h = parent.addStack();
   h.centerAlignContent();
   if (symbol) {
-    addSymbol(h, symbol, size - 1, muted());
+    addSymbol(h, symbol, 12, color);
     h.addSpacer(5);
   }
-  addText(h, label, Font.semiboldSystemFont(size), muted());
+  if (label) addText(h, label, Font.semiboldSystemFont(12), color);
   h.addSpacer();
-  if (sync) addSync(h, d, stale);
+  if (sync) addSync(h, d, stale, color, warning);
   return h;
 }
 
-/** A big monospaced figure with a small unit; the thousands separator is set smaller so it does not take a full cell. */
-function addFigure(parent, value, unit, size) {
+/** A big figure with a small unit. */
+function addFigure(parent, text, size, color, { unit = "", unitColor = muted() } = {}) {
   const row = parent.addStack();
   row.bottomAlignContent();
-  const font = Font.boldMonospacedSystemFont(size);
-  const text = typeof value === "number" ? fmtInt(value) : (value ?? dash);
-  text.split(T.thousands).forEach((part, i) => {
-    if (i) addText(row, T.thousands, Font.boldMonospacedSystemFont(size * 0.55), ink());
-    addText(row, part, font, ink());
-  });
-  if (unit && value != null) {
+  addText(row, text, Font.heavySystemFont(size), color);
+  if (unit && text !== dash) {
     row.addSpacer(3);
     const u = row.addStack();
-    u.setPadding(0, 0, Math.round(size * 0.1), 0); // stacks cannot align baselines: lift the unit by hand
-    addText(u, unit, Font.mediumSystemFont(Math.max(11, Math.round(size * 0.42))), muted());
+    u.setPadding(0, 0, Math.round(size * 0.12), 0); // stacks cannot align baselines: lift the unit by hand
+    addText(u, unit, Font.semiboldSystemFont(Math.max(11, Math.round(size * 0.4))), unitColor);
   }
   return row;
 }
@@ -970,180 +948,269 @@ function addChip(parent, st, tone, text = "") {
   const c = parent.addStack();
   c.centerAlignContent();
   const box = c.addStack();
-  box.size = new Size(11, 11);
-  box.cornerRadius = 3;
+  box.size = new Size(12, 12);
+  box.cornerRadius = 3.5;
   box.backgroundColor = themed(tone);
   box.centerAlignContent();
   box.addSpacer();
-  addSymbol(box, MARKS[st], 7, themed("glyph"));
+  addSymbol(box, MARKS[st], 7.5, themed("glyph"));
   box.addSpacer();
   if (text) {
-    c.addSpacer(4);
-    addText(c, text, Font.semiboldSystemFont(11.5), ink());
+    c.addSpacer(5);
+    addText(c, text, Font.semiboldSystemFont(12.5), ink());
   }
   return c;
 }
 
-/** Under an activity figure: "76 % de 10.000" until the goal is met, then the "Done" chip. */
-function addProgress(parent, value, goal, of = fmtInt(goal), size = 12) {
-  if (value == null) {
-    const s = parent.addStack();
-    s.layoutVertically();
-    addText(s, T.noSync, Font.systemFont(size), muted());
-    addText(s, T.openGC, Font.systemFont(size), muted());
-    return s;
+/** Under an activity figure: "76 % de 10.000" until the goal is met, then "✓ Hecho". */
+function addProgress(parent, item, colors) {
+  if (!isMet(item.value, item.goal)) {
+    const text = item.goal ? T.pctOf(pct(item.value ?? 0, item.goal), fmtInt(item.goal)) : " ";
+    return addText(parent, text, Font.mediumSystemFont(12), colors.soft);
   }
-  if (goal && value >= goal) return addChip(parent, "normal", "good", T.done);
-  return addText(parent, goal ? T.pctOf(pct(value, goal), of) : "", Font.systemFont(size), muted());
+  const row = parent.addStack();
+  row.centerAlignContent();
+  addSymbol(row, "checkmark", 10, colors.main);
+  row.addSpacer(5);
+  return addText(row, T.done, Font.semiboldSystemFont(12.5), colors.main);
+}
+
+// ---------- Activity widgets (default) ----------
+
+/** The activity metrics of today, each against its daily goal. */
+const ACTIVITY = {
+  steps: (d) => ({ symbol: "figure.walk", label: T.steps, value: d.steps, goal: d.stepGoal }),
+  kcal: (d) => ({ symbol: "flame.fill", label: T.kcal, value: d.kcalActive, goal: PARAMS.kcalGoal, unit: "kcal" }),
+  // Garmin's goal is weekly: a day's share is a seventh of it.
+  int: (d) => ({
+    symbol: "bolt.fill",
+    label: T.minToday,
+    value: d.intensityToday,
+    goal: d.intensityGoal ? Math.round(d.intensityGoal / 7) : null,
+    unit: T.min,
+  }),
+};
+const tankOf = (item) => ({ level: ratio(item.value, item.goal), met: isMet(item.value, item.goal) });
+const activitySynced = (d) => d.steps != null;
+
+/** A card before today's first sync: no tanks and no sync time, just what to do. */
+function addNoSync(parent, size) {
+  addFigure(parent, dash, size, ink());
+  parent.addSpacer(4);
+  addText(parent, T.noSync, Font.mediumSystemFont(12.5), muted());
+  addText(parent, T.openGC, Font.mediumSystemFont(12.5), muted());
+}
+
+function buildActivitySmall(d, stale, kind) {
+  const item = ACTIVITY[kind](d);
+  if (item.value == null) {
+    const { w, root } = newCard();
+    addHeader(root, item.symbol, item.label, d, stale, { sync: false });
+    root.addSpacer();
+    addNoSync(root, 42);
+    return w;
+  }
+  const tank = tankOf(item);
+  const colors = onTank(tank.met);
+  const { w, root } = newCard(tanksImage([tank], ...SMALL.map(pt)));
+  const warning = tank.met ? colors.main : undefined;
+  addHeader(root, item.symbol, item.label, d, stale, { color: colors.soft, warning });
+  root.addSpacer();
+  const text = fmtInt(item.value);
+  addFigure(root, text, pt(text.length < 6 ? 42 : 36), colors.main, { unit: item.unit, unitColor: colors.soft });
+  root.addSpacer(3);
+  addProgress(root, item, colors);
+  if (kind === "int" && d.intensityGoal) {
+    const week = T.weekOf(fmtInt(d.intensityWeek), fmtInt(d.intensityGoal));
+    addText(root, week, Font.mediumSystemFont(12), colors.soft);
+  }
+  return w;
+}
+
+/** The three tanks' texts, one column each: symbol on top; label, figure and progress at the bottom. */
+function addTankColumns(parent, items, d, stale, { height, figure }) {
+  const row = parent.addStack();
+  row.size = new Size(0, height);
+  for (const [i, item] of items.entries()) {
+    const { met } = tankOf(item);
+    const colors = onTank(met);
+    const col = row.addStack();
+    col.layoutVertically();
+    col.size = new Size(Math.floor(CARD_WIDTH / items.length), 0);
+    col.setPadding(13, 12, 12, 8);
+    const last = i === items.length - 1;
+    const warning = met ? colors.main : undefined;
+    addHeader(col, item.symbol, "", d, stale, { sync: last, color: colors.soft, warning });
+    col.addSpacer();
+    addText(col, item.label, Font.semiboldSystemFont(12.5), colors.soft);
+    const text = fmtInt(item.value);
+    addFigure(col, text, pt(text.length < 6 ? figure : figure - 4), colors.main);
+    addProgress(col, item, colors);
+  }
+  row.addSpacer(); // takes what rounding leaves, so the drawing always reaches the card's edge
+}
+
+const activityItems = (d) => ["steps", "kcal", "int"].map((kind) => ACTIVITY[kind](d));
+
+function buildActivityMedium(d, stale) {
+  if (!activitySynced(d)) {
+    const { w, root } = newCard();
+    addHeader(root, "figure.walk", T.steps, d, stale, { sync: false });
+    root.addSpacer();
+    addNoSync(root, 42);
+    return w;
+  }
+  const items = activityItems(d);
+  const { w, root } = newCard(tanksImage(items.map(tankOf), ...MEDIUM.map(pt)), [0, 0, 0, 0]);
+  addTankColumns(root, items, d, stale, { height: 0, figure: 29 });
+  return w;
+}
+
+function buildActivityLarge(d, stale) {
+  const synced = activitySynced(d);
+  const items = activityItems(d);
+  const tanksH = pt(196);
+  const tanks = synced ? items.map(tankOf) : [{ level: 0, met: false }];
+  const { w, root } = newCard(tanksImage(tanks, ...LARGE.map(pt), tanksH), [0, 0, 0, 0]);
+  if (synced) addTankColumns(root, items, d, stale, { height: tanksH, figure: 31 });
+  else {
+    const top = root.addStack();
+    top.layoutVertically();
+    top.size = new Size(0, tanksH);
+    top.setPadding(...PADDING);
+    addHeader(top, "figure.walk", T.steps, d, stale, { sync: false });
+    top.addSpacer();
+    addNoSync(top, 42);
+  }
+  const days = root.addStack();
+  days.layoutVertically();
+  days.setPadding(14, 14, 0, 14);
+  const week = lastN(d.history?.steps, 7);
+  const title = days.addStack();
+  addText(title, T.stepsWeek, Font.semiboldSystemFont(12.5), muted());
+  title.addSpacer();
+  const done = week.filter((v) => isMet(v, d.stepGoal)).length;
+  if (d.stepGoal) addText(title, T.doneOf(done, week.length), Font.semiboldSystemFont(12.5), ink());
+  days.addSpacer(9);
+  days.addImage(daysImage(week, d.stepGoal, pt(310), pt(88)));
+  days.addSpacer(4);
+  const initials = days.addStack();
+  initials.spacing = DAY_GAP;
+  const dayW = (pt(310) - DAY_GAP * (week.length - 1)) / week.length;
+  for (const [i, initial] of dayInitials(week.length).entries()) {
+    const isToday = i === week.length - 1;
+    const cell = centered(initials, dayW);
+    const font = isToday ? Font.boldSystemFont(12) : Font.mediumSystemFont(12);
+    addText(cell, initial, font, isToday ? ink() : muted());
+    cell.addSpacer();
+  }
+  root.addSpacer();
+  return w;
 }
 
 // ---------- Body metric widgets ----------
 
-/** The status word with your normal range in figures: "Bajo · normal 47–53", or "Normal 47–53". Sleep keeps Garmin's word. */
-function statusWithRange(m) {
-  if (!m.band || m.key === "sleep") return m.word;
+/** Your normal range in figures ("50–56"), or an empty text. Sleep has none: it keeps Garmin's word. */
+function rangeText(m) {
+  if (!m.band || m.key === "sleep") return "";
   const f = METRICS[m.key].format;
-  const range = `${f(m.band[0])}–${f(m.band[1])}`;
-  return m.st === "normal" ? `${m.word} ${range}` : `${m.word} · ${T.usual} ${range}`;
+  return `${f(m.band[0])}–${f(m.band[1])}`;
 }
 
 function buildSingle(d, stale, key) {
   const m = metricOf(d, key);
-  const w = newCard();
-  addHeader(w, m.symbol, m.label, d, stale);
-  w.addSpacer(4);
-  addFigure(w, m.text === dash ? null : m.text, m.unit, 30);
-  w.addSpacer(4);
-  if (m.st) addChip(w, m.st, m.tone, statusWithRange(m));
-  w.addSpacer();
-  w.addImage(sparkImage(m.series, m.band, pt(132), pt(51), m.tone));
-  return w;
-}
-
-function buildBBSmall(d, stale) {
-  const w = newCard();
-  addHeader(w, "bolt.fill", T.bb, d, stale);
-  w.addSpacer(4);
-  addFigure(w, d.bb, "%", 30);
-  w.addSpacer(4);
-  const charge = chargeOf(d);
-  if (charge) addChip(w, charge.st, charge.tone, charge.word);
-  w.addSpacer();
-  w.addImage(bbCurveImage(d.bbSeries, pt(132), pt(51)));
-  return w;
-}
-
-// Figure, level, last night's charge and what has been drained today.
-function addBBHero(w, d) {
-  const row = w.addStack();
-  row.centerAlignContent();
-  addFigure(row, d.bb, "%", 44);
-  row.addSpacer(14);
-  const side = row.addStack();
-  side.layoutVertically();
-  side.spacing = 3;
-  addText(side, bbLevel(d.bb), Font.semiboldSystemFont(13), ink());
-  const charge = chargeOf(d);
-  if (charge) addChip(side, charge.st, charge.tone, charge.word);
-  if (d.bbDrained != null) addText(side, T.drainedToday(d.bbDrained), Font.systemFont(12), muted());
-  row.addSpacer();
-}
-
-function buildBBMedium(d, stale) {
-  const w = newCard([13, 14, 12, 14]);
-  addHeader(w, "bolt.fill", T.bb, d, stale);
-  w.addSpacer(6);
-  const body = w.addStack();
-  body.topAlignContent();
-  const side = body.addStack();
-  side.layoutVertically();
-  side.size = new Size(pt(116), 0);
-  side.spacing = 4;
-  addFigure(side, d.bb, "%", 40);
-  addText(side, bbLevel(d.bb), Font.semiboldSystemFont(13), ink());
-  const charge = chargeOf(d);
-  if (charge) addChip(side, charge.st, charge.tone, charge.word);
-  if (d.bbDrained != null) addText(side, T.drainedToday(d.bbDrained), Font.systemFont(12), muted());
-  side.addSpacer();
-  body.addSpacer(pt(13));
-  body.addImage(bbCurveImage(d.bbSeries, pt(181), pt(101), true));
-  return w;
-}
-
-function buildHealthLarge(d, stale) {
-  const w = newCard([13, 14, 12, 14]);
-  addHeader(w, "bolt.fill", T.bb, d, stale);
-  w.addSpacer(4);
-  addBBHero(w, d);
-  w.addSpacer(8);
-  w.addImage(bbCurveImage(d.bbSeries, pt(310), 40));
-  w.addSpacer();
-  for (const key of ["sleep", "hrv", "rhr", "stress", "resp", "spo2"]) {
-    const m = metricOf(d, key);
-    const r = w.addStack();
-    r.size = new Size(pt(310), 32);
-    r.centerAlignContent();
-    addSymbol(r, m.symbol, 12, muted());
-    r.addSpacer(8);
-    addText(r, m.label, Font.systemFont(12.5), ink());
-    r.addSpacer();
-    addText(r, m.text, Font.boldMonospacedSystemFont(16), ink());
-    r.addSpacer(8);
-    const chip = r.addStack();
-    chip.size = new Size(pt(79), 0);
-    if (m.st) addChip(chip, m.st, m.tone, m.word);
-    chip.addSpacer();
-    r.addImage(sparkImage(m.series.slice(-7), m.band, pt(57), 24, m.tone));
+  const gaugeW = pt(40);
+  const image = edgeGaugeImage(m, ...SMALL.map(pt), gaugeW);
+  const { w, root } = newCard(image, [13, 13, 12, gaugeW + 7]);
+  addHeader(root, m.symbol, T.short[key], d, stale);
+  root.addSpacer();
+  // Figure and unit share what the gauge leaves: the longer they are, the smaller.
+  const size = m.text.length > 3 ? 31 : 42;
+  addFigure(root, m.text, pt(m.unit.length > 3 ? size - 4 : size), ink(), { unit: m.unit });
+  root.addSpacer(3);
+  if (m.st) addChip(root, m.st, m.tone, m.word);
+  const range = rangeText(m);
+  if (range) {
+    root.addSpacer(3);
+    addText(root, m.st === "normal" ? range : `${T.normal} ${range}`, Font.mediumSystemFont(12), muted());
   }
   return w;
 }
 
+function buildBBSmall(d, stale) {
+  const colors = onTank(false);
+  const { w, root } = newCard(tanksImage([{ level: ratio(d.bb, 100), met: false }], ...SMALL.map(pt)));
+  addHeader(root, "bolt.fill", T.bb, d, stale, { color: colors.soft });
+  root.addSpacer();
+  addFigure(root, fmt(d.bb), pt(42), colors.main, { unit: "%", unitColor: colors.soft });
+  root.addSpacer(3);
+  const charge = chargeOf(d);
+  if (charge) addChip(root, charge.st, charge.tone, charge.word);
+  return w;
+}
+
+/** Body Battery through the day, edge to edge, with the figure, last night's charge and what has been drained. */
+function buildBBMedium(d, stale) {
+  const colors = onTank(false);
+  const { w, root } = newCard(bbDayImage(d.bbSeries, ...MEDIUM.map(pt), 34), [13, 14, 12, 14]);
+  addHeader(root, "bolt.fill", T.bb, d, stale, { color: colors.soft });
+  root.addSpacer();
+  const row = root.addStack();
+  row.bottomAlignContent();
+  addFigure(row, fmt(d.bb), pt(48), colors.main, { unit: "%", unitColor: colors.soft });
+  row.addSpacer(12);
+  const side = row.addStack();
+  side.layoutVertically();
+  side.spacing = 3;
+  side.setPadding(0, 0, 6, 0);
+  const charge = chargeOf(d);
+  if (charge) addChip(side, charge.st, charge.tone, charge.word);
+  if (d.bbDrained != null) addText(side, T.drainedToday(d.bbDrained), Font.mediumSystemFont(12.5), colors.soft);
+  row.addSpacer();
+  return w;
+}
+
 function buildMetricsMedium(d, stale) {
-  const w = newCard([13, 14, 12, 14]);
-  addHeader(w, null, T.metrics, d, stale);
-  w.addSpacer(6);
-  const row = w.addStack();
-  row.spacing = pt(7);
-  for (const key of ["rhr", "hrv", "resp", "spo2", "stress"]) {
+  const { w, root } = newCard(null, [13, 14, 12, 14]);
+  addHeader(root, null, T.metrics, d, stale);
+  root.addSpacer(8);
+  const row = root.addStack();
+  for (const [i, key] of ["rhr", "hrv", "resp", "spo2", "stress"].entries()) {
+    if (i) row.addSpacer();
     const m = metricOf(d, key);
     const col = row.addStack();
     col.layoutVertically();
-    col.centerAlignContent();
-    col.size = new Size(pt(55), 0);
-    const name = col.addStack();
-    name.centerAlignContent();
-    addSymbol(name, m.symbol, 11, muted());
-    name.addSpacer(3);
-    addText(name, T.short[key], Font.semiboldSystemFont(11), muted());
-    col.addSpacer(2);
-    const value = col.addStack();
-    value.centerAlignContent();
-    addText(value, m.text, Font.boldMonospacedSystemFont(18), ink());
+    const gauge = col.addStack();
+    gauge.cornerRadius = 8;
+    gauge.addImage(gaugeImage(m, pt(54), pt(68)));
+    col.addSpacer(6);
+    const value = centered(col, pt(54));
+    addText(value, m.text, Font.heavySystemFont(18), ink());
     if (m.st && m.st !== "normal") {
       value.addSpacer(3);
       addChip(value, m.st, m.tone);
     }
-    addText(col, m.unit || " ", Font.systemFont(11), muted());
-    col.addSpacer();
-    col.addImage(sparkImage(m.series.slice(-7), m.band, pt(54), pt(59), m.tone));
+    value.addSpacer();
+    const name = centered(col, pt(54));
+    addText(name, T.short[key], Font.semiboldSystemFont(12), muted());
+    name.addSpacer();
   }
   return w;
 }
 
 function buildMetricsSmall(d, stale) {
-  const w = newCard();
-  addHeader(w, null, T.metrics, d, stale);
-  w.addSpacer();
+  const { w, root } = newCard();
+  addHeader(root, null, T.metrics, d, stale);
   for (const key of ["hrv", "rhr", "sleep", "stress"]) {
+    root.addSpacer();
     const m = metricOf(d, key);
-    const r = w.addStack();
-    r.size = new Size(pt(132), 28);
+    const r = root.addStack();
     r.centerAlignContent();
     addSymbol(r, m.symbol, 12, muted());
     r.addSpacer(6);
-    addText(r, T.short[key], Font.semiboldSystemFont(12), muted());
+    addText(r, T.short[key], Font.semiboldSystemFont(12.5), muted());
     r.addSpacer();
-    addText(r, m.text, Font.boldMonospacedSystemFont(17), ink());
+    addText(r, m.text, Font.heavySystemFont(18), ink());
     if (m.st) {
       r.addSpacer(6);
       addChip(r, m.st, m.tone);
@@ -1152,154 +1219,57 @@ function buildMetricsSmall(d, stale) {
   return w;
 }
 
-// ---------- Activity widgets (default) ----------
+const HEALTH_KEYS = ["sleep", "hrv", "rhr", "stress", "resp", "spo2"];
 
-const ACTIVITY = {
-  steps: (d) => ({
-    symbol: "figure.walk",
-    label: T.steps,
-    value: d.steps,
-    goal: d.stepGoal,
-    unit: "",
-    series: d.history?.steps,
-  }),
-  kcal: (d) => ({
-    symbol: "flame.fill",
-    label: T.kcal,
-    value: d.kcalActive,
-    goal: PARAMS.kcalGoal,
-    unit: "kcal",
-    series: d.history?.kcal,
-  }),
-};
-const activitySynced = (d) => d.steps != null;
-
-function buildActivitySmall(d, stale, kind = "steps") {
-  const w = newCard();
-  if (kind === "int") {
-    const synced = activitySynced(d);
-    addHeader(w, "bolt.fill", T.intensity, d, stale, { sync: synced });
-    w.addSpacer(4);
-    addFigure(w, d.intensityWeek, T.min, 30);
-    w.addSpacer(4);
-    if (d.intensityGoal && d.intensityWeek < d.intensityGoal) {
-      addText(
-        w,
-        T.pctOf(pct(d.intensityWeek, d.intensityGoal), `${fmtInt(d.intensityGoal)} ${T.perWeek}`),
-        Font.systemFont(12),
-        muted(),
-      );
-    } else addProgress(w, d.intensityWeek, d.intensityGoal);
-    w.addSpacer();
-    w.addImage(weekImage(d, pt(132), pt(51)));
-    return w;
-  }
-  const a = ACTIVITY[kind](d);
-  addHeader(w, a.symbol, a.label, d, stale, { sync: activitySynced(d) });
-  w.addSpacer(4);
-  addFigure(w, a.value, a.unit, 30);
-  w.addSpacer(4);
-  addProgress(w, a.value, a.goal);
-  w.addSpacer();
-  w.addImage(barsImage(lastN(a.series, 7), a.goal, pt(132), pt(51), a.value));
-  return w;
+/** What the large health card says: last night and Body Battery, then what is worth a look (`bad`) among the rest. */
+function healthSentence(d, metrics) {
+  const lines = T.nightAndBattery(d.sleepQualifier, d.bb).map((text) => ({ text, tone: null }));
+  const rest = metrics.filter((m) => m.key !== "sleep" && m.st);
+  const bad = rest.filter((m) => m.tone === "bad");
+  if (bad.length) lines.push({ text: T.watch(bad.map((m) => m.key)), tone: "bad" });
+  else if (rest.length) lines.push({ text: T.restFine, tone: null });
+  if (!lines.length) lines.push({ text: T.noHealth, tone: null });
+  return lines;
 }
 
-const lastN = (series, n) => {
-  const s = (series || []).slice(-n);
-  return s.length ? s : [null];
-};
-
-// The two secondary activity figures: active calories today and intensity minutes this week.
-const kcalItem = (d) => ({
-  symbol: "flame.fill",
-  label: T.kcal,
-  value: d.kcalActive,
-  goal: PARAMS.kcalGoal,
-  unit: "kcal",
-  of: fmtInt(PARAMS.kcalGoal),
-  extra: null,
-});
-const weekItem = (d) => ({
-  symbol: "bolt.fill",
-  label: T.intWeek,
-  value: d.intensityWeek,
-  goal: d.intensityGoal,
-  unit: T.min,
-  of: `${fmtInt(d.intensityGoal)} ${T.perWeek}`,
-  extra: `${T.today} ${fmt(d.intensityToday)} ${T.min}`,
-});
-
-// Medium: header, figure with % (or "Done") on the right, and a thin progress bar.
-function addActivityRow(parent, item, { d, stale, sync }) {
-  const s = parent.addStack();
-  s.layoutVertically();
-  s.spacing = 3;
-  addHeader(s, item.symbol, item.label, d, stale, { sync, size: 11.5 });
-  const line = s.addStack();
-  line.bottomAlignContent();
-  addFigure(line, item.value, item.unit, 20);
+function addHealthRow(parent, m, single) {
+  const bad = m.tone === "bad";
+  const big = bad && single;
+  const line = parent.addStack();
+  line.size = new Size(pt(310), 1);
+  line.backgroundColor = themed("bar");
   line.addSpacer();
-  const { value, goal } = item;
-  if (value != null && goal && value >= goal) addChip(line, "normal", "good", T.done);
-  else if (value != null && goal) addText(line, T.pctOf(pct(value, goal), fmtInt(goal)), Font.systemFont(11), muted());
-  s.addImage(progressImage(value, goal, pt(137)));
-  if (item.extra) addText(s, item.extra, Font.systemFont(11), muted());
+  const r = parent.addStack();
+  r.size = new Size(pt(310), pt(big ? 40 : 29));
+  r.centerAlignContent();
+  addSymbol(r, m.symbol, 13, bad ? themed("bad") : muted());
+  r.addSpacer(8);
+  addText(r, m.label, bad ? Font.boldSystemFont(big ? 16 : 14) : Font.semiboldSystemFont(14), ink());
+  r.addSpacer();
+  const range = rangeText(m);
+  const note = m.key === "sleep" ? [m.word, m.unit].filter(Boolean).join(", ") : range && `${T.usual} ${range}`;
+  if (note) addText(r, note, Font.mediumSystemFont(12.5), muted());
+  const value = r.addStack();
+  value.size = new Size(pt(big ? 54 : 48), 0);
+  value.addSpacer();
+  addText(value, m.text, Font.heavySystemFont(big ? 24 : 17), ink());
+  r.addSpacer(8);
+  if (m.st) addChip(r, m.st, m.tone);
+  else r.addSpacer(12);
 }
 
-// Large: header, figure, % line and a progress bar as wide as half the card.
-function addActivityHalf(parent, item, d, stale) {
-  const s = parent.addStack();
-  s.layoutVertically();
-  s.spacing = 4;
-  s.size = new Size(pt(149), 0);
-  addHeader(s, item.symbol, item.label, d, stale, { sync: false, size: 11.5 });
-  addFigure(s, item.value, item.unit, 24);
-  addProgress(s, item.value, item.goal, item.of);
-  s.addImage(progressImage(item.value, item.goal, pt(149)));
-  addText(s, item.extra || " ", Font.systemFont(11), muted());
-}
-
-function buildActivityMedium(d, stale) {
-  const w = newCard([13, 14, 12, 14]);
-  const row = w.addStack();
-  row.spacing = pt(15);
-  const left = row.addStack();
-  left.layoutVertically();
-  left.size = new Size(pt(158), 0);
-  addHeader(left, "figure.walk", T.steps, d, stale, { sync: false });
-  left.addSpacer(3);
-  addFigure(left, d.steps, "", 30);
-  left.addSpacer(3);
-  addProgress(left, d.steps, d.stepGoal);
-  left.addSpacer();
-  left.addImage(barsImage(lastN(d.history?.steps, 7), d.stepGoal, pt(158), pt(61), d.steps));
-  const right = row.addStack();
-  right.layoutVertically();
-  right.spacing = 10;
-  addActivityRow(right, kcalItem(d), { d, stale, sync: activitySynced(d) });
-  addActivityRow(right, weekItem(d), { d, stale, sync: false });
-  return w;
-}
-
-function buildActivityLarge(d, stale) {
-  const w = newCard([13, 14, 12, 14]);
-  addHeader(w, "figure.walk", T.steps, d, stale, { sync: activitySynced(d) });
-  w.addSpacer(2);
-  const hero = w.addStack();
-  hero.bottomAlignContent();
-  addFigure(hero, d.steps, "", 40);
-  hero.addSpacer(10);
-  addProgress(hero, d.steps, d.stepGoal);
-  w.addSpacer(6);
-  w.addImage(
-    barsImage(lastN(d.history?.steps, CHART_DAYS), d.stepGoal, pt(310), pt(150), d.steps, dayInitials(CHART_DAYS)),
-  );
-  w.addSpacer();
-  const halves = w.addStack();
-  halves.spacing = pt(12);
-  addActivityHalf(halves, kcalItem(d), d, stale);
-  addActivityHalf(halves, weekItem(d), d, stale);
+/** Large health: a sentence with what matters now, then every metric with its range, the ones to look at first. */
+function buildHealthLarge(d, stale) {
+  const { w, root } = newCard(null, [13, 14, 8, 14]);
+  addHeader(root, null, T.health, d, stale);
+  root.addSpacer(6);
+  const metrics = HEALTH_KEYS.map((key) => metricOf(d, key));
+  for (const { text, tone } of healthSentence(d, metrics)) {
+    addText(root, text, Font.boldSystemFont(pt(31)), tone ? themed(tone) : ink());
+  }
+  root.addSpacer();
+  const bad = metrics.filter((m) => m.tone === "bad");
+  for (const m of [...bad, ...metrics.filter((o) => o.tone !== "bad")]) addHealthRow(root, m, bad.length === 1);
   return w;
 }
 
@@ -1320,53 +1290,73 @@ function buildInline(d, health) {
 }
 
 const dim = () => new Color("#FFFFFF", 0.75);
+const STATUS_SYMBOLS = { normal: "checkmark.square.fill", low: "arrow.down.square.fill", high: "arrow.up.square.fill" };
 
-/** A body metric as a ring: its normal range is the middle third, and the dot is today on that scale. */
-function metricRing(m) {
-  const ring = { symbol: m.symbol, label: T.short[m.key], text: m.text, st: m.st };
-  if (!m.band || m.v == null) return { ...ring, value: 0 };
-  const span = m.band[1] - m.band[0] || 1;
-  const at = (m.v - (m.band[0] - span)) / (3 * span);
-  return { ...ring, band: [1 / 3, 2 / 3], at: Math.max(0, Math.min(1, at)) };
+/** A figure for a tank as narrow as the Lock Screen's: "7,6k" and "11k" from a thousand up. */
+function fmtShort(n) {
+  if (n == null || n < 1000) return fmtInt(n);
+  return n < 10000 ? `${fmtDec(Math.floor(n / 100) / 10)}k` : `${Math.floor(n / 1000)}k`;
 }
 
-/**
- * The Lock Screen rings, outer first: steps, calories and today's intensity minutes (against a seventh of the
- * weekly goal); the "min" view puts calories first, then minutes and steps; with health sleep, HRV and resting HR.
- */
-function lockRings(d, health, view) {
-  if (health) return ["sleep", "hrv", "rhr"].map((key) => metricRing(metricOf(d, key)));
-  const steps = { symbol: "figure.walk", label: T.steps, text: fmtInt(d.steps), value: ratio(d.steps, d.stepGoal) };
-  const kcal = {
-    symbol: "flame.fill",
-    label: "kcal",
-    text: fmt(d.kcalActive),
-    value: ratio(d.kcalActive, PARAMS.kcalGoal),
-  };
-  const minutes = {
-    symbol: "bolt.fill",
-    label: T.minutes,
-    text: fmt(d.intensityToday),
-    value: ratio(d.intensityToday, d.intensityGoal ? d.intensityGoal / 7 : null),
-  };
-  return view === "int" ? [kcal, minutes, steps] : [steps, kcal, minutes];
+/** The tanks a Lock Screen widget can show: today's activity, and for health Body Battery and the sleep score. */
+function lockItem(d, key) {
+  if (ACTIVITY[key]) {
+    const item = ACTIVITY[key](d);
+    return { symbol: item.symbol, text: fmtShort(item.value), level: ratio(item.value, item.goal) };
+  }
+  // Never solid: a full battery is not a goal met.
+  const scored = (v) => Math.min(0.99, ratio(v, 100));
+  if (key === "bb") return { symbol: "bolt.fill", text: fmt(d.bb), level: scored(d.bb) };
+  const m = metricOf(d, key);
+  return { symbol: m.symbol, text: m.text, level: key === "sleep" ? scored(m.v) : 0, st: m.st };
 }
 
-/** Circular Lock Screen widget: the three rings, each with its symbol. */
-function buildLockCircle(d, health, view) {
+/** Which item the circular widget shows for each view. */
+function circleKey(view) {
+  if (view === "activity") return "steps";
+  return view === "health" || view === "metrics" ? "bb" : view;
+}
+
+// Symbol and figure on a tank; black where it is solid white, so iOS keeps them readable when it tints the widget.
+function addLockTexts(parent, item, size, gap) {
+  const color = item.level >= 1 ? Color.black() : Color.white();
+  const top = parent.addStack();
+  top.addSpacer();
+  addSymbol(top, item.symbol, 13, color);
+  if (item.st && item.st !== "normal") {
+    top.addSpacer(2);
+    addSymbol(top, STATUS_SYMBOLS[item.st], 11, color);
+  }
+  top.addSpacer();
+  if (gap) parent.addSpacer(gap);
+  else parent.addSpacer();
+  const bottom = parent.addStack();
+  bottom.addSpacer();
+  addText(bottom, item.text, Font.heavySystemFont(size), color);
+  bottom.addSpacer();
+}
+
+const LOCK_CIRCLE = 72;
+
+/** Circular Lock Screen widget: one tank. */
+function buildLockCircle(d, view) {
+  const item = lockItem(d, circleKey(view));
   const w = new ListWidget();
   w.addAccessoryWidgetBackground = true;
-  const row = w.addStack();
-  row.addSpacer();
-  row.addImage(lockRingsImage(lockRings(d, health, view), 64, 8.5, 1.5));
-  row.addSpacer();
+  w.setPadding(0, 0, 0, 0);
+  const root = w.addStack();
+  root.layoutVertically();
+  root.backgroundImage = lockCircleImage(item.level, LOCK_CIRCLE);
+  root.addSpacer();
+  addLockTexts(root, item, 17, 2);
+  root.addSpacer();
   return w;
 }
 
-const STATUS_SYMBOLS = { normal: "checkmark.square.fill", low: "arrow.down.square.fill", high: "arrow.up.square.fill" };
+const LOCK_VIEWS = { int: ["kcal", "int", "steps"], health: ["bb", "sleep", "hrv"] };
 
-/** Rectangular Lock Screen widget: the rings and, beside them, a legend that names each ring and gives its figure. */
-function buildLockLegend(d, health, view) {
+/** Rectangular Lock Screen widget: three tanks, each with its symbol and figure. */
+function buildLockTanks(d, health, view) {
   const w = new ListWidget();
   if (!health && !activitySynced(d)) {
     addSymbol(w, "figure.walk", 12);
@@ -1374,36 +1364,31 @@ function buildLockLegend(d, health, view) {
     addText(w, T.openGC, Font.systemFont(12), dim());
     return w;
   }
-  const rings = lockRings(d, health, view);
   const row = w.addStack();
-  row.centerAlignContent();
-  row.addImage(lockRingsImage(rings, 64, 8, 1.6));
-  row.addSpacer(8);
-  const legend = row.addStack();
-  legend.layoutVertically();
-  legend.spacing = 4;
-  rings.forEach((ring, i) => {
-    const r = legend.addStack();
-    r.centerAlignContent();
-    r.addImage(ringKeyImage(i, rings.length)).imageSize = new Size(11, 11);
-    r.addSpacer(5);
-    addText(r, ring.label, Font.systemFont(11.5), dim());
-    r.addSpacer();
-    addText(r, ring.text, Font.boldMonospacedSystemFont(12.5));
-    if (!health) return;
-    r.addSpacer(4);
-    if (ring.st) addSymbol(r, STATUS_SYMBOLS[ring.st], 11);
-    else r.addSpacer(11);
-  });
+  row.spacing = 4;
+  const keys = (health ? LOCK_VIEWS.health : LOCK_VIEWS[view]) || ["steps", "kcal", "int"];
+  for (const key of keys) {
+    const item = lockItem(d, key);
+    const size = [pt(49), pt(64)];
+    const tank = row.addStack();
+    tank.layoutVertically();
+    tank.size = new Size(...size);
+    tank.cornerRadius = 11;
+    tank.backgroundImage = lockTankImage(item.level, ...size);
+    tank.setPadding(8, 2, 7, 2);
+    addLockTexts(tank, item, 16);
+  }
   return w;
 }
 
 /** A card with a message; the Lock Screen gets `short` when given, as it fits only a few words. */
 function buildMessage(message, short = message) {
   const accessory = (config.widgetFamily || "").startsWith("accessory");
-  const w = accessory ? new ListWidget() : newCard();
-  addText(w, accessory ? "Garmin ⚠︎" : "Garmin Health", Font.boldSystemFont(13), accessory ? Color.white() : ink());
-  const t = w.addText(accessory ? short : message);
+  const card = accessory ? null : newCard();
+  const w = card ? card.w : new ListWidget();
+  const parent = card ? card.root : w;
+  addText(parent, accessory ? "Garmin ⚠︎" : "Garmin Health", Font.boldSystemFont(13), accessory ? Color.white() : ink());
+  const t = parent.addText(accessory ? short : message);
   t.font = Font.systemFont(11);
   t.textColor = accessory ? new Color("#FFFFFF", 0.7) : ink(0.7);
   return w;
@@ -1422,8 +1407,8 @@ function buildHealthCard(family, d, stale, view) {
 // Activity cards and Lock Screen widgets, by family: [activity view, health view].
 const BUILDERS = {
   accessoryInline: [(d) => buildInline(d, false), (d) => buildInline(d, true)],
-  accessoryCircular: [(d, _, view) => buildLockCircle(d, false, view), (d) => buildLockCircle(d, true)],
-  accessoryRectangular: [(d, _, view) => buildLockLegend(d, false, view), (d) => buildLockLegend(d, true)],
+  accessoryCircular: [(d, _, view) => buildLockCircle(d, view), (d, _, view) => buildLockCircle(d, view)],
+  accessoryRectangular: [(d, _, view) => buildLockTanks(d, false, view), (d) => buildLockTanks(d, true)],
   large: [buildActivityLarge, buildHealthLarge],
   extraLarge: [buildActivityLarge, buildHealthLarge],
 };

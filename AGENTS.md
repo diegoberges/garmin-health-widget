@@ -25,7 +25,7 @@ widget, instalación, datos disponibles en la API, FAQ. Esta guía es lo que nec
 ## Estructura
 
 ```
-scriptable/Garmin Health.js   El widget: un único script para todos los tamaños (≈1100 líneas)
+scriptable/Garmin Health.js   El widget: un único script para todos los tamaños (≈1500 líneas)
 scriptable/install.js         Instalador que el usuario pega en Scriptable (descarga el script de main)
 web/index.html                Web: un único HTML con los textos en español; app.js los traduce
 web/assets/app.js             Carga de traducciones + botón de copiar el instalador
@@ -100,8 +100,17 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   (`keyRejected`, «Clave no válida»: caducada, borrada o mal pegada) y la vista previa de la app ofrece *Cambiar clave*.
 - `fetchData()` es el modelo de datos del widget: aquí se decide qué se muestra. Pide 28 días de resúmenes diarios
   y 14 de sueño y HRV, y guarda en `history` una serie por métrica (hoy al final, `null` donde no hay dato).
-  Intensidad = moderados + 2 × vigorosos (como Garmin) y se cuenta por semana, desde el lunes; la serie de Body
-  Battery se reduce a ≤ 96 puntos.
+  Intensidad = moderados + 2 × vigorosos (como Garmin). Garmin solo da objetivo semanal: el del día es la séptima parte
+  (`ACTIVITY.int`), y el pequeño de `min` añade el total desde el lunes. La serie de Body Battery se reduce a ≤ 96
+  puntos.
+- Diseño «Nivel»: cada tarjeta es un depósito que se llena hasta el % del objetivo (`tanksImage`, `drawTank`) y pasa a
+  cobalto entero al cumplirlo. Sin línea que cruce la tarjeta: las cifras van encima y las tacharía; solo una marca corta a
+  la derecha. Las métricas del cuerpo usan un medidor (`drawGauge`, `levelOf`): el rango normal es el tercio central, en
+  verde, y la línea es hoy. El grande de salud es una frase (`healthSentence`, textos en `T.nightAndBattery`, `T.watch`)
+  y una lista con lo que hay que mirar primero.
+- El dibujo va de fondo, de borde a borde, en un *stack* que llena el widget (`newCard(imagen)`), encima del degradado:
+  así, en automático, el fondo sigue el modo claro u oscuro. El *stack* tiene que llegar a los bordes: necesita un
+  `addSpacer()` flexible en cada eje.
 - Estado: `normalBand()` (media de 28 días ± 1,5 desviaciones, ancho mínimo `MIN_HALF`) y `judge()`; el color dice si
   importa (`BAD_DIR`: verde si está en rango o el desvío es bueno, ámbar si es malo), la flecha la dirección. La HRV
   usa el rango de Garmin y el sueño su valoración. El color solo significa estado: nada de colores por métrica.
@@ -110,15 +119,14 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   `kcal=N` (objetivo de calorías activas, por defecto 500) y `tema=`/`theme=` (`blanco|white`, `negro|black`). `build()`
   elige la tarjeta según tamaño y vista. Sin tema, el texto, el fondo y las etiquetas usan `Color.dynamic`; las
   gráficas son imágenes y usan una paleta gris que se lee en los dos fondos (`AUTO_DRAWN`).
-- Pantalla de bloqueo (en blanco, iOS lo tiñe): tres anillos concéntricos (`lockRingsImage`, `lockRings`; con cuatro no se distinguía cuál era cuál), cada uno
-  con su símbolo donde empieza. El rectangular añade una leyenda que nombra cada anillo y da su cifra: nunca anillos
-  sin nombre ni cifra. Los anillos son pasos, calorías y minutos de intensidad de hoy (frente a la séptima parte
-  del objetivo semanal); la vista `min` los ordena calorías, minutos y pasos. Nada de pisos: Garmin los cuenta de forma poco fiable. En salud, el anillo de una métrica no se llena: su rango normal es el tercio central y el
-  punto, hoy (`metricRing`).
+- Pantalla de bloqueo (en blanco, iOS lo tiñe): el circular es un depósito (el de la vista: `circleKey`) y el
+  rectangular, tres (`lockItem`): pasos, calorías y minutos de hoy (`min` los ordena calorías, minutos y pasos) o, en
+  salud, Body Battery, sueño y HRV. Cada uno lleva su icono y su cifra (los miles, abreviados: `fmtShort`). Solo se llena
+  lo que tiene objetivo o puntuación sobre 100, y solo un objetivo cumplido queda blanco entero. Nada de pisos: Garmin
+  los cuenta de forma poco fiable.
 - Tamaños: las tarjetas están maquetadas para el **iPhone 15 Pro** (pequeño 158 pt, mediano 338 × 158, grande
   338 × 354); `mediumWidth()` saca el ancho real del widget por la pantalla y `pt()` escala cada medida fija, para que
   en otros iPhones nada se coma el margen. Las maquetas de la web usan los mismos tamaños.
-- Sin huecos: las gráficas crecen hasta llenar la tarjeta en vez de dejar un `addSpacer()` vacío encima.
 - Textos en el objeto `T` (`es`/`en`, según `Device.language()`), incluidos separadores decimales y de miles.
 
 ### Cómo se testea
@@ -150,8 +158,9 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - **Al añadir o cambiar un texto:** clave en `es.json` y en `en.json`, **y el mismo texto en español en el HTML**. Los
   tests fallan si las claves de los dos idiomas no coinciden, si alguna está vacía, si el HTML usa una clave que no
   existe o si el texto del HTML no coincide con `es.json` (se comparan con los espacios colapsados).
-- Las maquetas de widget copian lo que dibuja el script con los datos de ejemplo de la propuesta: las gráficas son SVG
-  en línea con clases (`d-bar`, `d-met`, `d-line`…) que colorean los tokens `--w-*` y `--d-*` de `site.css`. Esos
+- Las maquetas de widget copian lo que dibuja el script con los datos de ejemplo de la propuesta: los depósitos y los
+  medidores son CSS (`.tank` con `--level`, `.gauge` con `--at`) y la curva de Body Battery, un SVG en línea; los colorean
+  los tokens `--w-*` y `--d-*` de `site.css`. Esos
   tokens son los `THEMES` del script (blanco por defecto), así que **la web y los
   widgets comparten paleta**: si cambias `THEMES`, cambia también `site.css`, y al revés. El selector de tema
   (Automático / Blanco / Negro, como el script), entre la cabecera de la sección de widgets y la galería, solo cambia los widgets: pone

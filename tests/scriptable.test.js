@@ -33,7 +33,7 @@ const pastDay = (calendarDate, i) => ({
 });
 const today = {
   calendarDate: TODAY,
-  movement: { steps: { value: 7612, goal: 10000 }, floorsAscended: { value: 6, goal: 10 } },
+  movement: { steps: { value: 7612, goal: 10000 } },
   calories: { burnedActive: 320 },
   intensityMinutes: { moderate: 10, vigorous: 15, goal: 150 },
   heartRate: { restingValue: 52 },
@@ -702,7 +702,7 @@ describe("widgets", () => {
 
   it("names each ring and gives its figure in the rectangular Lock Screen widget's legend", async () => {
     const texts = await textsOf("accessoryRectangular", "activity");
-    expect(texts).toEqual(["Pasos", "7.612", "kcal", "320", "Pisos", "6"]);
+    expect(texts).toEqual(["Pasos", "7.612", "kcal", "320", "Minutos", "40"]);
   });
 
   it("asks to open Garmin Connect on the rectangular Lock Screen widget before any sync", async () => {
@@ -846,7 +846,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.6.1)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 3.7.0)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -854,7 +854,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("3.6.1") }),
+        route: () => ({ status: 200, body: source("3.7.0") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

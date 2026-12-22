@@ -45,7 +45,6 @@
     "hrvRange": "Normal 52–64",
     "sleep": "Sueño",
     "sleepGood": "Bueno",
-    "floors": "Pisos",
     "minutes": "Minutos"
   },
   "widgets": {
@@ -78,7 +77,7 @@
     "metricsLabel": "Ejemplo de widget mediano de métricas: reposo 49 lpm, bajo, en verde; HRV 58 ms, respiración 14,0 rpm y SpO2 96 %, normales; estrés 45, alto, en ámbar; cada una con sus últimos 7 días",
     "restSmallLabel": "Ejemplo de widget pequeño de pulso en reposo: 49 lpm, bajo frente a tu rango normal de 50 a 56 (bueno, en verde), con los últimos 14 días",
     "hrvSmallLabel": "Ejemplo de widget pequeño de HRV: 58 ms, normal (tu rango, de 52 a 64), con los últimos 14 días sobre tu rango normal",
-    "lockLabel": "Ejemplo de pantalla de bloqueo: anillos de pasos, calorías y pisos; de sueño, HRV y reposo; y de calorías, minutos y pasos, en widgets rectangulares con su leyenda y en redondos",
+    "lockLabel": "Ejemplo de pantalla de bloqueo: anillos de pasos, calorías y minutos; de sueño, HRV y reposo; y de calorías, minutos y pasos, en widgets rectangulares con su leyenda y en redondos",
     "goodT": "Verde",
     "goodD": "Dentro de tu rango normal, o fuera por el lado bueno, como un pulso en reposo más bajo.",
     "badT": "Ámbar",

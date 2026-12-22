@@ -45,7 +45,6 @@
     "hrvRange": "Normal 52–64",
     "sleep": "Sleep",
     "sleepGood": "Good",
-    "floors": "Floors",
     "minutes": "Minutes"
   },
   "widgets": {
@@ -78,7 +77,7 @@
     "metricsLabel": "Example medium metrics widget: resting 49 bpm, low, in green; HRV 58 ms, respiration 14.0 br/min and SpO2 96%, normal; stress 45, high, in amber; each with its last 7 days",
     "restSmallLabel": "Example small resting heart rate widget: 49 bpm, low against your normal range of 50 to 56 (good, in green), with the last 14 days",
     "hrvSmallLabel": "Example small HRV widget: 58 ms, normal (your range, 52 to 64), with the last 14 days over your normal range",
-    "lockLabel": "Example Lock Screen: rings for steps, calories and floors; for sleep, HRV and resting heart rate; and for calories, minutes and steps, as rectangular widgets with their legend and as round ones",
+    "lockLabel": "Example Lock Screen: rings for steps, calories and minutes; for sleep, HRV and resting heart rate; and for calories, minutes and steps, as rectangular widgets with their legend and as round ones",
     "goodT": "Green",
     "goodD": "Within your normal range, or outside it on the good side, such as a lower resting heart rate.",
     "badT": "Amber",

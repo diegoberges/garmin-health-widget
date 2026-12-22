@@ -27,7 +27,7 @@ const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
 const HISTORY_DAYS = 28; // days of daily summaries: the normal range comes from them
 const CHART_DAYS = 14; // days drawn in the charts (and asked for sleep and HRV)
-const VERSION = "3.6.1";
+const VERSION = "3.7.0";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
@@ -103,7 +103,6 @@ const T = {
     kcal: "Calorías",
     intensity: "Intensidad",
     intWeek: "Intensidad semana",
-    floors: "Pisos",
     minutes: "Minutos",
     perWeek: "min/sem",
     stepsWord: "pasos",
@@ -173,7 +172,6 @@ const T = {
     kcal: "Active cal",
     intensity: "Intensity",
     intWeek: "Weekly intensity",
-    floors: "Floors",
     minutes: "Minutes",
     perWeek: "min/wk",
     stepsWord: "steps",
@@ -474,8 +472,6 @@ async function fetchData() {
     steps: steps.value ?? null,
     stepGoal: steps.goal ?? null,
     kcalActive: day.calories?.burnedActive ?? null,
-    floors: day.movement?.floorsAscended?.value ?? null,
-    floorGoal: day.movement?.floorsAscended?.goal ?? null,
     intensityToday: day.intensityMinutes ? intensityOf(day) : null,
     intensityWeek: days.filter((d) => d.calendarDate >= monday).reduce((s, d) => s + intensityOf(d), 0),
     intensityGoal: day.intensityMinutes?.goal ?? null,
@@ -1335,8 +1331,8 @@ function metricRing(m) {
 }
 
 /**
- * The Lock Screen rings, outer first: steps, calories and floors climbed; with the "min" view calories, today's
- * intensity minutes (against a seventh of the weekly goal) and steps; with health sleep, HRV and resting HR.
+ * The Lock Screen rings, outer first: steps, calories and today's intensity minutes (against a seventh of the
+ * weekly goal); the "min" view puts calories first, then minutes and steps; with health sleep, HRV and resting HR.
  */
 function lockRings(d, health, view) {
   if (health) return ["sleep", "hrv", "rhr"].map((key) => metricRing(metricOf(d, key)));
@@ -1347,21 +1343,13 @@ function lockRings(d, health, view) {
     text: fmt(d.kcalActive),
     value: ratio(d.kcalActive, PARAMS.kcalGoal),
   };
-  if (view === "int") {
-    const goal = d.intensityGoal ? d.intensityGoal / 7 : null;
-    const minutes = {
-      symbol: "bolt.fill",
-      label: T.minutes,
-      text: fmt(d.intensityToday),
-      value: ratio(d.intensityToday, goal),
-    };
-    return [kcal, minutes, steps];
-  }
-  return [
-    steps,
-    kcal,
-    { symbol: "figure.stairs", label: T.floors, text: fmt(d.floors), value: ratio(d.floors, d.floorGoal) },
-  ];
+  const minutes = {
+    symbol: "bolt.fill",
+    label: T.minutes,
+    text: fmt(d.intensityToday),
+    value: ratio(d.intensityToday, d.intensityGoal ? d.intensityGoal / 7 : null),
+  };
+  return view === "int" ? [kcal, minutes, steps] : [steps, kcal, minutes];
 }
 
 /** Circular Lock Screen widget: the three rings, each with its symbol. */

@@ -60,7 +60,8 @@ pnpm test:coverage   # + coverage/lcov.info para SonarCloud
 ```
 
 La web no tiene build: Vercel sirve `web/` tal cual (`installCommand: ""`, `buildCommand: ""`). Para verla en local
-basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `/es` y `/en` solo existen en Vercel.
+hace falta un servidor estático de `web/` que responda a `/es` y `/en` con `index.html`, como los rewrites de
+`vercel.json`: el botón de idioma enlaza a esas rutas.
 
 ### Configuración de Biome a tener en cuenta
 

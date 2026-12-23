@@ -121,7 +121,7 @@
         </symbol>
       </svg>
       <section class="hero">
-        <div class="wrap">
+        <div class="wrap hero-grid">
           <div class="hero-main">
             <h1 data-i18n-html="hero.title">Tu Garmin, de un vistazo en el iPhone</h1>
             <div class="cta">
@@ -139,54 +139,110 @@
               </p>
             </div>
           </div>
-          <!-- One medium widget, as wide as the page: the slider moves the time and the script fills the tanks -->
-          <div class="day" id="day">
-            <div class="widget tanks" aria-hidden="true">
-              <div class="tank" data-day="steps" style="--level: 76%;">
-                <div class="w-head">
-                  <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg>
-                </div>
-                <span class="t-label" data-i18n="mock.steps">Pasos</span><b class="big">7.643</b
-                ><span class="sub">76 % de 10.000</span
-                ><span class="done"
-                  ><svg aria-hidden="true"><use href="#m-check" /></svg><span data-i18n="mock.done">Hecho</span></span
-                >
+          <!-- The glance the headline talks about: the Lock Screen, then the Home Screen behind it -->
+          <div class="phone" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="phone-bar">
+                <b>18:32</b><i></i
+                ><svg viewBox="0 0 27 13" aria-hidden="true">
+                  <rect
+                    x="0.5"
+                    y="0.5"
+                    width="23"
+                    height="12"
+                    rx="3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    opacity="0.5"
+                  />
+                  <rect x="2" y="2" width="16" height="9" rx="2" fill="currentColor" />
+                  <path d="M25 4.5v4a2.2 2.2 0 0 0 0-4" fill="currentColor" opacity="0.5" />
+                </svg>
               </div>
-              <div class="tank" data-day="kcal" style="--level: 64%;">
-                <div class="w-head">
-                  <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg>
+              <div class="phone-home">
+                <div class="widget medium tanks">
+                  <div class="tank" style="--level: 76%;">
+                    <div class="w-head">
+                      <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg>
+                    </div>
+                    <span class="t-label" data-i18n="mock.steps">Pasos</span
+                    ><b class="big" data-i18n="mock.stepsValue">7.643</b
+                    ><span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
+                  </div>
+                  <div class="tank" style="--level: 64%;">
+                    <div class="w-head">
+                      <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg>
+                    </div>
+                    <span class="t-label" data-i18n="mock.kcal">Calorías</span><b class="big">320</b
+                    ><span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
+                  </div>
+                  <div class="tank" style="--level: 38%;">
+                    <div class="w-head">
+                      <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg><span class="w-time">18:32</span>
+                    </div>
+                    <span class="t-label" data-i18n="mock.minToday">Min. hoy</span><b class="big">27</b
+                    ><span class="sub" data-i18n="mock.minPct">38 % de 71</span>
+                  </div>
                 </div>
-                <span class="t-label" data-i18n="mock.kcal">Calorías</span><b class="big">320</b
-                ><span class="sub">64 % de 500</span
-                ><span class="done"
-                  ><svg aria-hidden="true"><use href="#m-check" /></svg><span data-i18n="mock.done">Hecho</span></span
-                >
-              </div>
-              <div class="tank" data-day="min" style="--level: 38%;">
-                <div class="w-head">
-                  <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg><span class="w-time">18:32</span>
+                <div class="w-pair">
+                  <div class="widget small metric" aria-hidden="true">
+                    <div class="w-head">
+                      <svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg
+                      ><span data-i18n="mock.sleep">Sueño</span><span class="w-time">18:32</span>
+                    </div>
+                    <b class="big big-u">84<span class="u">7h32</span></b
+                    ><span class="chip good"
+                      ><i
+                        ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                      ><span data-i18n="mock.sleepGood">Bueno</span></span
+                    ><span class="gauge good" style="--at: 58%;"></span>
+                  </div>
+                  <div class="widget small metric" aria-hidden="true">
+                    <div class="w-head">
+                      <svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
+                      ><span data-i18n="mock.rest">Reposo</span><span class="w-time">18:32</span>
+                    </div>
+                    <b class="big">49<span class="u" data-i18n="mock.bpm">lpm</span></b
+                    ><span class="chip good"
+                      ><i
+                        ><svg aria-hidden="true"><use href="#m-down" /></svg></i
+                      ><span data-i18n="mock.low">Bajo</span></span
+                    ><span class="sub" data-i18n="mock.restRange">Normal 50–56</span
+                    ><span class="gauge good" style="--at: 28%;"></span>
+                  </div>
                 </div>
-                <span class="t-label" data-i18n="mock.minToday">Min. hoy</span><b class="big">27</b
-                ><span class="sub">38 % de 71</span
-                ><span class="done"
-                  ><svg aria-hidden="true"><use href="#m-check" /></svg><span data-i18n="mock.done">Hecho</span></span
-                >
+                <p class="mock-apps"><i></i><i></i><i></i><i></i></p>
+                <p class="mock-apps"><i></i><i></i><i></i><i></i></p>
               </div>
-            </div>
-            <div class="day-time" hidden>
-              <output class="day-clock" for="day-range" aria-hidden="true">18:32</output>
-              <label for="day-range" data-i18n="day.label">Mueve la hora y mira cómo se llena el día</label>
-              <input
-                type="range"
-                id="day-range"
-                min="362"
-                max="1382"
-                step="15"
-                value="1112"
-                data-pct="{n} % de {goal}"
-                data-text="{time}: {steps} pasos, {kcal} calorías activas y {min} minutos de intensidad"
-                data-i18n-attr="data-pct: day.pct; data-text: day.text"
-              >
+              <div class="phone-lock">
+                <div class="ls-inline" data-i18n="mock.inline">7.643 · 320 kcal · 27 min</div>
+                <div class="ls-clock">18:32</div>
+                <div class="ls-row">
+                  <div class="ls-rect">
+                    <div class="ls-tank" style="--level: 76%;">
+                      <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
+                      ><b data-i18n="mock.stepsShort">7,6k</b>
+                    </div>
+                    <div class="ls-tank" style="--level: 64%;">
+                      <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg><b>320</b>
+                    </div>
+                    <div class="ls-tank" style="--level: 38%;">
+                      <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg><b>27</b>
+                    </div>
+                  </div>
+                  <div class="ls-rect">
+                    <div class="ls-tank" style="--level: 72%;">
+                      <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg><b>72</b>
+                    </div>
+                    <div class="ls-tank" style="--level: 84%;">
+                      <svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg><b>84</b>
+                    </div>
+                    <div class="ls-tank" style="--level: 0%;">
+                      <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg><b>58</b>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

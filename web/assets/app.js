@@ -1,4 +1,4 @@
-// Garmin Health Widget website: i18n, the day in the hero, mockup theme, folding steps and copy button.
+// Garmin Health Widget website: i18n, mockup theme, folding steps and copy button.
 // One HTML, one script, texts in /i18n/<lang>.json.
 const LANGS = ["es", "en"];
 // Until a file loads, or if none does, the page is the Spanish of the HTML: the copy button needs its texts too.
@@ -80,106 +80,15 @@ retry.addEventListener("click", async () => {
   if (retry.getAttribute("aria-busy") === "true") return;
   retry.setAttribute("aria-busy", "true");
   await start();
-  // The hero's figures are written by the script: say them in the language that has just arrived.
-  drawDay(Number(range.value));
   retry.removeAttribute("aria-busy");
 });
 
-// ---------- Hero: the example day, moved by the slider ----------
-
-const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-const day = document.getElementById("day");
-const range = document.getElementById("day-range");
-const GOALS = { steps: 10000, kcal: 500, min: 71 };
-// Minutes since midnight and what the watch had counted by then. 18:32 is the time in every other mockup.
-const DAY = [
-  { at: 362, steps: 0, kcal: 0, min: 0 },
-  { at: 480, steps: 1100, kcal: 35, min: 0 },
-  { at: 570, steps: 2300, kcal: 80, min: 0 },
-  { at: 780, steps: 4200, kcal: 150, min: 6 },
-  { at: 870, steps: 5200, kcal: 205, min: 12 },
-  { at: 1112, steps: 7643, kcal: 320, min: 27 },
-  { at: 1170, steps: 8600, kcal: 390, min: 48 },
-  { at: 1232, steps: 10050, kcal: 505, min: 72 },
-  { at: 1382, steps: 11208, kcal: 540, min: 76 },
-];
-
-/** What the day had reached at a minute, between the two points around it. */
-function dayAt(at) {
-  const i = Math.max(
-    1,
-    DAY.findIndex((p) => p.at >= at),
-  );
-  const [from, to] = [DAY[i - 1], DAY[i]];
-  const share = (at - from.at) / (to.at - from.at);
-  const value = (key) => Math.floor(from[key] + (to[key] - from[key]) * share);
-  return { steps: value("steps"), kcal: value("kcal"), min: value("min") };
-}
-
-function clock(at) {
-  const minutes = Math.round(at);
-  return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
-}
-
-const fmt = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, document.documentElement.lang === "es" ? "." : ",");
-const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
-
-/** Draws the hero widget at a time of the day, as the script would. */
-function drawDay(at) {
-  const values = dayAt(at);
-  const time = clock(at);
-  for (const [key, goal] of Object.entries(GOALS)) {
-    const tank = day.querySelector(`[data-day="${key}"]`);
-    const share = Math.floor((values[key] / goal) * 100);
-    tank.style.setProperty("--level", `${Math.min(100, (values[key] / goal) * 100)}%`);
-    tank.classList.toggle("met", values[key] >= goal);
-    tank.querySelector(".big").textContent = fmt(values[key]);
-    tank.querySelector(".sub").textContent = fill(range.dataset.pct, { n: share, goal: fmt(goal) });
-  }
-  day.querySelector(".w-time").textContent = time;
-  day.querySelector(".day-clock").textContent = time;
-  range.style.setProperty("--at", (at - DAY[0].at) / (DAY.at(-1).at - DAY[0].at));
-  const spoken = { time, steps: fmt(values.steps), kcal: values.kcal, min: values.min };
-  range.setAttribute("aria-valuetext", fill(range.dataset.text, spoken));
-}
-
-let playing = 0;
-
-/** The page opens on the day going by, from the morning to now; touching the slider takes over. */
-function playDay() {
-  const now = Number(range.value);
-  if (calm) {
-    drawDay(now);
-    return;
-  }
-  const length = 2200;
-  let began;
-  const step = (stamp) => {
-    began ??= stamp;
-    const t = Math.min(1, (stamp - began) / length);
-    const at = DAY[0].at + (now - DAY[0].at) * (1 - (1 - t) ** 3);
-    range.value = String(at);
-    drawDay(at);
-    playing = t < 1 ? requestAnimationFrame(step) : 0;
-  };
-  playing = requestAnimationFrame(step);
-}
-
-for (const type of ["pointerdown", "keydown"]) range.addEventListener(type, () => cancelAnimationFrame(playing));
-range.addEventListener("input", () => {
-  cancelAnimationFrame(playing);
-  drawDay(Number(range.value));
-});
-day.querySelector(".day-time").hidden = false;
-
-// Not awaited: the rest of the page works while the texts load. The day starts once the page shows: at once in
-// Spanish, already in the HTML, and with the texts in English.
-const loading = start();
-if (document.documentElement.classList.contains("i18n-ready")) playDay();
-else void loading.then(playDay);
+// Not awaited: the rest of the page works while the texts load.
+void start();
 
 // ---------- Gallery: its tanks fill the first time they come into view ----------
 
+const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 const shelf = document.querySelector(".shelf");
 if (shelf && !calm && "IntersectionObserver" in window && shelf.getBoundingClientRect().top > window.innerHeight) {
   shelf.classList.add("waiting");

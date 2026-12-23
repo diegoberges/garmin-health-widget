@@ -331,9 +331,20 @@ header.nav .lang-switch {
   text-align: center;
 }
 
-/* ---------- Hero: the headline and, as wide as the page, one widget living through a day ---------- */
+/* ---------- Hero: the headline and the glance it talks about, on an iPhone ---------- */
 .hero {
-  padding-block-start: clamp(20px, 3vw, 44px);
+  padding-block: clamp(20px, 3vw, 44px) 0;
+}
+/* The rule is the horizon the phone rises from */
+.hero-grid {
+  display: grid;
+  gap: 40px;
+}
+.hero-grid::after {
+  content: "";
+  grid-column: 1 / -1;
+  margin-block-start: -40px;
+  border-block-start: 1px solid var(--line);
 }
 .hero-main {
   display: grid;
@@ -345,7 +356,7 @@ header.nav .lang-switch {
   gap: 14px;
 }
 .hero-main .lead {
-  max-inline-size: 36ch;
+  max-inline-size: 42ch;
 }
 .cta .btn {
   margin-block: 4px;
@@ -361,134 +372,109 @@ header.nav .lang-switch {
   color: var(--muted);
   font-size: 0.9rem;
 }
-@media (min-width: 960px) {
-  .hero-main {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    align-items: end;
-    gap: clamp(32px, 5vw, 80px);
-  }
-  .cta {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 16px 20px;
-  }
-  .cta :is(.lead, .hero-note) {
-    grid-column: 1 / -1;
-  }
-  .hero-main .lead {
-    max-inline-size: 42ch;
-  }
+/* An iPhone 15 Pro at its own size (393pt wide), so its widgets are the real ones; the hero shows its upper part */
+.phone {
+  justify-self: center;
+  box-sizing: border-box;
+  inline-size: 413px;
+  block-size: 612px;
+  padding: 8px 8px 0;
+  overflow: hidden;
+  border: 2px solid #3a4150;
+  border-block-end: 0;
+  border-radius: 64px 64px 0 0;
+  background: #0b0d12;
 }
-/* The medium widget at the width of the page: every measure is a share of it, so on a phone it is the real one */
-.day {
-  container: day / inline-size;
-  margin-block-start: clamp(24px, 3vw, 44px);
+.phone-screen {
+  position: relative;
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: 54px 54px 0 0;
+  background: linear-gradient(#48536a, #262d3b 70%);
+  color: #ffffff;
+  font-family: var(--sys);
 }
-.day .widget {
-  block-size: clamp(158px, 46cqi, max(300px, 44vh));
-  border-radius: clamp(22px, 3.4cqi, 40px);
-}
-.day .tanks .tank {
-  padding: clamp(13px, 2.2cqi, 26px) clamp(8px, 2cqi, 26px) clamp(12px, 2.2cqi, 26px) clamp(12px, 2.4cqi, 30px);
-  transition: background-color 0.35s;
-}
-.day .tanks .tank + .tank {
-  border-inline-start-width: clamp(2px, 0.4cqi, 4px);
-}
-.day .w-head {
-  font-size: clamp(13px, 2cqi, 22px);
-}
-.day .w-time {
-  font-size: clamp(11px, 1.6cqi, 18px);
-  font-variant-numeric: tabular-nums;
-}
-.day .t-label {
-  font-size: clamp(12.5px, 1.8cqi, 21px);
-}
-.day .tanks .big {
-  font-size: clamp(27px, 8cqi, 100px);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  font-variant-numeric: tabular-nums;
-}
-.day :is(.sub, .done) {
-  font-size: clamp(12px, 1.7cqi, 20px);
-}
-.day .done svg {
-  inline-size: 1em;
-  block-size: 1em;
-}
-.day .tank:not(.met) .done,
-.day .tank.met .sub {
-  display: none;
-}
-.day .tank::after {
-  inline-size: clamp(15px, 4cqi, 48px);
-  block-size: clamp(3px, 0.45cqi, 5px);
-}
-.day-time {
+.phone-bar {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: 1fr 122px 1fr;
   align-items: center;
-  gap: 0 20px;
-  padding-block-start: 14px;
+  justify-items: center;
+  padding-block-start: 12px;
+  font-size: 16px;
 }
-.day-time[hidden] {
-  display: none;
+.phone-bar b {
+  font-weight: 700;
 }
-.day-clock {
-  font-size: clamp(1.6rem, 1.4vw + 1.2rem, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
+.phone-bar i {
+  inline-size: 122px;
+  block-size: 35px;
+  border-radius: 18px;
+  background: #000000;
 }
-.day-time label {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  color: var(--muted);
-  font-size: 0.95rem;
+.phone-bar svg {
+  inline-size: 27px;
+  block-size: 13px;
 }
-#day-range {
-  -webkit-appearance: none;
-  appearance: none;
-  inline-size: 100%;
-  block-size: 44px;
+.phone-home {
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+  padding-block-start: 26px;
+}
+.phone-home .mock-apps {
+  inline-size: 338px;
   margin: 0;
-  background: none;
-  cursor: grab;
-  touch-action: pan-y;
 }
-#day-range:active {
-  cursor: grabbing;
+/* Unlocked: the Lock Screen has gone up. It only comes down for the opening, below */
+.phone-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 14px;
+  padding-block-start: 84px;
+  background: linear-gradient(#48536a, #262d3b 70%);
+  visibility: hidden;
 }
-#day-range::-webkit-slider-runnable-track {
-  block-size: 6px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--ink) calc(var(--at, 0.735) * 100%), #cdd2db 0);
+.phone-lock .ls-inline {
+  font-size: 17px;
 }
-#day-range::-moz-range-track {
-  block-size: 6px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--ink) calc(var(--at, 0.735) * 100%), #cdd2db 0);
+.phone-lock .ls-clock {
+  font-size: 96px;
 }
-/* The thumb is the tank's tick stood on end */
-#day-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  inline-size: 14px;
-  block-size: 34px;
-  margin-block-start: -14px;
-  border: 0;
-  border-radius: 7px;
-  background: var(--ink);
-  box-shadow: 0 0 0 4px var(--bg);
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(40px, 6vw, 96px);
+  }
+  .hero-main {
+    align-self: center;
+    padding-block-end: 40px;
+    gap: 28px;
+  }
+  .phone {
+    justify-self: end;
+  }
 }
-#day-range::-moz-range-thumb {
-  inline-size: 14px;
-  block-size: 34px;
-  border: 0;
-  border-radius: 7px;
-  background: var(--ink);
-  box-shadow: 0 0 0 4px var(--bg);
+@media (max-width: 480px) {
+  .phone {
+    block-size: 500px;
+    zoom: 0.86;
+  }
+}
+@media (max-width: 386px) {
+  .phone {
+    zoom: 0.78;
+  }
+}
+@media (max-width: 350px) {
+  .phone {
+    zoom: 0.69;
+  }
 }
 .theme {
   display: flex;
@@ -531,6 +517,9 @@ header.nav .lang-switch {
   background: var(--tile);
   color: var(--ink);
   box-shadow: 0 1px 3px rgb(18 22 29 / 0.12);
+}
+.big-u {
+  font-size: 38px;
 }
 /* ---------- Widgets: one shelf, four things it can be ---------- */
 .gallery-head {
@@ -1933,6 +1922,30 @@ html:not(.i18n-ready) body {
       color 0.4s,
       box-shadow 0.4s;
   }
+  /* The opening: the Lock Screen fills, it unlocks upwards and the Home Screen comes forward as its widgets fill */
+  .i18n-ready .phone-lock {
+    animation: unlock 0.8s 1.7s cubic-bezier(0.7, 0, 0.2, 1) backwards;
+  }
+  .i18n-ready .phone-lock .ls-tank {
+    animation: pour 1.1s 0.25s var(--ease-out) backwards;
+  }
+  /* The Lock Screen has its own clock: the small one arrives with the Home Screen */
+  .i18n-ready .phone-bar b {
+    animation: appear 0.3s 2.2s backwards;
+  }
+  .i18n-ready .phone-home {
+    animation: forward 0.9s 1.95s var(--ease-out) backwards;
+  }
+  .i18n-ready .phone-home .tank::before {
+    transform-origin: 50% 100%;
+    animation: rise 1s var(--ease-out) calc(2.15s + var(--i, 0) * 90ms) backwards;
+  }
+  .i18n-ready .phone-home .tank::after {
+    animation: appear 0.3s 2.9s backwards;
+  }
+  .i18n-ready .phone-home .gauge::after {
+    animation: settle 1s 2.3s var(--ease-out) backwards;
+  }
   /* The gallery, once, as it comes into view, and step 5's Home Screen when it unfolds: tanks fill, the days follow
      one another, the gauge's line finds its place and Body Battery draws its day */
   .waiting :is(.tank::before, .week-tanks i::before) {
@@ -2003,6 +2016,23 @@ html:not(.i18n-ready) body {
 @keyframes pour {
   from {
     --level: 0%;
+  }
+}
+@keyframes unlock {
+  from {
+    transform: none;
+    visibility: visible;
+  }
+  to {
+    transform: translateY(-100%);
+    visibility: visible;
+  }
+}
+@keyframes forward {
+  from {
+    transform: scale(0.88);
+    filter: blur(8px);
+    opacity: 0.4;
   }
 }
 @keyframes settle {

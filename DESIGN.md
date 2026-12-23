@@ -141,7 +141,7 @@ the ground, separated by rules, never wrapped in a card. The page and the widget
 amber, so a widget seen on a phone looks at home on the page.
 
 It is simple and short on purpose: one grey ground, ink, the system font, and what is not needed yet is folded. The
-visual interest comes from the widgets themselves (the hero is one, as wide as the page, that lives through a day), not
+visual interest comes from the widgets themselves (the hero shows them at their own size, on an iPhone), not
 from decoration.
 
 **Key Characteristics:**
@@ -202,7 +202,7 @@ status (a copied installer is a goal met, so its button fills with green). No pe
 direction; the colour says whether it matters.
 
 **The Palette Contract Rule.** Changing a widget colour changes `THEMES`/`AUTO_DRAWN`, the table above and the `--w-*` /
-`--d-*` tokens in `site.css` together, and bumps `VERSION`. Mockup times read 18:32, and so does the hero until its slider is moved.
+`--d-*` tokens in `site.css` together, and bumps `VERSION`. Mockup times read 18:32.
 
 ## Typography
 
@@ -219,11 +219,11 @@ font is downloaded. Figures inside the widgets are the heaviest text on the card
   screens on a computer and five on a phone: a new block has to replace another or fold.
 - **Widget mockups** are iPhone 15 Pro size, the size the script is laid out for: small 158px, medium 338 × 158, large
   338 × 354, with 22px between widgets as on the Home Screen. Under 386px they shrink as a whole with `zoom`; step 5's Home Screen, under 440px and again under 360px.
-- **Hero:** the headline on the left and, on its baseline, the lead, the button with what it takes (the free Scriptable app, a key
-  from Garmin Connect, about 10 minutes) and one plain line on the right. Under them, the medium widget at the width of
-  the page: every measure is a share of its width (`cqi`), so on a phone it is the real one. Below, the time in large
-  figures and a slider that moves it from 06:02 to 23:02 (`DAY` in `app.js`). Without JavaScript the slider is hidden
-  and the widget stays at 18:32.
+- **Hero:** on the left the headline, the lead, the button, what it takes (the free Scriptable app, a key
+  from Garmin Connect, about 10 minutes) and one plain line. On the right, the upper part of an iPhone 15 Pro at its own size (393pt wide), rising from the
+  hairline that closes the hero: a medium activity widget, small sleep and resting heart rate, and blank app tiles on a
+  slate wallpaper. The widgets follow the theme switch. It is a drawing, with nothing to operate. Under 960px it goes
+  below the text; on phones it shrinks as a whole with `zoom`.
 - **Section heads:** one column, the h2 straight above its lead and its content.
 - **Widgets:** one shelf with four cards: large health, a medium and two small ones for a single metric, large
   activity and the Lock Screen, each with a one-line caption. Four across from 1320px, two by two below, one row you swipe on phones. The theme
@@ -260,9 +260,9 @@ font is downloaded. Figures inside the widgets are the heaviest text on the card
 
 What moves, fills like a tank. Text never waits for an animation, and `prefers-reduced-motion` stops all of it.
 
-- **The day goes by (the one big moment):** as the page opens, the hero widget runs from 06:02 to 18:32 in 2.2s, easing out;
-  touching the slider takes over at once. Dragging to the evening turns the tanks green one by one as each goal is met.
-  With reduced motion it stays at 18:32 and the slider still works.
+- **The glance (the one big moment):** as the page opens, the iPhone shows its Lock Screen while the tanks fill, unlocks upwards at
+  1.7s and the Home Screen comes forward as its own tanks fill; all done in 3.2s. CSS only (`unlock`, `forward`), once, starting when the texts are in
+  (`.i18n-ready`). With reduced motion, or without JavaScript, it is on the Home Screen from the start.
 - **The gallery, once, the first time it is seen:** tanks and week bars fill, the gauge's line finds its place and Body Battery's day
   wipes in. Only the drawings move; the cards and their figures are there from the start.
 - **Buttons fill from the bottom** on hover, and the copy button fills with green once copied.

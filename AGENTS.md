@@ -174,8 +174,9 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - **La web es corta a propósito** (unas 4 pantallas en ordenador y 5 en móvil): lo que no hace falta aún va plegado en
   `<details>`. Los pasos (`.step`) se abren de uno en uno; `openDetails()` abre lo que apunte cualquier enlace `#…` y el
   paso que lo contiene, y el clic en un paso mantiene su título en el sitio y deja `#step-N` en la dirección.
-- **El widget del hero es un día de ejemplo** que mueve un control deslizante (`DAY`, `GOALS` y `drawDay()` en `app.js`).
-  El HTML lleva escrito lo de las 18:32: si cambias esos datos, cambia los dos (lo comprueba un test).
+- **El hero es un iPhone** (`.phone`) dibujado en HTML y CSS a tamaño real: al abrir se ve la pantalla de bloqueo, se
+  desbloquea y queda la de inicio. Es solo CSS (`unlock`, `forward` en `site.css`), sin nada que tocar; el estado final
+  es el de partida del HTML, así que con movimiento reducido o sin JS se ve la pantalla de inicio.
 - Botón de copiar: Invoker Commands (`command="--copy"`, `commandfor="installer"`) con alternativa por `click`. Al
   repetirse el mismo resultado añade un espacio duro (U+00A0) para que VoiceOver lo vuelva a anunciar.
 - El instalador solo guarda lo descargado si llega con HTTP 200 y contiene `Garmin Health widget`, como la

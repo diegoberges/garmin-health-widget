@@ -56,8 +56,6 @@ async function loadSite({ path = "/", saved = null, languages = ["es-ES"], i18nO
 }
 
 afterEach(() => {
-  // Stop the day still playing in the hero, so no frame of it runs in the next test.
-  document.getElementById("day-range")?.dispatchEvent(new Event("pointerdown"));
   for (const [type, fn, opts] of listeners.splice(0)) document.removeEventListener(type, fn, opts);
   vi.useRealTimers();
 });
@@ -370,75 +368,20 @@ describe("links to a collapsed section", () => {
   });
 });
 
-describe("the day in the hero", () => {
-  const range = () => document.getElementById("day-range");
-  const tank = (key) => document.querySelector(`[data-day="${key}"]`);
-  const text = (key, part) => tank(key).querySelector(part).textContent;
-  const move = (minutes) => {
-    range().value = String(minutes);
-    range().dispatchEvent(new Event("input", { bubbles: true }));
-  };
-  const calm = () => vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true, addEventListener: () => {} });
-
-  it("fills the tanks up to the time chosen, and turns them green once the goal is met", async () => {
-    await loadSite({ path: "/es" });
-    expect(document.querySelector(".day-time").hidden).toBe(false);
-    move(362);
-    expect(text("steps", ".big")).toBe("0");
-    expect(tank("steps").style.getPropertyValue("--level")).toBe("0%");
-    move(1382);
-    expect(text("steps", ".big")).toBe("11.208");
-    expect(tank("steps").style.getPropertyValue("--level")).toBe("100%");
-    for (const key of ["steps", "kcal", "min"]) expect(tank(key).classList.contains("met")).toBe(true);
-    expect(document.querySelector(".day-clock").textContent).toBe("23:02");
-    move(1112);
-    for (const key of ["steps", "kcal", "min"]) expect(tank(key).classList.contains("met")).toBe(false);
+describe("the iPhone in the hero", () => {
+  it("is only a drawing: hidden from screen readers and with nothing to operate", () => {
+    const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
+    const phone = page.querySelector(".hero .phone");
+    expect(phone.getAttribute("aria-hidden")).toBe("true");
+    expect(phone.querySelector("a, button, input, [tabindex]")).toBeNull();
   });
 
-  it("says the time and the figures to screen readers, in the page's language", async () => {
+  it("ends on the Home Screen, with a medium and two small widgets in the page's language", async () => {
     await loadSite({ path: "/en" });
-    move(1112);
-    expect(range().getAttribute("aria-valuetext")).toBe(
-      "18:32: 7,643 steps, 320 active calories and 27 intensity minutes",
-    );
-    expect(text("steps", ".sub")).toBe("76% of 10,000");
-  });
-
-  it("draws, without moving, the same figures the HTML carries when motion is reduced", async () => {
-    const media = calm();
-    try {
-      const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
-      await loadSite({ path: "/es" });
-      expect(range().value).toBe("1112");
-      for (const key of ["steps", "kcal", "min"]) {
-        for (const part of [".big", ".sub"]) {
-          expect(text(key, part)).toBe(page.querySelector(`[data-day="${key}"] ${part}`).textContent);
-        }
-      }
-    } finally {
-      media.mockRestore();
-    }
-  });
-
-  it("plays from the morning to 18:32 when the page opens, and stops where the visitor takes over", async () => {
-    const frames = [];
-    const raf = vi.spyOn(globalThis, "requestAnimationFrame").mockImplementation((fn) => frames.push(fn));
-    const cancel = vi.spyOn(globalThis, "cancelAnimationFrame").mockImplementation(() => {});
-    try {
-      await loadSite({ path: "/es" });
-      frames.shift()(0);
-      expect(document.querySelector(".day-clock").textContent).toBe("06:02");
-      frames.shift()(1100);
-      expect(Number(range().value)).toBeGreaterThan(362);
-      range().dispatchEvent(new Event("pointerdown"));
-      expect(cancel).toHaveBeenCalled();
-      frames.shift()(2200);
-      expect(document.querySelector(".day-clock").textContent).toBe("18:32");
-      expect(frames).toHaveLength(0);
-    } finally {
-      raf.mockRestore();
-      cancel.mockRestore();
-    }
+    const home = document.querySelector(".phone-home");
+    expect(home.querySelectorAll(".widget.medium")).toHaveLength(1);
+    expect(home.querySelectorAll(".widget.small")).toHaveLength(2);
+    expect(home.querySelector(".tank .big").textContent).toBe("7,643");
   });
 });
 
@@ -486,7 +429,7 @@ describe("widget mockup theme switcher", () => {
     const group = document.querySelector(".theme-nav");
     expect(document.getElementById(group.getAttribute("aria-labelledby")).textContent).toBe("Tema");
     // The rail holds every mockup on the page, the hero's included.
-    expect(rail.querySelector("#day .widget")).not.toBeNull();
+    expect(rail.querySelector(".phone .widget")).not.toBeNull();
 
     tabs[2].click();
     expect(rail.dataset.widgetTheme).toBe("black");

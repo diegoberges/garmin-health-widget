@@ -590,9 +590,9 @@
         "purpose": "The one easing curve."
       },
       {
-        "name": "day",
-        "value": "2.2s cubic ease-out",
-        "purpose": "The hero widget runs from 06:02 to 18:32 as the page opens; the slider takes over at once."
+        "name": "glance",
+        "value": "3.2s in all; unlock 0.8s cubic-bezier(0.7, 0, 0.2, 1) at 1.7s",
+        "purpose": "The hero's iPhone goes from its Lock Screen to the Home Screen as the page opens, once."
       },
       {
         "name": "rise",
@@ -627,7 +627,7 @@
       {
         "name": "reduced-motion",
         "value": "no animation",
-        "purpose": "Everything is drawn in its final state; the hero stays at 18:32 and its slider still works."
+        "purpose": "Everything is drawn in its final state; the hero's iPhone is on the Home Screen."
       }
     ],
     "breakpoints": [
@@ -734,7 +734,7 @@
   ],
   "narrative": {
     "northStar": "Made of widgets",
-    "overview": "The website is built from the thing it sells. On the light grey of an iPhone Home Screen, the widgets and the screens of the install are the only objects with a shape: everything else (headline, steps, help) is text on the ground, separated by rules, never wrapped in a card. The page and the widget share their ink, greys, green and amber, so a widget seen on a phone looks at home on the page.\n\nIt is simple and short on purpose: one grey ground, ink, the system font, and what is not needed yet is folded. The visual interest comes from the widgets themselves (the hero is one, as wide as the page, that lives through a day), not from decoration.",
+    "overview": "The website is built from the thing it sells. On the light grey of an iPhone Home Screen, the widgets and the screens of the install are the only objects with a shape: everything else (headline, steps, help) is text on the ground, separated by rules, never wrapped in a card. The page and the widget share their ink, greys, green and amber, so a widget seen on a phone looks at home on the page.\n\nIt is simple and short on purpose: one grey ground, ink, the system font, and what is not needed yet is folded. The visual interest comes from the widgets themselves (the hero shows them at their own size, on an iPhone), not from decoration.",
     "keyCharacteristics": [
       "A light grey ground; widgets keep the iOS radius of 22px and the step mockups are white with the same radius. Text sections are not cards: rules separate them.",
       "No accent: buttons, the brand mark and focus rings are ink.",
@@ -755,7 +755,7 @@
       },
       {
         "name": "The Palette Contract Rule",
-        "body": "Changing a widget colour changes `THEMES`/`AUTO_DRAWN`, the table above and the `--w-*` / `--d-*` tokens in `site.css` together, and bumps `VERSION`. Mockup times read 18:32, and so does the hero until its slider is moved.",
+        "body": "Changing a widget colour changes `THEMES`/`AUTO_DRAWN`, the table above and the `--w-*` / `--d-*` tokens in `site.css` together, and bumps `VERSION`. Mockup times read 18:32.",
         "section": "colors"
       }
     ],
@@ -771,6 +771,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "f7773d69c7c4faeca6fb3e13840ee29594cfc324169f0a6ebb9581fa1b784959"
+    "digest": "8865e5755b989104cf2401d1a61c2e4095d1d571d50a1c1d50b1a649049c968c"
   }
 }

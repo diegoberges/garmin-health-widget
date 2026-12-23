@@ -50,7 +50,12 @@
     "spo2Note": "normal 94–98",
     "stepsShort": "7.6k",
     "inline": "7,643 · 320 kcal · 27 min",
-    "days": "<span>T</span><span>F</span><span>S</span><span>S</span><span>M</span><span>T</span><span>W</span>"
+    "days": "<span>T</span><span>F</span><span>S</span><span>S</span><span>M</span><span>T</span><span>W</span>",
+    "restRange": "Normal 50–56",
+    "rest": "Resting",
+    "bpm": "bpm",
+    "low": "Low",
+    "sleepGood": "Good"
   },
   "widgets": {
     "title": "How it looks on your iPhone",
@@ -219,10 +224,5 @@
   "footer": {
     "disclaimer": "Independent open-source project (<a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/LICENSE\">MIT</a>). <strong>Not affiliated with or endorsed by Garmin.</strong> Garmin, Garmin Connect and Body Battery are trademarks of Garmin Ltd. or its subsidiaries.",
     "issue": "Report an issue"
-  },
-  "day": {
-    "label": "Move the time and watch the day fill up",
-    "pct": "{n}% of {goal}",
-    "text": "{time}: {steps} steps, {kcal} active calories and {min} intensity minutes"
   }
 }

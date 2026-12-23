@@ -247,16 +247,17 @@ describe("themes", () => {
     expect(get("themed")("bg", 1, 1).dark.hex).toBe("#161A22");
     expect([get("muted")().alpha, get("muted")().dark.alpha]).toEqual([0.62, 0.6]);
     expect(get("drawn")("gap").hex).toBe("#8A94A6");
-    expect(get("drawn")("fill")).toEqual({ hex: "#4A72FF", alpha: 0.28 });
+    expect(get("drawn")("fill")).toEqual({ hex: "#8A94A6", alpha: 0.28 });
   });
 
   it.each([
-    ["theme=black", "#1C212B", "#6F8CFF", 0.6],
-    ["tema=blanco", "#FFFFFF", "#2F5BFF", 0.62],
-  ])("draws %s in its own colours", async (widgetParameter, bg, met, mutedAlpha) => {
+    ["theme=black", "#1C212B", "#F3F5F8", 0.6],
+    ["tema=blanco", "#FFFFFF", "#12161D", 0.62],
+  ])("draws %s in its own colours", async (widgetParameter, bg, tick, mutedAlpha) => {
     const { get } = await run({ widgetParameter });
     expect(get("themed")("bg", 1, 0)).toEqual({ hex: bg, alpha: 1 });
-    expect(get("drawn")("met").hex).toBe(met);
+    expect(get("drawn")("tick").hex).toBe(tick);
+    expect(get("drawn")("solid").hex).toBe("#17804A"); // goal met: green in every theme
     expect(get("muted")().alpha).toBe(mutedAlpha);
   });
 });
@@ -917,7 +918,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 4.0.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 4.1.1)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -925,7 +926,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("4.0.0") }),
+        route: () => ({ status: 200, body: source("4.1.1") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

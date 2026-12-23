@@ -60,7 +60,8 @@ pnpm test:coverage   # + coverage/lcov.info para SonarCloud
 ```
 
 La web no tiene build: Vercel sirve `web/` tal cual (`installCommand: ""`, `buildCommand: ""`). Para verla en local
-basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `/es` y `/en` solo existen en Vercel.
+hace falta un servidor estático de `web/` que responda a `/es` y `/en` con `index.html`, como los rewrites de
+`vercel.json`: el botón de idioma enlaza a esas rutas.
 
 ### Configuración de Biome a tener en cuenta
 
@@ -103,8 +104,8 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   Intensidad = moderados + 2 × vigorosos (como Garmin). Garmin solo da objetivo semanal: el del día es la séptima parte
   (`ACTIVITY.int`), y el pequeño de `min` añade el total desde el lunes. La serie de Body Battery se reduce a ≤ 96
   puntos.
-- Diseño «Nivel»: cada tarjeta es un depósito que se llena hasta el % del objetivo (`tanksImage`, `drawTank`) y pasa a
-  cobalto entero al cumplirlo. Sin línea que cruce la tarjeta: las cifras van encima y las tacharía; solo una marca corta a
+- Diseño «Nivel»: cada tarjeta es un depósito que se llena en gris hasta el % del objetivo (`tanksImage`, `drawTank`) y
+  pasa a verde entero al cumplirlo. Sin línea que cruce la tarjeta: las cifras van encima y las tacharía; solo una marca corta a
   la derecha. Las métricas del cuerpo usan un medidor (`drawGauge`, `levelOf`): el rango normal es el tercio central, en
   verde, y la línea es hoy. El grande de salud es una frase (`healthSentence`, textos en `T.nightAndBattery`, `T.watch`)
   y una lista con lo que hay que mirar primero.
@@ -113,7 +114,8 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   `addSpacer()` flexible en cada eje.
 - Estado: `normalBand()` (media de 28 días ± 1,5 desviaciones, ancho mínimo `MIN_HALF`) y `judge()`; el color dice si
   importa (`BAD_DIR`: verde si está en rango o el desvío es bueno, ámbar si es malo), la flecha la dirección. La HRV
-  usa el rango de Garmin y el sueño su valoración. El color solo significa estado: nada de colores por métrica.
+  usa el rango de Garmin y el sueño su valoración. El color solo significa estado: lo que se llena es
+  gris hasta que se cumple el objetivo, y nada de colores por métrica ni de acento.
 - Parámetro del widget: palabras que eligen la vista (`PARAMS.view`, tabla `VIEWS`, con o sin tilde y en inglés:
   `pasos`, `calorias`, `min`, `salud`, `metricas`, `reposo`, `hrv`, `sueno`, `battery`, `resp`, `spo2`, `estres`),
   `kcal=N` (objetivo de calorías activas, por defecto 500) y `tema=`/`theme=` (`blanco|white`, `negro|black`). `build()`
@@ -152,13 +154,15 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - Idioma: primer segmento de la ruta (`/es`, `/en`) → elección guardada en `localStorage.lang` → idiomas del navegador
   → inglés. El `body` está oculto (`visibility: hidden`) hasta que se aplica la traducción (`html.i18n-ready`)
   o, como red de seguridad, durante 2 s como máximo. En español se muestra sin esperar al JSON: el HTML ya lo lleva.
+  Si el inglés no carga, la página se queda en español y `#lang-notice` lo dice en los dos idiomas, con *Reintentar*; el
+  botón de copiar usa los textos de reserva de `app.js` (iguales a `copy` en `es.json`: lo comprueba un test).
 - El HTML lleva **el texto en español escrito dentro** (también `<title>`, `content` de las meta y `aria-label`), para
   que la página tenga contenido sin JS, para buscadores y para que Sonar/Biome no vean títulos vacíos. `app.js` lo
   sobrescribe con el idioma elegido.
 - **Al añadir o cambiar un texto:** clave en `es.json` y en `en.json`, **y el mismo texto en español en el HTML**. Los
   tests fallan si las claves de los dos idiomas no coinciden, si alguna está vacía, si el HTML usa una clave que no
   existe o si el texto del HTML no coincide con `es.json` (se comparan con los espacios colapsados).
-- Las maquetas de widget copian lo que dibuja el script con los datos de ejemplo de la propuesta: los depósitos y los
+- Las maquetas de widget copian lo que dibuja el script con datos de ejemplo fijos: los depósitos y los
   medidores son CSS (`.tank` con `--level`, `.gauge` con `--at`) y la curva de Body Battery, un SVG en línea; los colorean
   los tokens `--w-*` y `--d-*` de `site.css`. Esos
   tokens son los `THEMES` del script (blanco por defecto), así que **la web y los
@@ -169,12 +173,13 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
   textos), cambia también las maquetas, también las del hero.
 - Botón de copiar: Invoker Commands (`command="--copy"`, `commandfor="installer"`) con alternativa por `click`. Al
   repetirse el mismo resultado añade un espacio duro (U+00A0) para que VoiceOver lo vuelva a anunciar.
-- Si cambias el instalador, cámbialo en los cuatro sitios: `scriptable/install.js`, el `<pre>` de `web/index.html`,
-  `README.md` y `README.en.md`.
+- El instalador solo guarda lo descargado si llega con HTTP 200 y contiene `Garmin Health widget`, como la
+  autoactualización. Si lo cambias, cámbialo en los cuatro sitios (`tests/installer.test.js` ejecuta las cuatro copias):
+  `scriptable/install.js`, el `<pre>` de `web/index.html`, `README.md` y `README.en.md`.
 - Las capturas `web/preview.png` y `web/preview-en.png` las usan los README y la imagen OG.
 - El sistema visual (fondo gris claro donde solo los widgets y las maquetas de los pasos tienen forma; el texto va
-  sobre el fondo, separado por líneas, sin tarjetas; un único acento cobalto compartido con los widgets, el color solo
-  para el estado, fuente del sistema, animación solo en los widgets del hero) está en
+  sobre el fondo, separado por líneas, sin tarjetas; un único acento cobalto para las acciones de la web, los widgets sin
+  más color que el del estado, fuente del sistema, animación solo en los widgets del hero) está en
   `DESIGN.md`: léelo antes de tocar `site.css`.
 
 ## SonarCloud

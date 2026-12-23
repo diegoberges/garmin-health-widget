@@ -8,7 +8,7 @@
 // (circular, rectangular, inline). Reads the Garmin Connect Personal API directly;
 // the API key is stored in the iOS Keychain through Scriptable, never in this file.
 //
-// Each Home Screen card is a tank that fills up to today's goal, and turns solid cobalt once it is met. For a body
+// Each Home Screen card is a tank that fills up to today's goal, and turns solid green once it is met. For a body
 // metric, the green zone is your normal range and the line is today.
 // Widget parameter (long-press the widget → Edit Widget → Parameter), optional, words can be combined:
 //   (nothing)          activity: steps, active calories and today's intensity minutes
@@ -28,13 +28,13 @@ const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
 const HISTORY_DAYS = 28; // days of daily summaries: the normal range comes from them
 const RECENT_DAYS = 14; // days asked for sleep and HRV
-const VERSION = "4.0.0";
+const VERSION = "4.1.1";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
 // Themes: white and black, the same palette as the website. Colour means status (green = normal, amber = worth a
-// look); the one accent, cobalt, is what fills the tanks: a tint up to today's level, solid once the goal is met.
-// Drawn in images: fill (the tint), solid (goal met), met (the tick at the surface), gap (between tanks), plot (an
+// look) and nothing else has one: a tank fills in grey up to today's level, and turns solid green once the goal is met.
+// Drawn in images: fill (the level), solid (goal met), tick (at the surface), gap (between tanks), plot (an
 // empty gauge or day) and dot (inside the last point). bar: rules between rows.
 const THEMES = {
   white: {
@@ -42,13 +42,13 @@ const THEMES = {
     ink: "#12161D",
     muted: 0.62,
     good: "#1F9D55",
-    bad: "#D98A00",
+    bad: "#B87200",
     glyph: "#FFFFFF",
     plot: ["#12161D", 0.05],
     bar: "#D5DAE2",
-    met: "#2F5BFF",
-    fill: ["#2F5BFF", 0.24],
-    solid: "#2F5BFF",
+    tick: "#12161D",
+    fill: ["#12161D", 0.1],
+    solid: "#17804A",
     gap: "#EEF0F4",
     dot: "#FFFFFF",
   },
@@ -61,21 +61,21 @@ const THEMES = {
     glyph: "#0F131B",
     plot: ["#FFFFFF", 0.06],
     bar: "#363D4A",
-    met: "#6F8CFF",
-    fill: ["#6F8CFF", 0.32],
-    solid: "#3F63F0",
+    tick: "#F3F5F8",
+    fill: ["#FFFFFF", 0.13],
+    solid: "#17804A",
     gap: "#0B0D12",
     dot: "#161A22",
   },
 };
-// Drawn images cannot follow light/dark on their own. The automatic theme draws them in greys, the cobalt of the
-// tanks and status colours, all of which read on both grounds; text and chips do follow the mode.
+// Drawn images cannot follow light/dark on their own. The automatic theme draws them in greys and status colours that
+// read on both grounds; text and chips do follow the mode.
 const AUTO_DRAWN = {
   plot: ["#8A94A6", 0.14],
-  met: "#4A72FF",
-  fill: ["#4A72FF", 0.28],
-  solid: "#2F5BFF",
-  gap: ["#8A94A6", 0.3],
+  tick: "#8A94A6",
+  fill: ["#8A94A6", 0.28],
+  solid: "#17804A",
+  gap: ["#8A94A6", 0.6],
   dot: "#FFFFFF",
   good: "#22A95C",
   bad: "#D48A00",
@@ -691,7 +691,7 @@ const ratio = (v, goal) => (v == null || !goal ? 0 : v / goal);
 const isMet = (v, goal) => v != null && Boolean(goal) && v >= goal;
 
 /**
- * One tank: a tint as high as `level` (0–1) with a short tick at the surface, or solid cobalt once the goal is met.
+ * One tank: a tint as high as `level` (0–1) with a short tick at the surface, or solid green once the goal is met.
  * No line across: figures sit on top, and a line would strike them through at some level.
  */
 function drawTank(ctx, x, w, h, level, met) {
@@ -702,7 +702,7 @@ function drawTank(ctx, x, w, h, level, met) {
   const top = h * (1 - clamp01(level));
   if (level <= 0) return;
   fillBox(ctx, x, top, w, h - top, drawn("fill"));
-  fillRound(ctx, x + w - 15, Math.min(h - 3, top), 15, 3, drawn("met"), 1.5);
+  fillRound(ctx, x + w - 15, Math.min(h - 3, top), 15, 3, drawn("tick"), 1.5);
 }
 
 /** The background of a card: its tanks side by side, `tankH` high, split by hairlines. */
@@ -764,7 +764,7 @@ function bbDayImage(series, w, h, headroom) {
   const r = new Rect(x(lastTs) - 5, y(lastLevel) - 5, 10, 10);
   ctx.setFillColor(drawn("dot"));
   ctx.fillEllipse(r);
-  ctx.setStrokeColor(drawn("met"));
+  ctx.setStrokeColor(drawn("tick"));
   ctx.setLineWidth(3);
   ctx.strokeEllipse(r);
   return ctx.getImage();
@@ -902,7 +902,7 @@ function centered(parent, width) {
   return row;
 }
 
-/** Text colours on a tank: white on solid cobalt; otherwise ink, and a secondary tone that reads on the tint. */
+/** Text colours on a tank: white on solid green; otherwise ink, and a secondary tone that reads on the tint. */
 const onTank = (met) =>
   met ? { main: Color.white(), soft: Color.white() } : { main: ink(), soft: themed("ink", SOFT_ALPHA) };
 const SOFT_ALPHA = 0.76;

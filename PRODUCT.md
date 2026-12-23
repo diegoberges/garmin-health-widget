@@ -68,8 +68,8 @@ servidor intermedio, sin cuenta de desarrollador de Apple, sin firmar nada cada 
   aviso de que no está afiliado ni respaldado por Garmin (Garmin, Garmin Connect y Body Battery son marcas de Garmin).
 - **Siempre bilingüe**: español e inglés con la misma calidad, en la web y en el widget.
 - **Lenguaje propio**: tarjetas que se llenan como un depósito hasta el nivel de hoy (diseño «Nivel», elegido el 22 de
-  diciembre de 2026). **El color dice el estado** (verde normal, ámbar a mirar) y un único acento, el cobalto, llena los
-  depósitos y cubre la tarjeta entera al cumplir el objetivo; nunca un color por métrica ni una copia de la
+  diciembre de 2026). **El color dice el estado** y nada más lleva color: gris lo que
+  llevas, verde el objetivo cumplido o lo normal, ámbar a mirar (elegido el 23 de diciembre de 2026); nunca un color por métrica ni una copia de la
   app Actividad de Apple. Sin anillos: la pantalla de bloqueo usa los mismos depósitos, en blanco. El widget tiene dos temas
   (blanco y negro) y por defecto sigue el modo del iPhone.
 - **La web está hecha de widgets** (decidido el 13 de diciembre de 2026): fondo gris claro, tarjetas blancas con el

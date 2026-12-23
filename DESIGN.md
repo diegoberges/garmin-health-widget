@@ -1,6 +1,6 @@
 ---
 name: Garmin Health Widget
-description: Garmin data on the iPhone's Home and Lock Screen widgets as tanks that fill up to today's goal; the website sets the widgets on a light grey ground as the only objects on the page and shares one palette with the widget, whose only accent is cobalt and whose colour otherwise means status.
+description: Garmin data on the iPhone's Home and Lock Screen widgets as tanks that fill up to today's goal; the website sets the widgets on a light grey ground as the only objects on the page and keeps its one accent, cobalt, for actions; inside the widgets colour only means status.
 colors:
   # Website (:root in web/assets/site.css)
   ground: "#eef0f4"
@@ -12,7 +12,8 @@ colors:
   accent: "#2f5bff"
   accent-deep: "#1f45e0"
   good: "#1f9d55"
-  bad: "#d98a00"
+  good-deep: "#17804a"
+  bad: "#b87200"
   code-bg: "#12161d"
   code-ink: "#dfe4ee"
   selection: "rgb(47 91 255 / 0.22)"
@@ -21,22 +22,22 @@ colors:
   widget-white-tile-bottom: "#f4f6f9"
   widget-white-ink: "#12161d"
   widget-white-good: "#1f9d55"
-  widget-white-bad: "#d98a00"
+  widget-white-bad: "#b87200"
   widget-white-bar: "#d5dae2"
-  widget-white-met: "#2f5bff"
-  widget-white-fill: "rgb(47 91 255 / 0.24)"
-  widget-white-solid: "#2f5bff"
+  widget-white-tick: "#12161d"
+  widget-white-fill: "rgb(18 22 29 / 0.1)"
+  widget-white-solid: "#17804a"
   widget-black-tile-top: "#1c212b"
   widget-black-tile-bottom: "#161a22"
   widget-black-ink: "#f3f5f8"
   widget-black-good: "#3ddc84"
   widget-black-bad: "#ffb224"
   widget-black-bar: "#363d4a"
-  widget-black-met: "#6f8cff"
-  widget-black-fill: "rgb(111 140 255 / 0.32)"
-  widget-black-solid: "#3f63f0"
+  widget-black-tick: "#f3f5f8"
+  widget-black-fill: "rgb(255 255 255 / 0.13)"
+  widget-black-solid: "#17804a"
   widget-auto-line: "#8a94a6"
-  widget-auto-met: "#4a72ff"
+  widget-auto-solid: "#17804a"
   widget-auto-good: "#22a95c"
   widget-auto-bad: "#d48a00"
 typography:
@@ -106,7 +107,7 @@ components:
     rounded: "12px"
     height: "44px"
   copy-button-copied:
-    backgroundColor: "{colors.good}"
+    backgroundColor: "{colors.good-deep}"
   copy-button-failed:
     backgroundColor: "{colors.bad}"
     textColor: "{colors.ink}"
@@ -136,8 +137,8 @@ components:
 
 The website is built from the thing it sells. On the light grey of an iPhone Home Screen, the widgets and the
 screens of the install are the only objects with a shape: everything else (headline, steps, help) is text on
-the ground, separated by rules, never wrapped in a card. The page and the widget share **one palette**, so a widget
-seen on a phone looks at home on the page.
+the ground, separated by rules, never wrapped in a card. The page and the widget share their ink, greys, green and
+amber, so a widget seen on a phone looks at home on the page.
 
 It is simple on purpose: one grey ground, one accent, the system font. The visual interest comes from the widgets
 themselves (in the hero their tanks fill up), not from decoration.
@@ -145,9 +146,10 @@ themselves (in the hero their tanks fill up), not from decoration.
 **Key Characteristics:**
 - A light grey ground; widgets keep the iOS radius of 22px and the step mockups are white with the same radius. Text
   sections are not cards: rules separate them.
-- One accent, **cobalt**, for actions, step markers and the highlighted row of the screen mockups, and, in the widget,
-  what fills the tanks. It is the only colour that is not status.
-- Otherwise colour means status: green in range, amber worth a look.
+- One accent, **cobalt**, for actions, step markers and the highlighted row of the screen mockups. It never
+  enters a widget.
+- In the widgets colour means status and nothing else has one: grey while you get there, green for a goal met or in
+  range, amber worth a look.
 - The system font (SF Pro on Apple devices), heavy and tightly tracked in headings: the iOS look, no web font.
 - No template blocks: no stat rows, no check-pill rows, no icon tiles, no closing banner, no scroll reveal.
 
@@ -158,7 +160,8 @@ themselves (in the hero their tanks fill up), not from decoration.
   brand mark. **Cobalt Deep** on hover. Text on cobalt is white.
 
 ### Status
-- **Good** (`good`): in range or a good deviation; the copied state, the green chip of the colour key.
+- **Good** (`good`): in range or a good deviation; the green chip of the colour key. **Good Deep** (`good-deep`): the
+  copied state, where white text needs it (5:1).
 - **Bad** (`bad`): worth a look; the copy-failed state and the amber chip of the colour key. No warning boxes: the "shown only once"
   line of step 3 is a bold instruction with a reassuring follow-up, not an alarm.
 
@@ -169,19 +172,19 @@ themselves (in the hero their tanks fill up), not from decoration.
 
 ### Widget palettes (contract with `scriptable/Garmin Health.js`)
 `THEMES` in the script defines `bg` (two gradient stops), `ink`, `muted` (ink alpha), `good`, `bad`, `glyph` (the mark
-cut out of a chip), `bar` (rules) and the drawn colours `fill`, `solid`, `met` (the tick), `gap`, `plot`, `dot`. The mockups copy them as `--w-*` (text,
+cut out of a chip), `bar` (rules) and the drawn colours `fill` (the level), `solid` (goal met), `tick`, `gap`, `plot`, `dot`. The mockups copy them as `--w-*` (text,
 chips) and `--d-*` (charts).
 
 | Theme | Tile | Ink / muted | Good / bad | Tank: level / met | Tick / plot |
 |---|---|---|---|---|---|
-| white | #ffffff → #f4f6f9 | #12161d / 62 % | #1f9d55 / #d98a00 | #2f5bff 24 % / #2f5bff | #2f5bff / ink 5 % |
-| black | #1c212b → #161a22 | #f3f5f8 / 60 % | #3ddc84 / #ffb224 | #6f8cff 32 % / #3f63f0 | #6f8cff / white 6 % |
+| white | #ffffff → #f4f6f9 | #12161d / 62 % | #1f9d55 / #b87200 | ink 10 % / #17804a | #12161d / ink 5 % |
+| black | #1c212b → #161a22 | #f3f5f8 / 60 % | #3ddc84 / #ffb224 | white 13 % / #17804a | #f3f5f8 / white 6 % |
 
 - Without `tema=`, the widget follows iOS light/dark (`Color.dynamic`). Tanks and gauges are images and cannot switch, so
-  `AUTO_DRAWN` draws them in translucent cobalt (#4a72ff 28 %), greys (#8a94a6), green #22a95c and amber #d48a00, which
+  `AUTO_DRAWN` draws them in greys (#8a94a6), green #22a95c and amber #d48a00, which
   read on both.
-- **Level** is the widget's one idea: a card is a tank filled up to today's share of the goal, and solid cobalt with white
-  text once it is met. No line crosses the card (it would strike the figures through); a short tick marks the surface.
+- **Level** is the widget's one idea: a card is a tank filled in grey up to today's share of the goal, and solid green with white
+  text once it is met (a deeper green than the chips', so white reads on it at 5:1). No line crosses the card (it would strike the figures through); a short tick marks the surface.
 - A body metric has a gauge instead: the normal range is its middle third, in green, and a line is today, in its status
   tone. Body Battery's medium card draws the level through the day, edge to edge.
 - The large health card speaks: a three-line sentence with last night, Body Battery and, in amber, what is worth a look;
@@ -192,9 +195,10 @@ chips) and `--d-*` (charts).
   and follows it until a tab is chosen.
 
 ### Named Rules
-**The One-Accent Rule.** Cobalt is the only colour that is not status, on the page and in the widget. No per-metric hues.
+**The One-Accent Rule.** Cobalt is the only colour that is not status, and it stays on the page: actions and step markers,
+never inside a widget. No per-metric hues.
 
-**The Status Rule.** Green = in range or a good deviation; amber = worth a look. The arrow and the word give the
+**The Status Rule.** Grey = progress, no verdict yet; green = goal met, in range or a good deviation; amber = worth a look. The arrow and the word give the
 direction; the colour says whether it matters.
 
 **The Palette Contract Rule.** Changing a widget colour changes `THEMES`/`AUTO_DRAWN`, the table above and the `--w-*` /
@@ -213,7 +217,7 @@ font is downloaded. Figures inside the widgets are the heaviest text on the card
 
 - Container 1320px with a fluid gutter; blocks 20px apart; sections start `clamp(72px, 9vw, 120px)` apart.
 - **Widget mockups** are iPhone 15 Pro size, the size the script is laid out for: small 158px, medium 338 × 158, large
-  338 × 354, with 22px between widgets as on the Home Screen. Under 386px they shrink as a whole with `zoom`.
+  338 × 354, with 22px between widgets as on the Home Screen. Under 386px they shrink as a whole with `zoom`; step 5's Home Screen, under 440px and again under 360px.
 - **Hero:** the headline on the ground (button and one plain line: free and open source, not an app by Garmin) on the left, a 2 × 3 grid
   of live widgets on the right, in the switch's theme. Under 1180px the widgets go below the headline; on phones three of
   them stay.
@@ -243,7 +247,10 @@ font is downloaded. Figures inside the widgets are the heaviest text on the card
   sticks under the nav while the steps are on screen, the step in view filled cobalt, so a visitor back from Garmin
   Connect or Scriptable sees where they were.
 - **Help:** one section, everything visible: the troubleshooting table, ordered by how often each case happens (empty
-  widget first), then the questions as a two-column list of question and answer. On phones the table rows stack.
+  widget first), each row a step links to with its own anchor and highlighted on arrival (`tile-2`), a last line for whoever is
+  still stuck (GitHub, what to tell, never the key), then the questions as a two-column list of question and answer. On phones the table rows stack.
+- **Language notice:** only when the English texts fail to load: one bilingual line under the nav, on the ground, with a cobalt
+  Retry.
 - **Footer:** under a hairline, the disclaimer, GitHub and report an issue.
 - **Hero:** the button follows the lead, then one line in ink with what it takes (the free Scriptable app, a key
   from Garmin Connect, about 10 minutes), and on wide screens the text column is centred against the widgets. From

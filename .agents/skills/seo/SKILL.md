@@ -27,7 +27,7 @@ If live tools are unavailable, use category-specific Lighthouse CLI output plus 
 | Crawl and index controls | Technical configuration and consistency |
 | Rendered metadata and semantics | Presence, validity, and page-template issues |
 | Structured data | Syntax and eligibility signals, not guaranteed rich results |
-| Core Web Vitals | Link to measured field/lab evidence from the Core Web Vitals skill |
+| Core Web Vitals | Link to measured field/lab evidence |
 | Content usefulness and authority | Review quality, but do not assign synthetic ranking percentages |
 
 ---
@@ -405,5 +405,3 @@ body {
 
 - [Google Search Central](https://developers.google.com/search)
 - [Schema.org](https://schema.org/)
-- [Core Web Vitals](../core-web-vitals/SKILL.md)
-- [Web Quality Audit](../web-quality-audit/SKILL.md)

@@ -68,7 +68,7 @@
     "themeAuto": "Automatic",
     "themeBlack": "Black",
     "themeWhite": "White",
-    "legend": "The level is how much of today's goal you have done; once you meet it, the whole card turns blue. For body metrics, the green zone is what is normal for you, taken from your last 4 weeks (for HRV, Garmin's own range), and the line is today. Garmin sets intensity goals by week: each day's is a seventh of it.",
+    "legend": "The level is how much of today's goal you have done; once you meet it, the whole card turns green. For body metrics, the green zone is what is normal for you, taken from your last 4 weeks (for HRV, Garmin's own range), and the line is today. Garmin sets intensity goals by week: each day's is a seventh of it.",
     "views": "By default they show your activity. With one word in the widget's settings (<a href=\"#params\">step 5</a>) they show your health or a single metric.",
     "more": "Which metrics you see depends on your watch: if it doesn't measure one (SpO2, for example), the widget shows “—” instead. Full list in the <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/README.en.md#data-available-from-the-personal-api\" target=\"_blank\" rel=\"noopener noreferrer\">README<span class=\"sr-only\"> (opens in a new tab)</span></a>.",
     "gActivity": "Activity (default)",
@@ -84,7 +84,7 @@
     "cHrv": "Small · <code>hrv</code> view",
     "cLock": "Rectangular widgets (activity and <code>health</code> view) and round ones",
     "actMediumLabel": "Example medium activity widget, with three tanks: 7,643 steps, 76% of 10,000; 320 active calories, 64% of 500; and 27 intensity minutes today, 38% of 71",
-    "actLargeLabel": "Example large activity widget: the medium's three tanks and, below them, the steps of the last 7 days, with 2 goals met in blue",
+    "actLargeLabel": "Example large activity widget: the medium's three tanks and, below them, the steps of the last 7 days, with 2 goals met in green",
     "stepsSmallLabel": "Example small steps widget: 7,643, filled up to 76% of 10,000",
     "intSmallLabel": "Example small intensity widget: 27 minutes today, 38% of 71; 190 of 500 this week",
     "bbMediumLabel": "Example medium Body Battery widget: 72%; it charged 54 last night, normal for you; 76 drained today; behind it, the level through the day",
@@ -99,7 +99,7 @@
     "cDone": "Goal met",
     "cKcal": "Small · <code>calories</code> view",
     "cHealthLarge": "Large · <code>health</code> view",
-    "doneSmallLabel": "Example small widget with the goal met: 11,208 steps, done, with the whole card in blue",
+    "doneSmallLabel": "Example small widget with the goal met: 11,208 steps, done, with the whole card in green",
     "kcalSmallLabel": "Example small active calories widget: 320, filled up to 64% of 500",
     "healthLargeLabel": "Example large health widget: “You slept well. Body Battery 72%. Watch your stress.”, and below it stress 45, high, in amber; sleep 84, HRV 58, resting 49, respiration 14.0 and oxygen 96, fine, each with its normal range"
   },
@@ -117,11 +117,11 @@
       "desk": "Do this on your iPhone: what you copy on a computer only reaches the iPhone with Universal Clipboard turned on.",
       "view": "View installer code",
       "manual": "Prefer doing it by hand? Copy <a href=\"https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js\" target=\"_blank\" rel=\"noopener noreferrer\">the full script<span class=\"sr-only\"> (opens in a new tab)</span></a> into a new script, or save it to <code>iCloud Drive/Scriptable/</code>.",
-      "safe": "It only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>, without asking for data or permissions. You can delete the installer afterwards.",
+      "safe": "The installer only downloads this project's widget from GitHub and saves it as <strong>Garmin Health</strong>, without asking for data or permissions. You can delete it afterwards.",
       "a1": "Open Scriptable and tap <kbd class=\"k k-plus\"><span>+</span></kbd>.",
       "a2": "Paste the code and tap <kbd class=\"k k-run\"><span>run</span></kbd>.",
       "a3": "When you see <strong>Installed ✅</strong>, come back here and go on to <a href=\"#step-3\">step 3</a>.",
-      "help": "Not showing up? See <a href=\"#trouble\">troubleshooting</a>."
+      "help": "Not showing up? See <a href=\"#trouble-installer\">what to do if the installer fails</a>."
     },
     "s3": {
       "t": "Create your Garmin key (Personal API Key)",
@@ -137,7 +137,7 @@
       "mCreate": "Create",
       "mKey": "Your key",
       "mCopy": "Copy",
-      "account": "Does the link open the Garmin Connect app? Type or paste this address into Safari's address bar: <code class=\"url\">connect.garmin.com/<wbr>app/<wbr>settings/<wbr>personalApiToken</code>. Trouble signing in? See <a href=\"#trouble\">troubleshooting</a>.",
+      "account": "Does the link open the Garmin Connect app? Type or paste this address into Safari's address bar: <code class=\"url\">connect.garmin.com/<wbr>app/<wbr>settings/<wbr>personalApiToken</code>. Trouble signing in? See <a href=\"#trouble-signin\">what to do if you can't sign in</a>.",
       "next": "With the key copied, come back here and go on to <a href=\"#step-4\">step 4</a>."
     },
     "s4": {
@@ -167,7 +167,7 @@
       "home": "<strong>Home Screen:</strong> touch and hold an empty area → <kbd>Edit</kbd> → <kbd>Add Widget</kbd> (or <kbd>+</kbd> on iOS 16–17) → Scriptable → pick a size.",
       "lock": "<strong>Lock Screen:</strong> touch and hold the Lock Screen → <kbd>Customize</kbd> → <kbd>Lock Screen</kbd> → tap the widget area → Scriptable.",
       "pick": "Then tap the widget in edit mode (or touch and hold the widget → <kbd>Edit Widget</kbd>) and under <strong>Script</strong> choose <strong>Garmin Health</strong>. <strong>Skip this and the widget stays empty.</strong>",
-      "done": "Done: once you leave edit mode, the widget shows today's activity. If it is still empty after a few minutes, see <a href=\"#trouble\">troubleshooting</a>.",
+      "done": "Done: once you leave edit mode, the widget shows today's activity. If it is still empty after a few minutes, see <a href=\"#trouble-empty\">what to do if it's empty</a>.",
       "then": "What next? If you like, add another with the <code>health</code> view, or one on the Lock Screen: every view is in the <a href=\"#params\">widget options</a>.",
       "paramTitle": "Optional: choose the view, the calorie goal or the theme",
       "paramIntro": "In the widget's <strong>Parameter</strong> field you can combine several values separated by commas, for example <code>health, theme=white</code>.",
@@ -230,17 +230,18 @@
     "r3s": "An old time at the top right, or <em>Not synced today</em>",
     "r3": "Your watch has not synced today. Open the Garmin Connect app to force a sync.",
     "r4s": "Values show <code>—</code>",
-    "r4": "There is no data for today yet (for example, HRV and sleep need you to sleep with the watch).",
+    "r4": "There is no data for today yet (for example, HRV and sleep need you to sleep with the watch) or your watch doesn't measure that metric.",
     "r5s": "The widget says “Open the script…”",
     "r5": "No key saved yet. Run Garmin Health in Scriptable and paste it (<a href=\"#step-4\">step 4</a>).",
-    "r6s": "The installer shows an error or “Installed ✅” never appears",
+    "r6s": "The installer says “Not installed”, shows an error or “Installed ✅” never appears",
     "r6": "Copy it again with the <strong>Copy installer</strong> button (by hand it's easy to miss a piece), check you are online and run it again (<a href=\"#step-2\">step 2</a>).",
     "r7s": "I can’t sign in to Garmin Connect on the web",
     "r7": "Use the same account and the same way of signing in as in the app. If you don’t remember the password, reset it from that same screen. You can also create the key on your computer and send it to your iPhone by AirDrop, with the Passwords app or with Universal Clipboard.",
     "r8s": "Running Garmin Health does nothing",
     "r8": "The key prompt was closed without saving (Cancel, or left empty). Tap <kbd class=\"k k-run\"><span>run</span></kbd> again, paste the key and tap <kbd>Save</kbd> (<a href=\"#step-4\">step 4</a>).",
     "r9s": "<strong>Copy installer</strong> doesn't copy",
-    "r9": "Some browsers block the button. The code is left selected: touch and hold it and choose <kbd>Copy</kbd> (<a href=\"#step-2\">step 2</a>)."
+    "r9": "Some browsers block the button. The code is left selected: touch and hold it and choose <kbd>Copy</kbd> (<a href=\"#step-2\">step 2</a>).",
+    "stuck": "<strong>Still stuck?</strong> <a href=\"https://github.com/diegoberges/garmin-health-widget/issues/new\" target=\"_blank\" rel=\"noopener noreferrer\">Tell us on GitHub<span class=\"sr-only\"> (opens in a new tab)</span></a>: say which step you are on, what you see on the screen and which iPhone and watch you have. You need a free GitHub account. The message is public: don't paste your key."
   },
   "copy": {
     "label": "Copy installer",

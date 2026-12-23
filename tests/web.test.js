@@ -158,6 +158,36 @@ describe("language", () => {
     await loadSite({ path: "/en", i18nOk: false });
     expect(document.querySelector("h1").innerHTML).toBe(dicts.es.hero.title);
   });
+
+  it("says in both languages that English did not load, and retries from there", async () => {
+    const { fetchMock } = await loadSite({ path: "/en", i18nOk: false });
+    const notice = document.getElementById("lang-notice");
+    const retry = document.getElementById("lang-retry");
+    expect(notice.hidden).toBe(false);
+    expect(notice.closest('[role="alert"]')).not.toBeNull();
+    expect(notice.textContent).toContain("couldn't load");
+    expect(notice.textContent).toContain("No se ha podido cargar");
+
+    // A second tap while it loads asks for nothing more; a new failure leaves the notice and the button ready.
+    retry.click();
+    retry.click();
+    await vi.waitFor(() => expect(retry.hasAttribute("aria-busy")).toBe(false));
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(notice.hidden).toBe(false);
+
+    fetchMock.mockResolvedValue(new Response(JSON.stringify(dicts.en)));
+    retry.click();
+    await vi.waitFor(() => expect(notice.hidden).toBe(true));
+    expect(document.querySelector("h1").innerHTML).toBe(dicts.en.hero.title);
+    expect(document.documentElement.lang).toBe("en");
+  });
+
+  it("shows no notice when the page loads, or when it is the Spanish file that fails", async () => {
+    await loadSite({ path: "/en" });
+    expect(document.getElementById("lang-notice").hidden).toBe(true);
+    await loadSite({ path: "/es", i18nOk: false });
+    expect(document.getElementById("lang-notice").hidden).toBe(true);
+  });
 });
 
 describe("widget mockups", () => {
@@ -219,6 +249,24 @@ describe("copy button", () => {
     expect(button().hasAttribute("data-copied")).toBe(false);
     expect(button().textContent).toBe(dicts.es.copy.label);
     expect(tip().textContent).toBe("");
+  });
+
+  it("speaks the Spanish of the page, never raw keys, when the translations did not load", async () => {
+    await loadSite({ path: "/en", i18nOk: false });
+    vi.useFakeTimers();
+    button().click();
+    await vi.waitFor(() => expect(button().hasAttribute("data-copied")).toBe(true));
+    expect(button().textContent).toBe(dicts.es.copy.done);
+    await vi.advanceTimersByTimeAsync(16);
+    expect(tip().textContent).toBe(dicts.es.copy.ok);
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(button().textContent).toBe(dicts.es.copy.label);
+
+    writeText.mockRejectedValue(new Error("denied"));
+    button().click();
+    await vi.waitFor(() => expect(button().hasAttribute("data-failed")).toBe(true));
+    await vi.advanceTimersByTimeAsync(16);
+    expect(tip().textContent).toBe(dicts.es.copy.fail);
   });
 
   it("says so when the clipboard is not available and keeps guidance visible", async () => {
@@ -300,7 +348,7 @@ describe("links to a collapsed section", () => {
 
   it("opens it when the address changes to #params and leaves other targets alone", async () => {
     await loadSite({ path: "/es" });
-    document.querySelector('a[href="#trouble"]').click();
+    document.querySelector('a[href="#trouble-empty"]').click();
     expect(params().open).toBe(false);
     window.happyDOM.setURL("https://garmin-health-widget.vercel.app/es#params");
     window.dispatchEvent(new HashChangeEvent("hashchange"));
@@ -561,7 +609,7 @@ describe("key ending and the end of the install", () => {
     expect(page.querySelector('.cta [data-i18n="hero.needs"]')).not.toBeNull();
     for (const lang of ["es", "en"]) {
       expect(dicts[lang].hero.needs).toContain("Scriptable");
-      expect(dicts[lang].install.s3.account).toContain('href="#trouble"');
+      expect(dicts[lang].install.s3.account).toContain('href="#trouble-signin"');
     }
   });
 
@@ -611,5 +659,23 @@ describe("troubleshooting table", () => {
       expect(dict.trouble.r0).toContain("Garmin Health");
     }
     expect(html).toContain('data-i18n-html="trouble.r0s"');
+  });
+
+  it("is reached at the exact row from each step, in both languages", async () => {
+    const rows = { "trouble-installer": "trouble.r6", "trouble-signin": "trouble.r7", "trouble-empty": "trouble.r0" };
+    for (const path of ["/es", "/en"]) {
+      await loadSite({ path });
+      for (const [id, key] of Object.entries(rows)) {
+        expect(document.querySelector(`#install a[href="#${id}"]`), id).not.toBeNull();
+        expect(document.querySelector(`tr#${id} td:last-child`).dataset.i18nHtml).toBe(key);
+      }
+    }
+  });
+
+  it("ends with a way out that asks not to paste the key", async () => {
+    await loadSite({ path: "/es" });
+    const stuck = document.querySelector("#trouble .stuck");
+    expect(stuck.querySelector("a").getAttribute("href")).toMatch(/\/issues\/new$/);
+    expect(stuck.textContent).toContain("no pegues tu clave");
   });
 });

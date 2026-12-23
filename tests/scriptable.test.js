@@ -918,7 +918,7 @@ describe("app menu", () => {
         route: () => ({ status: 200, body: source("9.9.9") }),
       });
       expect(fs.get("/docs/Garmin Health.js")).toBe(source("9.9.9"));
-      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 4.1.0)" });
+      expect(presented[1]).toMatchObject({ title: "Actualizado", message: "Instalada: 9.9.9 (antes: 4.1.1)" });
     });
 
     it("says when it is already up to date", async () => {
@@ -926,7 +926,7 @@ describe("app menu", () => {
         runsInWidget: false,
         keychain: withKey,
         alerts: [checkUpdate, 0],
-        route: () => ({ status: 200, body: source("4.1.0") }),
+        route: () => ({ status: 200, body: source("4.1.1") }),
       });
       expect(presented[1].title).toBe("Ya tienes la última versión");
     });

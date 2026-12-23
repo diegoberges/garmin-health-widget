@@ -151,8 +151,8 @@
       "bad": {
         "role": "status",
         "displayName": "Bad",
-        "canonical": "#d98a00",
-        "oklch": "oklch(69.9% 0.152 70)",
+        "canonical": "#b87200",
+        "oklch": "oklch(61.3% 0.135 68)",
         "tonalRamp": [
           "#150800",
           "#371f00",
@@ -268,8 +268,8 @@
       "widget-white-bad": {
         "role": "status",
         "displayName": "Widget white bad",
-        "canonical": "#d98a00",
-        "oklch": "oklch(69.9% 0.152 70)",
+        "canonical": "#b87200",
+        "oklch": "oklch(61.3% 0.135 68)",
         "tonalRamp": [
           "#150800",
           "#371f00",
@@ -671,7 +671,7 @@
       "refersTo": "copy-button",
       "description": "On the bar of the installer code: cobalt, green once copied, amber with ink text if it fails.",
       "html": "<div class=\"ds-codebar\"><button class=\"ds-copy\" type=\"button\">Copiar instalador</button><button class=\"ds-copy\" type=\"button\" data-copied>Copiado</button><button class=\"ds-copy\" type=\"button\" data-failed>No se pudo copiar</button></div>",
-      "css": ".ds-codebar { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; border-radius: 18px; background: var(--code-bg, #12161d); } .ds-copy { min-block-size: 44px; padding-inline: 22px; border: 0; border-radius: 12px; background: var(--accent, #2f5bff); color: var(--on-accent, #ffffff); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); font-size: 1rem; font-weight: 700; cursor: pointer; transition: background-color 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-copy:hover { background: var(--accent-deep, #1f45e0); } .ds-copy:active { transform: scale(0.97); } .ds-copy[data-copied] { background: var(--good, #1f9d55); } .ds-copy[data-failed] { background: var(--bad, #d98a00); color: var(--ink, #12161d); } .ds-copy:focus-visible { outline: 3px solid var(--accent, #2f5bff); outline-offset: 3px; }"
+      "css": ".ds-codebar { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; border-radius: 18px; background: var(--code-bg, #12161d); } .ds-copy { min-block-size: 44px; padding-inline: 22px; border: 0; border-radius: 12px; background: var(--accent, #2f5bff); color: var(--on-accent, #ffffff); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); font-size: 1rem; font-weight: 700; cursor: pointer; transition: background-color 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-copy:hover { background: var(--accent-deep, #1f45e0); } .ds-copy:active { transform: scale(0.97); } .ds-copy[data-copied] { background: var(--good-deep, #17804a); } .ds-copy[data-failed] { background: var(--bad, #b87200); color: var(--ink, #12161d); } .ds-copy:focus-visible { outline: 3px solid var(--accent, #2f5bff); outline-offset: 3px; }"
     },
     {
       "name": "Navigation",
@@ -700,7 +700,7 @@
       "kind": "chip",
       "description": "Green in range or a good deviation, amber worth a look; the mark gives the direction.",
       "html": "<span class=\"ds-chips\"><span class=\"ds-chip\"><i><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m2.5 6.3 2.3 2.2 4.7-5\"/></svg></i>Normal</span><span class=\"ds-chip\"><i><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 2.5v7m-3-3 3 3 3-3\"/></svg></i>Bajo</span><span class=\"ds-chip ds-look\"><i><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 9.5v-7m-3 3 3-3 3 3\"/></svg></i>Alto</span></span>",
-      "css": ".ds-chips { display: inline-flex; gap: 16px; color: var(--w-ink, #12161d); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); } .ds-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; white-space: nowrap; } .ds-chip i { display: grid; place-items: center; inline-size: 12px; block-size: 12px; border-radius: 3.5px; color: var(--w-glyph, #ffffff); background: var(--w-good, #1f9d55); } .ds-look i { background: var(--w-bad, #d98a00); } .ds-chip svg { inline-size: 8px; block-size: 8px; }"
+      "css": ".ds-chips { display: inline-flex; gap: 16px; color: var(--w-ink, #12161d); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); } .ds-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; white-space: nowrap; } .ds-chip i { display: grid; place-items: center; inline-size: 12px; block-size: 12px; border-radius: 3.5px; color: var(--w-glyph, #ffffff); background: var(--w-good, #1f9d55); } .ds-look i { background: var(--w-bad, #b87200); } .ds-chip svg { inline-size: 8px; block-size: 8px; }"
     },
     {
       "name": "Tank Widget",

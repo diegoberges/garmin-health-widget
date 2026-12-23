@@ -85,16 +85,24 @@ In Scriptable tap **+**, paste this installer ([`scriptable/install.js`](scripta
 
 ```javascript
 const url = "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
-const code = await new Request(url).loadString();
-let fm = FileManager.local();
-try { fm = FileManager.iCloud(); fm.documentsDirectory(); } catch { fm = FileManager.local(); }
-fm.writeString(fm.joinPath(fm.documentsDirectory(), "Garmin Health.js"), code);
-const a = new Alert();
+const req = new Request(url);
+const code = await req.loadString().catch(() => "");
 const es = String(Device.language()).toLowerCase().startsWith("es");
-a.title = es ? "Instalado ✅" : "Installed ✅";
-a.message = es
-  ? "Crea tu clave en Garmin Connect (paso 3) y luego abre «Garmin Health» con ▶️."
-  : "Create your key in Garmin Connect (step 3), then open “Garmin Health” and tap ▶️.";
+const a = new Alert();
+if (req.response?.statusCode === 200 && code.includes("Garmin Health widget")) {
+  let fm = FileManager.local();
+  try { fm = FileManager.iCloud(); fm.documentsDirectory(); } catch { fm = FileManager.local(); }
+  fm.writeString(fm.joinPath(fm.documentsDirectory(), "Garmin Health.js"), code);
+  a.title = es ? "Instalado ✅" : "Installed ✅";
+  a.message = es
+    ? "Crea tu clave en Garmin Connect (paso 3) y luego abre «Garmin Health» con ▶️."
+    : "Create your key in Garmin Connect (step 3), then open “Garmin Health” and tap ▶️.";
+} else {
+  a.title = es ? "No se ha instalado" : "Not installed";
+  a.message = es
+    ? "No se ha podido descargar el widget. Comprueba la conexión y vuelve a ejecutar el instalador."
+    : "The widget couldn't be downloaded. Check your connection and run the installer again.";
+}
 a.addAction("OK");
 await a.present();
 ```
@@ -281,7 +289,7 @@ Touch and hold each widget → *Remove Widget*, delete the Garmin Health script 
 | "Garmin doesn't accept your key…" (*Key not accepted* on the Lock Screen) | The key expired, was deleted or wasn't pasted whole. Create a new one (step 3) and add it with *Change key* (step 4). |
 | ⚠︎ next to the time, or “Couldn't load your Garmin data” | A temporary Garmin error. The widget retries and shows the saved data with ⚠︎. |
 | An old time at the top right, or *Not synced today* | Your watch hasn't synced today. Open the Garmin Connect app. |
-| Values show `—` | No data for today yet. For example, HRV and sleep need you to sleep with the watch. |
+| Values show `—` | There is no data for today yet (for example, HRV and sleep need you to sleep with the watch) or your watch doesn't measure that metric. |
 | “Open the script…” | No key saved. Run Garmin Health in Scriptable and paste it (step 4). |
 | Running Garmin Health does nothing | The key prompt was closed without saving (Cancel, or left empty). Tap ▶ again, paste the key and tap *Save* (step 4). |
 | *Copy installer* doesn't copy (on the website) | Some browsers block the button. The code is left selected: touch and hold it and choose *Copy*. |

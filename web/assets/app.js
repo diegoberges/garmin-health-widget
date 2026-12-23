@@ -1,6 +1,14 @@
 // Garmin Health Widget website: i18n, mockup theme and copy button. One HTML, one script, texts in /i18n/<lang>.json.
 const LANGS = ["es", "en"];
-let dict = {};
+// Until a file loads, or if none does, the page is the Spanish of the HTML: the copy button needs its texts too.
+let dict = {
+  copy: {
+    label: "Copiar instalador",
+    ok: "Copiado",
+    fail: "No se pudo copiar. Mantén pulsado el código seleccionado y elige Copiar",
+    done: "Copiado",
+  },
+};
 
 function pickLang() {
   const fromPath = location.pathname.split("/").filter(Boolean)[0];
@@ -50,7 +58,29 @@ document.addEventListener("click", (event) => {
   if (sw) localStorage.setItem("lang", sw.lang);
 });
 
-load(pickLang()).catch(() => document.documentElement.classList.add("i18n-ready"));
+const notice = document.getElementById("lang-notice");
+const retry = document.getElementById("lang-retry");
+
+/** Loads the visitor's language; if English fails, the page stays in Spanish and says so, with a way to retry. */
+async function start() {
+  const lang = pickLang();
+  try {
+    await load(lang);
+    notice.hidden = true;
+  } catch {
+    document.documentElement.classList.add("i18n-ready");
+    notice.hidden = lang === "es";
+  }
+}
+
+retry.addEventListener("click", async () => {
+  if (retry.getAttribute("aria-busy") === "true") return;
+  retry.setAttribute("aria-busy", "true");
+  await start();
+  retry.removeAttribute("aria-busy");
+});
+
+start();
 
 // ---------- Widgets: mockup theme preview (automatic, white or black) ----------
 

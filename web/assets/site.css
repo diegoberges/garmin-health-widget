@@ -14,7 +14,8 @@
   --accent-deep: #1f45e0;
   --on-accent: #ffffff;
   --good: #1f9d55;
-  --bad: #d98a00;
+  --good-deep: #17804a;
+  --bad: #b87200;
   --code-bg: #12161d;
   --code-ink: #dfe4ee;
   --selection: rgb(47 91 255 / 0.22);
@@ -25,7 +26,7 @@
   --w-ink: #12161d;
   --w-muted: rgb(18 22 29 / 0.62);
   --w-good: #1f9d55;
-  --w-bad: #d98a00;
+  --w-bad: #b87200;
   --w-glyph: #ffffff;
   --w-soft: rgb(18 22 29 / 0.76);
   --d-plot: rgb(18 22 29 / 0.05);
@@ -1351,7 +1352,7 @@ code.url {
   gap: 12px;
   padding: 9px 12px;
   border-radius: 12px;
-  background: var(--tile);
+  background: var(--bg);
 }
 .mock-row b {
   font-weight: 650;
@@ -1464,7 +1465,7 @@ a.mock-store:hover .mock-get {
   justify-self: stretch;
   padding: 8px 12px;
   border-radius: 10px;
-  background: var(--tile);
+  background: var(--bg);
   text-align: start;
   letter-spacing: 0.1em;
 }
@@ -1505,6 +1506,11 @@ a.mock-store:hover .mock-get {
 @media (max-width: 439px) {
   .mock-home-screen {
     zoom: 0.86;
+  }
+}
+@media (max-width: 359px) {
+  .mock-home-screen {
+    zoom: 0.76;
   }
 }
 /* A way round a substep, right under it */
@@ -1615,7 +1621,7 @@ a.mock-store:hover .mock-get {
   transform: scale(0.97);
 }
 .copy-button[data-copied] {
-  background: var(--good);
+  background: var(--good-deep);
 }
 .copy-button[data-failed] {
   background: var(--bad);
@@ -1689,6 +1695,8 @@ a.mock-store:hover .mock-get {
   color: #ffffff;
 }
 .param-details {
+  /* Clears the step bar, stuck under the nav */
+  scroll-margin-block-start: 48px;
   border-radius: var(--r-sm);
   background: var(--bg);
 }
@@ -1775,6 +1783,21 @@ tbody tr:last-child td {
 .trouble-wrap td:first-child {
   color: var(--ink);
   font-weight: 600;
+}
+/* The row a step links to: the answer the visitor came for */
+.trouble-wrap tr:target {
+  background: var(--tile-2);
+  color: var(--ink);
+}
+.trouble-wrap tr:target td:first-child {
+  padding-inline-start: 10px;
+}
+.stuck {
+  max-inline-size: 64ch;
+  margin-block-start: 20px;
+}
+.stuck strong {
+  color: var(--ink);
 }
 .qa {
   display: grid;
@@ -1877,6 +1900,12 @@ footer p {
   .trouble-wrap td + td {
     margin-block-start: 4px;
   }
+  .trouble-wrap tr:target {
+    padding-inline: 10px;
+  }
+  .trouble-wrap tr:target td:first-child {
+    padding-inline-start: 0;
+  }
 }
 /* Narrow phones: the mockups a little smaller, so a good slice of the next one shows and says "swipe" */
 @media (max-width: 439px) {
@@ -1935,6 +1964,45 @@ footer p {
     clip-path: inset(50%);
     white-space: nowrap;
   }
+}
+
+/* ---------- i18n: the English texts did not load ---------- */
+.lang-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding-block: 12px;
+}
+.lang-notice[hidden] {
+  display: none;
+}
+.lang-notice p {
+  max-inline-size: 64ch;
+}
+.lang-notice p span {
+  display: block;
+}
+.lang-notice p span + span {
+  color: var(--muted);
+}
+.lang-retry {
+  min-block-size: 44px;
+  padding-inline: 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 1rem var(--font);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.lang-retry:hover {
+  background: var(--accent-deep);
+}
+.lang-retry[aria-busy="true"] {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 /* ---------- i18n: hide until texts are applied (with a safety reveal) ---------- */

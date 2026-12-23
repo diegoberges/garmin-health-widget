@@ -12,7 +12,8 @@ colors:
   accent: "#2f5bff"
   accent-deep: "#1f45e0"
   good: "#1f9d55"
-  bad: "#d98a00"
+  good-deep: "#17804a"
+  bad: "#b87200"
   code-bg: "#12161d"
   code-ink: "#dfe4ee"
   selection: "rgb(47 91 255 / 0.22)"
@@ -21,7 +22,7 @@ colors:
   widget-white-tile-bottom: "#f4f6f9"
   widget-white-ink: "#12161d"
   widget-white-good: "#1f9d55"
-  widget-white-bad: "#d98a00"
+  widget-white-bad: "#b87200"
   widget-white-bar: "#d5dae2"
   widget-white-tick: "#12161d"
   widget-white-fill: "rgb(18 22 29 / 0.1)"
@@ -106,7 +107,7 @@ components:
     rounded: "12px"
     height: "44px"
   copy-button-copied:
-    backgroundColor: "{colors.good}"
+    backgroundColor: "{colors.good-deep}"
   copy-button-failed:
     backgroundColor: "{colors.bad}"
     textColor: "{colors.ink}"
@@ -159,7 +160,8 @@ themselves (in the hero their tanks fill up), not from decoration.
   brand mark. **Cobalt Deep** on hover. Text on cobalt is white.
 
 ### Status
-- **Good** (`good`): in range or a good deviation; the copied state, the green chip of the colour key.
+- **Good** (`good`): in range or a good deviation; the green chip of the colour key. **Good Deep** (`good-deep`): the
+  copied state, where white text needs it (5:1).
 - **Bad** (`bad`): worth a look; the copy-failed state and the amber chip of the colour key. No warning boxes: the "shown only once"
   line of step 3 is a bold instruction with a reassuring follow-up, not an alarm.
 
@@ -175,7 +177,7 @@ chips) and `--d-*` (charts).
 
 | Theme | Tile | Ink / muted | Good / bad | Tank: level / met | Tick / plot |
 |---|---|---|---|---|---|
-| white | #ffffff → #f4f6f9 | #12161d / 62 % | #1f9d55 / #d98a00 | ink 10 % / #17804a | #12161d / ink 5 % |
+| white | #ffffff → #f4f6f9 | #12161d / 62 % | #1f9d55 / #b87200 | ink 10 % / #17804a | #12161d / ink 5 % |
 | black | #1c212b → #161a22 | #f3f5f8 / 60 % | #3ddc84 / #ffb224 | white 13 % / #17804a | #f3f5f8 / white 6 % |
 
 - Without `tema=`, the widget follows iOS light/dark (`Color.dynamic`). Tanks and gauges are images and cannot switch, so
@@ -215,7 +217,7 @@ font is downloaded. Figures inside the widgets are the heaviest text on the card
 
 - Container 1320px with a fluid gutter; blocks 20px apart; sections start `clamp(72px, 9vw, 120px)` apart.
 - **Widget mockups** are iPhone 15 Pro size, the size the script is laid out for: small 158px, medium 338 × 158, large
-  338 × 354, with 22px between widgets as on the Home Screen. Under 386px they shrink as a whole with `zoom`.
+  338 × 354, with 22px between widgets as on the Home Screen. Under 386px they shrink as a whole with `zoom`; step 5's Home Screen, under 440px and again under 360px.
 - **Hero:** the headline on the ground (button and one plain line: free and open source, not an app by Garmin) on the left, a 2 × 3 grid
   of live widgets on the right, in the switch's theme. Under 1180px the widgets go below the headline; on phones three of
   them stay.
@@ -245,7 +247,10 @@ font is downloaded. Figures inside the widgets are the heaviest text on the card
   sticks under the nav while the steps are on screen, the step in view filled cobalt, so a visitor back from Garmin
   Connect or Scriptable sees where they were.
 - **Help:** one section, everything visible: the troubleshooting table, ordered by how often each case happens (empty
-  widget first), then the questions as a two-column list of question and answer. On phones the table rows stack.
+  widget first), each row a step links to with its own anchor and highlighted on arrival (`tile-2`), a last line for whoever is
+  still stuck (GitHub, what to tell, never the key), then the questions as a two-column list of question and answer. On phones the table rows stack.
+- **Language notice:** only when the English texts fail to load: one bilingual line under the nav, on the ground, with a cobalt
+  Retry.
 - **Footer:** under a hairline, the disclaimer, GitHub and report an issue.
 - **Hero:** the button follows the lead, then one line in ink with what it takes (the free Scriptable app, a key
   from Garmin Connect, about 10 minutes), and on wide screens the text column is centred against the widgets. From

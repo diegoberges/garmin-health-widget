@@ -153,6 +153,8 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - Idioma: primer segmento de la ruta (`/es`, `/en`) → elección guardada en `localStorage.lang` → idiomas del navegador
   → inglés. El `body` está oculto (`visibility: hidden`) hasta que se aplica la traducción (`html.i18n-ready`)
   o, como red de seguridad, durante 2 s como máximo. En español se muestra sin esperar al JSON: el HTML ya lo lleva.
+  Si el inglés no carga, la página se queda en español y `#lang-notice` lo dice en los dos idiomas, con *Reintentar*; el
+  botón de copiar usa los textos de reserva de `app.js` (iguales a `copy` en `es.json`: lo comprueba un test).
 - El HTML lleva **el texto en español escrito dentro** (también `<title>`, `content` de las meta y `aria-label`), para
   que la página tenga contenido sin JS, para buscadores y para que Sonar/Biome no vean títulos vacíos. `app.js` lo
   sobrescribe con el idioma elegido.
@@ -170,8 +172,9 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
   textos), cambia también las maquetas, también las del hero.
 - Botón de copiar: Invoker Commands (`command="--copy"`, `commandfor="installer"`) con alternativa por `click`. Al
   repetirse el mismo resultado añade un espacio duro (U+00A0) para que VoiceOver lo vuelva a anunciar.
-- Si cambias el instalador, cámbialo en los cuatro sitios: `scriptable/install.js`, el `<pre>` de `web/index.html`,
-  `README.md` y `README.en.md`.
+- El instalador solo guarda lo descargado si llega con HTTP 200 y contiene `Garmin Health widget`, como la
+  autoactualización. Si lo cambias, cámbialo en los cuatro sitios (`tests/installer.test.js` ejecuta las cuatro copias):
+  `scriptable/install.js`, el `<pre>` de `web/index.html`, `README.md` y `README.en.md`.
 - Las capturas `web/preview.png` y `web/preview-en.png` las usan los README y la imagen OG.
 - El sistema visual (fondo gris claro donde solo los widgets y las maquetas de los pasos tienen forma; el texto va
   sobre el fondo, separado por líneas, sin tarjetas; un único acento cobalto para las acciones de la web, los widgets sin

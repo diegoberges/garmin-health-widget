@@ -28,7 +28,7 @@ const REFRESH_MINUTES = 15;
 const DEFAULT_KCAL_GOAL = 500;
 const HISTORY_DAYS = 28; // days of daily summaries: the normal range comes from them
 const RECENT_DAYS = 14; // days asked for sleep and HRV
-const VERSION = "4.1.0";
+const VERSION = "4.1.1";
 const SOURCE_URL =
   "https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js";
 
@@ -42,7 +42,7 @@ const THEMES = {
     ink: "#12161D",
     muted: 0.62,
     good: "#1F9D55",
-    bad: "#D98A00",
+    bad: "#B87200",
     glyph: "#FFFFFF",
     plot: ["#12161D", 0.05],
     bar: "#D5DAE2",

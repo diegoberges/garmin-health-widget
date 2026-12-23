@@ -262,7 +262,7 @@ font is downloaded. Figures inside the widgets are the heaviest text on the card
 
 What moves, fills like a tank. Text never waits for an animation, and `prefers-reduced-motion` stops all of it.
 
-- **The glance (the one big moment):** as the page opens, the iPhone shows its Lock Screen while the tanks fill, unlocks upwards at
+- **The glance (the one big moment):** as the page opens, the iPhone shows its Lock Screen (one rectangular widget and two round ones: two rectangular ones side by side read as six bars) while the tanks fill, unlocks upwards at
   1.7s and the Home Screen comes forward as its own tanks fill; all done in 3.2s. CSS only (`unlock`, `forward`), once, starting when the texts are in
   (`.i18n-ready`). With reduced motion, or without JavaScript, it is on the Home Screen from the start.
 - **The gallery, the first time it is seen and when the view changes:** tanks and week bars fill, the gauge's line finds its place and Body Battery's day

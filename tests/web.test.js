@@ -375,6 +375,12 @@ describe("the iPhone in the hero", () => {
     expect(phone.querySelector("a, button, input, [tabindex]")).toBeNull();
   });
 
+  it("shows one rectangular widget on its Lock Screen, so its tanks are not taken for more of the same", () => {
+    const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
+    expect(page.querySelectorAll(".phone-lock .ls-rect")).toHaveLength(1);
+    expect(page.querySelectorAll(".phone-lock .ls-circ")).toHaveLength(2);
+  });
+
   it("ends on the Home Screen, with the activity and the metrics mediums in the page's language", async () => {
     await loadSite({ path: "/en" });
     const home = document.querySelector(".phone-home");

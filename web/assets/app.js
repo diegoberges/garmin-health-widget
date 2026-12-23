@@ -62,15 +62,17 @@ const notice = document.getElementById("lang-notice");
 const retry = document.getElementById("lang-retry");
 
 /** Loads the visitor's language; if English fails, the page stays in Spanish and says so, with a way to retry. */
-async function start() {
+function start() {
   const lang = pickLang();
-  try {
-    await load(lang);
-    notice.hidden = true;
-  } catch {
-    document.documentElement.classList.add("i18n-ready");
-    notice.hidden = lang === "es";
-  }
+  return load(lang).then(
+    () => {
+      notice.hidden = true;
+    },
+    () => {
+      document.documentElement.classList.add("i18n-ready");
+      notice.hidden = lang === "es";
+    },
+  );
 }
 
 retry.addEventListener("click", async () => {
@@ -80,7 +82,8 @@ retry.addEventListener("click", async () => {
   retry.removeAttribute("aria-busy");
 });
 
-start();
+// Not awaited: the rest of the page works while the texts load.
+void start();
 
 // ---------- Widgets: mockup theme preview (automatic, white or black) ----------
 

@@ -191,18 +191,17 @@ describe("language", () => {
 });
 
 describe("widget mockups", () => {
-  it.each(["es", "en"])("name every mockup and its parameter in the chosen language (%s)", async (lang) => {
+  it.each(["es", "en"])("describe every drawing in the chosen language (%s)", async (lang) => {
     await loadSite({ path: `/${lang}` });
     // Each drawing is hidden from screen readers and described by the text just before it.
-    const mockups = [...document.querySelectorAll('#widgets .w-card .sr-only + [aria-hidden="true"]')];
-    expect(mockups).toHaveLength(6);
+    const mockups = [...document.querySelectorAll("#widgets .widget, #widgets .lock-card")];
+    expect(mockups).toHaveLength(17); // 11 small, 3 medium, 2 large and the Lock Screen
     for (const el of mockups) {
       const name = el.previousElementSibling;
+      expect(el.getAttribute("aria-hidden")).toBe("true");
       expect(name.className).toBe("sr-only");
       expect(name.textContent).toBe(lookup(dicts[lang], name.dataset.i18n));
     }
-    const captions = [...document.querySelectorAll("#widgets figcaption code")].map((c) => c.textContent);
-    expect(captions).toContain(lang === "es" ? "salud" : "health");
   });
 
   it("let keyboard and screen-reader users reach the row you swipe on phones, named by the section", () => {
@@ -376,11 +375,11 @@ describe("the iPhone in the hero", () => {
     expect(phone.querySelector("a, button, input, [tabindex]")).toBeNull();
   });
 
-  it("ends on the Home Screen, with a medium and two small widgets in the page's language", async () => {
+  it("ends on the Home Screen, with the activity and the metrics mediums in the page's language", async () => {
     await loadSite({ path: "/en" });
     const home = document.querySelector(".phone-home");
-    expect(home.querySelectorAll(".widget.medium")).toHaveLength(1);
-    expect(home.querySelectorAll(".widget.small")).toHaveLength(2);
+    expect(home.querySelectorAll(".widget.medium")).toHaveLength(2);
+    expect(home.querySelector(".cols")).not.toBeNull();
     expect(home.querySelector(".tank .big").textContent).toBe("7,643");
   });
 });
@@ -416,11 +415,56 @@ describe("the gallery's entrance", () => {
   });
 });
 
+describe("widget views", () => {
+  const script = readFileSync(resolve(import.meta.dirname, "../scriptable/Garmin Health.js"), "utf8");
+  const tabs = () => [...document.querySelectorAll(".view-tab")];
+  const choose = (view) =>
+    tabs()
+      .find((t) => t.dataset.view === view)
+      .click();
+  const shown = (selector) =>
+    [...document.querySelectorAll(`#widgets ${selector}`)].filter((e) => !e.closest("[hidden]"));
+  const code = () => document.getElementById("view-code").textContent;
+
+  it("draws one widget of each size for every view", async () => {
+    await loadSite({ path: "/es" });
+    expect(tabs()).toHaveLength(11);
+    for (const view of tabs().map((t) => t.dataset.view)) {
+      choose(view);
+      for (const part of [".widget.small", ".widget.medium", ".widget.large", ".ls-rect", ".ls-circ"]) {
+        expect(shown(part), `${view} ${part}`).toHaveLength(1);
+      }
+      expect(tabs().filter((t) => t.getAttribute("aria-pressed") === "true")).toHaveLength(1);
+    }
+  });
+
+  it.each(["es", "en"])("shows words that the script reads as that same view (%s)", async (lang) => {
+    await loadSite({ path: `/${lang}` });
+    for (const { dataset } of tabs().filter((t) => t.dataset.word)) {
+      expect(script).toContain(`  ${dataset.word}: "${dataset.view}",`);
+      choose(dataset.view);
+      expect(code()).toBe(dataset.word);
+    }
+  });
+
+  it("adds the theme when it is fixed, and says to leave the field empty when nothing is chosen", async () => {
+    await loadSite({ path: "/en" });
+    expect(code()).toBe("health");
+    document.querySelector('[data-theme="black"].theme-tab').click();
+    expect(code()).toBe("health, theme=black");
+    choose("activity");
+    expect(code()).toBe("theme=black");
+    document.querySelector('[data-theme="auto"].theme-tab').click();
+    expect(document.getElementById("view-use").hidden).toBe(true);
+    expect(document.getElementById("view-empty").hidden).toBe(false);
+  });
+});
+
 describe("widget mockup theme switcher", () => {
   it("starts on Automatic, drawn white on a light device, and switches every mockup to black or white", async () => {
     await loadSite({ path: "/es" });
     const rail = document.querySelector(".devices");
-    const tabs = [...document.querySelectorAll(".theme-tab")];
+    const tabs = [...document.querySelectorAll(".theme-tab[data-theme]")];
     const pressed = () => tabs.map((t) => t.getAttribute("aria-pressed"));
     expect(tabs.map((t) => t.dataset.theme)).toEqual(["auto", "white", "black"]);
     expect(rail.dataset.widgetTheme).toBe("white");
@@ -598,7 +642,7 @@ describe("install steps layout", () => {
   it("puts the theme switch above the gallery and the colour key under it, in reading order", () => {
     const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
     const order = [...page.querySelector("#widgets .wrap").children].map((el) => el.className);
-    expect(order).toEqual(["gallery-head", "shelf", "legend"]);
+    expect(order).toEqual(["gallery-head", "views", "shelf", "legend"]);
     expect(page.querySelector(".gallery-head .theme")).not.toBeNull();
   });
 

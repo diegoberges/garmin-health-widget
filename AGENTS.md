@@ -177,6 +177,10 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - **El hero es un iPhone** (`.phone`) dibujado en HTML y CSS a tamaño real: al abrir se ve la pantalla de bloqueo, se
   desbloquea y queda la de inicio. Es solo CSS (`unlock`, `forward` en `site.css`), sin nada que tocar; el estado final
   es el de partida del HTML, así que con movimiento reducido o sin JS se ve la pantalla de inicio.
+- **El selector «Vista» de la galería** enseña cada vista del script en todos los tamaños. Las maquetas de todas las vistas
+  están en el HTML con `data-for="vista…"` y `showView()` muestra las que tocan, según el reparto de `build()`; `showParameter()` escribe
+  qué poner en *Parameter* (`data-word`, por idioma). Si el script gana o cambia una vista, cambia también las maquetas
+  y las palabras: un test las busca en `VIEWS`.
 - Botón de copiar: Invoker Commands (`command="--copy"`, `commandfor="installer"`) con alternativa por `click`. Al
   repetirse el mismo resultado añade un espacio duro (U+00A0) para que VoiceOver lo vuelva a anunciar.
 - El instalador solo guarda lo descargado si llega con HTTP 200 y contiene `Garmin Health widget`, como la

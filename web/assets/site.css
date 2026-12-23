@@ -518,29 +518,124 @@ header.nav .lang-switch {
   color: var(--ink);
   box-shadow: 0 1px 3px rgb(18 22 29 / 0.12);
 }
-.big-u {
+.widget .big-u {
   font-size: 38px;
 }
-/* ---------- Widgets: one shelf, four things it can be ---------- */
+.cols {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 8px;
+}
+.cols > div {
+  display: grid;
+  justify-items: center;
+  inline-size: 54px;
+}
+.cols .gauge {
+  inline-size: 54px;
+  block-size: 68px;
+  margin-block-end: 6px;
+  border-radius: 8px;
+}
+.col-value {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.col-value .chip {
+  align-self: center;
+}
+.cols .big {
+  font-size: 18px;
+}
+.col-name {
+  color: var(--w-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+/* Four metrics on the small card, a line each */
+.mini ul {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mini li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--w-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.widget.mini .big {
+  margin-block: 0;
+  margin-inline-start: auto;
+  color: var(--w-ink);
+  font-size: 18px;
+}
+.mini .chip {
+  align-self: center;
+}
+/* A figure of four characters beside its gauge */
+.widget .big-4 {
+  font-size: 31px;
+}
+.widget .big-4:lang(en) {
+  font-size: 27px;
+}
+/* ---------- Widgets: a view, drawn at every size ---------- */
 .gallery-head {
   display: grid;
   gap: 14px 32px;
-  margin-block-end: 28px;
+  margin-block-end: 20px;
 }
 @media (min-width: 880px) {
   .gallery-head {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
   }
-  .gallery-head h2 {
-    grid-column: 1 / -1;
+  .gallery-head .theme {
+    grid-column: 2;
+    grid-row: 1 / 3;
   }
+}
+/* What you choose, and right under it what to type for it */
+.views {
+  display: grid;
+  gap: 12px;
+  margin-block-end: 28px;
+}
+.view-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.view-word {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.view-word code {
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: 1rem;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.view-word a {
+  margin-inline-start: 8px;
+}
+[data-for][hidden] {
+  display: none;
 }
 .shelf {
   display: grid;
-  grid-template-columns: repeat(2, max-content);
-  justify-content: space-evenly;
-  gap: 40px 24px;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: space-between;
+  gap: 24px;
 }
 .w-card {
   display: grid;
@@ -560,9 +655,10 @@ header.nav .lang-switch {
   color: var(--ink);
   font-weight: 700;
 }
+/* As tall as the large card, as on the Home Screen */
 .w-stack {
   display: grid;
-  gap: 22px;
+  gap: 38px;
 }
 .w-stack > div {
   position: relative;
@@ -571,8 +667,20 @@ header.nav .lang-switch {
   display: flex;
   gap: 22px;
 }
-.w-stack,
-.shelf .widget.large,
+/* The free half of the row, as on a Home Screen: four apps */
+.w-apps {
+  display: grid;
+  grid-template-columns: repeat(2, 58px);
+  place-content: space-between;
+  inline-size: 158px;
+  block-size: 158px;
+  padding: 10px;
+}
+.w-apps i {
+  block-size: 58px;
+  border-radius: 14px;
+  background: var(--tile-2);
+}
 .shelf .lock-card {
   min-block-size: 354px;
   align-content: center;
@@ -622,17 +730,7 @@ header.nav .lang-switch {
   inline-size: 11px;
   block-size: 11px;
 }
-@media (min-width: 1320px) {
-  .shelf {
-    grid-template-columns: repeat(4, max-content);
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .shelf :is(.widget.large, .w-stack, .lock-card) {
-    zoom: 0.86;
-  }
-}
-@media (max-width: 759px) {
+@media (max-width: 1139px) {
   /* One row you swipe, the next card peeking, so install comes up within a couple of screens */
   .shelf {
     position: relative;
@@ -657,6 +755,17 @@ header.nav .lang-switch {
   .shelf > * {
     scroll-snap-align: start;
   }
+  .view-pick {
+    margin-inline: calc(-1 * clamp(16px, 3.5vw, 40px));
+    padding-inline: clamp(16px, 3.5vw, 40px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .view-nav {
+    flex: none;
+  }
+}
+@media (max-width: 759px) {
   .shelf :is(.widget.large, .w-stack, .lock-card) {
     zoom: 0.88;
   }
@@ -729,6 +838,25 @@ header.nav .lang-switch {
   inline-size: 72px;
   block-size: 72px;
   border-radius: 50%;
+}
+.ls-top {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+/* Out of range: the arrow, cut out of a white square */
+.ls-top i {
+  display: grid;
+  place-items: center;
+  inline-size: 11px;
+  block-size: 11px;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #161a22;
+}
+.ls-top i svg {
+  inline-size: 8px;
+  block-size: 8px;
 }
 .ls-row .sym {
   inline-size: 13px;

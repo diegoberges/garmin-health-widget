@@ -221,13 +221,15 @@ font is downloaded. Figures inside the widgets are the heaviest text on the card
   338 × 354, with 22px between widgets as on the Home Screen. Under 386px they shrink as a whole with `zoom`; step 5's Home Screen, under 440px and again under 360px.
 - **Hero:** on the left the headline, the lead, the button, what it takes (the free Scriptable app, a key
   from Garmin Connect, about 10 minutes) and one plain line. On the right, the upper part of an iPhone 15 Pro at its own size (393pt wide), rising from the
-  hairline that closes the hero: a medium activity widget, small sleep and resting heart rate, and blank app tiles on a
+  hairline that closes the hero: the medium activity and metrics widgets, and blank app tiles on a
   slate wallpaper. The widgets follow the theme switch. It is a drawing, with nothing to operate. Under 960px it goes
   below the text; on phones it shrinks as a whole with `zoom`.
 - **Section heads:** one column, the h2 straight above its lead and its content.
-- **Widgets:** one shelf with four cards: large health, a medium and two small ones for a single metric, large
-  activity and the Lock Screen, each with a one-line caption. Four across from 1320px, two by two below, one row you swipe on phones. The theme
-  switch, labelled "Tema" (Automático / Blanco / Negro, the script's own choices), sits in the section head and changes
+- **Widgets:** a view, drawn at every size. The picker ("Vista") has the 11 views that draw something different
+  (`pasos` and `battery` are left out: they draw the same as activity and health); under it, the exact words to type in Parameter,
+  with the theme when it is fixed. The shelf has three cards: the medium with the small one and four blank apps, the
+  large, and the Lock Screen (a rectangular and a round widget). Three across from 1140px, one row you swipe below. It
+  opens on health, as the hero already shows activity. The theme switch, labelled "Tema" (Automático / Blanco / Negro, the script's own choices), sits in the section head and changes
   the widgets only. Automático is the default: it draws the visitor's light or dark mode, as iOS does, and follows it.
   Under the shelf, the colour key (the widget's own green and amber chips, each with its meaning) and what depends on the watch.
 - **Keys:** on-screen buttons named in the steps are white chips on the ground; an arrow and a no-break space travel
@@ -251,7 +253,7 @@ font is downloaded. Figures inside the widgets are the heaviest text on the card
 - **Language notice:** only when the English texts fail to load: one bilingual line under the nav, on the ground, with a
   Retry button in ink.
 - **Footer:** under a hairline, the disclaimer, GitHub and report an issue.
-- **Phones (under 760px):** the shelf is one row you swipe (scroll snap) with the edge of the next card showing, a labelled
+- **Phones:** the shelf is one row you swipe (scroll snap), and the view picker another, with the edge of the next card showing, a labelled
   region the keyboard can focus and scroll. Nav: the brand (the full name, smaller, with "Widget" on a second line under 420px, so
   it never reads as Garmin's own; the mark alone under 380px), Instalar filled in ink, Ayuda (to the help) and EN, all
   44px tall.
@@ -263,7 +265,7 @@ What moves, fills like a tank. Text never waits for an animation, and `prefers-r
 - **The glance (the one big moment):** as the page opens, the iPhone shows its Lock Screen while the tanks fill, unlocks upwards at
   1.7s and the Home Screen comes forward as its own tanks fill; all done in 3.2s. CSS only (`unlock`, `forward`), once, starting when the texts are in
   (`.i18n-ready`). With reduced motion, or without JavaScript, it is on the Home Screen from the start.
-- **The gallery, once, the first time it is seen:** tanks and week bars fill, the gauge's line finds its place and Body Battery's day
+- **The gallery, the first time it is seen and when the view changes:** tanks and week bars fill, the gauge's line finds its place and Body Battery's day
   wipes in. Only the drawings move; the cards and their figures are there from the start.
 - **Buttons fill from the bottom** on hover, and the copy button fills with green once copied.
 - **Folds:** the content comes down from its title (0.35s) and the plus loses a stroke. Step 5's widget fills as it opens.

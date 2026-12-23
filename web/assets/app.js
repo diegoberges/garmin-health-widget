@@ -1,4 +1,4 @@
-// Garmin Health Widget website: i18n, mockup theme, folding steps and copy button.
+// Garmin Health Widget website: i18n, widget views and theme, folding steps and copy button.
 // One HTML, one script, texts in /i18n/<lang>.json.
 const LANGS = ["es", "en"];
 // Until a file loads, or if none does, the page is the Spanish of the HTML: the copy button needs its texts too.
@@ -80,22 +80,24 @@ retry.addEventListener("click", async () => {
   if (retry.getAttribute("aria-busy") === "true") return;
   retry.setAttribute("aria-busy", "true");
   await start();
+  showParameter();
   retry.removeAttribute("aria-busy");
 });
 
 // Not awaited: the rest of the page works while the texts load.
-void start();
+void start().then(showParameter);
 
 // ---------- Gallery: its tanks fill the first time they come into view ----------
 
 const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 const shelf = document.querySelector(".shelf");
-if (shelf && !calm && "IntersectionObserver" in window && shelf.getBoundingClientRect().top > window.innerHeight) {
+if (!calm && "IntersectionObserver" in window && shelf.getBoundingClientRect().top > window.innerHeight) {
   shelf.classList.add("waiting");
   const seen = new IntersectionObserver(
     ([entry]) => {
       if (!entry.isIntersecting) return;
-      shelf.classList.replace("waiting", "filling");
+      shelf.classList.remove("waiting");
+      shelf.classList.add("filling");
       seen.disconnect();
     },
     { threshold: 0.3 },
@@ -106,7 +108,7 @@ if (shelf && !calm && "IntersectionObserver" in window && shelf.getBoundingClien
 // ---------- Widgets: mockup theme preview (automatic, white or black) ----------
 
 const devicesRail = document.querySelector(".devices");
-const themeTabs = [...document.querySelectorAll(".theme-tab")];
+const themeTabs = [...document.querySelectorAll(".theme-tab[data-theme]")];
 
 if (devicesRail && themeTabs.length) {
   // Automatic (the default, as in the script without tema=) draws this device's light or dark mode and follows it;
@@ -125,8 +127,33 @@ if (devicesRail && themeTabs.length) {
     if (!theme) return;
     mode = theme;
     render();
+    showParameter();
   });
 }
+
+// ---------- Widgets: the view, drawn at every size, and what to type for it ----------
+
+const viewTabs = [...document.querySelectorAll(".view-tab")];
+
+/** The words for the view and the theme chosen, as the script reads them; none if both are the default. */
+function showParameter() {
+  const chosen = document.querySelectorAll('.theme-tab[aria-pressed="true"][data-word]');
+  const words = [...chosen].map((tab) => tab.dataset.word).sort((a, b) => a.includes("=") - b.includes("="));
+  document.getElementById("view-empty").hidden = words.length > 0;
+  document.getElementById("view-use").hidden = words.length === 0;
+  document.getElementById("view-code").textContent = words.join(", ");
+}
+
+function showView(view) {
+  for (const tab of viewTabs) tab.setAttribute("aria-pressed", String(tab.dataset.view === view));
+  for (const el of document.querySelectorAll("[data-for]")) el.hidden = !el.dataset.for.split(" ").includes(view);
+  // Whatever appears fills up, also when the gallery was on screen from the start.
+  shelf.classList.remove("waiting");
+  shelf.classList.add("filling");
+  showParameter();
+}
+
+for (const tab of viewTabs) tab.addEventListener("click", () => showView(tab.dataset.view));
 
 // ---------- Folded parts: one step open at a time, and links open what they point to ----------
 

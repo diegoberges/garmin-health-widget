@@ -1,4 +1,5 @@
-// Garmin Health Widget website: i18n, mockup theme and copy button. One HTML, one script, texts in /i18n/<lang>.json.
+// Garmin Health Widget website: i18n, widget views and theme, folding steps and copy button.
+// One HTML, one script, texts in /i18n/<lang>.json.
 const LANGS = ["es", "en"];
 // Until a file loads, or if none does, the page is the Spanish of the HTML: the copy button needs its texts too.
 let dict = {
@@ -79,16 +80,35 @@ retry.addEventListener("click", async () => {
   if (retry.getAttribute("aria-busy") === "true") return;
   retry.setAttribute("aria-busy", "true");
   await start();
+  showParameter();
   retry.removeAttribute("aria-busy");
 });
 
 // Not awaited: the rest of the page works while the texts load.
-void start();
+void start().then(showParameter);
+
+// ---------- Gallery: its tanks fill the first time they come into view ----------
+
+const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+const shelf = document.querySelector(".shelf");
+if (!calm && "IntersectionObserver" in window && shelf.getBoundingClientRect().top > window.innerHeight) {
+  shelf.classList.add("waiting");
+  const seen = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      shelf.classList.remove("waiting");
+      shelf.classList.add("filling");
+      seen.disconnect();
+    },
+    { threshold: 0.3 },
+  );
+  seen.observe(shelf);
+}
 
 // ---------- Widgets: mockup theme preview (automatic, white or black) ----------
 
 const devicesRail = document.querySelector(".devices");
-const themeTabs = [...document.querySelectorAll(".theme-tab")];
+const themeTabs = [...document.querySelectorAll(".theme-tab[data-theme]")];
 
 if (devicesRail && themeTabs.length) {
   // Automatic (the default, as in the script without tema=) draws this device's light or dark mode and follows it;
@@ -107,13 +127,49 @@ if (devicesRail && themeTabs.length) {
     if (!theme) return;
     mode = theme;
     render();
+    showParameter();
   });
 }
 
-// ---------- FAQ: links to a collapsed section open it ----------
+// ---------- Widgets: the view, drawn at every size, and what to type for it ----------
+
+const viewPicker = document.getElementById("view");
+
+/** The words for the view and the theme chosen, as the script reads them; none if both are the default. */
+function showParameter() {
+  const theme = document.querySelector('.theme-tab[aria-pressed="true"]');
+  const words = [viewPicker.querySelector(`[value="${viewPicker.value}"]`), theme]
+    .map((el) => el.dataset.word)
+    .filter(Boolean);
+  document.getElementById("view-empty").hidden = words.length > 0;
+  document.getElementById("view-use").hidden = words.length === 0;
+  document.getElementById("view-code").textContent = words.join(", ");
+}
+
+function showView(view) {
+  for (const el of document.querySelectorAll("[data-for]")) el.hidden = !el.dataset.for.split(" ").includes(view);
+  // Whatever appears fills up, also when the gallery was on screen from the start.
+  shelf.classList.remove("waiting");
+  shelf.classList.add("filling");
+  showParameter();
+}
+
+viewPicker.addEventListener("change", () => showView(viewPicker.value));
+
+// ---------- Folded parts: one step open at a time, and links open what they point to ----------
+
+const steps = [...document.querySelectorAll(".step")];
+
+/** Opens a step and folds the others: browsers without exclusive <details> (iOS 16) need it done by hand. */
+function openStep(step) {
+  for (const other of steps) other.open = other === step;
+}
 
 function openDetails(hash) {
   const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+  if (!target) return;
+  const step = target.closest(".step");
+  if (step) openStep(step);
   if (target instanceof HTMLDetailsElement) target.open = true;
 }
 openDetails(location.hash);
@@ -123,6 +179,22 @@ document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href^="#"]');
   if (link) openDetails(link.hash);
 });
+
+for (const step of steps) {
+  const summary = step.querySelector("summary");
+  summary.addEventListener("click", (event) => {
+    event.preventDefault();
+    const before = summary.getBoundingClientRect().top;
+    if (step.open) step.open = false;
+    else {
+      openStep(step);
+      // In the address, so coming back from Scriptable to a reloaded page opens the same step.
+      history.replaceState(null, "", `#${step.id}`);
+    }
+    // Folding a step above moves the page: keep the tapped title under the finger.
+    window.scrollBy({ top: summary.getBoundingClientRect().top - before, behavior: "instant" });
+  });
+}
 
 // ---------- Copy button (Invoker Commands with a click fallback) ----------
 
@@ -188,47 +260,3 @@ if ("CommandEvent" in window) {
     if (target) copy(button, target);
   });
 }
-
-// ---------- Install: mark the step on screen in the step bar ----------
-
-const stepLinks = [...document.querySelectorAll(".step-nav a")];
-const steps = stepLinks.map((a) => document.getElementById(a.hash.slice(1)));
-
-function markStep() {
-  // The current step is the last one whose top has reached the upper part of the screen, so the mark
-  // follows what is being read; none is marked while the section head is still on screen.
-  const line = Math.max(160, window.innerHeight * 0.4);
-  let current = -1;
-  steps.forEach((step, i) => {
-    if (step && step.getBoundingClientRect().top <= line) current = i;
-  });
-  stepLinks.forEach((a, i) => {
-    if (i === current) a.setAttribute("aria-current", "step");
-    else a.removeAttribute("aria-current");
-  });
-}
-
-if (stepLinks.length) {
-  let queued = false;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => {
-        queued = false;
-        markStep();
-      });
-    },
-    { passive: true },
-  );
-  markStep();
-}
-
-// A link to a folded section (the widget options) unfolds it on arrival.
-function openTarget() {
-  const target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target instanceof HTMLDetailsElement) target.open = true;
-}
-window.addEventListener("hashchange", openTarget);
-openTarget();

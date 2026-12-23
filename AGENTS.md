@@ -167,10 +167,20 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
   los tokens `--w-*` y `--d-*` de `site.css`. Esos
   tokens son los `THEMES` del script (blanco por defecto), así que **la web y los
   widgets comparten paleta**: si cambias `THEMES`, cambia también `site.css`, y al revés. El selector de tema
-  (Automático / Blanco / Negro, como el script), entre la cabecera de la sección de widgets y la galería, solo cambia los widgets: pone
+  (Automático / Blanco / Negro, como el script), en la cabecera de la sección de widgets, solo cambia los widgets: pone
   `data-widget-theme` (`white` o `black`) en `main.devices`. Automático, el de partida, pinta el modo claro u oscuro del
   dispositivo y lo sigue; Blanco y Negro lo fijan hasta que se vuelve a Automático. La maqueta de la pantalla de bloqueo es siempre la oscura. Si cambia el script (tamaños,
-  textos), cambia también las maquetas, también las del hero.
+  textos), cambia también las maquetas, también la del hero.
+- **La web es corta a propósito** (unas 4 pantallas en ordenador y 5 en móvil): lo que no hace falta aún va plegado en
+  `<details>`. Los pasos (`.step`) se abren de uno en uno; `openDetails()` abre lo que apunte cualquier enlace `#…` y el
+  paso que lo contiene, y el clic en un paso mantiene su título en el sitio y deja `#step-N` en la dirección.
+- **El hero es un iPhone** (`.phone`) dibujado en HTML y CSS a tamaño real: al abrir se ve la pantalla de bloqueo, se
+  desbloquea y queda la de inicio. Es solo CSS (`unlock`, `forward` en `site.css`), sin nada que tocar; el estado final
+  es el de partida del HTML, así que con movimiento reducido o sin JS se ve la pantalla de inicio.
+- **El selector «Vista» de la galería** enseña cada vista del script en todos los tamaños. Las maquetas de todas las vistas
+  están en el HTML con `data-for="vista…"` y `showView()` muestra las que tocan, según el reparto de `build()`; `showParameter()` escribe
+  qué poner en *Parameter* (`data-word`, por idioma). Si el script gana o cambia una vista, cambia también las maquetas
+  y las palabras: un test las busca en `VIEWS`.
 - Botón de copiar: Invoker Commands (`command="--copy"`, `commandfor="installer"`) con alternativa por `click`. Al
   repetirse el mismo resultado añade un espacio duro (U+00A0) para que VoiceOver lo vuelva a anunciar.
 - El instalador solo guarda lo descargado si llega con HTTP 200 y contiene `Garmin Health widget`, como la
@@ -178,15 +188,15 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
   `scriptable/install.js`, el `<pre>` de `web/index.html`, `README.md` y `README.en.md`.
 - Las capturas `web/preview.png` y `web/preview-en.png` las usan los README y la imagen OG.
 - El sistema visual (fondo gris claro donde solo los widgets y las maquetas de los pasos tienen forma; el texto va
-  sobre el fondo, separado por líneas, sin tarjetas; un único acento cobalto para las acciones de la web, los widgets sin
-  más color que el del estado, fuente del sistema, animación solo en los widgets del hero) está en
+  sobre el fondo, separado por líneas, sin tarjetas; sin color de acento: las acciones van en tinta y el color solo significa estado,
+  también en la página; fuente del sistema; lo que se mueve se llena como un depósito) está en
   `DESIGN.md`: léelo antes de tocar `site.css`.
 
 ## SonarCloud
 
 - `sonar-project.properties`: fuentes `web`, `scriptable`, `explore`; tests en `tests`. Sin cobertura exigida para
-  `install.js`, `explore/**` ni HTML/CSS/JSON. El HTML no cuenta para duplicación: las maquetas de la cabecera son
-  copias a propósito de las de la galería.
+  `install.js`, `explore/**` ni HTML/CSS/JSON. El HTML no cuenta para duplicación: las maquetas se
+  parecen entre sí a propósito.
 - El análisis es desde la CI (`SONAR_TOKEN` en los secretos del repo). El *Automatic Analysis* de SonarCloud tiene
   que estar desactivado o el scanner falla.
 - El quality gate mide el **código nuevo** del PR: cobertura ≥ 80 %, duplicación ≤ 3 % y rating A en fiabilidad,

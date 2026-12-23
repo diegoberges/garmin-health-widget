@@ -37,16 +37,12 @@
     <header class="nav">
       <nav class="wrap" aria-label="Principal" data-i18n-attr="aria-label: nav.label">
         <a class="brand" href="#top"
-          ><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="4" y="13" width="4" height="7" rx="1" />
-            <rect x="10" y="9" width="4" height="11" rx="1" />
-            <rect x="16" y="4" width="4" height="16" rx="1" />
+          ><svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+            <path class="brand-level" d="M4 14h20v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" />
           </svg><span>Garmin Health<span class="brand-tail"> Widget</span></span></a
         >
-        <a class="hide-sm" href="#widgets" data-i18n="nav.widgets">Widgets</a>
         <a class="nav-install" href="#install" data-i18n="nav.install">Instalar</a>
         <a class="nav-help" href="#help" data-i18n="nav.faq">Ayuda</a>
-        <a class="hide-sm" href="https://github.com/diegoberges/garmin-health-widget">GitHub</a>
         <a class="lang-switch" href="/en" aria-label="English">EN</a>
       </nav>
     </header>
@@ -128,12 +124,12 @@
         <div class="wrap hero-grid">
           <div class="hero-main">
             <h1 data-i18n-html="hero.title">Tu Garmin, de un vistazo en el iPhone</h1>
-            <p class="lead" data-i18n="hero.lead">
-              Pasos, Body Battery, sueño, HRV y más en tu pantalla de inicio y de bloqueo, comparados con lo normal para
-              ti.
-            </p>
             <div class="cta">
-              <a class="btn" href="#install" data-i18n="hero.cta">Instalar en 5 pasos</a>
+              <p class="lead" data-i18n="hero.lead">
+                Pasos, Body Battery, sueño, HRV y más en tu pantalla de inicio y de bloqueo, comparados con lo normal
+                para ti.
+              </p>
+              <a class="btn" href="#install"><span data-i18n="hero.cta">Instalar en 5 pasos</span></a>
               <p class="hero-needs" data-i18n="hero.needs">
                 Necesitas la app gratuita Scriptable y una clave que creas en Garmin Connect. Unos 10 minutos.
               </p>
@@ -141,150 +137,126 @@
                 Gratis, de código abierto e independiente de Garmin. Lee tus datos por la API oficial, sin servidores
                 intermedios.
               </p>
-              <p class="hero-handoff">
-                <img
-                  class="handoff-qr"
-                  src="/assets/qr.svg"
-                  width="72"
-                  height="72"
-                  alt="Código QR con la dirección de esta web"
-                  data-i18n-attr="alt: install.handoffQr"
-                >
-                <span data-i18n-html="hero.handoff"
-                  ><strong>¿Estás en el ordenador?</strong> Apunta la cámara del iPhone al código y sigue allí: el
-                  widget se instala en el iPhone.</span
-                >
-              </p>
             </div>
           </div>
-          <div class="hero-widgets" aria-hidden="true">
-            <div class="widget medium tanks" aria-hidden="true">
-              <div class="tank" style="--level: 76%;">
-                <div class="w-head">
-                  <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg>
-                </div>
-                <span class="t-label" data-i18n="mock.steps">Pasos</span
-                ><b class="big" data-i18n="mock.stepsValue">7.643</b
-                ><span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
+          <!-- The glance the headline talks about: the Lock Screen, then the Home Screen behind it -->
+          <div class="phone" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="phone-bar">
+                <b>18:32</b><i></i
+                ><svg viewBox="0 0 27 13" aria-hidden="true">
+                  <rect
+                    x="0.5"
+                    y="0.5"
+                    width="23"
+                    height="12"
+                    rx="3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    opacity="0.5"
+                  />
+                  <rect x="2" y="2" width="16" height="9" rx="2" fill="currentColor" />
+                  <path d="M25 4.5v4a2.2 2.2 0 0 0 0-4" fill="currentColor" opacity="0.5" />
+                </svg>
               </div>
-              <div class="tank" style="--level: 64%;">
-                <div class="w-head">
-                  <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg>
-                </div>
-                <span class="t-label" data-i18n="mock.kcal">Calorías</span><b class="big">320</b
-                ><span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
-              </div>
-              <div class="tank" style="--level: 38%;">
-                <div class="w-head">
-                  <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg><span class="w-time">18:32</span>
-                </div>
-                <span class="t-label" data-i18n="mock.minToday">Min. hoy</span><b class="big">27</b
-                ><span class="sub" data-i18n="mock.minPct">38 % de 71</span>
-              </div>
-            </div>
-            <div class="widget small metric" aria-hidden="true">
-              <div class="w-head">
-                <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg>HRV<span class="w-time">18:32</span>
-              </div>
-              <b class="big">58<span class="u">ms</span></b
-              ><span class="chip good"
-                ><i
-                  ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                ><span data-i18n="mock.normal">Normal</span></span
-              ><span class="sub">52–64</span><span class="gauge good" style="--at: 50%;"></span>
-            </div>
-            <div class="widget medium bb-medium" aria-hidden="true">
-              <svg class="bb-day" viewBox="0 0 338 158" width="338" height="158" aria-hidden="true">
-                <polygon
-                  class="d-area"
-                  points="0,158 0.0,119.8 28.2,110.3 56.3,93.5 84.5,72.2 98.6,43.9 126.8,53.1 154.9,60.3 183.1,67.6 211.2,72.2 239.4,68.7 260.5,69.7 260.5,158"
-                />
-                <circle class="d-dot" cx="260.5" cy="69.7" r="5" />
-              </svg>
-              <div class="w-head">
-                <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg>Body Battery<span class="w-time"
-                  >18:32</span
-                >
-              </div>
-              <div class="bb-now">
-                <b class="big">72<span class="u">%</span></b>
-                <div>
-                  <span class="chip good"
-                    ><i
-                      ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                    ><span data-i18n="mock.bbCharge">Carga +54</span></span
-                  ><span class="sub" data-i18n="mock.bbDrained">−76 gastada hoy</span>
-                </div>
-              </div>
-            </div>
-            <div class="widget small metric" aria-hidden="true">
-              <div class="w-head">
-                <svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
-                ><span data-i18n="mock.rest">Reposo</span><span class="w-time">18:32</span>
-              </div>
-              <b class="big">49<span class="u" data-i18n="mock.bpm">lpm</span></b
-              ><span class="chip good"
-                ><i
-                  ><svg aria-hidden="true"><use href="#m-down" /></svg></i
-                ><span data-i18n="mock.low">Bajo</span></span
-              ><span class="sub" data-i18n="mock.restRange">Normal 50–56</span
-              ><span class="gauge good" style="--at: 28%;"></span>
-            </div>
-            <div class="widget medium" aria-hidden="true">
-              <div class="w-head"><span data-i18n="mock.metrics">Métricas</span><span class="w-time">18:32</span></div>
-              <div class="cols">
-                <div>
-                  <span class="gauge good" style="--at: 28%;"></span>
-                  <div class="col-value">
-                    <b class="big">49</b
-                    ><span class="chip good"
-                      ><i
-                        ><svg aria-hidden="true"><use href="#m-down" /></svg></i
-                      ></span
-                    >
+              <div class="phone-home">
+                <div class="widget medium tanks">
+                  <div class="tank" style="--level: 76%;">
+                    <div class="w-head">
+                      <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg>
+                    </div>
+                    <span class="t-label" data-i18n="mock.steps">Pasos</span
+                    ><b class="big" data-i18n="mock.stepsValue">7.643</b
+                    ><span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
                   </div>
-                  <span class="col-name"><span data-i18n="mock.rest">Reposo</span></span>
-                </div>
-                <div>
-                  <span class="gauge good" style="--at: 50%;"></span>
-                  <div class="col-value"><b class="big">58</b></div>
-                  <span class="col-name">HRV</span>
-                </div>
-                <div>
-                  <span class="gauge good" style="--at: 50%;"></span>
-                  <div class="col-value"><b class="big" data-i18n="mock.respValue">14,0</b></div>
-                  <span class="col-name">Resp.</span>
-                </div>
-                <div>
-                  <span class="gauge good" style="--at: 50%;"></span>
-                  <div class="col-value"><b class="big">96</b></div>
-                  <span class="col-name">SpO2</span>
-                </div>
-                <div>
-                  <span class="gauge bad" style="--at: 80%;"></span>
-                  <div class="col-value">
-                    <b class="big">45</b
-                    ><span class="chip bad"
-                      ><i
-                        ><svg aria-hidden="true"><use href="#m-up" /></svg></i
-                      ></span
-                    >
+                  <div class="tank" style="--level: 64%;">
+                    <div class="w-head">
+                      <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg>
+                    </div>
+                    <span class="t-label" data-i18n="mock.kcal">Calorías</span><b class="big">320</b
+                    ><span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
                   </div>
-                  <span class="col-name"><span data-i18n="mock.stress">Estrés</span></span>
+                  <div class="tank" style="--level: 38%;">
+                    <div class="w-head">
+                      <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg><span class="w-time">18:32</span>
+                    </div>
+                    <span class="t-label" data-i18n="mock.minToday">Min. hoy</span><b class="big">27</b
+                    ><span class="sub" data-i18n="mock.minPct">38 % de 71</span>
+                  </div>
+                </div>
+                <div class="widget medium">
+                  <div class="w-head">
+                    <span data-i18n="mock.metrics">Métricas</span><span class="w-time">18:32</span>
+                  </div>
+                  <div class="cols">
+                    <div>
+                      <span class="gauge good" style="--at: 28%;"></span>
+                      <div class="col-value">
+                        <b class="big">49</b
+                        ><span class="chip good"
+                          ><i
+                            ><svg aria-hidden="true"><use href="#m-down" /></svg></i
+                          ></span
+                        >
+                      </div>
+                      <span class="col-name"><span data-i18n="mock.rest">Reposo</span></span>
+                    </div>
+                    <div>
+                      <span class="gauge good" style="--at: 50%;"></span>
+                      <div class="col-value"><b class="big">58</b></div>
+                      <span class="col-name">HRV</span>
+                    </div>
+                    <div>
+                      <span class="gauge good" style="--at: 50%;"></span>
+                      <div class="col-value"><b class="big" data-i18n="mock.respValue">14,0</b></div>
+                      <span class="col-name">Resp.</span>
+                    </div>
+                    <div>
+                      <span class="gauge good" style="--at: 50%;"></span>
+                      <div class="col-value"><b class="big">96</b></div>
+                      <span class="col-name">SpO2</span>
+                    </div>
+                    <div>
+                      <span class="gauge bad" style="--at: 80%;"></span>
+                      <div class="col-value">
+                        <b class="big">45</b
+                        ><span class="chip bad"
+                          ><i
+                            ><svg aria-hidden="true"><use href="#m-up" /></svg></i
+                          ></span
+                        >
+                      </div>
+                      <span class="col-name"><span data-i18n="mock.stress">Estrés</span></span>
+                    </div>
+                  </div>
+                </div>
+                <p class="mock-apps"><i></i><i></i><i></i><i></i></p>
+                <p class="mock-apps"><i></i><i></i><i></i><i></i></p>
+              </div>
+              <div class="phone-lock">
+                <div class="ls-inline" data-i18n="mock.inline">7.643 · 320 kcal · 27 min</div>
+                <div class="ls-clock">18:32</div>
+                <div class="ls-row">
+                  <div class="ls-rect">
+                    <div class="ls-tank" style="--level: 76%;">
+                      <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
+                      ><b data-i18n="mock.stepsShort">7,6k</b>
+                    </div>
+                    <div class="ls-tank" style="--level: 64%;">
+                      <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg><b>320</b>
+                    </div>
+                    <div class="ls-tank" style="--level: 38%;">
+                      <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg><b>27</b>
+                    </div>
+                  </div>
+                  <div class="ls-circ" style="--level: 72%;">
+                    <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg><b>72</b>
+                  </div>
+                  <div class="ls-circ" style="--level: 84%;">
+                    <svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg><b>84</b>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="widget small metric" aria-hidden="true">
-              <div class="w-head">
-                <svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg><span data-i18n="mock.sleep">Sueño</span
-                ><span class="w-time">18:32</span>
-              </div>
-              <b class="big big-u">84<span class="u">7h32</span></b
-              ><span class="chip good"
-                ><i
-                  ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                ><span data-i18n="mock.sleepGood">Bueno</span></span
-              ><span class="gauge good" style="--at: 58%;"></span>
             </div>
           </div>
         </div>
@@ -292,74 +264,494 @@
 
       <section id="widgets">
         <div class="wrap">
-          <div class="head">
-            <div>
-              <h2 data-i18n="widgets.title">Así queda en tu iPhone</h2>
-            </div>
-            <div>
-              <p class="lead" data-i18n="widgets.lead">
-                Seis tamaños con un solo script. Siguen el modo claro u oscuro de tu iPhone.
-              </p>
-              <p class="views" data-i18n-html="widgets.views">
-                Por defecto muestran tu actividad. Con una palabra en los ajustes del widget (<a href="#params"
-                  >paso 5</a
-                >) muestran tu salud o una sola métrica.
-              </p>
-              <p class="views" data-i18n-html="widgets.more">
-                Qué métricas ves depende de tu reloj: si no mide alguna (la SpO2, por ejemplo), el widget pone «—» en su
-                lugar. Lista completa en el
-                <a
-                  href="https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >README<span class="sr-only"> (se abre en una pestaña nueva)</span></a
-                >.
-              </p>
+          <div class="gallery-head">
+            <h2 id="widgets-heading" data-i18n="widgets.title">Así queda en tu iPhone</h2>
+            <p class="lead" data-i18n="widgets.lead">Elige qué quieres ver y mira cómo queda en cada tamaño.</p>
+            <div class="gallery-controls">
+              <div class="view-pick">
+                <label class="theme-label" for="view" data-i18n="views.label">Vista</label
+                ><select id="view" autocomplete="off">
+                  <optgroup label="Varios datos" data-i18n-attr="label: views.many">
+                    <option value="activity" data-i18n="views.activity">Actividad</option>
+                    <option
+                      value="health"
+                      data-word="salud"
+                      data-i18n-attr="data-word: views.healthWord"
+                      data-i18n="views.health"
+                      selected
+                    >
+                      Salud
+                    </option>
+                    <option
+                      value="metrics"
+                      data-word="metricas"
+                      data-i18n-attr="data-word: views.metricsWord"
+                      data-i18n="views.metrics"
+                    >
+                      Métricas
+                    </option>
+                  </optgroup>
+                  <optgroup label="Una sola métrica" data-i18n-attr="label: views.one">
+                    <option
+                      value="kcal"
+                      data-word="calorias"
+                      data-i18n-attr="data-word: views.kcalWord"
+                      data-i18n="views.kcal"
+                    >
+                      Calorías
+                    </option>
+                    <option value="int" data-word="min" data-i18n-attr="data-word: views.intWord" data-i18n="views.int">
+                      Minutos
+                    </option>
+                    <option
+                      value="rhr"
+                      data-word="reposo"
+                      data-i18n-attr="data-word: views.rhrWord"
+                      data-i18n="views.rhr"
+                    >
+                      Reposo
+                    </option>
+                    <option value="hrv" data-word="hrv" data-i18n-attr="data-word: views.hrvWord" data-i18n="views.hrv">
+                      HRV
+                    </option>
+                    <option
+                      value="sleep"
+                      data-word="sueno"
+                      data-i18n-attr="data-word: views.sleepWord"
+                      data-i18n="views.sleep"
+                    >
+                      Sueño
+                    </option>
+                    <option
+                      value="resp"
+                      data-word="resp"
+                      data-i18n-attr="data-word: views.respWord"
+                      data-i18n="views.resp"
+                    >
+                      Respiración
+                    </option>
+                    <option
+                      value="spo2"
+                      data-word="spo2"
+                      data-i18n-attr="data-word: views.spo2Word"
+                      data-i18n="views.spo2"
+                    >
+                      SpO2
+                    </option>
+                    <option
+                      value="stress"
+                      data-word="estres"
+                      data-i18n-attr="data-word: views.stressWord"
+                      data-i18n="views.stress"
+                    >
+                      Estrés
+                    </option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="theme">
+                <span class="theme-label" id="theme-label" data-i18n="widgets.themeLabel">Tema</span>
+                <div class="theme-nav" role="group" aria-labelledby="theme-label">
+                  <button
+                    type="button"
+                    class="theme-tab"
+                    data-theme="auto"
+                    aria-pressed="true"
+                    data-i18n="widgets.themeAuto"
+                  >
+                    Automático
+                  </button>
+                  <button
+                    type="button"
+                    class="theme-tab"
+                    data-theme="white"
+                    data-word="tema=blanco"
+                    data-i18n-attr="data-word: views.themeWhiteWord"
+                    aria-pressed="false"
+                    data-i18n="widgets.themeWhite"
+                  >
+                    Blanco
+                  </button>
+                  <button
+                    type="button"
+                    class="theme-tab"
+                    data-theme="black"
+                    data-word="tema=negro"
+                    data-i18n-attr="data-word: views.themeBlackWord"
+                    aria-pressed="false"
+                    data-i18n="widgets.themeBlack"
+                  >
+                    Negro
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="theme">
-            <span class="theme-label" id="theme-label" data-i18n="widgets.themeLabel">Tema</span>
-            <div class="theme-nav" role="group" aria-labelledby="theme-label">
-              <button
-                type="button"
-                class="theme-tab"
-                data-theme="auto"
-                aria-pressed="true"
-                data-i18n="widgets.themeAuto"
-              >
-                Automático
-              </button>
-              <button
-                type="button"
-                class="theme-tab"
-                data-theme="white"
-                aria-pressed="false"
-                data-i18n="widgets.themeWhite"
-              >
-                Blanco
-              </button>
-              <button
-                type="button"
-                class="theme-tab"
-                data-theme="black"
-                aria-pressed="false"
-                data-i18n="widgets.themeBlack"
-              >
-                Negro
-              </button>
-            </div>
-          </div>
-          <div class="widget-grid">
-            <div class="w-col">
-              <h3 class="w-group" id="g-activity" data-i18n="widgets.gActivity">Actividad (por defecto)</h3>
-              <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll container must be focusable for keyboard users (Safari does not do it on its own) -->
-              <div class="w-cards" role="region" aria-labelledby="g-activity" tabindex="0">
-                <figure class="w-card">
-                  <p class="sr-only" data-i18n="widgets.actMediumLabel">
-                    Ejemplo de widget mediano de actividad, con tres depósitos: 7.643 pasos, el 76 % de 10.000; 320
-                    calorías activas, el 64 % de 500; y 27 minutos de intensidad hoy, el 38 % de 71
-                  </p>
-                  <div class="widget medium tanks" aria-hidden="true">
+
+          <p class="view-word" role="status">
+            <span id="view-empty" data-i18n="views.empty" hidden
+              >Deja vacío el campo Parameter del widget: es lo que sale si no cambias nada.</span
+            ><span id="view-use"
+              ><span data-i18n="views.use">En el campo Parameter del widget, escribe:</span>
+              <code id="view-code">salud</code></span
+            > <a href="#params" data-i18n="views.more">Todas las opciones</a>
+          </p>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll container must be focusable for keyboard users (Safari does not do it on its own) -->
+          <div class="shelf" role="region" aria-labelledby="widgets-heading" tabindex="0">
+            <figure class="w-card">
+              <div class="w-stack">
+                <div>
+                  <div data-for="activity kcal int" hidden>
+                    <p class="sr-only" data-i18n="widgets.actMediumLabel">
+                      Ejemplo de widget mediano de actividad, con tres depósitos: 7.643 pasos, el 76 % de 10.000; 320
+                      calorías activas, el 64 % de 500; y 27 minutos de intensidad hoy, el 38 % de 71
+                    </p>
+                    <div class="widget medium tanks" aria-hidden="true">
+                      <div class="tank" style="--level: 76%;">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg>
+                        </div>
+                        <span class="t-label" data-i18n="mock.steps">Pasos</span
+                        ><b class="big" data-i18n="mock.stepsValue">7.643</b
+                        ><span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
+                      </div>
+                      <div class="tank" style="--level: 64%;">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg>
+                        </div>
+                        <span class="t-label" data-i18n="mock.kcal">Calorías</span><b class="big">320</b
+                        ><span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
+                      </div>
+                      <div class="tank" style="--level: 38%;">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
+                          ><span class="w-time">18:32</span>
+                        </div>
+                        <span class="t-label" data-i18n="mock.minToday">Min. hoy</span><b class="big">27</b
+                        ><span class="sub" data-i18n="mock.minPct">38 % de 71</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div data-for="health">
+                    <p class="sr-only" data-i18n="widgets.bbMediumLabel">
+                      Ejemplo de widget mediano de Body Battery: 72 %; esta noche cargó 54, lo normal para ti; 76
+                      gastada hoy; de fondo, el nivel a lo largo del día
+                    </p>
+                    <div class="widget medium bb-medium" aria-hidden="true">
+                      <svg class="bb-day" viewBox="0 0 338 158" width="338" height="158" aria-hidden="true">
+                        <polygon
+                          class="d-area"
+                          points="0,158 0.0,119.8 28.2,110.3 56.3,93.5 84.5,72.2 98.6,43.9 126.8,53.1 154.9,60.3 183.1,67.6 211.2,72.2 239.4,68.7 260.5,69.7 260.5,158"
+                        />
+                        <circle class="d-dot" cx="260.5" cy="69.7" r="5" />
+                      </svg>
+                      <div class="w-head">
+                        <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg>Body Battery<span class="w-time"
+                          >18:32</span
+                        >
+                      </div>
+                      <div class="bb-now">
+                        <b class="big">72<span class="u">%</span></b>
+                        <div>
+                          <span class="chip good"
+                            ><i
+                              ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                            ><span data-i18n="mock.bbCharge">Carga +54</span></span
+                          ><span class="sub" data-i18n="mock.bbDrained">−76 gastada hoy</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div data-for="metrics rhr hrv sleep resp spo2 stress" hidden>
+                    <p class="sr-only" data-i18n="widgets.metricsLabel">
+                      Ejemplo de widget mediano de métricas: reposo 49, bajo, en verde; HRV 58, respiración 14,0 y SpO2
+                      96, normales; estrés 45, alto, en ámbar; cada una sobre su rango normal
+                    </p>
+                    <div class="widget medium" aria-hidden="true">
+                      <div class="w-head">
+                        <span data-i18n="mock.metrics">Métricas</span><span class="w-time">18:32</span>
+                      </div>
+                      <div class="cols">
+                        <div>
+                          <span class="gauge good" style="--at: 28%;"></span>
+                          <div class="col-value">
+                            <b class="big">49</b
+                            ><span class="chip good"
+                              ><i
+                                ><svg aria-hidden="true"><use href="#m-down" /></svg></i
+                              ></span
+                            >
+                          </div>
+                          <span class="col-name"><span data-i18n="mock.rest">Reposo</span></span>
+                        </div>
+                        <div>
+                          <span class="gauge good" style="--at: 50%;"></span>
+                          <div class="col-value"><b class="big">58</b></div>
+                          <span class="col-name">HRV</span>
+                        </div>
+                        <div>
+                          <span class="gauge good" style="--at: 50%;"></span>
+                          <div class="col-value"><b class="big" data-i18n="mock.respValue">14,0</b></div>
+                          <span class="col-name">Resp.</span>
+                        </div>
+                        <div>
+                          <span class="gauge good" style="--at: 50%;"></span>
+                          <div class="col-value"><b class="big">96</b></div>
+                          <span class="col-name">SpO2</span>
+                        </div>
+                        <div>
+                          <span class="gauge bad" style="--at: 80%;"></span>
+                          <div class="col-value">
+                            <b class="big">45</b
+                            ><span class="chip bad"
+                              ><i
+                                ><svg aria-hidden="true"><use href="#m-up" /></svg></i
+                              ></span
+                            >
+                          </div>
+                          <span class="col-name"><span data-i18n="mock.stress">Estrés</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="w-pair">
+                  <div>
+                    <div data-for="activity" hidden>
+                      <p class="sr-only" data-i18n="widgets.stepsSmallLabel">
+                        Ejemplo de widget pequeño de pasos: 7.643, lleno hasta el 76 % de 10.000
+                      </p>
+                      <div class="widget small tank" style="--level: 76%;" aria-hidden="true">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
+                          ><span data-i18n="mock.steps">Pasos</span><span class="w-time">18:32</span>
+                        </div>
+                        <b class="big" data-i18n="mock.stepsValue">7.643</b
+                        ><span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
+                      </div>
+                    </div>
+                    <div data-for="kcal" hidden>
+                      <p class="sr-only" data-i18n="widgets.kcalSmallLabel">
+                        Ejemplo de widget pequeño de calorías activas: 320, lleno hasta el 64 % de 500
+                      </p>
+                      <div class="widget small tank" style="--level: 64%;" aria-hidden="true">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg
+                          ><span data-i18n="mock.kcal">Calorías</span><span class="w-time">18:32</span>
+                        </div>
+                        <b class="big">320<span class="u">kcal</span></b
+                        ><span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
+                      </div>
+                    </div>
+                    <div data-for="int" hidden>
+                      <p class="sr-only" data-i18n="widgets.intSmallLabel">
+                        Ejemplo de widget pequeño de intensidad: 27 minutos hoy, el 38 % de 71; en la semana, 190 de 500
+                      </p>
+                      <div class="widget small tank" style="--level: 38%;" aria-hidden="true">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
+                          ><span data-i18n="mock.minToday">Min. hoy</span><span class="w-time">18:32</span>
+                        </div>
+                        <b class="big">27<span class="u">min</span></b
+                        ><span class="sub" data-i18n="mock.minPct">38 % de 71</span
+                        ><span class="sub" data-i18n="mock.week">Semana 190 de 500</span>
+                      </div>
+                    </div>
+                    <div data-for="health">
+                      <p class="sr-only" data-i18n="widgets.bbSmallLabel">
+                        Ejemplo de widget pequeño de Body Battery: 72 %, lleno hasta ese nivel; esta noche cargó 54, lo
+                        normal para ti
+                      </p>
+                      <div class="widget small tank" style="--level: 72%;" aria-hidden="true">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg>Body Battery<span
+                            class="w-time"
+                            >18:32</span
+                          >
+                        </div>
+                        <b class="big">72<span class="u">%</span></b
+                        ><span class="chip good"
+                          ><i
+                            ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                          ><span data-i18n="mock.bbCharge">Carga +54</span></span
+                        >
+                      </div>
+                    </div>
+                    <div data-for="metrics" hidden>
+                      <p class="sr-only" data-i18n="widgets.metricsSmallLabel">
+                        Ejemplo de widget pequeño de métricas: HRV 58, reposo 49 y sueño 84, bien; estrés 45, alto, en
+                        ámbar
+                      </p>
+                      <div class="widget small mini" aria-hidden="true">
+                        <div class="w-head">
+                          <span data-i18n="mock.metrics">Métricas</span><span class="w-time">18:32</span>
+                        </div>
+                        <ul>
+                          <li>
+                            <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg><span>HRV</span
+                            ><b class="big">58</b
+                            ><span class="chip good"
+                              ><i
+                                ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                              ></span
+                            >
+                          </li>
+                          <li>
+                            <svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
+                            ><span data-i18n="mock.rest">Reposo</span><b class="big">49</b
+                            ><span class="chip good"
+                              ><i
+                                ><svg aria-hidden="true"><use href="#m-down" /></svg></i
+                              ></span
+                            >
+                          </li>
+                          <li>
+                            <svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg
+                            ><span data-i18n="mock.sleep">Sueño</span><b class="big">84</b
+                            ><span class="chip good"
+                              ><i
+                                ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                              ></span
+                            >
+                          </li>
+                          <li>
+                            <svg class="sym" aria-hidden="true"><use href="#s-gauge" /></svg
+                            ><span data-i18n="mock.stress">Estrés</span><b class="big">45</b
+                            ><span class="chip bad"
+                              ><i
+                                ><svg aria-hidden="true"><use href="#m-up" /></svg></i
+                              ></span
+                            >
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div data-for="rhr" hidden>
+                      <p class="sr-only" data-i18n="widgets.restSmallLabel">
+                        Ejemplo de widget pequeño de pulso en reposo: 49 lpm, bajo frente a tu rango normal de 50 a 56
+                        (bueno, en verde)
+                      </p>
+                      <div class="widget small metric" aria-hidden="true">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
+                          ><span data-i18n="mock.rest">Reposo</span><span class="w-time">18:32</span>
+                        </div>
+                        <b class="big">49<span class="u" data-i18n="mock.bpm">lpm</span></b
+                        ><span class="chip good"
+                          ><i
+                            ><svg aria-hidden="true"><use href="#m-down" /></svg></i
+                          ><span data-i18n="mock.low">Bajo</span></span
+                        ><span class="sub" data-i18n="mock.restRange">Normal 50–56</span
+                        ><span class="gauge good" style="--at: 28%;"></span>
+                      </div>
+                    </div>
+                    <div data-for="hrv" hidden>
+                      <p class="sr-only" data-i18n="widgets.hrvSmallLabel">
+                        Ejemplo de widget pequeño de HRV: 58 ms, normal (tu rango, de 52 a 64)
+                      </p>
+                      <div class="widget small metric" aria-hidden="true">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg>HRV<span class="w-time"
+                            >18:32</span
+                          >
+                        </div>
+                        <b class="big">58<span class="u">ms</span></b
+                        ><span class="chip good"
+                          ><i
+                            ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                          ><span data-i18n="mock.normal">Normal</span></span
+                        ><span class="sub">52–64</span><span class="gauge good" style="--at: 50%;"></span>
+                      </div>
+                    </div>
+                    <div data-for="sleep" hidden>
+                      <p class="sr-only" data-i18n="widgets.sleepSmallLabel">
+                        Ejemplo de widget pequeño de sueño: puntuación 84, bueno, 7 horas y 32 minutos
+                      </p>
+                      <div class="widget small metric" aria-hidden="true">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg
+                          ><span data-i18n="mock.sleep">Sueño</span><span class="w-time">18:32</span>
+                        </div>
+                        <b class="big big-u">84<span class="u">7h32</span></b
+                        ><span class="chip good"
+                          ><i
+                            ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                          ><span data-i18n="mock.sleepGood">Bueno</span></span
+                        ><span class="gauge good" style="--at: 58%;"></span>
+                      </div>
+                    </div>
+                    <div data-for="resp" hidden>
+                      <p class="sr-only" data-i18n="widgets.respSmallLabel">
+                        Ejemplo de widget pequeño de respiración: 14,0 por minuto, normal (tu rango, de 13,2 a 14,8)
+                      </p>
+                      <div class="widget small metric" aria-hidden="true">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-lungs" /></svg>Resp.<span class="w-time"
+                            >18:32</span
+                          >
+                        </div>
+                        <b class="big big-4"
+                          ><span data-i18n="mock.respValue">14,0</span
+                          ><span class="u" data-i18n="mock.rpm">rpm</span></b
+                        ><span class="chip good"
+                          ><i
+                            ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                          ><span data-i18n="mock.normal">Normal</span></span
+                        ><span class="sub" data-i18n="mock.respBand">13,2–14,8</span
+                        ><span class="gauge good" style="--at: 50%;"></span>
+                      </div>
+                    </div>
+                    <div data-for="spo2" hidden>
+                      <p class="sr-only" data-i18n="widgets.spo2SmallLabel">
+                        Ejemplo de widget pequeño de SpO2: 96 %, normal (tu rango, de 94 a 98)
+                      </p>
+                      <div class="widget small metric" aria-hidden="true">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-drop" /></svg>SpO2<span class="w-time"
+                            >18:32</span
+                          >
+                        </div>
+                        <b class="big">96<span class="u">%</span></b
+                        ><span class="chip good"
+                          ><i
+                            ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                          ><span data-i18n="mock.normal">Normal</span></span
+                        ><span class="sub">94–98</span><span class="gauge good" style="--at: 50%;"></span>
+                      </div>
+                    </div>
+                    <div data-for="stress" hidden>
+                      <p class="sr-only" data-i18n="widgets.stressSmallLabel">
+                        Ejemplo de widget pequeño de estrés: 45, alto frente a tu rango normal de 28 a 40 (en ámbar)
+                      </p>
+                      <div class="widget small metric" aria-hidden="true">
+                        <div class="w-head">
+                          <svg class="sym" aria-hidden="true"><use href="#s-gauge" /></svg
+                          ><span data-i18n="mock.stress">Estrés</span><span class="w-time">18:32</span>
+                        </div>
+                        <b class="big">45</b
+                        ><span class="chip bad"
+                          ><i
+                            ><svg aria-hidden="true"><use href="#m-up" /></svg></i
+                          ><span data-i18n="mock.high">Alto</span></span
+                        ><span class="sub">Normal 28–40</span><span class="gauge bad" style="--at: 80%;"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="w-apps" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
+                </div>
+              </div>
+              <figcaption data-i18n-html="widgets.cHome">
+                <b>Mediano y pequeño.</b> El pequeño es el que más cambia de una vista a otra.
+              </figcaption>
+            </figure>
+            <figure class="w-card">
+              <div data-for="activity kcal int" hidden>
+                <p class="sr-only" data-i18n="widgets.actLargeLabel">
+                  Ejemplo de widget grande de actividad: los tres depósitos del mediano y, debajo, los pasos de los
+                  últimos 7 días, con 2 objetivos cumplidos en verde
+                </p>
+                <div class="widget large act-large" aria-hidden="true">
+                  <div class="tanks">
                     <div class="tank" style="--level: 76%;">
                       <div class="w-head">
                         <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg>
@@ -384,431 +776,263 @@
                       ><span class="sub" data-i18n="mock.minPct">38 % de 71</span>
                     </div>
                   </div>
-                  <figcaption data-i18n="widgets.cMedium">Mediano</figcaption>
-                </figure>
-                <figure class="w-card">
-                  <p class="sr-only" data-i18n="widgets.actLargeLabel">
-                    Ejemplo de widget grande de actividad: los tres depósitos del mediano y, debajo, los pasos de los
-                    últimos 7 días, con 2 objetivos cumplidos en verde
-                  </p>
-                  <div class="widget large act-large" aria-hidden="true">
-                    <div class="tanks">
-                      <div class="tank" style="--level: 76%;">
-                        <div class="w-head">
-                          <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg>
-                        </div>
-                        <span class="t-label" data-i18n="mock.steps">Pasos</span
-                        ><b class="big" data-i18n="mock.stepsValue">7.643</b
-                        ><span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
-                      </div>
-                      <div class="tank" style="--level: 64%;">
-                        <div class="w-head">
-                          <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg>
-                        </div>
-                        <span class="t-label" data-i18n="mock.kcal">Calorías</span><b class="big">320</b
-                        ><span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
-                      </div>
-                      <div class="tank" style="--level: 38%;">
-                        <div class="w-head">
-                          <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
-                          ><span class="w-time">18:32</span>
-                        </div>
-                        <span class="t-label" data-i18n="mock.minToday">Min. hoy</span><b class="big">27</b
-                        ><span class="sub" data-i18n="mock.minPct">38 % de 71</span>
-                      </div>
+                  <div class="week">
+                    <div class="week-head">
+                      <span data-i18n="mock.stepsWeek">Pasos, últimos 7 días</span
+                      ><b data-i18n="mock.weekDone">2 de 7 hechos</b>
                     </div>
-                    <div class="week">
-                      <div class="week-head">
-                        <span data-i18n="mock.stepsWeek">Pasos, últimos 7 días</span
-                        ><b data-i18n="mock.weekDone">2 de 7 hechos</b>
-                      </div>
-                      <div class="week-tanks">
-                        <i style="--level: 82%;"></i><i style="--level: 44%;"></i><i class="met"></i
-                        ><i style="--level: 71%;"></i><i style="--level: 79%;"></i><i class="met"></i
-                        ><i style="--level: 76%;"></i>
-                      </div>
-                      <div class="days" data-i18n-html="mock.days">
-                        <span>J</span><span>V</span><span>S</span><span>D</span><span>L</span><span>M</span
-                        ><span>X</span>
-                      </div>
+                    <div class="week-tanks">
+                      <i style="--level: 82%;"></i><i style="--level: 44%;"></i><i class="met"></i
+                      ><i style="--level: 71%;"></i><i style="--level: 79%;"></i><i class="met"></i
+                      ><i style="--level: 76%;"></i>
+                    </div>
+                    <div class="days" data-i18n-html="mock.days">
+                      <span>J</span><span>V</span><span>S</span><span>D</span><span>L</span><span>M</span><span>X</span>
                     </div>
                   </div>
-                  <figcaption data-i18n="widgets.cLarge">Grande</figcaption>
-                </figure>
-                <div class="w-pair">
-                  <figure class="w-card">
-                    <p class="sr-only" data-i18n="widgets.stepsSmallLabel">
-                      Ejemplo de widget pequeño de pasos: 7.643, lleno hasta el 76 % de 10.000
-                    </p>
-                    <div class="widget small tank" style="--level: 76%;" aria-hidden="true">
-                      <div class="w-head">
-                        <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
-                        ><span data-i18n="mock.steps">Pasos</span><span class="w-time">18:32</span>
-                      </div>
-                      <b class="big" data-i18n="mock.stepsValue">7.643</b
-                      ><span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
-                    </div>
-                    <figcaption data-i18n="widgets.cSmall">Pequeño</figcaption>
-                  </figure>
-                  <figure class="w-card">
-                    <p class="sr-only" data-i18n="widgets.doneSmallLabel">
-                      Ejemplo de widget pequeño con el objetivo cumplido: 11.208 pasos, hecho, con la tarjeta verde
-                      entera
-                    </p>
-                    <div class="widget small tank met" aria-hidden="true">
-                      <div class="w-head">
-                        <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
-                        ><span data-i18n="mock.steps">Pasos</span><span class="w-time">18:32</span>
-                      </div>
-                      <b class="big big-5" data-i18n="mock.stepsDone">11.208</b
-                      ><span class="done"
-                        ><svg aria-hidden="true"><use href="#m-check" /></svg
-                        ><span data-i18n="mock.done">Hecho</span></span
-                      >
-                    </div>
-                    <figcaption data-i18n="widgets.cDone">Objetivo cumplido</figcaption>
-                  </figure>
-                </div>
-                <div class="w-pair">
-                  <figure class="w-card">
-                    <p class="sr-only" data-i18n="widgets.intSmallLabel">
-                      Ejemplo de widget pequeño de intensidad: 27 minutos hoy, el 38 % de 71; en la semana, 190 de 500
-                    </p>
-                    <div class="widget small tank" style="--level: 38%;" aria-hidden="true">
-                      <div class="w-head">
-                        <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
-                        ><span data-i18n="mock.minToday">Min. hoy</span><span class="w-time">18:32</span>
-                      </div>
-                      <b class="big">27<span class="u">min</span></b
-                      ><span class="sub" data-i18n="mock.minPct">38 % de 71</span
-                      ><span class="sub" data-i18n="mock.week">Semana 190 de 500</span>
-                    </div>
-                    <figcaption data-i18n-html="widgets.cSmallMin">Pequeño · vista <code>min</code></figcaption>
-                  </figure>
-                  <figure class="w-card">
-                    <p class="sr-only" data-i18n="widgets.kcalSmallLabel">
-                      Ejemplo de widget pequeño de calorías activas: 320, lleno hasta el 64 % de 500
-                    </p>
-                    <div class="widget small tank" style="--level: 64%;" aria-hidden="true">
-                      <div class="w-head">
-                        <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg
-                        ><span data-i18n="mock.kcal">Calorías</span><span class="w-time">18:32</span>
-                      </div>
-                      <b class="big">320<span class="u">kcal</span></b
-                      ><span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
-                    </div>
-                    <figcaption data-i18n-html="widgets.cKcal">Pequeño · vista <code>calorias</code></figcaption>
-                  </figure>
                 </div>
               </div>
-            </div>
-            <div class="legend">
-              <ul class="key">
-                <li>
-                  <span class="chip good"
-                    ><i
-                      ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                    ><span data-i18n="widgets.goodT">Verde</span></span
-                  >
-                  <span data-i18n="widgets.goodD"
-                    >Dentro de tu rango normal, o fuera por el lado bueno, como un pulso en reposo más bajo.</span
-                  >
-                </li>
-                <li>
-                  <span class="chip bad"
-                    ><i
-                      ><svg aria-hidden="true"><use href="#m-up" /></svg></i
-                    ><span data-i18n="widgets.badT">Ámbar</span></span
-                  >
-                  <span data-i18n="widgets.badD"
-                    >Fuera por el lado malo, como un estrés alto o una HRV baja. La flecha dice hacia dónde.</span
-                  >
-                </li>
-              </ul>
-              <p data-i18n-html="widgets.legend">
-                El nivel es lo que llevas de tu objetivo de hoy; al cumplirlo, la tarjeta se vuelve verde entera. En las
-                métricas del cuerpo, la franja verde es lo normal para ti, sacado de tus últimas 4 semanas (en la HRV,
-                el rango que da Garmin), y la línea es hoy. Garmin da un objetivo de intensidad por semana: el de cada
-                día es la séptima parte.
-              </p>
-            </div>
-            <div class="w-col">
-              <h3 class="w-group" id="g-health" data-i18n="widgets.gHealth">Salud</h3>
-              <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll container must be focusable for keyboard users (Safari does not do it on its own) -->
-              <div class="w-cards" role="region" aria-labelledby="g-health" tabindex="0">
-                <figure class="w-card">
-                  <p class="sr-only" data-i18n="widgets.bbMediumLabel">
-                    Ejemplo de widget mediano de Body Battery: 72 %; esta noche cargó 54, lo normal para ti; 76 gastada
-                    hoy; de fondo, el nivel a lo largo del día
-                  </p>
-                  <div class="widget medium bb-medium" aria-hidden="true">
-                    <svg class="bb-day" viewBox="0 0 338 158" width="338" height="158" aria-hidden="true">
-                      <polygon
-                        class="d-area"
-                        points="0,158 0.0,119.8 28.2,110.3 56.3,93.5 84.5,72.2 98.6,43.9 126.8,53.1 154.9,60.3 183.1,67.6 211.2,72.2 239.4,68.7 260.5,69.7 260.5,158"
-                      />
-                      <circle class="d-dot" cx="260.5" cy="69.7" r="5" />
-                    </svg>
-                    <div class="w-head">
-                      <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg>Body Battery<span class="w-time"
-                        >18:32</span
-                      >
-                    </div>
-                    <div class="bb-now">
-                      <b class="big">72<span class="u">%</span></b>
-                      <div>
-                        <span class="chip good"
-                          ><i
-                            ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                          ><span data-i18n="mock.bbCharge">Carga +54</span></span
-                        ><span class="sub" data-i18n="mock.bbDrained">−76 gastada hoy</span>
-                      </div>
-                    </div>
+              <div data-for="health metrics rhr hrv sleep resp spo2 stress">
+                <p class="sr-only" data-i18n="widgets.healthLargeLabel">
+                  Ejemplo de widget grande de salud: «Buena noche y 72 % de batería. Ojo al estrés», y debajo estrés 45,
+                  alto, en ámbar; sueño 84, HRV 58, reposo 49, respiración 14,0 y oxígeno 96, bien, cada uno con su
+                  rango normal
+                </p>
+                <div class="widget large health-large" aria-hidden="true">
+                  <div class="w-head">
+                    <span data-i18n="mock.health">Salud</span><span class="w-time">18:32</span>
                   </div>
-                  <figcaption data-i18n-html="widgets.cHealth">Mediano · vista <code>salud</code></figcaption>
-                </figure>
-                <figure class="w-card">
-                  <p class="sr-only" data-i18n="widgets.healthLargeLabel">
-                    Ejemplo de widget grande de salud: «Buena noche y 72 % de batería. Ojo al estrés», y debajo estrés
-                    45, alto, en ámbar; sueño 84, HRV 58, reposo 49, respiración 14,0 y oxígeno 96, bien, cada uno con
-                    su rango normal
+                  <p class="say">
+                    <span data-i18n="mock.say1">Buena noche y 72 %</span><span data-i18n="mock.say2">de batería.</span
+                    ><span class="look" data-i18n="mock.say3">Ojo al estrés.</span>
                   </p>
-                  <div class="widget large health-large" aria-hidden="true">
-                    <div class="w-head">
-                      <span data-i18n="mock.health">Salud</span><span class="w-time">18:32</span>
-                    </div>
-                    <p class="say">
-                      <span data-i18n="mock.say1">Buena noche y 72 %</span><span data-i18n="mock.say2">de batería.</span
-                      ><span class="look" data-i18n="mock.say3">Ojo al estrés.</span>
-                    </p>
-                    <ul>
-                      <li class="look">
-                        <svg class="sym" aria-hidden="true"><use href="#s-gauge" /></svg
-                        ><span data-i18n="mock.stress">Estrés</span
-                        ><span class="sub" data-i18n="mock.stressRange">normal 28–40</span><b class="big">45</b
-                        ><span class="chip bad"
-                          ><i
-                            ><svg aria-hidden="true"><use href="#m-up" /></svg></i
-                          ></span
-                        >
-                      </li>
-                      <li>
-                        <svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg
-                        ><span data-i18n="mock.sleep">Sueño</span
-                        ><span class="sub" data-i18n="mock.sleepNote">Bueno, 7h32</span><b class="big">84</b
-                        ><span class="chip good"
-                          ><i
-                            ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                          ></span
-                        >
-                      </li>
-                      <li>
-                        <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg><span>HRV</span
-                        ><span class="sub" data-i18n="mock.hrvNote">normal 52–64</span><b class="big">58</b
-                        ><span class="chip good"
-                          ><i
-                            ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                          ></span
-                        >
-                      </li>
-                      <li>
-                        <svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
-                        ><span data-i18n="mock.restLong">Reposo</span
-                        ><span class="sub" data-i18n="mock.restNote">normal 50–56</span><b class="big">49</b
-                        ><span class="chip good"
-                          ><i
-                            ><svg aria-hidden="true"><use href="#m-down" /></svg></i
-                          ></span
-                        >
-                      </li>
-                      <li>
-                        <svg class="sym" aria-hidden="true"><use href="#s-lungs" /></svg
-                        ><span data-i18n="mock.resp">Respiración</span
-                        ><span class="sub" data-i18n="mock.respNote">normal 13,2–14,8</span
-                        ><b class="big" data-i18n="mock.respValue">14,0</b
-                        ><span class="chip good"
-                          ><i
-                            ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                          ></span
-                        >
-                      </li>
-                      <li>
-                        <svg class="sym" aria-hidden="true"><use href="#s-drop" /></svg
-                        ><span data-i18n="mock.spo2">Oxígeno</span
-                        ><span class="sub" data-i18n="mock.spo2Note">normal 94–98</span><b class="big">96</b
-                        ><span class="chip good"
-                          ><i
-                            ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                          ></span
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                  <figcaption data-i18n-html="widgets.cHealthLarge">Grande · vista <code>salud</code></figcaption>
-                </figure>
-                <figure class="w-card">
-                  <p class="sr-only" data-i18n="widgets.metricsLabel">
-                    Ejemplo de widget mediano de métricas: reposo 49, bajo, en verde; HRV 58, respiración 14,0 y SpO2
-                    96, normales; estrés 45, alto, en ámbar; cada una sobre su rango normal
-                  </p>
-                  <div class="widget medium" aria-hidden="true">
-                    <div class="w-head">
-                      <span data-i18n="mock.metrics">Métricas</span><span class="w-time">18:32</span>
-                    </div>
-                    <div class="cols">
-                      <div>
-                        <span class="gauge good" style="--at: 28%;"></span>
-                        <div class="col-value">
-                          <b class="big">49</b
-                          ><span class="chip good"
-                            ><i
-                              ><svg aria-hidden="true"><use href="#m-down" /></svg></i
-                            ></span
-                          >
-                        </div>
-                        <span class="col-name"><span data-i18n="mock.rest">Reposo</span></span>
-                      </div>
-                      <div>
-                        <span class="gauge good" style="--at: 50%;"></span>
-                        <div class="col-value"><b class="big">58</b></div>
-                        <span class="col-name">HRV</span>
-                      </div>
-                      <div>
-                        <span class="gauge good" style="--at: 50%;"></span>
-                        <div class="col-value"><b class="big" data-i18n="mock.respValue">14,0</b></div>
-                        <span class="col-name">Resp.</span>
-                      </div>
-                      <div>
-                        <span class="gauge good" style="--at: 50%;"></span>
-                        <div class="col-value"><b class="big">96</b></div>
-                        <span class="col-name">SpO2</span>
-                      </div>
-                      <div>
-                        <span class="gauge bad" style="--at: 80%;"></span>
-                        <div class="col-value">
-                          <b class="big">45</b
-                          ><span class="chip bad"
-                            ><i
-                              ><svg aria-hidden="true"><use href="#m-up" /></svg></i
-                            ></span
-                          >
-                        </div>
-                        <span class="col-name"><span data-i18n="mock.stress">Estrés</span></span>
-                      </div>
-                    </div>
-                  </div>
-                  <figcaption data-i18n-html="widgets.cMetrics">Mediano · vista <code>metricas</code></figcaption>
-                </figure>
-                <div class="w-pair">
-                  <figure class="w-card">
-                    <p class="sr-only" data-i18n="widgets.restSmallLabel">
-                      Ejemplo de widget pequeño de pulso en reposo: 49 lpm, bajo frente a tu rango normal de 50 a 56
-                      (bueno, en verde)
-                    </p>
-                    <div class="widget small metric" aria-hidden="true">
-                      <div class="w-head">
-                        <svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
-                        ><span data-i18n="mock.rest">Reposo</span><span class="w-time">18:32</span>
-                      </div>
-                      <b class="big">49<span class="u" data-i18n="mock.bpm">lpm</span></b
-                      ><span class="chip good"
+                  <ul>
+                    <li class="look">
+                      <svg class="sym" aria-hidden="true"><use href="#s-gauge" /></svg
+                      ><span data-i18n="mock.stress">Estrés</span
+                      ><span class="sub" data-i18n="mock.stressRange">normal 28–40</span><b class="big">45</b
+                      ><span class="chip bad"
                         ><i
-                          ><svg aria-hidden="true"><use href="#m-down" /></svg></i
-                        ><span data-i18n="mock.low">Bajo</span></span
-                      ><span class="sub" data-i18n="mock.restRange">Normal 50–56</span
-                      ><span class="gauge good" style="--at: 28%;"></span>
-                    </div>
-                    <figcaption data-i18n-html="widgets.cRest">Pequeño · vista <code>reposo</code></figcaption>
-                  </figure>
-                  <figure class="w-card">
-                    <p class="sr-only" data-i18n="widgets.hrvSmallLabel">
-                      Ejemplo de widget pequeño de HRV: 58 ms, normal (tu rango, de 52 a 64)
-                    </p>
-                    <div class="widget small metric" aria-hidden="true">
-                      <div class="w-head">
-                        <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg>HRV<span class="w-time"
-                          >18:32</span
-                        >
-                      </div>
-                      <b class="big">58<span class="u">ms</span></b
+                          ><svg aria-hidden="true"><use href="#m-up" /></svg></i
+                        ></span
+                      >
+                    </li>
+                    <li>
+                      <svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg
+                      ><span data-i18n="mock.sleep">Sueño</span
+                      ><span class="sub" data-i18n="mock.sleepNote">Bueno, 7h32</span><b class="big">84</b
                       ><span class="chip good"
                         ><i
                           ><svg aria-hidden="true"><use href="#m-check" /></svg></i
-                        ><span data-i18n="mock.normal">Normal</span></span
-                      ><span class="sub">52–64</span><span class="gauge good" style="--at: 50%;"></span>
-                    </div>
-                    <figcaption data-i18n-html="widgets.cHrv">Pequeño · vista <code>hrv</code></figcaption>
-                  </figure>
+                        ></span
+                      >
+                    </li>
+                    <li>
+                      <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg><span>HRV</span
+                      ><span class="sub" data-i18n="mock.hrvNote">normal 52–64</span><b class="big">58</b
+                      ><span class="chip good"
+                        ><i
+                          ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                        ></span
+                      >
+                    </li>
+                    <li>
+                      <svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
+                      ><span data-i18n="mock.restLong">Reposo</span
+                      ><span class="sub" data-i18n="mock.restNote">normal 50–56</span><b class="big">49</b
+                      ><span class="chip good"
+                        ><i
+                          ><svg aria-hidden="true"><use href="#m-down" /></svg></i
+                        ></span
+                      >
+                    </li>
+                    <li>
+                      <svg class="sym" aria-hidden="true"><use href="#s-lungs" /></svg
+                      ><span data-i18n="mock.resp">Respiración</span
+                      ><span class="sub" data-i18n="mock.respNote">normal 13,2–14,8</span
+                      ><b class="big" data-i18n="mock.respValue">14,0</b
+                      ><span class="chip good"
+                        ><i
+                          ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                        ></span
+                      >
+                    </li>
+                    <li>
+                      <svg class="sym" aria-hidden="true"><use href="#s-drop" /></svg
+                      ><span data-i18n="mock.spo2">Oxígeno</span
+                      ><span class="sub" data-i18n="mock.spo2Note">normal 94–98</span><b class="big">96</b
+                      ><span class="chip good"
+                        ><i
+                          ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                        ></span
+                      >
+                    </li>
+                  </ul>
                 </div>
               </div>
-            </div>
-            <div class="w-side">
-              <div class="w-col w-lock">
-                <h3 class="w-group" data-i18n="widgets.gLock">Pantalla de bloqueo</h3>
-                <div class="w-cards">
-                  <figure class="w-card">
-                    <p class="sr-only" data-i18n="widgets.lockLabel">
-                      Ejemplo de pantalla de bloqueo: rectangulares con tres depósitos, uno de pasos, calorías y minutos
-                      de hoy y otro de Body Battery, sueño y HRV; y redondos de pasos, minutos, Body Battery y reposo
-                    </p>
-                    <div class="lock-card" aria-hidden="true">
-                      <div class="ls-inline" data-i18n="mock.inline">7.643 · 320 kcal · 27 min</div>
-                      <div class="ls-clock">18:32</div>
-                      <div class="ls-row">
-                        <div class="ls-rect">
-                          <div class="ls-tank" style="--level: 76%;">
-                            <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
-                            ><b data-i18n="mock.stepsShort">7,6k</b>
-                          </div>
-                          <div class="ls-tank" style="--level: 64%;">
-                            <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg><b>320</b>
-                          </div>
-                          <div class="ls-tank" style="--level: 38%;">
-                            <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg><b>27</b>
-                          </div>
-                        </div>
-                        <div class="ls-rect">
-                          <div class="ls-tank" style="--level: 72%;">
-                            <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg><b>72</b>
-                          </div>
-                          <div class="ls-tank" style="--level: 84%;">
-                            <svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg><b>84</b>
-                          </div>
-                          <div class="ls-tank" style="--level: 0%;">
-                            <svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg><b>58</b>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="ls-row">
-                        <div class="ls-circ" style="--level: 76%;">
-                          <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg
-                          ><b data-i18n="mock.stepsShort">7,6k</b>
-                        </div>
-                        <div class="ls-circ" style="--level: 38%;">
-                          <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg><b>27</b>
-                        </div>
-                        <div class="ls-circ" style="--level: 72%;">
-                          <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg><b>72</b>
-                        </div>
-                        <div class="ls-circ" style="--level: 0%;">
-                          <svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg><b>49</b>
-                        </div>
-                      </div>
+              <figcaption data-i18n-html="widgets.cLarge">
+                <b>Grande.</b> Tiene dos versiones: actividad y salud.
+              </figcaption>
+            </figure>
+            <figure class="w-card">
+              <p class="sr-only" data-i18n="widgets.lockLabel">
+                Ejemplo de pantalla de bloqueo con la vista elegida: un widget rectangular con tres datos y uno redondo
+                con uno
+              </p>
+              <div class="lock-card" aria-hidden="true">
+                <div class="ls-inline" data-i18n="mock.inline">7.643 · 320 kcal · 27 min</div>
+                <div class="ls-clock">18:32</div>
+                <div class="ls-row">
+                  <div class="ls-rect" data-for="activity kcal" hidden>
+                    <div class="ls-tank" style="--level: 76%;">
+                      <span class="ls-top"
+                        ><svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg></span
+                      ><b data-i18n="mock.stepsShort">7,6k</b>
                     </div>
-                    <figcaption data-i18n-html="widgets.cLock">
-                      Widgets rectangulares (actividad y vista <code>salud</code>) y redondos
-                    </figcaption>
-                  </figure>
+                    <div class="ls-tank" style="--level: 64%;">
+                      <span class="ls-top"
+                        ><svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg></span
+                      ><b>320</b>
+                    </div>
+                    <div class="ls-tank" style="--level: 38%;">
+                      <span class="ls-top"
+                        ><svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg></span
+                      ><b>27</b>
+                    </div>
+                  </div>
+                  <div class="ls-rect" data-for="int" hidden>
+                    <div class="ls-tank" style="--level: 64%;">
+                      <span class="ls-top"
+                        ><svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg></span
+                      ><b>320</b>
+                    </div>
+                    <div class="ls-tank" style="--level: 38%;">
+                      <span class="ls-top"
+                        ><svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg></span
+                      ><b>27</b>
+                    </div>
+                    <div class="ls-tank" style="--level: 76%;">
+                      <span class="ls-top"
+                        ><svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg></span
+                      ><b data-i18n="mock.stepsShort">7,6k</b>
+                    </div>
+                  </div>
+                  <div class="ls-rect" data-for="health metrics rhr hrv sleep resp spo2 stress">
+                    <div class="ls-tank" style="--level: 72%;">
+                      <span class="ls-top"
+                        ><svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg></span
+                      ><b>72</b>
+                    </div>
+                    <div class="ls-tank" style="--level: 84%;">
+                      <span class="ls-top"
+                        ><svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg></span
+                      ><b>84</b>
+                    </div>
+                    <div class="ls-tank" style="--level: 0%;">
+                      <span class="ls-top"
+                        ><svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg></span
+                      ><b>58</b>
+                    </div>
+                  </div>
+                  <div class="ls-circ" style="--level: 76%;" data-for="activity" hidden>
+                    <span class="ls-top"
+                      ><svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg></span
+                    ><b data-i18n="mock.stepsShort">7,6k</b>
+                  </div>
+                  <div class="ls-circ" style="--level: 72%;" data-for="health metrics">
+                    <span class="ls-top"
+                      ><svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg></span
+                    ><b>72</b>
+                  </div>
+                  <div class="ls-circ" style="--level: 64%;" data-for="kcal" hidden>
+                    <span class="ls-top"
+                      ><svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg></span
+                    ><b>320</b>
+                  </div>
+                  <div class="ls-circ" style="--level: 38%;" data-for="int" hidden>
+                    <span class="ls-top"
+                      ><svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg></span
+                    ><b>27</b>
+                  </div>
+                  <div class="ls-circ" style="--level: 0%;" data-for="rhr" hidden>
+                    <span class="ls-top"
+                      ><svg class="sym" aria-hidden="true"><use href="#s-heart" /></svg
+                      ><i
+                        ><svg aria-hidden="true"><use href="#m-down" /></svg></i
+                      ></span
+                    ><b>49</b>
+                  </div>
+                  <div class="ls-circ" style="--level: 0%;" data-for="hrv" hidden>
+                    <span class="ls-top"
+                      ><svg class="sym" aria-hidden="true"><use href="#s-wave" /></svg></span
+                    ><b>58</b>
+                  </div>
+                  <div class="ls-circ" style="--level: 84%;" data-for="sleep" hidden>
+                    <span class="ls-top"
+                      ><svg class="sym" aria-hidden="true"><use href="#s-moon" /></svg></span
+                    ><b>84</b>
+                  </div>
+                  <div class="ls-circ" style="--level: 0%;" data-for="resp" hidden>
+                    <span class="ls-top"
+                      ><svg class="sym" aria-hidden="true"><use href="#s-lungs" /></svg></span
+                    ><b data-i18n="mock.respValue">14,0</b>
+                  </div>
+                  <div class="ls-circ" style="--level: 0%;" data-for="spo2" hidden>
+                    <span class="ls-top"
+                      ><svg class="sym" aria-hidden="true"><use href="#s-drop" /></svg></span
+                    ><b>96</b>
+                  </div>
+                  <div class="ls-circ" style="--level: 0%;" data-for="stress" hidden>
+                    <span class="ls-top"
+                      ><svg class="sym" aria-hidden="true"><use href="#s-gauge" /></svg
+                      ><i
+                        ><svg aria-hidden="true"><use href="#m-up" /></svg></i
+                      ></span
+                    ><b>45</b>
+                  </div>
                 </div>
               </div>
-            </div>
+              <figcaption data-i18n-html="widgets.cLock">
+                <b>Pantalla de bloqueo.</b> Un rectangular con tres datos y un redondo con uno.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="legend">
+            <ul class="key">
+              <li>
+                <span class="chip good"
+                  ><i
+                    ><svg aria-hidden="true"><use href="#m-check" /></svg></i
+                  ><span data-i18n="widgets.goodT">Verde</span></span
+                >
+                <span data-i18n="widgets.goodD">Objetivo cumplido, dentro de lo normal para ti o mejor.</span>
+              </li>
+              <li>
+                <span class="chip bad"
+                  ><i
+                    ><svg aria-hidden="true"><use href="#m-up" /></svg></i
+                  ><span data-i18n="widgets.badT">Ámbar</span></span
+                >
+                <span data-i18n="widgets.badD">Conviene mirarlo: un estrés alto o una HRV baja.</span>
+              </li>
+            </ul>
+            <p data-i18n-html="widgets.more">
+              Qué métricas ves depende de tu reloj: si no mide alguna (la SpO2, por ejemplo), el widget pone «—» en su
+              lugar. Lista completa en el
+              <a
+                href="https://github.com/diegoberges/garmin-health-widget#datos-disponibles-en-la-personal-api"
+                target="_blank"
+                rel="noopener noreferrer"
+                >README<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+              >.
+            </p>
           </div>
         </div>
       </section>
 
       <section id="install">
         <div class="wrap">
-          <div class="head">
+          <div class="install-head">
             <div>
               <h2 data-i18n="install.title">Instálalo en 5 pasos</h2>
               <p class="quick" data-i18n-html="install.quick">
@@ -829,98 +1053,96 @@
                 >, sin servidores intermedios. <strong>Este proyecto no guarda nada</strong>: la clave se queda en el
                 llavero (Keychain) de tu iPhone.
               </p>
-              <div class="handoff">
-                <img
-                  class="handoff-qr"
-                  src="/assets/qr.svg"
-                  width="104"
-                  height="104"
-                  alt="Código QR con la dirección de esta web"
-                  data-i18n-attr="alt: install.handoffQr"
+            </div>
+            <div class="handoff">
+              <img
+                class="handoff-qr"
+                src="/assets/qr.svg"
+                width="104"
+                height="104"
+                alt="Código QR con la dirección de esta web"
+                data-i18n-attr="alt: install.handoffQr"
+              >
+              <p>
+                <strong data-i18n="install.handoffT">Ábrelo en tu iPhone</strong>
+                <span data-i18n-html="install.handoffD"
+                  >Apunta la cámara al código o escribe <b>garmin-health-widget.vercel.app</b> en Safari. La clave del
+                  paso 3 puedes crearla en este ordenador y pasarla al iPhone por AirDrop o con la app
+                  Contraseñas.</span
                 >
-                <p>
-                  <strong data-i18n="install.handoffT">Ábrelo en tu iPhone</strong>
-                  <span data-i18n-html="install.handoffD"
-                    >Apunta la cámara al código o escribe <b>garmin-health-widget.vercel.app</b> en Safari. La clave del
-                    paso 3 puedes crearla en este ordenador y pasarla al iPhone por AirDrop o con la app
-                    Contraseñas.</span
-                  >
-                </p>
-              </div>
+              </p>
             </div>
           </div>
-          <nav class="step-nav" aria-label="Pasos de la instalación" data-i18n-attr="aria-label: install.navAria">
-            <span class="step-nav-label" aria-hidden="true" data-i18n="install.navLabel">Pasos</span>
-            <a href="#step-1"><span class="sr-only" data-i18n="install.navStep">Paso</span> 1</a>
-            <a href="#step-2"><span class="sr-only" data-i18n="install.navStep">Paso</span> 2</a>
-            <a href="#step-3"><span class="sr-only" data-i18n="install.navStep">Paso</span> 3</a>
-            <a href="#step-4"><span class="sr-only" data-i18n="install.navStep">Paso</span> 4</a>
-            <a href="#step-5"><span class="sr-only" data-i18n="install.navStep">Paso</span> 5</a>
-          </nav>
-          <ol class="steps">
-            <li id="step-1">
-              <h3 data-i18n="install.s1.t">Instala Scriptable</h3>
-              <div class="step-body">
-                <p data-i18n-html="install.s1.d">
-                  Scriptable es una app gratuita que ejecuta pequeños programas (scripts) en el iPhone y los muestra
-                  como widgets. Descárgala de la
-                  <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener noreferrer"
-                    >App Store<span class="sr-only"> (se abre en una pestaña nueva)</span></a
-                  >.
-                </p>
-                <a
-                  class="mock mock-store"
-                  href="https://apps.apple.com/app/scriptable/id1405459188"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span class="sr-only" data-i18n="install.s1.mLink"
-                    >Scriptable en la App Store (se abre en una pestaña nueva)</span
-                  >
-                  <p class="mock-app" aria-hidden="true">
-                    <i class="mock-icon"></i><span><b>Scriptable</b><small>Simon B. Støvring</small></span
-                    ><b class="mock-get" data-i18n="install.s1.mGet">Obtener</b>
+          <ol class="steps" id="steps">
+            <li>
+              <details class="step" name="step" id="step-1" open>
+                <summary><h3 data-i18n="install.s1.t">Instala Scriptable</h3></summary>
+                <div class="step-body">
+                  <p data-i18n-html="install.s1.d">
+                    Scriptable es una app gratuita que ejecuta pequeños programas (scripts) en el iPhone y los muestra
+                    como widgets. Descárgala de la
+                    <a
+                      href="https://apps.apple.com/app/scriptable/id1405459188"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >App Store<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+                    >.
                   </p>
-                </a>
-              </div>
-            </li>
-            <li id="step-2">
-              <h3 data-i18n="install.s2.t">Pega el instalador en Scriptable</h3>
-              <div class="step-body">
-                <p data-i18n-html="install.s2.safe">
-                  El instalador solo descarga el widget de este proyecto desde GitHub y lo guarda como
-                  <strong>Garmin Health</strong>, sin pedir datos ni permisos. Después puedes borrarlo.
-                </p>
-                <ol class="substeps">
-                  <li>
-                    <span data-i18n-html="install.s2.d"
-                      >Copia el instalador con el botón <strong>Copiar instalador</strong>.</span
+                  <a
+                    class="mock mock-store"
+                    href="https://apps.apple.com/app/scriptable/id1405459188"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="sr-only" data-i18n="install.s1.mLink"
+                      >Scriptable en la App Store (se abre en una pestaña nueva)</span
                     >
-                    <p class="aside desk-only" data-i18n="install.s2.desk">
-                      Hazlo en el iPhone: lo que copies en el ordenador solo llega al iPhone si tienes activado el
-                      Portapapeles universal.
+                    <p class="mock-app" aria-hidden="true">
+                      <i class="mock-icon"></i><span><b>Scriptable</b><small>Simon B. Støvring</small></span
+                      ><b class="mock-get" data-i18n="install.s1.mGet">Obtener</b>
                     </p>
-                  </li>
-                </ol>
-                <div class="code">
-                  <div class="code-bar">
-                    <span class="copy">
-                      <button
-                        type="button"
-                        class="copy-button"
-                        command="--copy"
-                        commandfor="installer"
-                        data-i18n="copy.label"
+                  </a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="step" name="step" id="step-2">
+                <summary><h3 data-i18n="install.s2.t">Pega el instalador en Scriptable</h3></summary>
+                <div class="step-body">
+                  <p data-i18n-html="install.s2.safe">
+                    El instalador solo descarga el widget de este proyecto desde GitHub y lo guarda como
+                    <strong>Garmin Health</strong>, sin pedir datos ni permisos. Después puedes borrarlo.
+                  </p>
+                  <ol class="substeps">
+                    <li>
+                      <span data-i18n-html="install.s2.d"
+                        >Copia el instalador con el botón <strong>Copiar instalador</strong>.</span
                       >
-                        Copiar instalador
-                      </button>
-                      <span class="tip" role="status"></span>
-                    </span>
-                  </div>
-                  <details class="code-details">
-                    <summary data-i18n="install.s2.view">Ver código del instalador</summary>
-                    <pre
-                    ><code id="installer"><span class="t-k">const</span> url = <span class="t-s">"https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js"</span>;
+                      <p class="aside desk-only" data-i18n="install.s2.desk">
+                        Hazlo en el iPhone: lo que copies en el ordenador solo llega al iPhone si tienes activado el
+                        Portapapeles universal.
+                      </p>
+                    </li>
+                  </ol>
+                  <div class="code">
+                    <div class="code-bar">
+                      <span class="copy">
+                        <button
+                          type="button"
+                          class="copy-button"
+                          command="--copy"
+                          commandfor="installer"
+                          data-i18n="copy.label"
+                        >
+                          Copiar instalador
+                        </button>
+                        <span class="tip" role="status"></span>
+                      </span>
+                    </div>
+                    <details class="code-details">
+                      <summary data-i18n="install.s2.view">Ver código del instalador</summary>
+                      <pre
+                      ><code id="installer"><span class="t-k">const</span> url = <span class="t-s">"https://raw.githubusercontent.com/diegoberges/garmin-health-widget/main/scriptable/Garmin%20Health.js"</span>;
 <span class="t-k">const</span> req = <span class="t-k">new</span> <span class="t-b">Request</span>(url);
 <span class="t-k">const</span> code = <span class="t-k">await</span> req.<span class="t-f">loadString</span>().<span class="t-k">catch</span>(() => <span class="t-s">""</span>);
 <span class="t-k">const</span> es = <span class="t-b">String</span>(<span class="t-b">Device</span>.<span class="t-f">language</span>()).<span class="t-f">toLowerCase</span>().<span class="t-f">startsWith</span>(<span class="t-s">"es"</span>);
@@ -941,306 +1163,317 @@
 }
 a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
 <span class="t-k">await</span> a.<span class="t-f">present</span>();</code></pre>
-                    <p class="aside" data-i18n-html="install.s2.manual">
-                      ¿Prefieres hacerlo a mano? Copia
-                      <a
-                        href="https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >el script completo<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+                      <p class="aside" data-i18n-html="install.s2.manual">
+                        ¿Prefieres hacerlo a mano? Copia
+                        <a
+                          href="https://github.com/diegoberges/garmin-health-widget/blob/main/scriptable/Garmin%20Health.js"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          >el script completo<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+                        >
+                        en un script nuevo, o guárdalo en <code>iCloud Drive/Scriptable/</code>.
+                      </p>
+                    </details>
+                  </div>
+                  <ol class="substeps" start="2">
+                    <li data-i18n-html="install.s2.a1">
+                      Abre Scriptable y pulsa <kbd class="k k-plus"><span>+</span></kbd>.
+                    </li>
+                    <li data-i18n-html="install.s2.a2">
+                      Pega el código y pulsa <kbd class="k k-run"><span>ejecutar</span></kbd>.
+                    </li>
+                    <li data-i18n-html="install.s2.a3">
+                      Cuando veas <strong>Instalado ✅</strong>, vuelve aquí y sigue en el <a href="#step-3">paso 3</a>.
+                    </li>
+                  </ol>
+                  <p class="aside" data-i18n-html="install.s2.help">
+                    ¿No aparece? Mira <a href="#trouble-installer">qué hacer si el instalador falla</a>.
+                  </p>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="step" name="step" id="step-3">
+                <summary><h3 data-i18n="install.s3.t">Crea tu clave de Garmin (Personal API Key)</h3></summary>
+                <div class="step-body">
+                  <p data-i18n="install.s3.what">
+                    La clave es como una contraseña para que el widget lea tus datos de Garmin. Puedes borrarla en
+                    Garmin Connect cuando quieras.
+                  </p>
+                  <ol class="substeps">
+                    <li>
+                      <span data-i18n-html="install.s3.a1"
+                        >Abre
+                        <a
+                          href="https://connect.garmin.com/app/settings/personalApiToken"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          >Garmin Connect → Configuración → Personal API Key<span class="sr-only">
+                            (se abre en una pestaña nueva)</span
+                          ></a
+                        >
+                        en Safari y entra con la misma cuenta que usas en la app Garmin Connect.</span
                       >
-                      en un script nuevo, o guárdalo en <code>iCloud Drive/Scriptable/</code>.
+                      <p class="aside" data-i18n-html="install.s3.account">
+                        ¿El enlace abre la app de Garmin Connect? Escribe o pega esta dirección en la barra de Safari:
+                        <code class="url">connect.garmin.com/<wbr>app/<wbr>settings/<wbr>personalApiToken</code>. ¿Otro
+                        problema para entrar? Mira <a href="#trouble-signin">qué hacer si no puedes entrar</a>.
+                      </p>
+                    </li>
+                    <li data-i18n-html="install.s3.a2">
+                      Acepta las condiciones, elige caducidad (<strong>1 año</strong> recomendado) y pulsa
+                      <kbd>Crear</kbd>.
+                    </li>
+                    <li>
+                      <span data-i18n-html="install.s3.a3"
+                        ><strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Deja esa
+                        pestaña abierta o apunta sus 4 últimos caracteres (en el ejemplo, <em>7Q2f</em>): en el paso 4
+                        los comprobarás. Si la pierdes, crea otra.</span
+                      >
+                      <p class="aside desk-only" data-i18n="install.s3.desk">
+                        ¿La creas en el ordenador? Pásala al iPhone por AirDrop, con la app Contraseñas o con el
+                        Portapapeles universal (un Mac con tu misma cuenta de Apple).
+                      </p>
+                    </li>
+                  </ol>
+                  <div class="mock" aria-hidden="true">
+                    <p class="mock-title" data-i18n="install.s3.mTitle">Personal API Key</p>
+                    <p class="mock-row">
+                      <span data-i18n="install.s3.mExpiry">Caducidad</span><b data-i18n="install.s3.mYear">1 año</b>
                     </p>
+                    <p class="mock-row mock-check">
+                      <i></i><span data-i18n="install.s3.mTerms">Acepto las condiciones</span>
+                    </p>
+                    <p class="mock-btn" data-i18n="install.s3.mCreate">Crear</p>
+                    <p class="mock-key">
+                      <span
+                        ><small data-i18n="install.s3.mKey">Tu clave</small>gk_7Qm2••••••<b class="mock-tail"
+                          >7Q2f</b
+                        ></span
+                      ><b data-i18n="install.s3.mCopy">Copiar</b>
+                    </p>
+                  </div>
+                  <p class="next" data-i18n-html="install.s3.next">
+                    Con la clave copiada, vuelve aquí y sigue en el <a href="#step-4">paso 4</a>.
+                  </p>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="step" name="step" id="step-4">
+                <summary><h3 data-i18n="install.s4.t">Pega tu clave</h3></summary>
+                <div class="step-body">
+                  <ol class="substeps">
+                    <li data-i18n-html="install.s4.a1">
+                      Abre <strong>Garmin Health</strong> en Scriptable y pulsa
+                      <kbd class="k k-run"><span>ejecutar</span></kbd>.
+                    </li>
+                    <li data-i18n-html="install.s4.a2">
+                      Pega la clave y pulsa <kbd>Guardar</kbd>. Se guarda en el
+                      <strong>llavero (Keychain) del iPhone</strong>, no en el script.
+                    </li>
+                    <li data-i18n-html="install.s4.a3">
+                      Comprueba cómo acaba: el script te lo dice al guardar. Compáralo con la pestaña de Garmin Connect,
+                      si sigue abierta, o con los 4 caracteres que apuntaste.
+                    </li>
+                    <li data-i18n-html="install.s4.a4">
+                      En el menú, toca <strong>Vista previa: mediano</strong>. Si ves tus datos de hoy, o
+                      <em>Sin sincronizar hoy</em> si el reloj aún no ha sincronizado, la clave funciona.
+                    </li>
+                  </ol>
+                  <div class="mock-stack" aria-hidden="true">
+                    <div class="mock mock-alert">
+                      <span class="mock-step">2</span>
+                      <p class="mock-title" data-i18n="install.s4.mKeyTitle">Clave de Garmin</p>
+                      <p class="mock-msg" data-i18n="install.s4.mKeyMsg">
+                        Pega tu Personal API Key (Garmin Connect web → Configuración → Personal API Key). Se guarda en
+                        el Keychain del iPhone.
+                      </p>
+                      <p class="mock-field">•••••••••••••••••</p>
+                      <p class="mock-actions">
+                        <span data-i18n="install.s4.mCancel">Cancelar</span
+                        ><b class="mock-on" data-i18n="install.s4.mSave">Guardar</b>
+                      </p>
+                    </div>
+                    <div class="mock mock-alert">
+                      <span class="mock-step">3</span>
+                      <p class="mock-title" data-i18n="install.s4.mSaved">Clave guardada</p>
+                      <p class="mock-msg" data-i18n="install.s4.mSavedMsg">
+                        Acaba en «…7Q2f». Si la que copiaste de Garmin Connect no acaba igual, no se pegó entera: vuelve
+                        a pegarla con Cambiar clave.
+                      </p>
+                      <p class="mock-actions"><b class="mock-on">OK</b></p>
+                    </div>
+                    <div class="mock mock-alert mock-menu">
+                      <span class="mock-step">4</span>
+                      <p class="mock-title">Garmin Health</p>
+                      <p class="mock-action mock-on" data-i18n="install.s4.mMedium">Vista previa: mediano</p>
+                      <p class="mock-action" data-i18n="install.s4.mSmall">Vista previa: pequeño</p>
+                      <p class="mock-action mock-dim">…</p>
+                      <p class="mock-action" data-i18n="install.s4.mChange">Cambiar clave</p>
+                      <p class="mock-action" data-i18n="install.s4.mUpdate">Buscar actualización</p>
+                      <p class="mock-action"><b data-i18n="install.s4.mClose">Cerrar</b></p>
+                    </div>
+                  </div>
+                  <p class="aside" data-i18n-html="install.s4.fail">
+                    ¿Sale <em>Clave no válida</em> al abrir la vista previa? Suele ser que no se copió entera. Si aún la
+                    tienes, toca <em>Cambiar clave</em> y pégala de nuevo; si no, <a href="#step-3">crea otra</a>.
+                  </p>
+                  <p class="aside" data-i18n-html="install.s4.menu">
+                    El menú sale cada vez que abres el script: tiene la vista previa de cada tamaño, los datos que
+                    recibe,
+                    <em>Cambiar clave</em> y <em>Buscar actualización</em>.
+                  </p>
+                  <p class="next" data-i18n-html="install.s4.next">Sigue en el <a href="#step-5">paso 5</a>.</p>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="step" name="step" id="step-5">
+                <summary><h3 data-i18n="install.s5.t">Añade el widget</h3></summary>
+                <div class="step-body">
+                  <ol class="substeps">
+                    <li>
+                      <span data-i18n="install.s5.add">Añade un widget de Scriptable:</span>
+                      <ul>
+                        <li data-i18n-html="install.s5.home">
+                          <strong>Pantalla de inicio:</strong> mantén pulsado un hueco → <kbd>Editar</kbd> → <kbd
+                            >Añadir widget</kbd
+                          >
+                          (o <kbd>+</kbd> en iOS 16–17) → Scriptable → elige el tamaño.
+                        </li>
+                        <li data-i18n-html="install.s5.lock">
+                          <strong>Pantalla de bloqueo:</strong> mantén pulsada la pantalla de bloqueo → <kbd
+                            >Personalizar</kbd
+                          >
+                          → <kbd>Pantalla de bloqueo</kbd> → toca la zona de widgets → Scriptable.
+                        </li>
+                      </ul>
+                    </li>
+                    <li data-i18n-html="install.s5.pick">
+                      Después toca el widget en modo edición (o mantén pulsado el widget → <kbd>Editar widget</kbd>) y
+                      en
+                      <strong>Script</strong> elige <strong>Garmin Health</strong>.
+                      <strong>Si te saltas esto, el widget se queda vacío.</strong>
+                    </li>
+                  </ol>
+                  <div class="mock mock-sheet" aria-hidden="true">
+                    <p class="mock-title" data-i18n="install.s5.mTitle">Editar widget</p>
+                    <p class="mock-row mock-on"><span>Script</span><b>Garmin Health</b></p>
+                    <p class="mock-row"><span>When Interacting</span><b>Open App</b></p>
+                    <p class="mock-row">
+                      <span>Parameter</span><b class="mock-dim" data-i18n="install.s5.mParam">opcional</b>
+                    </p>
+                    <p class="mock-hint" data-i18n="install.s5.mPick">Elige el script</p>
+                  </div>
+                  <p class="next" data-i18n-html="install.s5.done">
+                    Listo: al salir del modo edición, el widget muestra tu actividad de hoy. Si sigue vacío pasados unos
+                    minutos, mira <a href="#trouble-empty">qué hacer si está vacío</a>.
+                  </p>
+                  <figure class="mock-home">
+                    <p class="sr-only" data-i18n="install.s5.mHome">Tu pantalla de inicio, con el widget puesto</p>
+                    <div class="mock-home-screen" aria-hidden="true">
+                      <div class="widget medium tanks">
+                        <div class="tank" style="--level: 76%;">
+                          <div class="w-head">
+                            <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg>
+                          </div>
+                          <span class="t-label" data-i18n="mock.steps">Pasos</span
+                          ><b class="big" data-i18n="mock.stepsValue">7.643</b
+                          ><span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
+                        </div>
+                        <div class="tank" style="--level: 64%;">
+                          <div class="w-head">
+                            <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg>
+                          </div>
+                          <span class="t-label" data-i18n="mock.kcal">Calorías</span><b class="big">320</b
+                          ><span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
+                        </div>
+                        <div class="tank" style="--level: 38%;">
+                          <div class="w-head">
+                            <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
+                            ><span class="w-time">18:32</span>
+                          </div>
+                          <span class="t-label" data-i18n="mock.minToday">Min. hoy</span><b class="big">27</b
+                          ><span class="sub" data-i18n="mock.minPct">38 % de 71</span>
+                        </div>
+                      </div>
+                      <p class="mock-apps"><i></i><i></i><i></i><i></i></p>
+                    </div>
+                  </figure>
+                  <p data-i18n-html="install.s5.then">
+                    ¿Y ahora? Si quieres, pon otro con la vista <code>salud</code> o añade uno a la pantalla de bloqueo:
+                    tienes todas las vistas en las <a href="#params">opciones del widget</a>.
+                  </p>
+                  <details class="param-details" id="params">
+                    <summary data-i18n="install.s5.paramTitle">
+                      Opcional: elegir la vista, el objetivo de calorías o el tema
+                    </summary>
+                    <div class="param-body">
+                      <p data-i18n-html="install.s5.paramIntro">
+                        En el campo <strong>Parameter</strong> del widget (Scriptable lo muestra en inglés) puedes
+                        combinar varios valores separados por comas, por ejemplo <code>salud, tema=blanco</code>.
+                      </p>
+                      <div class="table-wrap">
+                        <table>
+                          <thead>
+                            <tr>
+                              <th scope="col" data-i18n="install.s5.paramCol">Parámetro</th>
+                              <th scope="col" data-i18n="install.s5.paramDesc">Qué cambia</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td><code>kcal=600</code></td>
+                              <td data-i18n="install.s5.pKcal">
+                                Objetivo diario de calorías activas (por defecto 500).
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="words" data-i18n-html="install.s5.pActCode">
+                                <code>pasos</code> <code>calorias</code> <code>min</code>
+                              </td>
+                              <td data-i18n="install.s5.pAct">
+                                Vista de actividad, la de por defecto. En el pequeño y en el redondo eligen qué enseña:
+                                pasos, calorías activas o minutos de intensidad de hoy.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td><code data-i18n="install.s5.pHealthCode">salud</code></td>
+                              <td data-i18n="install.s5.pHealth">
+                                Vista de salud: Body Battery en el pequeño, el mediano y el redondo; un resumen en una
+                                frase y seis métricas en el grande; y Body Battery, sueño y HRV en el rectangular.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td><code data-i18n="install.s5.pMetricsCode">metricas</code></td>
+                              <td data-i18n="install.s5.pMetrics">
+                                Varias métricas con su estado: cinco en el mediano, cuatro en el pequeño.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="words" data-i18n-html="install.s5.pOneCode">
+                                <code>reposo</code> <code>hrv</code> <code>sueno</code> <code>battery</code>
+                                <code>resp</code> <code>spo2</code> <code>estres</code>
+                              </td>
+                              <td data-i18n="install.s5.pOne">
+                                Una sola métrica en el pequeño y en el redondo, con su estado y, en el pequeño, tu rango
+                                normal. Pon varios, uno por métrica.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td><code data-i18n="install.s5.pThemeCode">tema=blanco</code></td>
+                              <td data-i18n-html="install.s5.pTheme">
+                                Fija el tema del widget: <code>blanco</code> o <code>negro</code>.
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
                   </details>
                 </div>
-                <ol class="substeps" start="2">
-                  <li data-i18n-html="install.s2.a1">
-                    Abre Scriptable y pulsa <kbd class="k k-plus"><span>+</span></kbd>.
-                  </li>
-                  <li data-i18n-html="install.s2.a2">
-                    Pega el código y pulsa <kbd class="k k-run"><span>ejecutar</span></kbd>.
-                  </li>
-                  <li data-i18n-html="install.s2.a3">
-                    Cuando veas <strong>Instalado ✅</strong>, vuelve aquí y sigue en el <a href="#step-3">paso 3</a>.
-                  </li>
-                </ol>
-                <p class="aside" data-i18n-html="install.s2.help">
-                  ¿No aparece? Mira <a href="#trouble-installer">qué hacer si el instalador falla</a>.
-                </p>
-              </div>
-            </li>
-            <li id="step-3">
-              <h3 data-i18n="install.s3.t">Crea tu clave de Garmin (Personal API Key)</h3>
-              <div class="step-body">
-                <p data-i18n="install.s3.what">
-                  La clave es como una contraseña para que el widget lea tus datos de Garmin. Puedes borrarla en Garmin
-                  Connect cuando quieras.
-                </p>
-                <ol class="substeps">
-                  <li>
-                    <span data-i18n-html="install.s3.a1"
-                      >Abre
-                      <a
-                        href="https://connect.garmin.com/app/settings/personalApiToken"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >Garmin Connect → Configuración → Personal API Key<span class="sr-only">
-                          (se abre en una pestaña nueva)</span
-                        ></a
-                      >
-                      en Safari y entra con la misma cuenta que usas en la app Garmin Connect.</span
-                    >
-                    <p class="aside" data-i18n-html="install.s3.account">
-                      ¿El enlace abre la app de Garmin Connect? Escribe o pega esta dirección en la barra de Safari:
-                      <code class="url">connect.garmin.com/<wbr>app/<wbr>settings/<wbr>personalApiToken</code>. ¿Otro
-                      problema para entrar? Mira <a href="#trouble-signin">qué hacer si no puedes entrar</a>.
-                    </p>
-                  </li>
-                  <li data-i18n-html="install.s3.a2">
-                    Acepta las condiciones, elige caducidad (<strong>1 año</strong> recomendado) y pulsa
-                    <kbd>Crear</kbd>.
-                  </li>
-                  <li>
-                    <span data-i18n-html="install.s3.a3"
-                      ><strong>Copia la clave en ese momento, porque solo se muestra una vez.</strong> Deja esa pestaña
-                      abierta o apunta sus 4 últimos caracteres (en el ejemplo, <em>7Q2f</em>): en el paso 4 los
-                      comprobarás. Si la pierdes, crea otra.</span
-                    >
-                    <p class="aside desk-only" data-i18n="install.s3.desk">
-                      ¿La creas en el ordenador? Pásala al iPhone por AirDrop, con la app Contraseñas o con el
-                      Portapapeles universal (un Mac con tu misma cuenta de Apple).
-                    </p>
-                  </li>
-                </ol>
-                <div class="mock" aria-hidden="true">
-                  <p class="mock-title" data-i18n="install.s3.mTitle">Personal API Key</p>
-                  <p class="mock-row">
-                    <span data-i18n="install.s3.mExpiry">Caducidad</span><b data-i18n="install.s3.mYear">1 año</b>
-                  </p>
-                  <p class="mock-row mock-check">
-                    <i></i><span data-i18n="install.s3.mTerms">Acepto las condiciones</span>
-                  </p>
-                  <p class="mock-btn" data-i18n="install.s3.mCreate">Crear</p>
-                  <p class="mock-key">
-                    <span
-                      ><small data-i18n="install.s3.mKey">Tu clave</small>gk_7Qm2••••••<b class="mock-tail"
-                        >7Q2f</b
-                      ></span
-                    ><b data-i18n="install.s3.mCopy">Copiar</b>
-                  </p>
-                </div>
-                <p class="next" data-i18n-html="install.s3.next">
-                  Con la clave copiada, vuelve aquí y sigue en el <a href="#step-4">paso 4</a>.
-                </p>
-              </div>
-            </li>
-            <li id="step-4">
-              <h3 data-i18n="install.s4.t">Pega tu clave</h3>
-              <div class="step-body">
-                <ol class="substeps">
-                  <li data-i18n-html="install.s4.a1">
-                    Abre <strong>Garmin Health</strong> en Scriptable y pulsa
-                    <kbd class="k k-run"><span>ejecutar</span></kbd>.
-                  </li>
-                  <li data-i18n-html="install.s4.a2">
-                    Pega la clave y pulsa <kbd>Guardar</kbd>. Se guarda en el
-                    <strong>llavero (Keychain) del iPhone</strong>, no en el script.
-                  </li>
-                  <li data-i18n-html="install.s4.a3">
-                    Comprueba cómo acaba: el script te lo dice al guardar. Compáralo con la pestaña de Garmin Connect,
-                    si sigue abierta, o con los 4 caracteres que apuntaste.
-                  </li>
-                  <li data-i18n-html="install.s4.a4">
-                    En el menú, toca <strong>Vista previa: mediano</strong>. Si ves tus datos de hoy, o
-                    <em>Sin sincronizar hoy</em> si el reloj aún no ha sincronizado, la clave funciona.
-                  </li>
-                </ol>
-                <div class="mock-stack" aria-hidden="true">
-                  <div class="mock mock-alert">
-                    <span class="mock-step">2</span>
-                    <p class="mock-title" data-i18n="install.s4.mKeyTitle">Clave de Garmin</p>
-                    <p class="mock-msg" data-i18n="install.s4.mKeyMsg">
-                      Pega tu Personal API Key (Garmin Connect web → Configuración → Personal API Key). Se guarda en el
-                      Keychain del iPhone.
-                    </p>
-                    <p class="mock-field">•••••••••••••••••</p>
-                    <p class="mock-actions">
-                      <span data-i18n="install.s4.mCancel">Cancelar</span
-                      ><b class="mock-on" data-i18n="install.s4.mSave">Guardar</b>
-                    </p>
-                  </div>
-                  <div class="mock mock-alert">
-                    <span class="mock-step">3</span>
-                    <p class="mock-title" data-i18n="install.s4.mSaved">Clave guardada</p>
-                    <p class="mock-msg" data-i18n="install.s4.mSavedMsg">
-                      Acaba en «…7Q2f». Si la que copiaste de Garmin Connect no acaba igual, no se pegó entera: vuelve a
-                      pegarla con Cambiar clave.
-                    </p>
-                    <p class="mock-actions"><b class="mock-on">OK</b></p>
-                  </div>
-                  <div class="mock mock-alert mock-menu">
-                    <span class="mock-step">4</span>
-                    <p class="mock-title">Garmin Health</p>
-                    <p class="mock-action mock-on" data-i18n="install.s4.mMedium">Vista previa: mediano</p>
-                    <p class="mock-action" data-i18n="install.s4.mSmall">Vista previa: pequeño</p>
-                    <p class="mock-action mock-dim">…</p>
-                    <p class="mock-action" data-i18n="install.s4.mChange">Cambiar clave</p>
-                    <p class="mock-action" data-i18n="install.s4.mUpdate">Buscar actualización</p>
-                    <p class="mock-action"><b data-i18n="install.s4.mClose">Cerrar</b></p>
-                  </div>
-                </div>
-                <p class="aside" data-i18n-html="install.s4.fail">
-                  ¿Sale <em>Clave no válida</em> al abrir la vista previa? Suele ser que no se copió entera. Si aún la
-                  tienes, toca <em>Cambiar clave</em> y pégala de nuevo; si no, <a href="#step-3">crea otra</a>.
-                </p>
-                <p class="aside" data-i18n-html="install.s4.menu">
-                  El menú sale cada vez que abres el script: tiene la vista previa de cada tamaño, los datos que recibe,
-                  <em>Cambiar clave</em> y <em>Buscar actualización</em>.
-                </p>
-                <p class="next" data-i18n-html="install.s4.next">Sigue en el <a href="#step-5">paso 5</a>.</p>
-              </div>
-            </li>
-            <li id="step-5">
-              <h3 data-i18n="install.s5.t">Añade el widget</h3>
-              <div class="step-body">
-                <ol class="substeps">
-                  <li>
-                    <span data-i18n="install.s5.add">Añade un widget de Scriptable:</span>
-                    <ul>
-                      <li data-i18n-html="install.s5.home">
-                        <strong>Pantalla de inicio:</strong> mantén pulsado un hueco → <kbd>Editar</kbd> → <kbd
-                          >Añadir widget</kbd
-                        >
-                        (o <kbd>+</kbd> en iOS 16–17) → Scriptable → elige el tamaño.
-                      </li>
-                      <li data-i18n-html="install.s5.lock">
-                        <strong>Pantalla de bloqueo:</strong> mantén pulsada la pantalla de bloqueo → <kbd
-                          >Personalizar</kbd
-                        >
-                        → <kbd>Pantalla de bloqueo</kbd> → toca la zona de widgets → Scriptable.
-                      </li>
-                    </ul>
-                  </li>
-                  <li data-i18n-html="install.s5.pick">
-                    Después toca el widget en modo edición (o mantén pulsado el widget → <kbd>Editar widget</kbd>) y en
-                    <strong>Script</strong> elige <strong>Garmin Health</strong>.
-                    <strong>Si te saltas esto, el widget se queda vacío.</strong>
-                  </li>
-                </ol>
-                <div class="mock mock-sheet" aria-hidden="true">
-                  <p class="mock-title" data-i18n="install.s5.mTitle">Editar widget</p>
-                  <p class="mock-row mock-on"><span>Script</span><b>Garmin Health</b></p>
-                  <p class="mock-row"><span>When Interacting</span><b>Open App</b></p>
-                  <p class="mock-row">
-                    <span>Parameter</span><b class="mock-dim" data-i18n="install.s5.mParam">opcional</b>
-                  </p>
-                  <p class="mock-hint" data-i18n="install.s5.mPick">Elige el script</p>
-                </div>
-                <p class="next" data-i18n-html="install.s5.done">
-                  Listo: al salir del modo edición, el widget muestra tu actividad de hoy. Si sigue vacío pasados unos
-                  minutos, mira <a href="#trouble-empty">qué hacer si está vacío</a>.
-                </p>
-                <figure class="mock-home">
-                  <p class="sr-only" data-i18n="install.s5.mHome">Tu pantalla de inicio, con el widget puesto</p>
-                  <div class="mock-home-screen" aria-hidden="true">
-                    <div class="widget medium tanks">
-                      <div class="tank" style="--level: 76%;">
-                        <div class="w-head">
-                          <svg class="sym" aria-hidden="true"><use href="#s-walk" /></svg>
-                        </div>
-                        <span class="t-label" data-i18n="mock.steps">Pasos</span
-                        ><b class="big" data-i18n="mock.stepsValue">7.643</b
-                        ><span class="sub" data-i18n="mock.stepsPct">76 % de 10.000</span>
-                      </div>
-                      <div class="tank" style="--level: 64%;">
-                        <div class="w-head">
-                          <svg class="sym" aria-hidden="true"><use href="#s-flame" /></svg>
-                        </div>
-                        <span class="t-label" data-i18n="mock.kcal">Calorías</span><b class="big">320</b
-                        ><span class="sub" data-i18n="mock.kcalPct">64 % de 500</span>
-                      </div>
-                      <div class="tank" style="--level: 38%;">
-                        <div class="w-head">
-                          <svg class="sym" aria-hidden="true"><use href="#s-bolt" /></svg
-                          ><span class="w-time">18:32</span>
-                        </div>
-                        <span class="t-label" data-i18n="mock.minToday">Min. hoy</span><b class="big">27</b
-                        ><span class="sub" data-i18n="mock.minPct">38 % de 71</span>
-                      </div>
-                    </div>
-                    <p class="mock-apps"><i></i><i></i><i></i><i></i></p>
-                  </div>
-                </figure>
-                <p data-i18n-html="install.s5.then">
-                  ¿Y ahora? Si quieres, pon otro con la vista <code>salud</code> o añade uno a la pantalla de bloqueo:
-                  tienes todas las vistas en las <a href="#params">opciones del widget</a>.
-                </p>
-                <details class="param-details" id="params">
-                  <summary data-i18n="install.s5.paramTitle">
-                    Opcional: elegir la vista, el objetivo de calorías o el tema
-                  </summary>
-                  <div class="param-body">
-                    <p data-i18n-html="install.s5.paramIntro">
-                      En el campo <strong>Parameter</strong> del widget (Scriptable lo muestra en inglés) puedes
-                      combinar varios valores separados por comas, por ejemplo <code>salud, tema=blanco</code>.
-                    </p>
-                    <div class="table-wrap">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th scope="col" data-i18n="install.s5.paramCol">Parámetro</th>
-                            <th scope="col" data-i18n="install.s5.paramDesc">Qué cambia</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td><code>kcal=600</code></td>
-                            <td data-i18n="install.s5.pKcal">Objetivo diario de calorías activas (por defecto 500).</td>
-                          </tr>
-                          <tr>
-                            <td class="words" data-i18n-html="install.s5.pActCode">
-                              <code>pasos</code> <code>calorias</code> <code>min</code>
-                            </td>
-                            <td data-i18n="install.s5.pAct">
-                              Vista de actividad, la de por defecto. En el pequeño y en el redondo eligen qué enseña:
-                              pasos, calorías activas o minutos de intensidad de hoy.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><code data-i18n="install.s5.pHealthCode">salud</code></td>
-                            <td data-i18n="install.s5.pHealth">
-                              Vista de salud: Body Battery en el pequeño, el mediano y el redondo; un resumen en una
-                              frase y seis métricas en el grande; y Body Battery, sueño y HRV en el rectangular.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><code data-i18n="install.s5.pMetricsCode">metricas</code></td>
-                            <td data-i18n="install.s5.pMetrics">
-                              Varias métricas con su estado: cinco en el mediano, cuatro en el pequeño.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td class="words" data-i18n-html="install.s5.pOneCode">
-                              <code>reposo</code> <code>hrv</code> <code>sueno</code> <code>battery</code>
-                              <code>resp</code> <code>spo2</code> <code>estres</code>
-                            </td>
-                            <td data-i18n="install.s5.pOne">
-                              Una sola métrica en el pequeño y en el redondo, con su estado y, en el pequeño, tu rango
-                              normal. Pon varios, uno por métrica.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><code data-i18n="install.s5.pThemeCode">tema=blanco</code></td>
-                            <td data-i18n-html="install.s5.pTheme">
-                              Fija el tema del widget: <code>blanco</code> o <code>negro</code>.
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </details>
-              </div>
+              </details>
             </li>
           </ol>
         </div>
@@ -1252,98 +1485,102 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
           <div class="help">
             <div class="trouble" id="trouble">
               <h3 data-i18n="trouble.title">Solución de problemas</h3>
-              <div class="table-wrap trouble-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col" data-i18n="trouble.symptom">Síntoma</th>
-                      <th scope="col" data-i18n="trouble.fix">Solución</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr id="trouble-empty">
-                      <td data-i18n-html="trouble.r0s">El widget está vacío o te pide elegir un script</td>
-                      <td data-i18n-html="trouble.r0">
-                        Falta elegir el script. Mantén pulsado el widget → <kbd>Editar widget</kbd> → en
-                        <strong>Script</strong> elige <strong>Garmin Health</strong> (<a href="#step-5">paso 5</a>).
-                      </td>
-                    </tr>
-                    <tr id="trouble-installer">
-                      <td data-i18n-html="trouble.r6s">
-                        El instalador dice «No se ha instalado», da un error o no aparece «Instalado ✅»
-                      </td>
-                      <td data-i18n-html="trouble.r6">
-                        Vuelve a copiarlo con el botón <strong>Copiar instalador</strong> (a mano es fácil dejarse un
-                        trozo), comprueba que tienes conexión y ejecútalo otra vez (<a href="#step-2">paso 2</a>).
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r9s"><strong>Copiar instalador</strong> no copia</td>
-                      <td data-i18n-html="trouble.r9">
-                        Algunos navegadores no dejan copiar con el botón. El código queda seleccionado: mantén pulsado
-                        encima y elige <kbd>Copiar</kbd> (<a href="#step-2">paso 2</a>).
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r5s">El widget dice «Abre el script…»</td>
-                      <td data-i18n-html="trouble.r5">
-                        No hay clave guardada. Ejecuta Garmin Health en Scriptable y pégala (<a href="#step-4">paso 4</a
-                        >).
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r8s">Al ejecutar Garmin Health no pasa nada</td>
-                      <td data-i18n-html="trouble.r8">
-                        Se cerró el cuadro de la clave sin guardarla (con Cancelar o vacío). Pulsa
-                        <kbd class="k k-run"><span>ejecutar</span></kbd> otra vez, pega la clave y pulsa
-                        <kbd>Guardar</kbd> (<a href="#step-4">paso 4</a>).
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r3s">
-                        Una hora antigua arriba a la derecha, o <em>Sin sincronizar hoy</em>
-                      </td>
-                      <td data-i18n-html="trouble.r3">
-                        El reloj no ha sincronizado hoy. Abre la app Garmin Connect para forzar la sincronización.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r4s">Valores con <code>—</code></td>
-                      <td data-i18n-html="trouble.r4">
-                        Todavía no hay datos de hoy (por ejemplo, HRV y sueño necesitan que duermas con el reloj) o tu
-                        reloj no mide esa métrica.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r1s">
-                        El widget dice que Garmin no acepta tu clave (o <em>Clave no válida</em> en la pantalla de
-                        bloqueo)
-                      </td>
-                      <td data-i18n-html="trouble.r1">
-                        La clave ha caducado, se ha borrado o no se pegó entera. <a href="#step-3">Crea una nueva</a> y
-                        <a href="#step-4">ponla</a> con <em>Cambiar clave</em>.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-i18n-html="trouble.r2s">
-                        Sale ⚠︎ junto a la hora, o «No se pudieron cargar tus datos de Garmin»
-                      </td>
-                      <td data-i18n-html="trouble.r2">
-                        Fallo temporal de Garmin (su servidor a veces tarda). El widget reintenta solo y, mientras
-                        tanto, muestra los últimos datos guardados con ⚠︎ y la hora en ámbar, o ese aviso si aún no tiene
-                        ninguno.
-                      </td>
-                    </tr>
-                    <tr id="trouble-signin">
-                      <td data-i18n-html="trouble.r7s">No puedo entrar en Garmin Connect en la web</td>
-                      <td data-i18n-html="trouble.r7">
-                        Usa la misma cuenta y la misma forma de entrar que en la app. Si no recuerdas la contraseña,
-                        restablécela desde esa misma pantalla. También puedes crear la clave en el ordenador y pasarla
-                        al iPhone por AirDrop, con la app Contraseñas o con el Portapapeles universal.
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div class="folds">
+                <details id="trouble-empty">
+                  <summary>
+                    <span data-i18n-html="trouble.r0s">El widget está vacío o te pide elegir un script</span>
+                  </summary>
+                  <div data-i18n-html="trouble.r0">
+                    Falta elegir el script. Mantén pulsado el widget → <kbd>Editar widget</kbd> → en
+                    <strong>Script</strong> elige <strong>Garmin Health</strong> (<a href="#step-5">paso 5</a>).
+                  </div>
+                </details>
+                <details id="trouble-installer">
+                  <summary>
+                    <span data-i18n-html="trouble.r6s"
+                      >El instalador dice «No se ha instalado», da un error o no aparece «Instalado ✅»</span
+                    >
+                  </summary>
+                  <div data-i18n-html="trouble.r6">
+                    Vuelve a copiarlo con el botón <strong>Copiar instalador</strong> (a mano es fácil dejarse un
+                    trozo), comprueba que tienes conexión y ejecútalo otra vez (<a href="#step-2">paso 2</a>).
+                  </div>
+                </details>
+                <details>
+                  <summary>
+                    <span data-i18n-html="trouble.r9s"><strong>Copiar instalador</strong> no copia</span>
+                  </summary>
+                  <div data-i18n-html="trouble.r9">
+                    Algunos navegadores no dejan copiar con el botón. El código queda seleccionado: mantén pulsado
+                    encima y elige <kbd>Copiar</kbd> (<a href="#step-2">paso 2</a>).
+                  </div>
+                </details>
+                <details>
+                  <summary><span data-i18n-html="trouble.r5s">El widget dice «Abre el script…»</span></summary>
+                  <div data-i18n-html="trouble.r5">
+                    No hay clave guardada. Ejecuta Garmin Health en Scriptable y pégala (<a href="#step-4">paso 4</a>).
+                  </div>
+                </details>
+                <details>
+                  <summary><span data-i18n-html="trouble.r8s">Al ejecutar Garmin Health no pasa nada</span></summary>
+                  <div data-i18n-html="trouble.r8">
+                    Se cerró el cuadro de la clave sin guardarla (con Cancelar o vacío). Pulsa
+                    <kbd class="k k-run"><span>ejecutar</span></kbd> otra vez, pega la clave y pulsa
+                    <kbd>Guardar</kbd> (<a href="#step-4">paso 4</a>).
+                  </div>
+                </details>
+                <details>
+                  <summary>
+                    <span data-i18n-html="trouble.r3s"
+                      >Una hora antigua arriba a la derecha, o <em>Sin sincronizar hoy</em></span
+                    >
+                  </summary>
+                  <div data-i18n-html="trouble.r3">
+                    El reloj no ha sincronizado hoy. Abre la app Garmin Connect para forzar la sincronización.
+                  </div>
+                </details>
+                <details>
+                  <summary>
+                    <span data-i18n-html="trouble.r4s">Valores con <code>—</code></span>
+                  </summary>
+                  <div data-i18n-html="trouble.r4">
+                    Todavía no hay datos de hoy (por ejemplo, HRV y sueño necesitan que duermas con el reloj) o tu reloj
+                    no mide esa métrica.
+                  </div>
+                </details>
+                <details>
+                  <summary>
+                    <span data-i18n-html="trouble.r1s"
+                      >El widget dice que Garmin no acepta tu clave (o <em>Clave no válida</em> en la pantalla de
+                      bloqueo)</span
+                    >
+                  </summary>
+                  <div data-i18n-html="trouble.r1">
+                    La clave ha caducado, se ha borrado o no se pegó entera. <a href="#step-3">Crea una nueva</a> y
+                    <a href="#step-4">ponla</a> con <em>Cambiar clave</em>.
+                  </div>
+                </details>
+                <details>
+                  <summary>
+                    <span data-i18n-html="trouble.r2s"
+                      >Sale ⚠︎ junto a la hora, o «No se pudieron cargar tus datos de Garmin»</span
+                    >
+                  </summary>
+                  <div data-i18n-html="trouble.r2">
+                    Fallo temporal de Garmin (su servidor a veces tarda). El widget reintenta solo y, mientras tanto,
+                    muestra los últimos datos guardados con ⚠︎ y la hora en ámbar, o ese aviso si aún no tiene ninguno.
+                  </div>
+                </details>
+                <details id="trouble-signin">
+                  <summary>
+                    <span data-i18n-html="trouble.r7s">No puedo entrar en Garmin Connect en la web</span>
+                  </summary>
+                  <div data-i18n-html="trouble.r7">
+                    Usa la misma cuenta y la misma forma de entrar que en la app. Si no recuerdas la contraseña,
+                    restablécela desde esa misma pantalla. También puedes crear la clave en el ordenador y pasarla al
+                    iPhone por AirDrop, con la app Contraseñas o con el Portapapeles universal.
+                  </div>
+                </details>
               </div>
               <p class="stuck" data-i18n-html="trouble.stuck">
                 <strong>¿Sigues atascado?</strong>
@@ -1358,47 +1595,49 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
             </div>
             <div class="faq" id="faq">
               <h3 data-i18n="faq.title">Preguntas frecuentes</h3>
-              <dl class="qa">
-                <div>
-                  <dt data-i18n="faq.q1">¿Cuesta algo o hace falta cuenta de desarrollador?</dt>
-                  <dd data-i18n-html="faq.a1">
+              <div class="folds">
+                <details>
+                  <summary><span data-i18n="faq.q1">¿Cuesta algo o hace falta cuenta de desarrollador?</span></summary>
+                  <div data-i18n-html="faq.a1">
                     No. Scriptable y la Personal API de Garmin son gratis, y no necesitas cuenta de desarrollador de
                     Apple.
-                  </dd>
-                </div>
-                <div>
-                  <dt data-i18n="faq.q2">¿Dónde se guarda mi clave? ¿Es seguro?</dt>
-                  <dd data-i18n-html="faq.a2">
+                  </div>
+                </details>
+                <details>
+                  <summary><span data-i18n="faq.q2">¿Dónde se guarda mi clave? ¿Es seguro?</span></summary>
+                  <div data-i18n-html="faq.a2">
                     En el llavero (Keychain) del iPhone, a través de Scriptable. Nunca está en el código ni sale de tu
                     iPhone salvo hacia Garmin. Cuando caduca, el widget te avisa: crea otra y ponla desde
                     <em>Cambiar clave</em>. Si quieres revocarla antes, bórrala en Garmin Connect.
-                  </dd>
-                </div>
-                <div>
-                  <dt data-i18n="faq.q3">¿Cada cuánto se refrescan los datos?</dt>
-                  <dd data-i18n-html="faq.a3">
+                  </div>
+                </details>
+                <details>
+                  <summary><span data-i18n="faq.q3">¿Cada cuánto se refrescan los datos?</span></summary>
+                  <div data-i18n-html="faq.a3">
                     El widget pide refrescarse cada 15 minutos, pero iOS decide el momento real. Garmin solo tiene datos
                     nuevos cuando el reloj sincroniza con la app Garmin Connect, y la hora de arriba a la derecha del
                     widget es la de esa sincronización.
-                  </dd>
-                </div>
-                <div>
-                  <dt data-i18n="faq.q4">¿Por qué falta Training Readiness?</dt>
-                  <dd data-i18n-html="faq.a4">
+                  </div>
+                </details>
+                <details>
+                  <summary><span data-i18n="faq.q4">¿Por qué falta Training Readiness?</span></summary>
+                  <div data-i18n-html="faq.a4">
                     La Personal API todavía no ofrece Training Readiness, Training Status ni Endurance Score. Si Garmin
                     los añade, se incorporarán al widget.
-                  </dd>
-                </div>
-                <div>
-                  <dt data-i18n="faq.q5">¿Cómo consigo la última versión? ¿Funciona en Android?</dt>
-                  <dd data-i18n-html="faq.a5">
+                  </div>
+                </details>
+                <details>
+                  <summary>
+                    <span data-i18n="faq.q5">¿Cómo consigo la última versión? ¿Funciona en Android?</span>
+                  </summary>
+                  <div data-i18n-html="faq.a5">
                     Abre Garmin Health en Scriptable → <em>Buscar actualización</em>. En Android no funciona: Scriptable
                     es solo para iOS y iPadOS.
-                  </dd>
-                </div>
-                <div>
-                  <dt data-i18n="faq.q6">¿Cómo lo quito?</dt>
-                  <dd data-i18n-html="faq.a6">
+                  </div>
+                </details>
+                <details>
+                  <summary><span data-i18n="faq.q6">¿Cómo lo quito?</span></summary>
+                  <div data-i18n-html="faq.a6">
                     Mantén pulsado cada widget → <em>Eliminar widget</em>, borra el script Garmin Health en Scriptable y
                     borra la clave en
                     <a
@@ -1409,9 +1648,9 @@ a.<span class="t-f">addAction</span>(<span class="t-s">"OK"</span>);
                         (se abre en una pestaña nueva)</span
                       ></a
                     >. Sin la clave, nadie puede volver a leer tus datos con ella.
-                  </dd>
-                </div>
-              </dl>
+                  </div>
+                </details>
+              </div>
             </div>
           </div>
         </div>

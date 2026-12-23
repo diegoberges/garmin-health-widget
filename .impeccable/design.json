@@ -100,38 +100,6 @@
           "#edeef2"
         ]
       },
-      "accent": {
-        "role": "primary",
-        "displayName": "Cobalt",
-        "canonical": "#2f5bff",
-        "oklch": "oklch(55.2% 0.247 266)",
-        "tonalRamp": [
-          "#010037",
-          "#06007b",
-          "#100fc2",
-          "#2146ea",
-          "#4775fe",
-          "#7ba1fe",
-          "#b1c9ff",
-          "#e7efff"
-        ]
-      },
-      "accent-deep": {
-        "role": "primary",
-        "displayName": "Cobalt Deep",
-        "canonical": "#1f45e0",
-        "oklch": "oklch(48.1% 0.236 266)",
-        "tonalRamp": [
-          "#010037",
-          "#050279",
-          "#0e19bc",
-          "#2249e4",
-          "#4675fe",
-          "#7ba1fe",
-          "#b1c9fe",
-          "#e7effe"
-        ]
-      },
       "good": {
         "role": "status",
         "displayName": "Good",
@@ -199,7 +167,7 @@
       "selection": {
         "role": "primary",
         "displayName": "Selection",
-        "canonical": "rgb(47 91 255 / 0.22)"
+        "canonical": "rgb(18 22 29 / 0.16)"
       },
       "widget-white-tile-top": {
         "role": "neutral",
@@ -530,6 +498,38 @@
           "#f7bd75",
           "#ffebd4"
         ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Action Ink",
+        "canonical": "#12161d",
+        "oklch": "oklch(19.9% 0.015 262)",
+        "tonalRamp": [
+          "#0a0c10",
+          "#232529",
+          "#3d4452",
+          "#596171",
+          "#7a8393",
+          "#9ca5b6",
+          "#c2c9d6",
+          "#eaeff7"
+        ]
+      },
+      "action-deep": {
+        "role": "primary",
+        "displayName": "Action Deep",
+        "canonical": "#2d3442",
+        "oklch": "oklch(32.4% 0.026 264)",
+        "tonalRamp": [
+          "#0a0c10",
+          "#232529",
+          "#3d4452",
+          "#596171",
+          "#7a8393",
+          "#9ca5b6",
+          "#c2c9d6",
+          "#eaeff7"
+        ]
       }
     },
     "typographyMeta": {
@@ -555,7 +555,7 @@
       },
       "code": {
         "displayName": "Code",
-        "purpose": "The installer, parameter words and step numbers."
+        "purpose": "The installer and parameter words."
       },
       "widget-figure": {
         "displayName": "Widget figure",
@@ -590,19 +590,29 @@
         "purpose": "The one easing curve."
       },
       {
-        "name": "rise",
-        "value": "0.9s ease-out, 0.15s delay",
-        "purpose": "Hero tanks fill from the bottom (scaleY from 0)."
+        "name": "day",
+        "value": "2.2s cubic ease-out",
+        "purpose": "The hero widget runs from 06:02 to 18:32 as the page opens; the slider takes over at once."
       },
       {
-        "name": "surface",
-        "value": "0.4s ease-out, 0.8s delay",
-        "purpose": "The tick slides in at the level once the tank is full."
+        "name": "rise",
+        "value": "0.9s ease-out, 70ms apart",
+        "purpose": "Gallery and step 5 tanks fill from the bottom (scaleY from 0), once."
       },
       {
         "name": "wipe",
-        "value": "1.2s ease-out, 0.25s delay",
+        "value": "1.3s ease-out",
         "purpose": "Body Battery's day wipes in from the left."
+      },
+      {
+        "name": "settle",
+        "value": "1s ease-out",
+        "purpose": "The gauge's line finds its place."
+      },
+      {
+        "name": "unfold",
+        "value": "0.35s ease-out",
+        "purpose": "What a fold holds comes down from its title."
       },
       {
         "name": "theme-fade",
@@ -611,13 +621,13 @@
       },
       {
         "name": "hover",
-        "value": "0.2s",
-        "purpose": "Buttons darken and lift 1px, their arrow moves 3px."
+        "value": "0.35s ease-out",
+        "purpose": "Buttons fill from the bottom."
       },
       {
         "name": "reduced-motion",
         "value": "no animation",
-        "purpose": "Everything is drawn in its final state from the start."
+        "purpose": "Everything is drawn in its final state; the hero stays at 18:32 and its slider still works."
       }
     ],
     "breakpoints": [
@@ -634,20 +644,16 @@
         "value": "420px"
       },
       {
-        "name": "phone",
-        "value": "700px"
-      },
-      {
         "name": "two-columns",
         "value": "960px"
       },
       {
-        "name": "hero-side-by-side",
-        "value": "1180px"
+        "name": "shelf-swipe",
+        "value": "760px"
       },
       {
-        "name": "gallery-three-columns",
-        "value": "1240px"
+        "name": "shelf-four-across",
+        "value": "1320px"
       }
     ],
     "widgetThemes": {
@@ -661,39 +667,39 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one call to action: cobalt, white text, an arrow that nudges right on hover.",
+      "description": "The one call to action: ink, white text, a level that rises from the bottom on hover.",
       "html": "<a class=\"ds-btn\" href=\"#install\">Instalar en 5 pasos</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 10px; min-block-size: 52px; padding: 0 28px; border-radius: 16px; background: var(--accent, #2f5bff); color: var(--on-accent, #ffffff); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); font-size: 1.05rem; font-weight: 700; text-decoration: none; transition: background-color 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn::after { content: '→'; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background: var(--accent-deep, #1f45e0); transform: translateY(-1px); } .ds-btn:hover::after { transform: translateX(3px); } .ds-btn:active { transform: scale(0.98); } .ds-btn:focus-visible { outline: 3px solid var(--accent, #2f5bff); outline-offset: 3px; }"
+      "css": ".ds-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; min-block-size: 52px; padding: 0 28px; overflow: hidden; border-radius: 16px; background: var(--action, #12161d); color: var(--on-action, #ffffff); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); font-size: 1.05rem; font-weight: 700; text-decoration: none; } .ds-btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--action-deep, #2d3442); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover::before { transform: none; } .ds-btn:focus-visible { outline: 3px solid var(--action, #12161d); outline-offset: 3px; }"
     },
     {
       "name": "Copy Button",
       "kind": "button",
       "refersTo": "copy-button",
-      "description": "On the bar of the installer code: cobalt, green once copied, amber with ink text if it fails.",
+      "description": "On the dark bar of the installer code: a white tile that fills with green once copied, amber if it fails.",
       "html": "<div class=\"ds-codebar\"><button class=\"ds-copy\" type=\"button\">Copiar instalador</button><button class=\"ds-copy\" type=\"button\" data-copied>Copiado</button><button class=\"ds-copy\" type=\"button\" data-failed>No se pudo copiar</button></div>",
-      "css": ".ds-codebar { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; border-radius: 18px; background: var(--code-bg, #12161d); } .ds-copy { min-block-size: 44px; padding-inline: 22px; border: 0; border-radius: 12px; background: var(--accent, #2f5bff); color: var(--on-accent, #ffffff); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); font-size: 1rem; font-weight: 700; cursor: pointer; transition: background-color 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-copy:hover { background: var(--accent-deep, #1f45e0); } .ds-copy:active { transform: scale(0.97); } .ds-copy[data-copied] { background: var(--good-deep, #17804a); } .ds-copy[data-failed] { background: var(--bad, #b87200); color: var(--ink, #12161d); } .ds-copy:focus-visible { outline: 3px solid var(--accent, #2f5bff); outline-offset: 3px; }"
+      "css": ".ds-codebar { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; border-radius: 18px; background: var(--code-bg, #12161d); } .ds-copy { position: relative; isolation: isolate; min-block-size: 44px; padding-inline: 22px; overflow: hidden; border: 0; border-radius: 12px; background: var(--tile, #ffffff); color: var(--ink, #12161d); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); font-size: 1rem; font-weight: 700; cursor: pointer; } .ds-copy::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tile-2, #e3e7ee); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-copy:hover::before { transform: none; } .ds-copy[data-copied] { color: #ffffff; } .ds-copy[data-copied]::before { background: var(--good-deep, #17804a); transform: none; } .ds-copy[data-failed] { background: #ffb224; } .ds-copy:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }"
     },
     {
       "name": "Navigation",
       "kind": "nav",
       "description": "Sticky, translucent ground: brand, muted links and the language switch on a white tile.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#top\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"13\" width=\"4\" height=\"7\" rx=\"1\"/><rect x=\"10\" y=\"9\" width=\"4\" height=\"11\" rx=\"1\"/><rect x=\"16\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>Garmin Health Widget</a><a href=\"#widgets\">Widgets</a><a href=\"#install\">Instalar</a><a href=\"#help\">Ayuda</a><a class=\"ds-lang\" href=\"/en\">EN</a></nav>",
-      "css": ".ds-nav { display: flex; align-items: center; gap: 24px; min-block-size: 68px; padding-inline: 20px; background: var(--bg, #eef0f4); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); font-size: 0.95rem; font-weight: 600; } .ds-nav a { color: var(--muted, #545c6b); text-decoration: none; } .ds-nav a:hover, .ds-nav a:active { color: var(--ink, #12161d); } .ds-nav .ds-brand { display: flex; align-items: center; gap: 10px; margin-inline-end: auto; color: var(--ink, #12161d); font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; } .ds-brand svg { inline-size: 28px; block-size: 28px; box-sizing: border-box; padding: 3px; border-radius: 8px; background: var(--accent, #2f5bff); fill: rgb(255 255 255 / 0.55); } .ds-brand rect:last-child { fill: #ffffff; } .ds-nav .ds-lang { box-sizing: border-box; min-inline-size: 44px; padding: 8px 10px; border-radius: 12px; background: var(--tile, #ffffff); color: var(--ink, #12161d); text-align: center; } .ds-nav a:focus-visible { outline: 3px solid var(--accent, #2f5bff); outline-offset: 3px; }"
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#top\"><svg viewBox=\"0 0 28 28\" aria-hidden=\"true\"><path d=\"M4 14h20v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z\"/></svg>Garmin Health Widget</a><a href=\"#install\">Instalar</a><a href=\"#help\">Ayuda</a><a class=\"ds-lang\" href=\"/en\">EN</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 24px; min-block-size: 68px; padding-inline: 20px; background: var(--bg, #eef0f4); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); font-size: 0.95rem; font-weight: 600; } .ds-nav a { color: var(--muted, #545c6b); text-decoration: none; } .ds-nav a:hover, .ds-nav a:active { color: var(--ink, #12161d); } .ds-nav .ds-brand { display: flex; align-items: center; gap: 10px; margin-inline-end: auto; color: var(--ink, #12161d); font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; } .ds-brand svg { inline-size: 28px; block-size: 28px; box-sizing: border-box; border-radius: 8px; background: var(--action, #12161d); fill: var(--bg, #eef0f4); } .ds-nav .ds-lang { box-sizing: border-box; min-inline-size: 44px; padding: 8px 10px; border-radius: 12px; background: var(--tile, #ffffff); color: var(--ink, #12161d); text-align: center; } .ds-nav a:focus-visible { outline: 3px solid var(--action, #12161d); outline-offset: 3px; }"
     },
     {
       "name": "Theme Switch",
       "kind": "input",
       "description": "Above the gallery; changes the widgets only, with the script's own choices.",
       "html": "<div class=\"ds-theme\" role=\"group\" aria-label=\"Tema\"><button type=\"button\" aria-pressed=\"true\">Automático</button><button type=\"button\" aria-pressed=\"false\">Blanco</button><button type=\"button\" aria-pressed=\"false\">Negro</button></div>",
-      "css": ".ds-theme { display: inline-flex; padding: 4px; border-radius: 14px; background: var(--bg, #eef0f4); } .ds-theme button { min-block-size: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: var(--muted, #545c6b); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: background-color 0.2s, color 0.2s; } .ds-theme button:hover, .ds-theme button:active { color: var(--ink, #12161d); } .ds-theme [aria-pressed='true'] { background: var(--tile, #ffffff); color: var(--ink, #12161d); box-shadow: 0 1px 3px rgb(18 22 29 / 0.12); } .ds-theme button:focus-visible { outline: 3px solid var(--accent, #2f5bff); outline-offset: 3px; }"
+      "css": ".ds-theme { display: inline-flex; padding: 4px; border-radius: 14px; background: var(--tile-2, #e3e7ee); } .ds-theme button { min-block-size: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: var(--muted, #545c6b); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: background-color 0.2s, color 0.2s; } .ds-theme button:hover, .ds-theme button:active { color: var(--ink, #12161d); } .ds-theme [aria-pressed='true'] { background: var(--tile, #ffffff); color: var(--ink, #12161d); box-shadow: 0 1px 3px rgb(18 22 29 / 0.12); } .ds-theme button:focus-visible { outline: 3px solid var(--action, #12161d); outline-offset: 3px; }"
     },
     {
-      "name": "Step Bar",
-      "kind": "nav",
+      "name": "Fold",
+      "kind": "custom",
       "refersTo": "step-marker",
-      "description": "Sticks under the nav during the install; the step in view is filled cobalt.",
-      "html": "<nav class=\"ds-stepbar\" aria-label=\"Pasos\"><a href=\"#step-1\">1</a><a href=\"#step-2\" aria-current=\"step\">2</a><a href=\"#step-3\">3</a><a href=\"#step-4\">4</a><a href=\"#step-5\">5</a></nav>",
-      "css": ".ds-stepbar { display: flex; gap: 4px; padding: 6px 8px; background: var(--bg, #eef0f4); } .ds-stepbar a { display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 12px; color: var(--muted, #545c6b); font: 700 1rem var(--mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace); text-decoration: none; transition: background-color 0.2s, color 0.2s; } .ds-stepbar a:hover, .ds-stepbar a:active { color: var(--ink, #12161d); } .ds-stepbar [aria-current='step'], .ds-stepbar [aria-current='step']:hover { background: var(--accent, #2f5bff); color: var(--on-accent, #ffffff); } .ds-stepbar a:focus-visible { outline: 3px solid var(--accent, #2f5bff); outline-offset: 3px; }"
+      "description": "A step, problem or question: a line that unfolds; the plus loses a stroke. Only one step is open at a time.",
+      "html": "<div class=\"ds-folds\"><details name=\"ds-step\" open><summary>1 · Instala Scriptable</summary><p>Descárgala de la App Store.</p></details><details name=\"ds-step\"><summary>2 · Pega el instalador en Scriptable</summary><p>Copia el instalador.</p></details></div>",
+      "css": ".ds-folds { font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); color: var(--ink, #12161d); border-block-end: 1px solid var(--line, #dde1e8); } .ds-folds details { border-block-start: 1px solid var(--line, #dde1e8); } .ds-folds summary { display: flex; align-items: center; gap: 16px; min-block-size: 48px; font-weight: 700; cursor: pointer; list-style: none; } .ds-folds summary::-webkit-details-marker { display: none; } .ds-folds summary::after { content: ''; margin-inline-start: auto; inline-size: 14px; block-size: 14px; background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 100% no-repeat; transition: background-size 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-folds [open] summary::after { background-size: 100% 2px, 2px 0; } .ds-folds p { margin: 0; padding-block-end: 16px; color: var(--muted, #545c6b); } .ds-folds summary:focus-visible { outline: 3px solid var(--action, #12161d); outline-offset: 3px; }"
     },
     {
       "name": "Status Chip",
@@ -728,18 +734,18 @@
   ],
   "narrative": {
     "northStar": "Made of widgets",
-    "overview": "The website is built from the thing it sells. On the light grey of an iPhone Home Screen, the widgets and the screens of the install are the only objects with a shape: everything else (headline, steps, help) is text on the ground, separated by rules, never wrapped in a card. The page and the widget share their ink, greys, green and amber, so a widget seen on a phone looks at home on the page.\n\nIt is simple on purpose: one grey ground, one accent, the system font. The visual interest comes from the widgets themselves (in the hero their tanks fill up), not from decoration.",
+    "overview": "The website is built from the thing it sells. On the light grey of an iPhone Home Screen, the widgets and the screens of the install are the only objects with a shape: everything else (headline, steps, help) is text on the ground, separated by rules, never wrapped in a card. The page and the widget share their ink, greys, green and amber, so a widget seen on a phone looks at home on the page.\n\nIt is simple and short on purpose: one grey ground, ink, the system font, and what is not needed yet is folded. The visual interest comes from the widgets themselves (the hero is one, as wide as the page, that lives through a day), not from decoration.",
     "keyCharacteristics": [
       "A light grey ground; widgets keep the iOS radius of 22px and the step mockups are white with the same radius. Text sections are not cards: rules separate them.",
-      "One accent, **cobalt**, for actions, step markers and the highlighted row of the screen mockups. It never enters a widget.",
-      "In the widgets colour means status and nothing else has one: grey while you get there, green for a goal met or in range, amber worth a look.",
+      "No accent: buttons, the brand mark and focus rings are ink.",
+      "Colour means status, on the page and in the widgets, and nothing else has one: grey while you get there, green for a goal met or in range, amber worth a look.",
       "The system font (SF Pro on Apple devices), heavy and tightly tracked in headings: the iOS look, no web font.",
-      "No template blocks: no stat rows, no check-pill rows, no icon tiles, no closing banner, no scroll reveal."
+      "No template blocks: no stat rows, no check-pill rows, no icon tiles, no closing banner, no text revealed on scroll."
     ],
     "rules": [
       {
-        "name": "The One-Accent Rule",
-        "body": "Cobalt is the only colour that is not status, and it stays on the page: actions and step markers, never inside a widget. No per-metric hues.",
+        "name": "The No-Accent Rule",
+        "body": "Nothing on the page has a colour of its own: actions are ink, and green and amber always say status (a copied installer is a goal met, so its button fills with green). No per-metric hues.",
         "section": "colors"
       },
       {
@@ -749,7 +755,7 @@
       },
       {
         "name": "The Palette Contract Rule",
-        "body": "Changing a widget colour changes `THEMES`/`AUTO_DRAWN`, the table above and the `--w-*` / `--d-*` tokens in `site.css` together, and bumps `VERSION`. Mockup times read 18:32.",
+        "body": "Changing a widget colour changes `THEMES`/`AUTO_DRAWN`, the table above and the `--w-*` / `--d-*` tokens in `site.css` together, and bumps `VERSION`. Mockup times read 18:32, and so does the hero until its slider is moved.",
         "section": "colors"
       }
     ],
@@ -758,13 +764,13 @@
       "Do keep the widget mockups faithful to the script, and change both together."
     ],
     "donts": [
-      "Don't add a second accent, gradients outside the widgets, or shadows and coloured glows on tiles or buttons.",
+      "Don't add an accent colour, gradients outside the widgets, or shadows and coloured glows on tiles or buttons.",
       "Don't colour a metric by its kind."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "80973de1ac4516169696045da04e32967502ae45aa14dd031947b5f7ad779f38"
+    "digest": "f7773d69c7c4faeca6fb3e13840ee29594cfc324169f0a6ebb9581fa1b784959"
   }
 }

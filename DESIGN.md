@@ -1,6 +1,6 @@
 ---
 name: Garmin Health Widget
-description: Garmin data on the iPhone's Home and Lock Screen widgets as tanks that fill up to today's goal; the website sets the widgets on a light grey ground as the only objects on the page and keeps its one accent, cobalt, for actions; inside the widgets colour only means status.
+description: Garmin data on the iPhone's Home and Lock Screen widgets as tanks that fill up to today's goal; the website sets the widgets on a light grey ground as the only objects on the page and acts in ink; on the page and in the widgets alike, colour only means status.
 colors:
   # Website (:root in web/assets/site.css)
   ground: "#eef0f4"
@@ -9,14 +9,14 @@ colors:
   ink: "#12161d"
   muted: "#545c6b"
   line: "#dde1e8"
-  accent: "#2f5bff"
-  accent-deep: "#1f45e0"
+  action: "#12161d"
+  action-deep: "#2d3442"
   good: "#1f9d55"
   good-deep: "#17804a"
   bad: "#b87200"
   code-bg: "#12161d"
   code-ink: "#dfe4ee"
-  selection: "rgb(47 91 255 / 0.22)"
+  selection: "rgb(18 22 29 / 0.16)"
   # Widget palettes (THEMES and AUTO_DRAWN in scriptable/Garmin Health.js); the mockups use the same values
   widget-white-tile-top: "#ffffff"
   widget-white-tile-bottom: "#f4f6f9"
@@ -43,7 +43,7 @@ colors:
 typography:
   display:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.4rem, 2.6vw + 1.3rem, 3.6rem)"
+    fontSize: "clamp(2.4rem, 4vw + 1rem, 4.75rem)"
     fontWeight: 800
     lineHeight: 1.02
     letterSpacing: "-0.035em"
@@ -89,31 +89,31 @@ rounded:
   small: "6px"
 spacing:
   gap: "20px"
-  section: "clamp(72px, 9vw, 120px)"
+  section: "clamp(64px, 7vw, 104px)"
   gutter: "clamp(16px, 3.5vw, 40px)"
   container: "1320px"
 components:
   button-primary:
-    backgroundColor: "{colors.accent}"
+    backgroundColor: "{colors.action}"
     textColor: "#ffffff"
     rounded: "{rounded.control}"
     padding: "0 28px"
     height: "52px"
   button-primary-hover:
-    backgroundColor: "{colors.accent-deep}"
+    backgroundColor: "{colors.action-deep}"
   copy-button:
-    backgroundColor: "{colors.accent}"
-    textColor: "#ffffff"
+    backgroundColor: "{colors.tile}"
+    textColor: "{colors.ink}"
     rounded: "12px"
     height: "44px"
   copy-button-copied:
     backgroundColor: "{colors.good-deep}"
   copy-button-failed:
-    backgroundColor: "{colors.bad}"
+    backgroundColor: "{colors.widget-black-bad}"
     textColor: "{colors.ink}"
   step-marker:
-    textColor: "{colors.accent}"
-    typography: "{typography.code}"
+    textColor: "{colors.muted}"
+    typography: "{typography.title}"
   code-block:
     backgroundColor: "{colors.code-bg}"
     textColor: "{colors.code-ink}"
@@ -140,35 +140,35 @@ screens of the install are the only objects with a shape: everything else (headl
 the ground, separated by rules, never wrapped in a card. The page and the widget share their ink, greys, green and
 amber, so a widget seen on a phone looks at home on the page.
 
-It is simple on purpose: one grey ground, one accent, the system font. The visual interest comes from the widgets
-themselves (in the hero their tanks fill up), not from decoration.
+It is simple and short on purpose: one grey ground, ink, the system font, and what is not needed yet is folded. The
+visual interest comes from the widgets themselves (the hero is one, as wide as the page, that lives through a day), not
+from decoration.
 
 **Key Characteristics:**
 - A light grey ground; widgets keep the iOS radius of 22px and the step mockups are white with the same radius. Text
   sections are not cards: rules separate them.
-- One accent, **cobalt**, for actions, step markers and the highlighted row of the screen mockups. It never
-  enters a widget.
-- In the widgets colour means status and nothing else has one: grey while you get there, green for a goal met or in
+- No accent: buttons, the brand mark and focus rings are ink.
+- Colour means status, on the page and in the widgets, and nothing else has one: grey while you get there, green for a goal met or in
   range, amber worth a look.
 - The system font (SF Pro on Apple devices), heavy and tightly tracked in headings: the iOS look, no web font.
-- No template blocks: no stat rows, no check-pill rows, no icon tiles, no closing banner, no scroll reveal.
+- No template blocks: no stat rows, no check-pill rows, no icon tiles, no closing banner, no text revealed on scroll.
 
 ## Colors
 
-### Accent
-- **Cobalt** (`accent`): primary button, copy button, step markers, the
-  brand mark. **Cobalt Deep** on hover. Text on cobalt is white.
+### Action
+- **Ink** (`action`): primary button, the brand mark, focus rings, the highlighted row of the screen mockups. **Action
+  Deep** fills the button from the bottom on hover. On the dark code block the copy button is a white tile.
 
 ### Status
 - **Good** (`good`): in range or a good deviation; the green chip of the colour key. **Good Deep** (`good-deep`): the
   copied state, where white text needs it (5:1).
-- **Bad** (`bad`): worth a look; the copy-failed state and the amber chip of the colour key. No warning boxes: the "shown only once"
+- **Bad** (`bad`): worth a look; the amber chip of the colour key. No warning boxes: the "shown only once"
   line of step 3 is a bold instruction with a reassuring follow-up, not an alarm.
 
 ### Neutral
-- **Ground**; **Tile** for the step mockups and the troubleshooting table.
+- **Ground**; **Tile** for the step mockups.
 - **Ink** and **Muted**: text; muted for leads, captions and nav links at rest.
-- **Line**: table rules and the rule above each step.
+- **Line**: the rules above each step, problem and question.
 
 ### Widget palettes (contract with `scriptable/Garmin Health.js`)
 `THEMES` in the script defines `bg` (two gradient stops), `ink`, `muted` (ink alpha), `good`, `bad`, `glyph` (the mark
@@ -195,84 +195,83 @@ chips) and `--d-*` (charts).
   and follows it until a tab is chosen.
 
 ### Named Rules
-**The One-Accent Rule.** Cobalt is the only colour that is not status, and it stays on the page: actions and step markers,
-never inside a widget. No per-metric hues.
+**The No-Accent Rule.** Nothing on the page has a colour of its own: actions are ink, and green and amber always say
+status (a copied installer is a goal met, so its button fills with green). No per-metric hues.
 
 **The Status Rule.** Grey = progress, no verdict yet; green = goal met, in range or a good deviation; amber = worth a look. The arrow and the word give the
 direction; the colour says whether it matters.
 
 **The Palette Contract Rule.** Changing a widget colour changes `THEMES`/`AUTO_DRAWN`, the table above and the `--w-*` /
-`--d-*` tokens in `site.css` together, and bumps `VERSION`. Mockup times read 18:32.
+`--d-*` tokens in `site.css` together, and bumps `VERSION`. Mockup times read 18:32, and so does the hero until its slider is moved.
 
 ## Typography
 
 The system font stack, so the page reads like iOS: SF Pro Display on Apple devices, Segoe UI or Roboto elsewhere. No web
 font is downloaded. Figures inside the widgets are the heaviest text on the card (SF Pro, 800).
 
-- **Display** (h1): 800, up to 3.6rem, line-height 1.02, tracking −0.035em, all in ink: the widgets beside it are the loudest thing.
+- **Display** (h1): 800, up to 4.75rem, line-height 1.02, tracking −0.035em, all in ink.
 - **Headline** (h2): 800, up to 2.5rem, tracking −0.03em. No eyebrow labels above headings: the heading carries the section.
 - **Title** (h3): 700. **Lead**: 1.15rem, muted, at most 52ch. **Body**: 1rem / 1.55.
 
 ## Layout
 
-- Container 1320px with a fluid gutter; blocks 20px apart; sections start `clamp(72px, 9vw, 120px)` apart.
+- Container 1320px with a fluid gutter; blocks 20px apart; sections start `clamp(64px, 7vw, 104px)` apart. The page is about four
+  screens on a computer and five on a phone: a new block has to replace another or fold.
 - **Widget mockups** are iPhone 15 Pro size, the size the script is laid out for: small 158px, medium 338 × 158, large
   338 × 354, with 22px between widgets as on the Home Screen. Under 386px they shrink as a whole with `zoom`; step 5's Home Screen, under 440px and again under 360px.
-- **Hero:** the headline on the ground (button and one plain line: free and open source, not an app by Garmin) on the left, a 2 × 3 grid
-  of live widgets on the right, in the switch's theme. Under 1180px the widgets go below the headline; on phones three of
-  them stay.
+- **Hero:** the headline on the left and, on its baseline, the lead, the button with what it takes (the free Scriptable app, a key
+  from Garmin Connect, about 10 minutes) and one plain line on the right. Under them, the medium widget at the width of
+  the page: every measure is a share of its width (`cqi`), so on a phone it is the real one. Below, the time in large
+  figures and a slider that moves it from 06:02 to 23:02 (`DAY` in `app.js`). Without JavaScript the slider is hidden
+  and the widget stays at 18:32.
 - **Section heads:** one column, the h2 straight above its lead and its content.
-- **Widgets:** the mockup theme switch, labelled "Tema" (Automático / Blanco / Negro, the script's
-  own choices), sits between the head and the gallery, right above the widgets it changes, and changes the widgets
-  only. Automático is the default: it draws the visitor's light or dark mode,
-  as iOS does, and follows it.
+- **Widgets:** one shelf with four cards: large health, a medium and two small ones for a single metric, large
+  activity and the Lock Screen, each with a one-line caption. Four across from 1320px, two by two below, one row you swipe on phones. The theme
+  switch, labelled "Tema" (Automático / Blanco / Negro, the script's own choices), sits in the section head and changes
+  the widgets only. Automático is the default: it draws the visitor's light or dark mode, as iOS does, and follows it.
+  Under the shelf, the colour key (the widget's own green and amber chips, each with its meaning) and what depends on the watch.
 - **Keys:** on-screen buttons named in the steps are white chips on the ground; an arrow and a no-break space travel
   with the key after it, so a path never leaves an arrow at the end of a line.
-  Then three columns on the ground: Activity, Health and the Lock Screen. Under them (on wide screens, in the third column, under the Lock Screen), the colour key (the widget's
-  own green and amber chips, each with its meaning) and how the charts read, as plain text. In the DOM the key
-  follows the first column, which is where phones show it: under the first row of widgets, before the first amber
-  chip, so the gallery starts right after the head.
-- **Install:** under the requirements, one privacy note with a cobalt rule on its left (data goes straight from Garmin
-  to the iPhone; the project stores nothing; the key stays in the Keychain). No privacy section of its own. Then the steps on the ground, each under a hairline rule, its number on top in SF Mono and cobalt (no badge), one step per row. From 960px the
-  instructions take the left column (60ch) and the mockup or the installer code the right one, top-aligned, so a long
-  step never leaves a hole beside a short one. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, which is the App Store link itself, the
+- **Install:** the head has the requirements, one privacy note (data goes straight from Garmin to the iPhone; the project stores
+  nothing; the key stays in the Keychain) and, from 960px, the page's only QR, since the widget is installed on the
+  iPhone. Then the five steps, one line each under a hairline rule: they are the index and the guide at once. One is open at a
+  time, the first to begin with; the title tapped stays where it is, the address keeps `#step-N` so a visitor back from
+  Garmin Connect or Scriptable finds the same step open, and any link to a step, or to something inside it, opens it.
+- **Inside a step:** from 960px the instructions take the left column (60ch) and the mockup or the installer code the right one. Every step carries a small brandless mockup of the screen it sends you to (the App Store listing, which is the App Store link itself, the
   key page with the start and the end of the key showing, the script's key alert, the alert that confirms how the saved key ends,
   then its menu, the Edit Widget sheet with Parameter left optional), drawn white. Steps are numbered substeps in ink, while the context above them and the notes for when something goes wrong stay
   muted and smaller; step 4's alerts carry the number of their substep (2, 3, 4), and step 3's key mockup underlines the
   last 4 characters that step 4 checks. A way round a substep
   (the link that opens the Garmin app) sits right under it. Step 5 ends on the payoff: the Home Screen with the medium widget
   on it (a dark wallpaper and four app tiles) and one optional next step that links to the widget options, which a link
-  unfolds. Every step has an anchor
-  (`#step-1`…) and steps 2 and 3 end with "come back here: step N". Above the steps, a step bar ("Pasos 1 2 3 4 5")
-  sticks under the nav while the steps are on screen, the step in view filled cobalt, so a visitor back from Garmin
-  Connect or Scriptable sees where they were.
-- **Help:** one section, everything visible: the troubleshooting table, ordered by how often each case happens (empty
-  widget first), each row a step links to with its own anchor and highlighted on arrival (`tile-2`), a last line for whoever is
-  still stuck (GitHub, what to tell, never the key), then the questions as a two-column list of question and answer. On phones the table rows stack.
-- **Language notice:** only when the English texts fail to load: one bilingual line under the nav, on the ground, with a cobalt
-  Retry.
+  unfolds. Step 2 adds, on wide screens only, that a copy made on the computer only reaches the iPhone with Universal Clipboard.
+- **Help:** two lists side by side, problems and questions, every entry a line that unfolds; problems are ordered by how often each case happens (empty
+  widget first), and the steps link to the exact one, which opens on arrival. A last line for whoever is
+  still stuck (GitHub, what to tell, never the key).
+- **Language notice:** only when the English texts fail to load: one bilingual line under the nav, on the ground, with a
+  Retry button in ink.
 - **Footer:** under a hairline, the disclaimer, GitHub and report an issue.
-- **Hero:** the button follows the lead, then one line in ink with what it takes (the free Scriptable app, a key
-  from Garmin Connect, about 10 minutes), and on wide screens the text column is centred against the widgets. From
-  960px a small QR sits under the button ("¿Estás en el ordenador?"), since the widget is installed on the iPhone;
-  step 2 adds, on those screens only, that a copy made on the computer only reaches the iPhone with Universal Clipboard.
-- **Phones (under 700px):** each widget group is one row you swipe (scroll snap), its cards top-aligned with the
-  edge of the next one showing (in a row with a large widget, the shorter cards stack in one page as tall as it, so
-  no empty band is left under them), a labelled region the keyboard can focus and scroll, so install comes up within a few screens. Nav: the brand (the full name, smaller, with
-  "Widget" on a second line under 420px, so it never reads as Garmin's own; the mark alone under 380px), a cobalt Instalar, Ayuda (to the help) and EN, all 44px tall.
+- **Phones (under 760px):** the shelf is one row you swipe (scroll snap) with the edge of the next card showing, a labelled
+  region the keyboard can focus and scroll. Nav: the brand (the full name, smaller, with "Widget" on a second line under 420px, so
+  it never reads as Garmin's own; the mark alone under 380px), Instalar filled in ink, Ayuda (to the help) and EN, all
+  44px tall.
 
 ## Motion
 
-One authored moment, and it respects `prefers-reduced-motion`: nothing on the page is hidden waiting to appear.
+What moves, fills like a tank. Text never waits for an animation, and `prefers-reduced-motion` stops all of it.
 
-- **Hero widgets come alive:** as the page opens, their tanks fill from the bottom and Body Battery's day wipes in from
-  the left. The widgets sit straight, as on an iPhone.
+- **The day goes by (the one big moment):** as the page opens, the hero widget runs from 06:02 to 18:32 in 2.2s, easing out;
+  touching the slider takes over at once. Dragging to the evening turns the tanks green one by one as each goal is met.
+  With reduced motion it stays at 18:32 and the slider still works.
+- **The gallery, once, the first time it is seen:** tanks and week bars fill, the gauge's line finds its place and Body Battery's day
+  wipes in. Only the drawings move; the cards and their figures are there from the start.
+- **Buttons fill from the bottom** on hover, and the copy button fills with green once copied.
+- **Folds:** the content comes down from its title (0.35s) and the plus loses a stroke. Step 5's widget fills as it opens.
 - **Theme switch:** the mockups cross-fade (0.4s).
-- Buttons darken, lift 1px and nudge their arrow right on hover.
 
 ## Do's and Don'ts
 
 - Do put new text on the ground, separated by rules; only widgets and screen mockups get a shape.
 - Do keep the widget mockups faithful to the script, and change both together.
-- Don't add a second accent, gradients outside the widgets, or shadows and coloured glows on tiles or buttons.
+- Don't add an accent colour, gradients outside the widgets, or shadows and coloured glows on tiles or buttons.
 - Don't colour a metric by its kind.

@@ -74,7 +74,7 @@ servidor intermedio, sin cuenta de desarrollador de Apple, sin firmar nada cada 
   (blanco y negro) y por defecto sigue el modo del iPhone.
 - **La web está hecha de widgets** (decidido el 13 de diciembre de 2026): fondo gris claro, tarjetas blancas con el
   radio de los widgets y **la misma paleta en la web y en el widget**. Sencilla, con el atractivo en los widgets vivos,
-  no en la decoración.
+  no en la decoración. Corta y sin color de acento: el color solo dice el estado (decidido el 23 de diciembre de 2026).
 - Nombre: Garmin Health Widget.
 
 ## Evidence on Hand

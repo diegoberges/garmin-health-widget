@@ -56,6 +56,8 @@ async function loadSite({ path = "/", saved = null, languages = ["es-ES"], i18nO
 }
 
 afterEach(() => {
+  // Stop the day still playing in the hero, so no frame of it runs in the next test.
+  document.getElementById("day-range")?.dispatchEvent(new Event("pointerdown"));
   for (const [type, fn, opts] of listeners.splice(0)) document.removeEventListener(type, fn, opts);
   vi.useRealTimers();
 });
@@ -194,8 +196,8 @@ describe("widget mockups", () => {
   it.each(["es", "en"])("name every mockup and its parameter in the chosen language (%s)", async (lang) => {
     await loadSite({ path: `/${lang}` });
     // Each drawing is hidden from screen readers and described by the text just before it.
-    const mockups = [...document.querySelectorAll('#widgets .w-card > [aria-hidden="true"]')];
-    expect(mockups).toHaveLength(12);
+    const mockups = [...document.querySelectorAll('#widgets .w-card .sr-only + [aria-hidden="true"]')];
+    expect(mockups).toHaveLength(6);
     for (const el of mockups) {
       const name = el.previousElementSibling;
       expect(name.className).toBe("sr-only");
@@ -205,16 +207,11 @@ describe("widget mockups", () => {
     expect(captions).toContain(lang === "es" ? "salud" : "health");
   });
 
-  it("let keyboard and screen-reader users reach the rows you swipe on phones, named by their group", () => {
+  it("let keyboard and screen-reader users reach the row you swipe on phones, named by the section", () => {
     document.documentElement.innerHTML = html;
-    const rows = [...document.querySelectorAll('.w-cards[role="region"]')];
-    expect(rows).toHaveLength(2);
-    for (const row of rows) {
-      expect(row.getAttribute("tabindex")).toBe("0");
-      const heading = document.getElementById(row.getAttribute("aria-labelledby"));
-      expect(heading.className).toBe("w-group");
-      expect(heading.parentElement).toBe(row.parentElement);
-    }
+    const row = document.querySelector('#widgets .shelf[role="region"]');
+    expect(row.getAttribute("tabindex")).toBe("0");
+    expect(document.getElementById(row.getAttribute("aria-labelledby")).closest("#widgets")).not.toBeNull();
   });
 
   it("use colour only for status: no metric colours are left in the page", () => {
@@ -342,7 +339,7 @@ describe("links to a collapsed section", () => {
   it("opens it again from the link after it was closed, even with #params already in the address", async () => {
     await loadSite({ path: "/es#params" });
     params().open = false;
-    document.querySelector('.views a[href="#params"]').click();
+    document.querySelector('#widgets a[href="#params"]').click();
     expect(params().open).toBe(true);
   });
 
@@ -355,13 +352,124 @@ describe("links to a collapsed section", () => {
     expect(params().open).toBe(true);
   });
 
-  it("keeps troubleshooting and the questions visible, together in the help section", async () => {
+  it("keeps troubleshooting and the questions together in the help section, each one folded", async () => {
     await loadSite({ path: "/es#trouble" });
     const help = document.getElementById("help");
     expect(document.getElementById("trouble").closest("#help")).toBe(help);
     expect(document.getElementById("faq").closest("#help")).toBe(help);
-    expect(help.querySelector("details")).toBeNull();
+    expect(document.querySelectorAll("#trouble details")).toHaveLength(10);
+    expect(document.querySelectorAll("#faq details")).toHaveLength(6);
+    expect(help.querySelector("details[open]")).toBeNull();
     expect(document.querySelector(".nav-help").getAttribute("href")).toBe("#help");
+  });
+
+  it("unfolds the problem a step links to", async () => {
+    await loadSite({ path: "/es" });
+    document.querySelector('#install a[href="#trouble-signin"]').click();
+    expect(document.getElementById("trouble-signin").open).toBe(true);
+  });
+});
+
+describe("the day in the hero", () => {
+  const range = () => document.getElementById("day-range");
+  const tank = (key) => document.querySelector(`[data-day="${key}"]`);
+  const text = (key, part) => tank(key).querySelector(part).textContent;
+  const move = (minutes) => {
+    range().value = String(minutes);
+    range().dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  const calm = () => vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true, addEventListener: () => {} });
+
+  it("fills the tanks up to the time chosen, and turns them green once the goal is met", async () => {
+    await loadSite({ path: "/es" });
+    expect(document.querySelector(".day-time").hidden).toBe(false);
+    move(362);
+    expect(text("steps", ".big")).toBe("0");
+    expect(tank("steps").style.getPropertyValue("--level")).toBe("0%");
+    move(1382);
+    expect(text("steps", ".big")).toBe("11.208");
+    expect(tank("steps").style.getPropertyValue("--level")).toBe("100%");
+    for (const key of ["steps", "kcal", "min"]) expect(tank(key).classList.contains("met")).toBe(true);
+    expect(document.querySelector(".day-clock").textContent).toBe("23:02");
+    move(1112);
+    for (const key of ["steps", "kcal", "min"]) expect(tank(key).classList.contains("met")).toBe(false);
+  });
+
+  it("says the time and the figures to screen readers, in the page's language", async () => {
+    await loadSite({ path: "/en" });
+    move(1112);
+    expect(range().getAttribute("aria-valuetext")).toBe(
+      "18:32: 7,643 steps, 320 active calories and 27 intensity minutes",
+    );
+    expect(text("steps", ".sub")).toBe("76% of 10,000");
+  });
+
+  it("draws, without moving, the same figures the HTML carries when motion is reduced", async () => {
+    const media = calm();
+    try {
+      const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
+      await loadSite({ path: "/es" });
+      expect(range().value).toBe("1112");
+      for (const key of ["steps", "kcal", "min"]) {
+        for (const part of [".big", ".sub"]) {
+          expect(text(key, part)).toBe(page.querySelector(`[data-day="${key}"] ${part}`).textContent);
+        }
+      }
+    } finally {
+      media.mockRestore();
+    }
+  });
+
+  it("plays from the morning to 18:32 when the page opens, and stops where the visitor takes over", async () => {
+    const frames = [];
+    const raf = vi.spyOn(globalThis, "requestAnimationFrame").mockImplementation((fn) => frames.push(fn));
+    const cancel = vi.spyOn(globalThis, "cancelAnimationFrame").mockImplementation(() => {});
+    try {
+      await loadSite({ path: "/es" });
+      frames.shift()(0);
+      expect(document.querySelector(".day-clock").textContent).toBe("06:02");
+      frames.shift()(1100);
+      expect(Number(range().value)).toBeGreaterThan(362);
+      range().dispatchEvent(new Event("pointerdown"));
+      expect(cancel).toHaveBeenCalled();
+      frames.shift()(2200);
+      expect(document.querySelector(".day-clock").textContent).toBe("18:32");
+      expect(frames).toHaveLength(0);
+    } finally {
+      raf.mockRestore();
+      cancel.mockRestore();
+    }
+  });
+});
+
+describe("the gallery's entrance", () => {
+  it("waits below the fold and fills once, the first time it is seen", async () => {
+    let seen;
+    const disconnect = vi.fn();
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(fn) {
+          seen = fn;
+        }
+        observe() {}
+        disconnect = disconnect;
+      },
+    );
+    const box = vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({ top: 5000 });
+    try {
+      await loadSite({ path: "/es" });
+      const shelf = document.querySelector(".shelf");
+      expect(shelf.className).toBe("shelf waiting");
+      seen([{ isIntersecting: false }]);
+      expect(shelf.className).toBe("shelf waiting");
+      seen([{ isIntersecting: true }]);
+      expect(shelf.className).toBe("shelf filling");
+      expect(disconnect).toHaveBeenCalledOnce();
+    } finally {
+      box.mockRestore();
+      vi.unstubAllGlobals();
+    }
   });
 });
 
@@ -378,7 +486,7 @@ describe("widget mockup theme switcher", () => {
     const group = document.querySelector(".theme-nav");
     expect(document.getElementById(group.getAttribute("aria-labelledby")).textContent).toBe("Tema");
     // The rail holds every mockup on the page, the hero's included.
-    expect(rail.querySelector(".hero-widgets")).not.toBeNull();
+    expect(rail.querySelector("#day .widget")).not.toBeNull();
 
     tabs[2].click();
     expect(rail.dataset.widgetTheme).toBe("black");
@@ -513,47 +621,42 @@ describe("install steps layout", () => {
     for (const a of links) expect(document.querySelector(a.getAttribute("href"))).not.toBeNull();
   });
 
-  it("has a step bar whose links land on each step and mark one as current", async () => {
+  const open = () => [...document.querySelectorAll(".step[open]")].map((s) => s.id);
+
+  it("starts on step 1 and opens one step at a time, leaving it in the address", async () => {
     await loadSite({ path: "/es" });
-    const links = [...document.querySelectorAll(".step-nav a")];
-    expect(links.map((a) => a.getAttribute("href"))).toEqual(["#step-1", "#step-2", "#step-3", "#step-4", "#step-5"]);
-    for (const a of links) expect(document.querySelector(a.getAttribute("href"))).not.toBeNull();
-    expect(document.querySelectorAll('.step-nav a[aria-current="step"]')).toHaveLength(1);
+    expect(open()).toEqual(["step-1"]);
+    document.querySelector("#step-3 > summary").click();
+    expect(open()).toEqual(["step-3"]);
+    expect(location.hash).toBe("#step-3");
+    document.querySelector("#step-3 > summary").click();
+    expect(open()).toEqual([]);
   });
 
-  it("moves the mark to the step on screen as the page scrolls", async () => {
+  it("keeps the tapped title in place when a step above folds", async () => {
     await loadSite({ path: "/es" });
-    const tops = { "step-1": -900, "step-2": -400, "step-3": 120, "step-4": 700, "step-5": 1400 };
-    for (const [id, top] of Object.entries(tops)) {
-      vi.spyOn(document.getElementById(id), "getBoundingClientRect").mockReturnValue({ top });
-    }
-    window.dispatchEvent(new Event("scroll"));
-    window.dispatchEvent(new Event("scroll")); // a second event in the same frame is folded into the first
-    await new Promise((done) => requestAnimationFrame(done));
-    await new Promise((done) => setTimeout(done, 20));
-    const current = [...document.querySelectorAll('.step-nav a[aria-current="step"]')];
-    expect(current.map((a) => a.getAttribute("href"))).toEqual(["#step-3"]);
+    const summary = document.querySelector("#step-3 > summary");
+    vi.spyOn(summary, "getBoundingClientRect").mockReturnValueOnce({ top: 600 }).mockReturnValueOnce({ top: 250 });
+    const scroll = vi.spyOn(window, "scrollBy").mockImplementation(() => {});
+    summary.click();
+    expect(scroll).toHaveBeenCalledWith({ top: -350, behavior: "instant" });
+    scroll.mockRestore();
   });
 
-  it("marks no step while the section head is still on screen", async () => {
-    await loadSite({ path: "/es" });
-    for (const [i, a] of [...document.querySelectorAll(".step-nav a")].entries()) {
-      vi.spyOn(document.querySelector(a.getAttribute("href")), "getBoundingClientRect").mockReturnValue({
-        top: window.innerHeight * 0.4 + 1 + i * 500,
-      });
-    }
-    window.dispatchEvent(new Event("scroll"));
-    await new Promise((done) => requestAnimationFrame(done));
-    await new Promise((done) => setTimeout(done, 20));
-    expect(document.querySelectorAll('.step-nav a[aria-current="step"]')).toHaveLength(0);
+  it("opens the step an address or a link points to, and the step around the widget options", async () => {
+    await loadSite({ path: "/es#step-4" });
+    expect(open()).toEqual(["step-4"]);
+    document.querySelector('[data-i18n-html="install.quick"] a').click();
+    expect(open()).toEqual(["step-2"]);
+    document.querySelector('#widgets a[href="#params"]').click();
+    expect(open()).toEqual(["step-5"]);
   });
 
-  it("puts the theme switch above the gallery and the colour key under its first row, in reading order", () => {
+  it("puts the theme switch above the gallery and the colour key under it, in reading order", () => {
     const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
     const order = [...page.querySelector("#widgets .wrap").children].map((el) => el.className);
-    expect(order).toEqual(["head", "theme", "widget-grid"]);
-    const gallery = [...page.querySelector("#widgets .widget-grid").children].map((el) => el.className);
-    expect(gallery).toEqual(["w-col", "legend", "w-col", "w-side"]);
+    expect(order).toEqual(["gallery-head", "shelf", "legend"]);
+    expect(page.querySelector(".gallery-head .theme")).not.toBeNull();
   });
 
   it("numbers copying the installer and choosing the script, with the two screens nested as ways to add it", () => {
@@ -634,9 +737,10 @@ describe("getting the widget onto the iPhone", () => {
     expect(store.querySelector(".mock-app").getAttribute("aria-hidden")).toBe("true");
   });
 
-  it("offers the QR beside the hero button and warns computers before copying the installer", () => {
+  it("offers one QR, in the install head, and warns computers before copying the installer", () => {
     const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
-    expect(page.querySelector(".cta .hero-handoff img.handoff-qr")).not.toBeNull();
+    expect(page.querySelectorAll("img.handoff-qr")).toHaveLength(1);
+    expect(page.querySelector("#install .install-head .handoff img.handoff-qr")).not.toBeNull();
     expect(page.querySelector('#step-2 .substeps > li .desk-only[data-i18n="install.s2.desk"]')).not.toBeNull();
   });
 });
@@ -652,7 +756,7 @@ describe("parameter words", () => {
   });
 });
 
-describe("troubleshooting table", () => {
+describe("troubleshooting", () => {
   it("covers a widget added without choosing the script, in both languages", () => {
     for (const dict of Object.values(dicts)) {
       expect(dict.trouble.r0s).toBeTruthy();
@@ -667,7 +771,7 @@ describe("troubleshooting table", () => {
       await loadSite({ path });
       for (const [id, key] of Object.entries(rows)) {
         expect(document.querySelector(`#install a[href="#${id}"]`), id).not.toBeNull();
-        expect(document.querySelector(`tr#${id} td:last-child`).dataset.i18nHtml).toBe(key);
+        expect(document.querySelector(`details#${id} > div`).dataset.i18nHtml).toBe(key);
       }
     }
   });

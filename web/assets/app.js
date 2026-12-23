@@ -133,19 +133,20 @@ if (devicesRail && themeTabs.length) {
 
 // ---------- Widgets: the view, drawn at every size, and what to type for it ----------
 
-const viewTabs = [...document.querySelectorAll(".view-tab")];
+const viewPicker = document.getElementById("view");
 
 /** The words for the view and the theme chosen, as the script reads them; none if both are the default. */
 function showParameter() {
-  const chosen = document.querySelectorAll('.theme-tab[aria-pressed="true"][data-word]');
-  const words = [...chosen].map((tab) => tab.dataset.word).sort((a, b) => a.includes("=") - b.includes("="));
+  const theme = document.querySelector('.theme-tab[aria-pressed="true"]');
+  const words = [viewPicker.querySelector(`[value="${viewPicker.value}"]`), theme]
+    .map((el) => el.dataset.word)
+    .filter(Boolean);
   document.getElementById("view-empty").hidden = words.length > 0;
   document.getElementById("view-use").hidden = words.length === 0;
   document.getElementById("view-code").textContent = words.join(", ");
 }
 
 function showView(view) {
-  for (const tab of viewTabs) tab.setAttribute("aria-pressed", String(tab.dataset.view === view));
   for (const el of document.querySelectorAll("[data-for]")) el.hidden = !el.dataset.for.split(" ").includes(view);
   // Whatever appears fills up, also when the gallery was on screen from the start.
   shelf.classList.remove("waiting");
@@ -153,7 +154,7 @@ function showView(view) {
   showParameter();
 }
 
-for (const tab of viewTabs) tab.addEventListener("click", () => showView(tab.dataset.view));
+viewPicker.addEventListener("change", () => showView(viewPicker.value));
 
 // ---------- Folded parts: one step open at a time, and links open what they point to ----------
 

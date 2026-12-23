@@ -685,7 +685,7 @@
     {
       "name": "Theme Switch",
       "kind": "input",
-      "description": "In the gallery's head; the view picker is the same control. Changes the widgets only, with the script's own choices.",
+      "description": "In the gallery's head, beside the view select; changes the widgets only, with the script's own choices.",
       "html": "<div class=\"ds-theme\" role=\"group\" aria-label=\"Tema\"><button type=\"button\" aria-pressed=\"true\">Automático</button><button type=\"button\" aria-pressed=\"false\">Blanco</button><button type=\"button\" aria-pressed=\"false\">Negro</button></div>",
       "css": ".ds-theme { display: inline-flex; padding: 4px; border-radius: 14px; background: var(--tile-2, #e3e7ee); } .ds-theme button { min-block-size: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: var(--muted, #545c6b); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: background-color 0.2s, color 0.2s; } .ds-theme button:hover, .ds-theme button:active { color: var(--ink, #12161d); } .ds-theme [aria-pressed='true'] { background: var(--tile, #ffffff); color: var(--ink, #12161d); box-shadow: 0 1px 3px rgb(18 22 29 / 0.12); } .ds-theme button:focus-visible { outline: 3px solid var(--action, #12161d); outline-offset: 3px; }"
     },
@@ -767,6 +767,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "8da30e3c9f35bf8f7d7d8e45fc03204e525db6917df4cbac75a1a1eba6d02bac"
+    "digest": "149f668b0dd4c6d8692cff32c6f05555022f10f96ddb6f6d9fbd7bc2dc6178be"
   }
 }

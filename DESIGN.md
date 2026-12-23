@@ -225,8 +225,8 @@ font is downloaded. Figures inside the widgets are the heaviest text on the card
   slate wallpaper. The widgets follow the theme switch. It is a drawing, with nothing to operate. Under 960px it goes
   below the text; on phones it shrinks as a whole with `zoom`.
 - **Section heads:** one column, the h2 straight above its lead and its content.
-- **Widgets:** a view, drawn at every size. The picker ("Vista") has the 11 views that draw something different
-  (`pasos` and `battery` are left out: they draw the same as activity and health); under it, the exact words to type in Parameter,
+- **Widgets:** a view, drawn at every size. The picker ("Vista", a native select beside the theme switch, in two groups: several figures or a single metric) has the 11 views that draw something different
+  (`pasos` and `battery` are left out: they draw the same as activity and health); under them, the exact words to type in Parameter,
   with the theme when it is fixed. The shelf has three cards: the medium with the small one and four blank apps, the
   large, and the Lock Screen (a rectangular and a round widget). Three across from 1140px, one row you swipe below. It
   opens on health, as the hero already shows activity. The theme switch, labelled "Tema" (Automático / Blanco / Negro, the script's own choices), sits in the section head and changes
@@ -253,7 +253,7 @@ font is downloaded. Figures inside the widgets are the heaviest text on the card
 - **Language notice:** only when the English texts fail to load: one bilingual line under the nav, on the ground, with a
   Retry button in ink.
 - **Footer:** under a hairline, the disclaimer, GitHub and report an issue.
-- **Phones:** the shelf is one row you swipe (scroll snap), and the view picker another, with the edge of the next card showing, a labelled
+- **Phones:** the shelf is one row you swipe (scroll snap) with the edge of the next card showing, a labelled
   region the keyboard can focus and scroll. Nav: the brand (the full name, smaller, with "Widget" on a second line under 420px, so
   it never reads as Garmin's own; the mark alone under 380px), Instalar filled in ink, Ayuda (to the help) and EN, all
   44px tall.

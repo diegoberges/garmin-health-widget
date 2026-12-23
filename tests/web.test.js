@@ -423,32 +423,32 @@ describe("the gallery's entrance", () => {
 
 describe("widget views", () => {
   const script = readFileSync(resolve(import.meta.dirname, "../scriptable/Garmin Health.js"), "utf8");
-  const tabs = () => [...document.querySelectorAll(".view-tab")];
-  const choose = (view) =>
-    tabs()
-      .find((t) => t.dataset.view === view)
-      .click();
+  const picker = () => document.getElementById("view");
+  const options = () => [...picker().querySelectorAll("option")];
+  const choose = (view) => {
+    picker().value = view;
+    picker().dispatchEvent(new Event("change", { bubbles: true }));
+  };
   const shown = (selector) =>
     [...document.querySelectorAll(`#widgets ${selector}`)].filter((e) => !e.closest("[hidden]"));
   const code = () => document.getElementById("view-code").textContent;
 
   it("draws one widget of each size for every view", async () => {
     await loadSite({ path: "/es" });
-    expect(tabs()).toHaveLength(11);
-    for (const view of tabs().map((t) => t.dataset.view)) {
+    expect(options()).toHaveLength(11);
+    for (const view of options().map((o) => o.value)) {
       choose(view);
       for (const part of [".widget.small", ".widget.medium", ".widget.large", ".ls-rect", ".ls-circ"]) {
         expect(shown(part), `${view} ${part}`).toHaveLength(1);
       }
-      expect(tabs().filter((t) => t.getAttribute("aria-pressed") === "true")).toHaveLength(1);
     }
   });
 
   it.each(["es", "en"])("shows words that the script reads as that same view (%s)", async (lang) => {
     await loadSite({ path: `/${lang}` });
-    for (const { dataset } of tabs().filter((t) => t.dataset.word)) {
-      expect(script).toContain(`  ${dataset.word}: "${dataset.view}",`);
-      choose(dataset.view);
+    for (const { value, dataset } of options().filter((o) => o.dataset.word)) {
+      expect(script).toContain(`  ${dataset.word}: "${value}",`);
+      choose(value);
       expect(code()).toBe(dataset.word);
     }
   });
@@ -648,7 +648,7 @@ describe("install steps layout", () => {
   it("puts the theme switch above the gallery and the colour key under it, in reading order", () => {
     const page = new DOMParser().parseFromString(html.replace(/<link rel="stylesheet"[^>]*>/g, ""), "text/html");
     const order = [...page.querySelector("#widgets .wrap").children].map((el) => el.className);
-    expect(order).toEqual(["gallery-head", "views", "shelf", "legend"]);
+    expect(order).toEqual(["gallery-head", "view-word", "shelf", "legend"]);
     expect(page.querySelector(".gallery-head .theme")).not.toBeNull();
   });
 

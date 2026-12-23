@@ -266,6 +266,8 @@
     "stress": "Stress",
     "stressWord": "stress",
     "themeWhiteWord": "theme=white",
-    "themeBlackWord": "theme=black"
+    "themeBlackWord": "theme=black",
+    "many": "Several figures",
+    "one": "A single metric"
   }
 }

@@ -267,167 +267,135 @@
           <div class="gallery-head">
             <h2 id="widgets-heading" data-i18n="widgets.title">Así queda en tu iPhone</h2>
             <p class="lead" data-i18n="widgets.lead">Elige qué quieres ver y mira cómo queda en cada tamaño.</p>
-            <div class="theme">
-              <span class="theme-label" id="theme-label" data-i18n="widgets.themeLabel">Tema</span>
-              <div class="theme-nav" role="group" aria-labelledby="theme-label">
-                <button
-                  type="button"
-                  class="theme-tab"
-                  data-theme="auto"
-                  aria-pressed="true"
-                  data-i18n="widgets.themeAuto"
-                >
-                  Automático
-                </button>
-                <button
-                  type="button"
-                  class="theme-tab"
-                  data-theme="white"
-                  data-word="tema=blanco"
-                  data-i18n-attr="data-word: views.themeWhiteWord"
-                  aria-pressed="false"
-                  data-i18n="widgets.themeWhite"
-                >
-                  Blanco
-                </button>
-                <button
-                  type="button"
-                  class="theme-tab"
-                  data-theme="black"
-                  data-word="tema=negro"
-                  data-i18n-attr="data-word: views.themeBlackWord"
-                  aria-pressed="false"
-                  data-i18n="widgets.themeBlack"
-                >
-                  Negro
-                </button>
+            <div class="gallery-controls">
+              <div class="view-pick">
+                <label class="theme-label" for="view" data-i18n="views.label">Vista</label
+                ><select id="view" autocomplete="off">
+                  <optgroup label="Varios datos" data-i18n-attr="label: views.many">
+                    <option value="activity" data-i18n="views.activity">Actividad</option>
+                    <option
+                      value="health"
+                      data-word="salud"
+                      data-i18n-attr="data-word: views.healthWord"
+                      data-i18n="views.health"
+                      selected
+                    >
+                      Salud
+                    </option>
+                    <option
+                      value="metrics"
+                      data-word="metricas"
+                      data-i18n-attr="data-word: views.metricsWord"
+                      data-i18n="views.metrics"
+                    >
+                      Métricas
+                    </option>
+                  </optgroup>
+                  <optgroup label="Una sola métrica" data-i18n-attr="label: views.one">
+                    <option
+                      value="kcal"
+                      data-word="calorias"
+                      data-i18n-attr="data-word: views.kcalWord"
+                      data-i18n="views.kcal"
+                    >
+                      Calorías
+                    </option>
+                    <option value="int" data-word="min" data-i18n-attr="data-word: views.intWord" data-i18n="views.int">
+                      Minutos
+                    </option>
+                    <option
+                      value="rhr"
+                      data-word="reposo"
+                      data-i18n-attr="data-word: views.rhrWord"
+                      data-i18n="views.rhr"
+                    >
+                      Reposo
+                    </option>
+                    <option value="hrv" data-word="hrv" data-i18n-attr="data-word: views.hrvWord" data-i18n="views.hrv">
+                      HRV
+                    </option>
+                    <option
+                      value="sleep"
+                      data-word="sueno"
+                      data-i18n-attr="data-word: views.sleepWord"
+                      data-i18n="views.sleep"
+                    >
+                      Sueño
+                    </option>
+                    <option
+                      value="resp"
+                      data-word="resp"
+                      data-i18n-attr="data-word: views.respWord"
+                      data-i18n="views.resp"
+                    >
+                      Respiración
+                    </option>
+                    <option
+                      value="spo2"
+                      data-word="spo2"
+                      data-i18n-attr="data-word: views.spo2Word"
+                      data-i18n="views.spo2"
+                    >
+                      SpO2
+                    </option>
+                    <option
+                      value="stress"
+                      data-word="estres"
+                      data-i18n-attr="data-word: views.stressWord"
+                      data-i18n="views.stress"
+                    >
+                      Estrés
+                    </option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="theme">
+                <span class="theme-label" id="theme-label" data-i18n="widgets.themeLabel">Tema</span>
+                <div class="theme-nav" role="group" aria-labelledby="theme-label">
+                  <button
+                    type="button"
+                    class="theme-tab"
+                    data-theme="auto"
+                    aria-pressed="true"
+                    data-i18n="widgets.themeAuto"
+                  >
+                    Automático
+                  </button>
+                  <button
+                    type="button"
+                    class="theme-tab"
+                    data-theme="white"
+                    data-word="tema=blanco"
+                    data-i18n-attr="data-word: views.themeWhiteWord"
+                    aria-pressed="false"
+                    data-i18n="widgets.themeWhite"
+                  >
+                    Blanco
+                  </button>
+                  <button
+                    type="button"
+                    class="theme-tab"
+                    data-theme="black"
+                    data-word="tema=negro"
+                    data-i18n-attr="data-word: views.themeBlackWord"
+                    aria-pressed="false"
+                    data-i18n="widgets.themeBlack"
+                  >
+                    Negro
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-          <div class="views">
-            <div class="view-pick">
-              <span class="theme-label" id="view-label" data-i18n="views.label">Vista</span>
-              <div class="theme-nav view-nav" role="group" aria-labelledby="view-label">
-                <button
-                  type="button"
-                  class="theme-tab view-tab"
-                  data-view="activity"
-                  aria-pressed="false"
-                  data-i18n="views.activity"
-                >
-                  Actividad
-                </button><button
-                  type="button"
-                  class="theme-tab view-tab"
-                  data-view="health"
-                  aria-pressed="true"
-                  data-word="salud"
-                  data-i18n-attr="data-word: views.healthWord"
-                  data-i18n="views.health"
-                >
-                  Salud
-                </button><button
-                  type="button"
-                  class="theme-tab view-tab"
-                  data-view="metrics"
-                  aria-pressed="false"
-                  data-word="metricas"
-                  data-i18n-attr="data-word: views.metricsWord"
-                  data-i18n="views.metrics"
-                >
-                  Métricas
-                </button><button
-                  type="button"
-                  class="theme-tab view-tab"
-                  data-view="kcal"
-                  aria-pressed="false"
-                  data-word="calorias"
-                  data-i18n-attr="data-word: views.kcalWord"
-                  data-i18n="views.kcal"
-                >
-                  Calorías
-                </button><button
-                  type="button"
-                  class="theme-tab view-tab"
-                  data-view="int"
-                  aria-pressed="false"
-                  data-word="min"
-                  data-i18n-attr="data-word: views.intWord"
-                  data-i18n="views.int"
-                >
-                  Minutos
-                </button><button
-                  type="button"
-                  class="theme-tab view-tab"
-                  data-view="rhr"
-                  aria-pressed="false"
-                  data-word="reposo"
-                  data-i18n-attr="data-word: views.rhrWord"
-                  data-i18n="views.rhr"
-                >
-                  Reposo
-                </button><button
-                  type="button"
-                  class="theme-tab view-tab"
-                  data-view="hrv"
-                  aria-pressed="false"
-                  data-word="hrv"
-                  data-i18n-attr="data-word: views.hrvWord"
-                  data-i18n="views.hrv"
-                >
-                  HRV
-                </button><button
-                  type="button"
-                  class="theme-tab view-tab"
-                  data-view="sleep"
-                  aria-pressed="false"
-                  data-word="sueno"
-                  data-i18n-attr="data-word: views.sleepWord"
-                  data-i18n="views.sleep"
-                >
-                  Sueño
-                </button><button
-                  type="button"
-                  class="theme-tab view-tab"
-                  data-view="resp"
-                  aria-pressed="false"
-                  data-word="resp"
-                  data-i18n-attr="data-word: views.respWord"
-                  data-i18n="views.resp"
-                >
-                  Respiración
-                </button><button
-                  type="button"
-                  class="theme-tab view-tab"
-                  data-view="spo2"
-                  aria-pressed="false"
-                  data-word="spo2"
-                  data-i18n-attr="data-word: views.spo2Word"
-                  data-i18n="views.spo2"
-                >
-                  SpO2
-                </button><button
-                  type="button"
-                  class="theme-tab view-tab"
-                  data-view="stress"
-                  aria-pressed="false"
-                  data-word="estres"
-                  data-i18n-attr="data-word: views.stressWord"
-                  data-i18n="views.stress"
-                >
-                  Estrés
-                </button>
-              </div>
-            </div>
-            <p class="view-word" role="status">
-              <span id="view-empty" data-i18n="views.empty" hidden
-                >Deja vacío el campo Parameter del widget: es lo que sale si no cambias nada.</span
-              ><span id="view-use"
-                ><span data-i18n="views.use">En el campo Parameter del widget, escribe:</span>
-                <code id="view-code">salud</code></span
-              > <a href="#params" data-i18n="views.more">Todas las opciones</a>
-            </p>
-          </div>
+
+          <p class="view-word" role="status">
+            <span id="view-empty" data-i18n="views.empty" hidden
+              >Deja vacío el campo Parameter del widget: es lo que sale si no cambias nada.</span
+            ><span id="view-use"
+              ><span data-i18n="views.use">En el campo Parameter del widget, escribe:</span>
+              <code id="view-code">salud</code></span
+            > <a href="#params" data-i18n="views.more">Todas las opciones</a>
+          </p>
           <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll container must be focusable for keyboard users (Safari does not do it on its own) -->
           <div class="shelf" role="region" aria-labelledby="widgets-heading" tabindex="0">
             <figure class="w-card">

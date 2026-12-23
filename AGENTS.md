@@ -60,7 +60,8 @@ pnpm test:coverage   # + coverage/lcov.info para SonarCloud
 ```
 
 La web no tiene build: Vercel sirve `web/` tal cual (`installCommand: ""`, `buildCommand: ""`). Para verla en local
-basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `/es` y `/en` solo existen en Vercel.
+hace falta un servidor estático de `web/` que responda a `/es` y `/en` con `index.html`, como los rewrites de
+`vercel.json`: el botón de idioma enlaza a esas rutas.
 
 ### Configuración de Biome a tener en cuenta
 
@@ -161,7 +162,7 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
 - **Al añadir o cambiar un texto:** clave en `es.json` y en `en.json`, **y el mismo texto en español en el HTML**. Los
   tests fallan si las claves de los dos idiomas no coinciden, si alguna está vacía, si el HTML usa una clave que no
   existe o si el texto del HTML no coincide con `es.json` (se comparan con los espacios colapsados).
-- Las maquetas de widget copian lo que dibuja el script con los datos de ejemplo de la propuesta: los depósitos y los
+- Las maquetas de widget copian lo que dibuja el script con datos de ejemplo fijos: los depósitos y los
   medidores son CSS (`.tank` con `--level`, `.gauge` con `--at`) y la curva de Body Battery, un SVG en línea; los colorean
   los tokens `--w-*` y `--d-*` de `site.css`. Esos
   tokens son los `THEMES` del script (blanco por defecto), así que **la web y los

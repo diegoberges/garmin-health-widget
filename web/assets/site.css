@@ -1,5 +1,5 @@
 /* Garmin Health Widget website. Made of widgets: a light grey ground, white tiles with the widgets' own radius, one
-   cobalt accent shared with the widgets (what fills their tanks) and colour for status only (green, amber).
+   cobalt accent for actions, and widgets whose only colours are status (green, amber).
    Everything is in DESIGN.md. */
 
 :root {
@@ -30,9 +30,9 @@
   --w-soft: rgb(18 22 29 / 0.76);
   --d-plot: rgb(18 22 29 / 0.05);
   --d-bar: #d5dae2;
-  --d-met: #2f5bff;
-  --d-fill: rgb(47 91 255 / 0.24);
-  --d-solid: #2f5bff;
+  --d-tick: #12161d;
+  --d-fill: rgb(18 22 29 / 0.1);
+  --d-solid: #17804a;
   --d-gap: #eef0f4;
   --d-dot: #ffffff;
 
@@ -64,9 +64,9 @@
   --w-soft: rgb(243 245 248 / 0.76);
   --d-plot: rgb(255 255 255 / 0.06);
   --d-bar: #363d4a;
-  --d-met: #6f8cff;
-  --d-fill: rgb(111 140 255 / 0.32);
-  --d-solid: #3f63f0;
+  --d-tick: #f3f5f8;
+  --d-fill: rgb(255 255 255 / 0.13);
+  --d-solid: #17804a;
   --d-gap: #0b0d12;
   --d-dot: #161a22;
 }
@@ -843,7 +843,7 @@ header.nav .lang-switch {
 .bad {
   --tone: var(--w-bad);
 }
-/* A tank: a tint up to today's level with a short tick at the surface; solid cobalt once the goal is met */
+/* A tank: grey up to today's level with a short tick at the surface; solid green once the goal is met */
 .tank {
   isolation: isolate;
 }
@@ -867,7 +867,7 @@ header.nav .lang-switch {
   inline-size: 15px;
   block-size: 3px;
   border-radius: 1.5px;
-  background: var(--d-met);
+  background: var(--d-tick);
 }
 .devices .tank.met {
   --w-muted: #ffffff;
@@ -1017,7 +1017,7 @@ header.nav .lang-switch {
 }
 .d-dot {
   fill: var(--d-dot);
-  stroke: var(--d-met);
+  stroke: var(--d-tick);
   stroke-width: 3;
 }
 .bb-medium .w-head,

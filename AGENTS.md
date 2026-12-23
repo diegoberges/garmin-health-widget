@@ -103,8 +103,8 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   Intensidad = moderados + 2 × vigorosos (como Garmin). Garmin solo da objetivo semanal: el del día es la séptima parte
   (`ACTIVITY.int`), y el pequeño de `min` añade el total desde el lunes. La serie de Body Battery se reduce a ≤ 96
   puntos.
-- Diseño «Nivel»: cada tarjeta es un depósito que se llena hasta el % del objetivo (`tanksImage`, `drawTank`) y pasa a
-  cobalto entero al cumplirlo. Sin línea que cruce la tarjeta: las cifras van encima y las tacharía; solo una marca corta a
+- Diseño «Nivel»: cada tarjeta es un depósito que se llena en gris hasta el % del objetivo (`tanksImage`, `drawTank`) y
+  pasa a verde entero al cumplirlo. Sin línea que cruce la tarjeta: las cifras van encima y las tacharía; solo una marca corta a
   la derecha. Las métricas del cuerpo usan un medidor (`drawGauge`, `levelOf`): el rango normal es el tercio central, en
   verde, y la línea es hoy. El grande de salud es una frase (`healthSentence`, textos en `T.nightAndBattery`, `T.watch`)
   y una lista con lo que hay que mirar primero.
@@ -113,7 +113,8 @@ basta un servidor estático en `web/` (p. ej. `pnpm dlx serve web`); las rutas `
   `addSpacer()` flexible en cada eje.
 - Estado: `normalBand()` (media de 28 días ± 1,5 desviaciones, ancho mínimo `MIN_HALF`) y `judge()`; el color dice si
   importa (`BAD_DIR`: verde si está en rango o el desvío es bueno, ámbar si es malo), la flecha la dirección. La HRV
-  usa el rango de Garmin y el sueño su valoración. El color solo significa estado: nada de colores por métrica.
+  usa el rango de Garmin y el sueño su valoración. El color solo significa estado: lo que se llena es
+  gris hasta que se cumple el objetivo, y nada de colores por métrica ni de acento.
 - Parámetro del widget: palabras que eligen la vista (`PARAMS.view`, tabla `VIEWS`, con o sin tilde y en inglés:
   `pasos`, `calorias`, `min`, `salud`, `metricas`, `reposo`, `hrv`, `sueno`, `battery`, `resp`, `spo2`, `estres`),
   `kcal=N` (objetivo de calorías activas, por defecto 500) y `tema=`/`theme=` (`blanco|white`, `negro|black`). `build()`
@@ -173,8 +174,8 @@ Los datos de prueba son sintéticos: no uses los volcados de `data/`.
   `README.md` y `README.en.md`.
 - Las capturas `web/preview.png` y `web/preview-en.png` las usan los README y la imagen OG.
 - El sistema visual (fondo gris claro donde solo los widgets y las maquetas de los pasos tienen forma; el texto va
-  sobre el fondo, separado por líneas, sin tarjetas; un único acento cobalto compartido con los widgets, el color solo
-  para el estado, fuente del sistema, animación solo en los widgets del hero) está en
+  sobre el fondo, separado por líneas, sin tarjetas; un único acento cobalto para las acciones de la web, los widgets sin
+  más color que el del estado, fuente del sistema, animación solo en los widgets del hero) está en
   `DESIGN.md`: léelo antes de tocar `site.css`.
 
 ## SonarCloud

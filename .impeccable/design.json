@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T20:56:08+00:00",
+  "generatedAt": "2026-12-23T06:21:21+00:00",
   "title": "Design System: Garmin Health Widget",
   "extensions": {
     "colorMeta": {
@@ -297,41 +297,41 @@
           "#eceff2"
         ]
       },
-      "widget-white-met": {
-        "role": "primary",
-        "displayName": "Widget white met",
-        "canonical": "#2f5bff",
-        "oklch": "oklch(55.2% 0.247 266)",
+      "widget-white-tick": {
+        "role": "neutral",
+        "displayName": "Widget white tick",
+        "canonical": "#12161d",
+        "oklch": "oklch(19.9% 0.015 262)",
         "tonalRamp": [
-          "#010037",
-          "#06007b",
-          "#100fc2",
-          "#2146ea",
-          "#4775fe",
-          "#7ba1fe",
-          "#b1c9ff",
-          "#e7efff"
+          "#0a0b0e",
+          "#22252b",
+          "#3d424a",
+          "#5c616a",
+          "#7d838c",
+          "#a0a5af",
+          "#c5c9d1",
+          "#eceff3"
         ]
       },
       "widget-white-fill": {
-        "role": "primary",
+        "role": "neutral",
         "displayName": "Widget white fill",
-        "canonical": "rgb(47 91 255 / 0.24)"
+        "canonical": "rgb(18 22 29 / 0.1)"
       },
       "widget-white-solid": {
-        "role": "primary",
+        "role": "status",
         "displayName": "Widget white solid",
-        "canonical": "#2f5bff",
-        "oklch": "oklch(55.2% 0.247 266)",
+        "canonical": "#17804a",
+        "oklch": "oklch(53.0% 0.124 155)",
         "tonalRamp": [
-          "#010037",
-          "#06007b",
-          "#100fc2",
-          "#2146ea",
-          "#4775fe",
-          "#7ba1fe",
-          "#b1c9ff",
-          "#e7efff"
+          "#001004",
+          "#002e15",
+          "#01502a",
+          "#027540",
+          "#379860",
+          "#5ebc82",
+          "#98dcae",
+          "#d2fade"
         ]
       },
       "widget-black-tile-top": {
@@ -430,41 +430,41 @@
           "#ebeff6"
         ]
       },
-      "widget-black-met": {
-        "role": "primary",
-        "displayName": "Widget black met",
-        "canonical": "#6f8cff",
-        "oklch": "oklch(67.3% 0.172 271)",
+      "widget-black-tick": {
+        "role": "neutral",
+        "displayName": "Widget black tick",
+        "canonical": "#f3f5f8",
+        "oklch": "oklch(96.9% 0.005 258)",
         "tonalRamp": [
-          "#03042b",
-          "#121762",
-          "#24309b",
-          "#3f54c1",
-          "#5d77e8",
-          "#849ffe",
-          "#b5c7fe",
-          "#e8eeff"
+          "#0b0b0c",
+          "#242527",
+          "#404244",
+          "#606164",
+          "#818285",
+          "#a3a5a8",
+          "#c8c9cb",
+          "#edeef0"
         ]
       },
       "widget-black-fill": {
-        "role": "primary",
+        "role": "neutral",
         "displayName": "Widget black fill",
-        "canonical": "rgb(111 140 255 / 0.32)"
+        "canonical": "rgb(255 255 255 / 0.13)"
       },
       "widget-black-solid": {
-        "role": "primary",
+        "role": "status",
         "displayName": "Widget black solid",
-        "canonical": "#3f63f0",
-        "oklch": "oklch(55.9% 0.215 268)",
+        "canonical": "#17804a",
+        "oklch": "oklch(53.0% 0.124 155)",
         "tonalRamp": [
-          "#020133",
-          "#0a0b71",
-          "#1823b1",
-          "#2f4dd9",
-          "#4c73ff",
-          "#7ea0ff",
-          "#b3c8fe",
-          "#e8eeff"
+          "#001004",
+          "#002e15",
+          "#01502a",
+          "#027540",
+          "#379860",
+          "#5ebc82",
+          "#98dcae",
+          "#d2fade"
         ]
       },
       "widget-auto-line": {
@@ -483,20 +483,20 @@
           "#eaeff8"
         ]
       },
-      "widget-auto-met": {
-        "role": "primary",
-        "displayName": "Widget auto met",
-        "canonical": "#4a72ff",
-        "oklch": "oklch(60.4% 0.214 268)",
+      "widget-auto-solid": {
+        "role": "status",
+        "displayName": "Widget auto solid",
+        "canonical": "#17804a",
+        "oklch": "oklch(53.0% 0.124 155)",
         "tonalRamp": [
-          "#020133",
-          "#0a0c71",
-          "#1724b1",
-          "#2e4dd8",
-          "#4c74fe",
-          "#7ea0fe",
-          "#b2c8ff",
-          "#e8eefe"
+          "#001004",
+          "#002e15",
+          "#01502a",
+          "#027540",
+          "#379860",
+          "#5ebc82",
+          "#98dcae",
+          "#d2fade"
         ]
       },
       "widget-auto-good": {
@@ -706,9 +706,9 @@
       "name": "Tank Widget",
       "kind": "card",
       "refersTo": "widget-tile",
-      "description": "The widget's one idea: filled up to today's share of the goal, solid cobalt once it is met.",
+      "description": "The widget's one idea: filled in grey up to today's share of the goal, solid green once it is met.",
       "html": "<div class=\"ds-row\"><div class=\"ds-tank\" style=\"--level: 76%\"><span class=\"ds-tank-head\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle fill=\"currentColor\" cx=\"13.5\" cy=\"3.6\" r=\"2.3\"/> <path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m7 12 3-4.5h4l2 4 3 1M12 7.5l-2 7 4 3 1 5M10 14.5 7.5 22\"/></svg>Pasos<time>18:32</time></span><b>7.643</b><small>76 % de 10.000</small></div><div class=\"ds-tank ds-met\"><span class=\"ds-tank-head\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle fill=\"currentColor\" cx=\"13.5\" cy=\"3.6\" r=\"2.3\"/> <path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m7 12 3-4.5h4l2 4 3 1M12 7.5l-2 7 4 3 1 5M10 14.5 7.5 22\"/></svg>Pasos<time>18:32</time></span><b style=\"font-size: 36px\">11.208</b><small class=\"ds-done\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m2.5 6.3 2.3 2.2 4.7-5\"/></svg>Hecho</small></div></div>",
-      "css": ".ds-row { display: flex; flex-wrap: wrap; gap: 22px; } .ds-tank { position: relative; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; inline-size: 158px; block-size: 158px; padding: 13px; border-radius: 22px; background: var(--w-bg, linear-gradient(#ffffff, #f4f6f9)); box-shadow: inset 0 0 0 1px var(--w-edge, rgb(18 22 29 / 0.08)); color: var(--w-ink, #12161d); font: 500 12px/1.3 var(--sys, -apple-system, BlinkMacSystemFont, system-ui, sans-serif); } .ds-tank-head { display: flex; align-items: center; gap: 5px; color: var(--w-soft, rgb(18 22 29 / 0.76)); font-weight: 600; } .ds-tank-head svg { inline-size: 12px; block-size: 12px; } .ds-tank-head time { margin-inline-start: auto; font-size: 11px; font-weight: 500; } .ds-tank b { margin-block-start: auto; font-size: 42px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; } .ds-tank small { color: var(--w-soft, rgb(18 22 29 / 0.76)); font-size: 12px; } .ds-tank b small { margin-inline-start: 3px; font-size: 0.4em; font-weight: 600; letter-spacing: 0; } .ds-tank::before, .ds-tank::after { content: ''; position: absolute; z-index: -1; } .ds-tank::before { inset: calc(100% - var(--level)) 0 0; background: var(--d-fill, rgb(47 91 255 / 0.24)); } .ds-tank::after { inset-block-start: calc(100% - var(--level)); inset-inline-end: 0; inline-size: 15px; block-size: 3px; border-radius: 1.5px; background: var(--d-met, #2f5bff); } .ds-met, .ds-met .ds-tank-head, .ds-met small { color: #ffffff; } .ds-met { background: var(--d-solid, #2f5bff); } .ds-met::before, .ds-met::after { content: none; } .ds-tank .ds-done { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; } .ds-done svg { inline-size: 12px; block-size: 12px; }"
+      "css": ".ds-row { display: flex; flex-wrap: wrap; gap: 22px; } .ds-tank { position: relative; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; inline-size: 158px; block-size: 158px; padding: 13px; border-radius: 22px; background: var(--w-bg, linear-gradient(#ffffff, #f4f6f9)); box-shadow: inset 0 0 0 1px var(--w-edge, rgb(18 22 29 / 0.08)); color: var(--w-ink, #12161d); font: 500 12px/1.3 var(--sys, -apple-system, BlinkMacSystemFont, system-ui, sans-serif); } .ds-tank-head { display: flex; align-items: center; gap: 5px; color: var(--w-soft, rgb(18 22 29 / 0.76)); font-weight: 600; } .ds-tank-head svg { inline-size: 12px; block-size: 12px; } .ds-tank-head time { margin-inline-start: auto; font-size: 11px; font-weight: 500; } .ds-tank b { margin-block-start: auto; font-size: 42px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; } .ds-tank small { color: var(--w-soft, rgb(18 22 29 / 0.76)); font-size: 12px; } .ds-tank b small { margin-inline-start: 3px; font-size: 0.4em; font-weight: 600; letter-spacing: 0; } .ds-tank::before, .ds-tank::after { content: ''; position: absolute; z-index: -1; } .ds-tank::before { inset: calc(100% - var(--level)) 0 0; background: var(--d-fill, rgb(18 22 29 / 0.1)); } .ds-tank::after { inset-block-start: calc(100% - var(--level)); inset-inline-end: 0; inline-size: 15px; block-size: 3px; border-radius: 1.5px; background: var(--d-tick, #12161d); } .ds-met, .ds-met .ds-tank-head, .ds-met small { color: #ffffff; } .ds-met { background: var(--d-solid, #17804a); } .ds-met::before, .ds-met::after { content: none; } .ds-tank .ds-done { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; } .ds-done svg { inline-size: 12px; block-size: 12px; }"
     },
     {
       "name": "Gauge Widget",
@@ -728,23 +728,23 @@
   ],
   "narrative": {
     "northStar": "Made of widgets",
-    "overview": "The website is built from the thing it sells. On the light grey of an iPhone Home Screen, the widgets and the screens of the install are the only objects with a shape: everything else (headline, steps, help) is text on the ground, separated by rules, never wrapped in a card. The page and the widget share **one palette**, so a widget seen on a phone looks at home on the page.\n\nIt is simple on purpose: one grey ground, one accent, the system font. The visual interest comes from the widgets themselves (in the hero their tanks fill up), not from decoration.",
+    "overview": "The website is built from the thing it sells. On the light grey of an iPhone Home Screen, the widgets and the screens of the install are the only objects with a shape: everything else (headline, steps, help) is text on the ground, separated by rules, never wrapped in a card. The page and the widget share their ink, greys, green and amber, so a widget seen on a phone looks at home on the page.\n\nIt is simple on purpose: one grey ground, one accent, the system font. The visual interest comes from the widgets themselves (in the hero their tanks fill up), not from decoration.",
     "keyCharacteristics": [
       "A light grey ground; widgets keep the iOS radius of 22px and the step mockups are white with the same radius. Text sections are not cards: rules separate them.",
-      "One accent, **cobalt**, for actions, step markers and the highlighted row of the screen mockups, and, in the widget, what fills the tanks. It is the only colour that is not status.",
-      "Otherwise colour means status: green in range, amber worth a look.",
+      "One accent, **cobalt**, for actions, step markers and the highlighted row of the screen mockups. It never enters a widget.",
+      "In the widgets colour means status and nothing else has one: grey while you get there, green for a goal met or in range, amber worth a look.",
       "The system font (SF Pro on Apple devices), heavy and tightly tracked in headings: the iOS look, no web font.",
       "No template blocks: no stat rows, no check-pill rows, no icon tiles, no closing banner, no scroll reveal."
     ],
     "rules": [
       {
         "name": "The One-Accent Rule",
-        "body": "Cobalt is the only colour that is not status, on the page and in the widget. No per-metric hues.",
+        "body": "Cobalt is the only colour that is not status, and it stays on the page: actions and step markers, never inside a widget. No per-metric hues.",
         "section": "colors"
       },
       {
         "name": "The Status Rule",
-        "body": "Green = in range or a good deviation; amber = worth a look. The arrow and the word give the direction; the colour says whether it matters.",
+        "body": "Grey = progress, no verdict yet; green = goal met, in range or a good deviation; amber = worth a look. The arrow and the word give the direction; the colour says whether it matters.",
         "section": "colors"
       },
       {
@@ -765,6 +765,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "efa69cdd330522b2b6f9c38dd206ff44457a86641b53e7018989944a41ca905d"
+    "digest": "80973de1ac4516169696045da04e32967502ae45aa14dd031947b5f7ad779f38"
   }
 }

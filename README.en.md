@@ -22,10 +22,10 @@ Free · No Apple developer account · No server · Official Garmin API
 
 Garmin Connect has no iOS widgets. This project adds them with **a single [Scriptable](https://scriptable.app) script** (a free app) that reads your data through **Garmin's official [Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api)**. It runs entirely on your iPhone: no server, no developer account, nothing to re-sign every 7 days.
 
-**Each card is a tank that fills up**: the level is how much of today's goal you have done and, once you meet it, the whole card turns solid cobalt.
+**Each card is a tank that fills up**: the level is how much of today's goal you have done and, once you meet it, the whole card turns green.
 - **Activity:** steps, active calories and today's intensity minutes, each against its goal for the day. The intensity one is a seventh of your weekly Garmin goal.
 - **Body metrics:** the green zone is what is normal for you and the line is today. A single-metric small card also gives your range in figures, e.g. "Low, Normal 50–56".
-- **Colour means status.** Green: in your normal range. Amber: worth a look. The arrow and the word give the direction; the colour says whether it matters (a low resting heart rate is green, a low HRV amber). The only accent, cobalt, is what fills the tanks.
+- **Colour means status, and nothing else has colour.** Grey: how far you are. Green: goal met, or in your normal range. Amber: worth a look. The arrow and the word give the direction; the colour says whether it matters (a low resting heart rate is green, a low HRV amber).
 - **Your normal range** is your average of the last 28 days ± 1.5 standard deviations, with a minimum width per metric. HRV uses Garmin's own range and sleep, its rating (Excellent, Good, Fair, Poor).
 
 | Widget | Where | Shows |
@@ -35,7 +35,7 @@ Garmin Connect has no iOS widgets. This project adds them with **a single [Scrip
 | Inline | 🔒 Above the clock | `7,643 · 320 kcal · 27 min` (today's steps, active calories and intensity minutes) |
 | Small | 🏠 Home Screen | Today's steps and % of the goal |
 | Medium | 🏠 Home Screen | Steps, active calories and today's intensity minutes, in three tanks |
-| Large | 🏠 Home Screen | The three tanks and the steps of the last 7 days, with the days that met the goal in blue |
+| Large | 🏠 Home Screen | The three tanks and the steps of the last 7 days, with the days that met the goal in green |
 
 With the `health` parameter, the medium is the Body Battery card (figure, last night's charge against your normal nights and, behind them, the level through the day) and the large sums it up in a sentence, e.g. "You slept well. Body Battery 72%. Watch your stress.", with sleep, HRV, resting heart rate, stress, respiration and blood oxygen below, the ones to look at first. Every card shows the last sync time: with **⚠︎** in amber when it shows saved data, and with no time and "Not synced today" when the watch has not synced yet.
 
@@ -61,10 +61,10 @@ You can combine them: `health, kcal=600, theme=white`. Add several small cards, 
 
 | Theme | Background | Green (normal) | Amber (worth a look) | Tank: met / level |
 |---|---|---|---|---|
-| `black` | `#1C212B` → `#161A22` | `#3DDC84` | `#FFB224` | `#3F63F0` / `#6F8CFF` at 32% |
-| `white` | `#FFFFFF` → `#F4F6F9` | `#1F9D55` | `#D98A00` | `#2F5BFF` / `#2F5BFF` at 24% |
+| `black` | `#1C212B` → `#161A22` | `#3DDC84` | `#FFB224` | `#17804A` / white at 13% |
+| `white` | `#FFFFFF` → `#F4F6F9` | `#1F9D55` | `#D98A00` | `#17804A` / `#12161D` at 10% |
 
-Without a fixed theme, the background, text and chips follow the iPhone's mode. Tanks and charts are images and cannot switch on their own, so they use a translucent cobalt (`#4A72FF`), greys (`#8A94A6`) and mid-tone greens and ambers that read on both backgrounds. It is the same palette as the website.
+Without a fixed theme, the background, text and chips follow the iPhone's mode. Tanks and charts are images and cannot switch on their own, so they use greys (`#8A94A6`) and mid-tone greens and ambers that read on both backgrounds. The website mockups use the same palette.
 
 ## Requirements
 

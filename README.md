@@ -22,10 +22,10 @@ Gratis · Sin cuenta de desarrollador de Apple · Sin servidor · API oficial de
 
 Garmin Connect no tiene widgets en iOS. Este proyecto los añade con **un único script de [Scriptable](https://scriptable.app)** (app gratuita), que lee tus datos con la **[Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) oficial de Garmin**. Corre entero en tu iPhone: no hay servidor, ni cuenta de desarrollador, ni nada que firmar cada 7 días.
 
-**Cada tarjeta es un depósito que se llena**: el nivel es lo que llevas de tu objetivo de hoy y, al cumplirlo, la tarjeta se vuelve azul cobalto entera.
+**Cada tarjeta es un depósito que se llena**: el nivel es lo que llevas de tu objetivo de hoy y, al cumplirlo, la tarjeta se vuelve verde entera.
 - **Actividad:** pasos, calorías activas y minutos de intensidad de hoy, cada uno frente a su objetivo del día. El de intensidad es la séptima parte de tu objetivo semanal de Garmin.
 - **Métricas del cuerpo:** la franja verde es lo normal para ti y la línea es hoy. El pequeño de una métrica da además tu rango en cifras, p. ej. «Bajo, Normal 50–56».
-- **El color dice el estado.** Verde: en tu rango normal. Ámbar: algo que mirar. La flecha y la palabra dicen la dirección; el color, si importa (un pulso en reposo bajo sale en verde, una HRV baja en ámbar). El único acento, el cobalto, es lo que llena los depósitos.
+- **El color dice el estado, y nada más lleva color.** Gris: lo que llevas. Verde: objetivo cumplido o en tu rango normal. Ámbar: algo que mirar. La flecha y la palabra dicen la dirección; el color, si importa (un pulso en reposo bajo sale en verde, una HRV baja en ámbar).
 - **Tu rango normal** es tu media de los últimos 28 días ± 1,5 desviaciones, con un ancho mínimo por métrica. La HRV usa el rango que calcula Garmin y el sueño, su valoración (Excelente, Bueno, Aceptable, Malo).
 
 | Widget | Dónde | Contenido |
@@ -35,7 +35,7 @@ Garmin Connect no tiene widgets en iOS. Este proyecto los añade con **un único
 | En línea | 🔒 Encima de la hora | `7.643 · 320 kcal · 27 min` (pasos, calorías activas y minutos de intensidad de hoy) |
 | Pequeño | 🏠 Inicio | Pasos de hoy y % del objetivo |
 | Mediano | 🏠 Inicio | Pasos, calorías activas y minutos de intensidad de hoy, en tres depósitos |
-| Grande | 🏠 Inicio | Los tres depósitos y los pasos de los últimos 7 días, con los días cumplidos en azul |
+| Grande | 🏠 Inicio | Los tres depósitos y los pasos de los últimos 7 días, con los días cumplidos en verde |
 
 Con el parámetro `salud`, el mediano es la tarjeta de Body Battery (cifra, lo que cargó esta noche frente a tus noches normales y, de fondo, el nivel a lo largo del día) y el grande te lo resume en una frase, p. ej. «Buena noche y 72 % de batería. Ojo al estrés.», con sueño, HRV, pulso en reposo, estrés, respiración y oxígeno debajo, primero lo que hay que mirar. Cada tarjeta lleva la hora de la última sincronización: con **⚠︎** en ámbar si muestra datos guardados, y sin hora y con «Sin sincronizar hoy» si el reloj aún no ha sincronizado.
 
@@ -61,10 +61,10 @@ Se pueden combinar: `salud, kcal=600, tema=blanco`. Pon varios pequeños, cada u
 
 | Tema | Fondo | Verde (normal) | Ámbar (a mirar) | Depósito: cumplido / nivel |
 |---|---|---|---|---|
-| `negro` | `#1C212B` → `#161A22` | `#3DDC84` | `#FFB224` | `#3F63F0` / `#6F8CFF` al 32 % |
-| `blanco` | `#FFFFFF` → `#F4F6F9` | `#1F9D55` | `#D98A00` | `#2F5BFF` / `#2F5BFF` al 24 % |
+| `negro` | `#1C212B` → `#161A22` | `#3DDC84` | `#FFB224` | `#17804A` / blanco al 13 % |
+| `blanco` | `#FFFFFF` → `#F4F6F9` | `#1F9D55` | `#D98A00` | `#17804A` / `#12161D` al 10 % |
 
-Sin tema fijo, el fondo, el texto y las etiquetas siguen el modo del iPhone. Los depósitos y las gráficas son imágenes y no pueden cambiar solos, así que usan un cobalto translúcido (`#4A72FF`), grises (`#8A94A6`) y verdes y ámbares intermedios que se leen sobre los dos fondos. Es la misma paleta que la web.
+Sin tema fijo, el fondo, el texto y las etiquetas siguen el modo del iPhone. Los depósitos y las gráficas son imágenes y no pueden cambiar solos, así que usan grises (`#8A94A6`) y verdes y ámbares intermedios que se leen sobre los dos fondos. Las maquetas de la web usan la misma paleta.
 
 ## Requisitos
 
